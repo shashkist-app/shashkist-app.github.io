@@ -266,13 +266,29 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 #msgs{height:96px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:4px}
 .m{max-width:70%;font-size:32px;line-height:1.1;animation:in .2s}.m.me{align-self:flex-end;text-align:end}.m small{display:block;font-size:11px;color:var(--mut)}
 #stk{display:flex;gap:2px;overflow-x:auto;padding-top:4px;border-top:1px solid #24493c}#stk button{font-size:26px;background:transparent;padding:4px 7px;flex:none}
+<style>
+/* calm game screen: board first, chat tools open on demand */
+#s-game #chat{position:relative;min-height:64px}
+#msgs{scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
+#msgs .m{font-size:15px;line-height:1.25;background:#ffffff0d;border-radius:12px;padding:6px 10px;margin:3px 0;max-width:80%}
+#msgs .m.emo{font-size:30px;background:none;padding:0 4px}
+#msgs .m small{font-size:10px}
+#chat .sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#1d2027f5;border:1px solid #ffffff14;border-radius:16px;box-shadow:0 -6px 24px #0007;padding:8px;max-height:100%;overflow-y:auto;scrollbar-width:none}
+#emoBar{position:absolute;top:auto;transform:none;flex-wrap:wrap;justify-content:center}
+#emoBar:not([hidden]){display:flex}
+#emoBar>button{font-size:30px}
+#emoBar #stk{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;border:0!important;order:0;min-height:0;padding:4px 0 0!important;margin-top:4px;border-top:1px solid #ffffff14!important}
+#emoBar #stk:empty{display:none}
+#emoBar #stk button{font-size:24px;min-height:40px}
+#board{max-height:calc(100dvh - 285px);max-width:calc(100dvh - 285px)}
+.ctl #phrB,.ctl #emoB{flex:0 0 52px}
 </style>
 <section class="scr" id="s-game">
  <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
- <div class="bw"><div id="board"></div><div class="toast" id="toast"></div><div id="emoBar" hidden></div></div>
+ <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
  <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="emoB" aria-label="emote">😊</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
- <div id="chat"><div id="msgs"></div><div id="stk"></div><div id="phrCat"></div><div id="phr"></div></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
 </section>
 
 <style>
@@ -699,7 +715,7 @@ const EMOTES=['😆','😭','😜','😡','👍','🤝'];
 let emoLast=0;
 function emotePop(e,me){if(!me&&S.chatMute)return;const d=document.createElement('div');d.className='emoPop '+(me?'me':'op');d.textContent=e;
  document.querySelector('.bw').append(d);setTimeout(()=>d.remove(),2000);try{vib('l')}catch(_){}}
-$('emoBar').innerHTML=EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join('');
+$('emoBar').insertAdjacentHTML('afterbegin',EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join(''));
 $('emoB').onclick=()=>{$('emoBar').hidden=!$('emoBar').hidden};
 $('emoBar').onclick=ev=>{const b=ev.target.closest('[data-emo]');if(!b)return;$('emoBar').hidden=true;
  if(Date.now()-emoLast<2500)return; // gentle spam guard
@@ -1013,6 +1029,19 @@ function paintMe(){if(!NET.on)return;const ph=window.Telegram?.WebApp?.initDataU
  if($('hidePh')){$('hidePh').checked=!!S.hidePhoto;$('hidePhT').textContent=pc(8);$('hidePhS').textContent=pc(9)}}
 const _sh4=show;show=function(id){const r=_sh4(id);if(id==='menu'||id==='profile')setTimeout(paintMe,0);return r};
 $('hidePh')&&($('hidePh').onchange=e=>{S.hidePhoto=e.target.checked;api('/me/settings',{hidePhoto:S.hidePhoto}).catch(netErr)});
+
+// ------------------------------------------------------------ bottom sheets for emotes/stickers and phrases
+const sheets=['emoBar','phrBox'],closeSheets=()=>sheets.forEach(k=>$(k).hidden=true);
+const toggleSheet=k=>{const open=$(k).hidden;closeSheets();$(k).hidden=!open};
+$('emoB').onclick=e=>{e.stopPropagation();toggleSheet('emoBar')};
+$('phrB').onclick=e=>{e.stopPropagation();toggleSheet('phrBox')};
+// a pick closes the sheet; a tap anywhere else closes it too (category tabs keep it open)
+document.addEventListener('click',e=>{if(e.target.closest('#phrCat'))return;
+ if(e.target.closest('#emoBar [data-emo],#stk [data-s],#phr [data-ph]')){setTimeout(closeSheets,0);return}
+ if(!e.target.closest('.sheet'))closeSheets()});
+// emoji-only chat lines stay big, text lines stay small
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('m')){const tx=n.firstChild?.textContent||'';if(!/[\p{L}\p{N}]/u.test(tx))n.classList.add('emo')}}))).observe($('msgs'),{childList:true});
+const _sh5=show;show=function(id){closeSheets();return _sh5(id)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
