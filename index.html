@@ -743,8 +743,8 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
  res==='w'?(sfx.win(),confetti()):res==='l'&&sfx.lose();vib('n',res==='w'?'success':'warning');
  const ti={w:['🏆',t('win')],l:['😔',t('loss')],d:['🤝',t('drawN')],c:['⏱',t('cancelled')]}[res];
  const body=(res!=='c'?`<img id="card" alt="" src="${resultCard(res,opp.bot?0:d)}">`:'')+`<p class="mut">${t('why')[why]}</p>`+(res==='c'?`<p>${t('noChange')}</p>`:'')+(res==='l'?`<p>${t('goodGame')}</p>`:'')+(res!=='c'?`<p>+${xpG} XP${coins?` · +${coins} 🪙`:''}</p>`:'')+(lvUp?`<p class="lvup">⭐ ${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')+(S.streak>1?`<p>🔥 ${t('streak')}: ${S.streak}</p>`:'');
- const again=()=>{const go=()=>show(opp.bot?'bot':'search');S.games%3===0&&res!=='c'?showAd(go):go()};
- setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):show('search')}else{show('game');newGame()}}]]:[]),[t('again'),again,1]]),500)}
+ const again=()=>{const go=()=>show(opp.bot?'bot':'search');(typeof NET==='undefined'||!NET.on)&&S.games%3===0&&res!=='c'?showAd(go):go()};
+ setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):wsSend({type:'rematch.offer'})}else{show('game');newGame()}}]]:[]),[t('again'),again,1]]),500)}
 
 // ---------- incoming invite (namuna: real versiyada WebSocket orqali keladi)
 function incoming(){if(NET.on||NET.booting)return;if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
@@ -956,6 +956,19 @@ const _onNet5=onNet;onNet=function(m){
    const w=$('wCnt');w.hidden=!m.watchers;w.textContent='👁 '+(m.watchers||0)},0)}
  if(m.type==='game.end'){setTimeout(()=>{$('gMst').innerHTML=$('gOst').innerHTML='';$('wCnt').hidden=true},0)}
  return _onNet5(m)};
+
+// ------------------------------------------------------------ rematch with the same opponent (online)
+const RM={uz:['Revansh taklifi','yana o\'ynashni taklif qilyapti','Qabul','Rad etish','Revansh taklifi yuborildi','Raqib revanshni rad etdi','Raqib javob bermadi','Raqib band yoki chiqib ketgan'],
+ ru:['Реванш','предлагает сыграть ещё','Принять','Отклонить','Предложение реванша отправлено','Соперник отказался от реванша','Соперник не ответил','Соперник занят или вышел'],
+ en:['Rematch','wants to play again','Accept','Decline','Rematch offer sent','Opponent declined the rematch','No answer from opponent','Opponent is busy or left']};
+const rm=i=>(RM[S.lang]||(['uzc','kaa'].includes(S.lang)?RM.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RM.ru:RM.en))[i];
+const _onNet6=onNet;onNet=function(m){
+ if(m.type==='rematch.incoming'){vib('n','success');return dialog('🔁',rm(0),`<p class="mut">${esc(m.from.name)} · ⭐ ${m.from.rating} — ${rm(1)}</p>`,[[rm(3),()=>wsSend({type:'rematch.answer',id:m.id,accept:false})],[rm(2),()=>wsSend({type:'rematch.answer',id:m.id,accept:true}),1]])}
+ if(m.type==='rematch.sent')return toastG('🔁 '+rm(4));
+ if(m.type==='rematch.declined')return toastG('😅 '+rm(5));
+ if(m.type==='rematch.expired')return toastG('⌛ '+rm(6));
+ if(m.type==='rematch.failed'){$('dlg').classList.remove('on');return toastG('⚠️ '+(m.code==='BUSY'?rm(7):rm(6)))}
+ return _onNet6(m)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
