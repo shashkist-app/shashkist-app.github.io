@@ -296,11 +296,17 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 /* moving piece is drawn above its neighbours and is not clipped by its square */
 /* hints glow instead of shrinking: pieces never wobble */
 #board .p.must,#board .p.can.first{animation:glow 1.4s ease-in-out infinite}
-#board .p.must.new,#board .p.can.first.new{animation:slide .32s cubic-bezier(.25,.8,.35,1),glow 1.4s ease-in-out .32s infinite}
+#board .p.must.new,#board .p.can.first.new{animation:slide .38s cubic-bezier(.45,.05,.25,1),glow 1.4s ease-in-out .38s infinite}
 @keyframes glow{50%{outline-color:#f3b24a00;filter:brightness(1.12)}}
 #board .p.must{outline:3px solid #f3b24acc;outline-offset:2px}
 #board .c{overflow:visible}#board .p.new{z-index:4}
-.p.new{animation:slide .32s cubic-bezier(.25,.8,.35,1)}
+.p.new{animation:slide .38s cubic-bezier(.45,.05,.25,1)}
+@keyframes slide{from{transform:translate(calc(var(--dx)*125%),calc(var(--dy)*125%))}
+ 50%{transform:translate(calc(var(--dx)*62%),calc(var(--dy)*62%)) scale(1.07);filter:drop-shadow(0 8px 8px #0006)}
+ to{transform:none}}
+/* captured piece: quiet fade, no red flash */
+.p.gone{animation:gone .42s ease-in forwards!important;box-shadow:none!important}
+@keyframes gone{to{transform:scale(.6);opacity:0}}
 .ctl #phrB,.ctl #emoB{flex:0 0 52px}
 </style>
 <section class="scr" id="s-game">
@@ -702,7 +708,7 @@ function replayLast(){if(animating||!lastMv||over&&!B)return;const cur=B,keep=[l
  playSeq(lastBefore,lastMv,()=>{B=cur;[last,newSq,fromSq]=keep;animating=false;draw();if(!over){tick();timer=setInterval(tick,1000)}})}
 function finishMove(before,m){const s=m.path[0],v=before[s[0]][s[1]];kmv=(Math.abs(v)===2&&!m.cap.length)?kmv+1:0;B=apply(before,m);const e=m.path[m.path.length-1];
  last=[s.join(),e.join()];newSq=e.join();fromSq=turn===1?(m.path.at(-2)||s):s;sel=partial=null;moveNo++;clearInterval(timer);
- if(m.cap.length){turn===1?(capB+=m.cap.length,task(2,m.cap.length)):capW+=m.cap.length;if(turn===1)sfx.cap(1);vib('i','heavy');if(turn===1&&m.cap.length>1){toast(t('combo')[Math.min(4,m.cap.length)]);setTimeout(()=>sfx.combo(m.cap.length),200);confetti();shake()}}else{sfx.move(turn);vib('i','light')}
+ if(m.cap.length){turn===1?(capB+=m.cap.length,task(2,m.cap.length)):capW+=m.cap.length;if(turn===1)sfx.cap(1);vib('i','light');if(turn===1&&m.cap.length>1){toast(t('combo')[Math.min(4,m.cap.length)]);setTimeout(()=>sfx.combo(m.cap.length),200);confetti();shake()}}else{sfx.move(turn);vib('i','light')}
  if(Math.abs(v)===1&&Math.abs(B[e[0]][e[1]])===2){setTimeout(sfx.king,250);toast('👑 '+t('king'));if(turn===1){confetti();vib('n','success')}}
  const p=count();if(!p.b){draw();return finish('w','oppNone')}if(!p.w){draw();return finish('l','meNone')}
  if(kmv>=30){draw();return finish('d','stall')}
@@ -1074,6 +1080,26 @@ let slidSig='';
 const _draw=draw;draw=function(){_draw();const el=$('board').querySelector('.p.new');if(!el)return;
  const sig=newSq+'|'+fromSq+'|'+B.map(r=>r.join('')).join('');
  if(sig===slidSig)el.classList.remove('new');else slidSig=sig};
+
+// ------------------------------------------------------------ soft sound set: muted wooden taps, low warm tones
+function softTap(at=0,v=.32,f=700){if(!S.snd)return;try{const a=ac(),len=.09,n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,9);
+ const src=a.createBufferSource(),lp=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime+at;src.buffer=buf;lp.type='lowpass';lp.frequency.value=f;lp.Q.value=.7;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.004);g.gain.exponentialRampToValueAtTime(.001,t0+len);
+ src.connect(lp).connect(g).connect(MST);src.start(t0);snd(150,.08,'sine',v*.22,at)}catch(e){}}
+function warm(notes,step=.16,v=.045){notes.forEach((f,i)=>{snd(f,.55,'sine',v,i*step);snd(f*2,.35,'sine',v*.25,i*step)})}
+Object.assign(sfx,{
+ move:()=>softTap(0,.3,650+Math.random()*80),
+ cap:()=>{softTap(0,.34,600);softTap(.07,.22,480)},
+ king:()=>warm([392,494,587]),
+ win:()=>warm([392,494,587,784],.18),
+ lose:()=>warm([392,330,262],.22,.04),
+ tick:()=>softTap(0,.08,900),
+ coin:()=>warm([659,784],.09,.035),
+ ring:()=>{warm([523,659],.2,.05);buzz([90,60,90])},
+ found:()=>{warm([440,554,659],.12);buzz([80])},
+ ping:()=>snd(587,.35,'sine',.035),
+ combo:n=>warm(n>2?[440,554,659,880]:[440,554,659],.1,.04)});
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
