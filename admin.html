@@ -167,6 +167,7 @@ async function renderPayments() {
   const total = list.filter((p) => p.status === "PAID").reduce((a, p) => a + p.stars, 0);
   $("#view").innerHTML = `
     <div class="grid"><div class="kpi"><b>${fmt(total)} ⭐</b><span>Oxirgi ${list.length} ta to'lov</span></div></div>
+    <div class="bar"><button class="act" id="sync">🔄 Telegram bilan solishtirish</button><span class="sub" id="syncR"></span></div>
     <div class="list">${list.map((p) => `
       <div class="row"><div class="main">
         <div>${esc(p.player)} · ${esc(p.product)}</div>
@@ -174,6 +175,16 @@ async function renderPayments() {
       </div><b class="num">${p.stars} ⭐</b> <span class="tag ${p.status === "PAID" ? "ok" : ""}">${p.status}</span></div>`).join("")
       || `<div class="empty">Hali to'lov yo'q</div>`}</div>`;
 }
+
+document.addEventListener("click", async (e) => {
+  if (e.target.id !== "sync") return;
+  e.target.disabled = true;
+  try {
+    const r = await api("/admin/payments/reconcile", {});
+    $("#syncR").textContent = r.fixed ? `${r.fixed} ta tiklandi` : "Hammasi joyida";
+    setTimeout(show, 1200);
+  } catch (err) { $("#syncR").textContent = "Xato"; e.target.disabled = false; }
+});
 
 const VIEWS = { dash: renderDash, users: renderUsers, feedback: renderFeedback, payments: renderPayments };
 
