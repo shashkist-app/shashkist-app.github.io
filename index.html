@@ -22,6 +22,8 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .av{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#2a1a05;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
 .up{color:var(--grn)}.dn{color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* online: hide prototype-only parts (fake online counter, tournament that the backend doesn't run yet) */
+.online .live,.online [data-go="tour"]{display:none!important}
 </style></head><body><div class="wrap">
 
 <style>
@@ -768,7 +770,7 @@ const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBa
 async function netInit(){if(!NET.booting)return;
  try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;
   ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
-  const lv=document.querySelector('.live');if(lv)lv.hidden=true;applyProfile(r.profile);connectWs()}
+  document.body.classList.add('online');applyProfile(r.profile);connectWs()}
  catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
  finally{NET.booting=false;netBadge()}}
 netInit();
