@@ -31,6 +31,11 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .wl .x{flex:1;min-width:0}.wl .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}.wpl .turn{color:var(--acc,#f3b24a)}
 .pr{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid #ffffff14}.pr:first-child{border-top:0}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+[data-pid]{cursor:pointer}
+.pc{text-align:center}.pc .av{width:84px;height:84px;font-size:34px;margin:0 auto 8px}.pc .lg{color:var(--acc);font-weight:700}
+.pc .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pc .gr div{background:#ffffff0d;border-radius:12px;padding:8px 4px}.pc .gr b{display:block;font-size:18px}
+.pc .lst{display:flex;gap:6px;justify-content:center;font-size:20px}
 .pr .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-weight:700;flex:none}
 .pr .x{flex:1;min-width:0}.pr .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .pr button{flex:none;padding:7px 12px;border-radius:10px;font-size:13px}.pr .busy{font-size:12px;opacity:.6}
@@ -114,6 +119,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
  <h2 data-t="profile"></h2>
  <div class="card"><div class="me" style="margin:0"><div class="av" id="av2">A</div><div><b id="nm2"></b><div class="mut" id="uid"></div></div></div></div>
  <div class="card st" id="stats"></div>
+ <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
  <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
  <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
  <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
@@ -464,8 +470,8 @@ function render(id){i18n();applySkin();
   $('achL').innerHTML=t('ach').map((x,i)=>{const ok=[S.w>=1,S.w>=10,S.maxStreak>=3,S.rating>=1400,S.games>=50,S.bought][i];return `<div class="lb" style="opacity:${ok?1:.4}"><span>${['🥇','🏅','🔥','💎','🎮','🛍'][i]}</span><span class="x">${x}</span><b>${ok?'✓':'🔒'}</b></div>`}).join('');
   $('hist').innerHTML=(NET.on?(NET.hist||[]):S.hist.slice(-8).reverse()).length?(NET.on?(NET.hist||[]).slice(0,8):S.hist.slice(-8).reverse()).map(h=>`<div class="lb"><span>${h.r==='w'?'🏆':h.r==='l'?'❌':'🤝'}</span><div class="x">${esc(h.o)}</div><b class="${h.d>=0?'up':'dn'}">${h.d>=0?'+':''}${h.d}</b></div>`).join(''):`<p class="mut">${t('noGames')}</p>`}
  if(id==='rating'){$('ltabs').innerHTML=[t('week'),t('all'),t('country')].map((x,i)=>`<button class="${i===ltab?'on':''}" data-lt="${i}">${x}</button>`).join('');
-  let rows=NET.on?(NET.top||[]).map(r=>[r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
-  rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"><span class="n">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
+  let rows=NET.on?(NET.top||[]).map(r=>[r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
+  rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
  if(id==='tasks')$('taskL').innerHTML=t('tasksL').map((x,i)=>{const v=Math.min(S.tasks.v[i],TGOAL[i]),dn=v>=TGOAL[i],g=S.tasks.got[i];
   return `<div class="task"><div class="x"><b>${x}</b><div class="mut">${v}/${TGOAL[i]} · +${TREW[i]} 🪙</div><div class="prog"><i style="width:${v/TGOAL[i]*100}%"></i></div></div><button class="${dn&&!g?'pri':''}" data-tk="${i}" ${!dn||g?'disabled':''}>${g?'✓':t('take')}</button></div>`}).join('');
  if(id==='shop'){const boards=SKINS.map((k,i)=>{const own=S.owned.includes(i);
@@ -921,7 +927,7 @@ const PL={timer:null};
 function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';wsSend({type:'players.online'});
  clearInterval(PL.timer);PL.timer=setInterval(()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'});else clearInterval(PL.timer)},8000)}
 function playersList(m){$('plTitle').textContent='🟢 '+pt(0)+' · '+m.total;
- $('plList').innerHTML=m.players.length?m.players.map(p=>`<div class="pr"><div class="av">${esc((p.name||'?')[0].toUpperCase())}</div><div class="x"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}">⚔️ ${pt(3)}</button>`}</div>`).join(''):`<p class="mut" style="padding:12px">${pt(2)}</p>`}
+ $('plList').innerHTML=m.players.length?m.players.map(p=>`<div class="pr"><div class="av" data-pid="${+p.id}">${esc((p.name||'?')[0].toUpperCase())}</div><div class="x" data-pid="${+p.id}"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}">⚔️ ${pt(3)}</button>`}</div>`).join(''):`<p class="mut" style="padding:12px">${pt(2)}</p>`}
 $('plList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;b.disabled=true;wsSend({type:'challenge.send',to:+b.dataset.ch})});
 function challengeIncoming(m){vib('n','success');try{sfx.found()}catch(_){}
  dialog('⚔️',(m.from.flag||'')+' '+m.from.name,`<p class="mut">${pt(5)} · ⭐ ${m.from.rating}</p>`,
@@ -969,6 +975,44 @@ const _onNet6=onNet;onNet=function(m){
  if(m.type==='rematch.expired')return toastG('⌛ '+rm(6));
  if(m.type==='rematch.failed'){$('dlg').classList.remove('on');return toastG('⚠️ '+(m.code==='BUSY'?rm(7):rm(6)))}
  return _onNet6(m)};
+
+// ------------------------------------------------------------ player cards with Telegram photos (online)
+const PCT={uz:['Reyting','O\'yinlar','G\'alaba','Eng uzun seriya','Oxirgi o\'yinlar','O\'rin','Chaqirish','Yopish','Rasmimni boshqalarga ko\'rsatma','Telegram rasmingiz o\'rniga ismingiz harfi chiqadi','Hali o\'ynamagan','Daraja'],
+ ru:['Рейтинг','Игры','Побед','Лучшая серия','Последние игры','Место','Вызвать','Закрыть','Не показывать моё фото','Вместо фото из Telegram будет буква имени','Ещё не играл','Уровень'],
+ en:['Rating','Games','Win rate','Best streak','Recent games','Rank','Challenge','Close','Hide my photo from others','Others will see your initial instead of your Telegram photo','No games yet','Level']};
+const pc=i=>(PCT[S.lang]||(['uzc','kaa'].includes(S.lang)?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
+// photo -> <img>, falls back to the first letter if missing or blocked; built with DOM APIs, no HTML from data
+function avatarInto(el,photo,name){if(!el)return;el.textContent=(name||'?')[0].toUpperCase();
+ if(!photo||!/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(photo))return;
+ const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';
+ im.onload=()=>{el.textContent='';el.appendChild(im)};im.src=photo}
+function playerCard(id){if(!NET.on||!id)return;
+ if(id===S.netId)return show('profile');
+ api('/players/'+id).then(p=>{
+  const on=(PL.last||[]).find(x=>x.id===id),canCh=on&&!on.playing&&!(NET.game&&!over);
+  const OUT={WIN:'✅',LOSS:'❌',DRAW:'➖'};
+  dialog('','',`<div class="pc"><div class="av" id="pcAv"></div><h2 style="margin:0">${p.flag||''} ${esc(p.displayName)}${p.premium?' 👑':''}</h2>
+   <div class="lg">⭐ ${p.rating} · ${esc(league(p.rating))}</div><div class="mut">${pc(11)} ${p.level}${p.rank?` · ${pc(5)} #${p.rank}`:''}</div>
+   <div class="gr"><div><b>${p.games}</b><span class="mut">${pc(1)}</span></div><div><b>${p.winRate}%</b><span class="mut">${pc(2)}</span></div><div><b>${p.maxStreak}</b><span class="mut">${pc(3)}</span></div></div>
+   <div class="mut">${pc(4)}</div><div class="lst">${p.last.length?p.last.map(o=>OUT[o]||'').join(''):`<span class="mut" style="font-size:14px">${pc(10)}</span>`}</div></div>`,
+   canCh?[[pc(7),()=>{}],['⚔️ '+pc(6),()=>wsSend({type:'challenge.send',to:id}),1]]:[[pc(7),()=>{},1]]);
+  avatarInto($('pcAv'),p.photo,p.name)}).catch(netErr)}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-pid]');if(!el||e.target.closest('button'))return;playerCard(+el.dataset.pid)});
+// remember the online list so the card knows whether "Challenge" makes sense
+const _pl=playersList;playersList=function(m){PL.last=m.players;return _pl(m)};
+// opponent in a live game: tap the avatar or name
+const _ns=netState;netState=function(m){const first=!NET.game||NET.game.id!==m.gameId;_ns(m);const o=m.you==='WHITE'?m.black:m.white;if(!o)return;
+ NET.oppId=o.bot?null:o.id;
+ // once per game: the new-game render resets the avatar to a letter, then the photo replaces it
+ if(first&&NET.oppId)api('/players/'+o.id).then(p=>{if(NET.oppId===o.id)avatarInto($('gOav'),p.photo,p.name)}).catch(()=>{})};
+['gOav','gOnm'].forEach(k=>$(k)&&$(k).addEventListener('click',()=>{if(NET.on&&NET.oppId)playerCard(NET.oppId)}));
+// own photo on the menu and profile + the hide switch
+const _ap=applyProfile;applyProfile=function(p){_ap(p);S.photo=p.photo||null;S.hidePhoto=!!p.hidePhoto;paintMe()};
+function paintMe(){if(!NET.on)return;const ph=window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url||S.photo;
+ ['av','av2'].forEach(k=>avatarInto($(k),ph,S.name));
+ if($('hidePh')){$('hidePh').checked=!!S.hidePhoto;$('hidePhT').textContent=pc(8);$('hidePhS').textContent=pc(9)}}
+const _sh4=show;show=function(id){const r=_sh4(id);if(id==='menu'||id==='profile')setTimeout(paintMe,0);return r};
+$('hidePh')&&($('hidePh').onchange=e=>{S.hidePhoto=e.target.checked;api('/me/settings',{hidePhoto:S.hidePhoto}).catch(netErr)});
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
