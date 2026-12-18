@@ -66,7 +66,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
   <button data-go="pay" style="grid-column:1/-1;border:1px solid #f3b24a88">⭐ <span data-t="payT"></span></button>
   <button data-go="tour" style="grid-column:1/-1;background:linear-gradient(90deg,#46557a,#b9773a);font-weight:700">🏟 <span data-t="tourT"></span> · 5 000 ⭐</button>
  </div>
- <p class="mut" data-t="proto"></p>
+ <p class="mut" data-t="proto" id="protoNote"></p>
 </section>
 
 <style>
@@ -86,7 +86,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
  <h2 data-t="profile"></h2>
  <div class="card"><div class="me" style="margin:0"><div class="av" id="av2">A</div><div><b id="nm2"></b><div class="mut" id="uid"></div></div></div></div>
  <div class="card st" id="stats"></div>
- <button style="width:100%" data-go="admin">📊 Daromad paneli (egasi uchun)</button>
+ <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
  <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
  <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
 </section>
@@ -148,8 +148,8 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .sheet .ln{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2d3352;font-size:15px}.payb{width:100%;margin-top:14px;background:#3390ec;color:#fff;font-weight:800;font-size:17px}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi div{background:var(--pan);border-radius:16px;padding:12px}.kpi b{display:block;font-size:26px;line-height:1.2}</style>
 <div class="sheet" id="sheet"><div class="hd"><div class="ic">♛</div><div style="flex:1"><b>Shashkist</b><div class="mut" id="shItem"></div></div><button class="back" id="shX">✕</button></div>
- <div class="ln"><span class="mut">Narx</span><b id="shPrice"></b></div><div class="ln"><span class="mut">Balansingiz</span><b>⭐ 1 250 (demo)</b></div>
- <button class="payb" id="shPay"></button><p class="mut" style="text-align:center;font-size:12px;margin:8px 0 0">Telegram Stars orqali to'lov · demo</p></div>
+ <div class="ln"><span class="mut">Narx</span><b id="shPrice"></b></div><div class="ln"><span class="mut">Balansingiz</span><b id="shBal">⭐ 1 250 (demo)</b></div>
+ <button class="payb" id="shPay"></button><p class="mut" style="text-align:center;font-size:12px;margin:8px 0 0"><span id="shDemo">Telegram Stars orqali to'lov · demo</span></p></div>
 <section class="scr" id="s-admin">
  <div class="top"><button class="back" data-go="profile"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2>📊 Daromad paneli</h2><div class="mut">Faqat egasi ko'radi. Raqamlar shu prototipdagi demo xaridlardan.</div>
@@ -675,7 +675,7 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
  setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):show('search')}else{show('game');newGame()}}]]:[]),[t('again'),again,1]]),500)}
 
 // ---------- incoming invite (namuna: real versiyada WebSocket orqali keladi)
-function incoming(){if(NET.on)return;if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
+function incoming(){if(NET.on||NET.booting)return;if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
  const o=mkOpp();let s=15;vib('n','warning');sfx.ring();
  dialog('⚔️',t('incT'),`<div class="av" style="margin:8px auto;width:64px;height:64px;font-size:28px;background:var(--lt)">${esc(o.name[0])}</div><p><b>${esc(o.flag+' '+o.name)}</b> ${t('incS')}</p><p class="mut">${t('rating')}: ${o.rating} · ${league(o.rating)}</p><p class="delta" id="incS">${s}</p>`,
   [[t('decline'),()=>clearInterval(iv)],[t('accept'),()=>{clearInterval(iv);opp=o;show('game');newGame()},1]]);
@@ -686,7 +686,7 @@ if(tg){try{tg.ready();tg.expand();tg.setHeaderColor?.('#1c202b');tg.setBackgroun
 // ============================================================ ONLINE MODE (backend)
 // Active only when window.SHASHKIST_API is set and the page runs inside Telegram. Otherwise the offline prototype stays as is.
 const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
-const NET={on:false,token:null,ws:null,game:null,pending:[],retry:500};
+const NET={booting:!!(API_URL&&window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData),on:false,token:null,ws:null,game:null,pending:[],retry:500};
 const LVL=['EASY','MEDIUM','HARD','MASTER'];
 const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'';
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
@@ -763,9 +763,14 @@ const _shPay=$('shPay').onclick;$('shPay').onclick=()=>{if(!NET.on)return _shPay
  $('shPay').disabled=true;api('/pay/invoice',{product}).then(r=>{$('sheet').classList.remove('on');$('shPay').disabled=false;
   tg.openInvoice(r.link,st=>{if(st==='paid'){sfx.win();confetti();toastG('✅ '+t('payOk'));setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(e=>{$('shPay').disabled=false;netErr(e)})};
 const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{S.botLv=i;save();netBot(i)},i===(S.botLv??0)]),1);return}if(NET.on&&id==='fb')netFeedback();return _show(id)};
-async function netInit(){if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
- try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;applyProfile(r.profile);connectWs();const lv=document.querySelector('.live');if(lv)lv.hidden=true}
- catch(e){console.warn('Shashkist: offline mode',e)}}
+function netBadge(){const n=$('protoNote');if(n)n.textContent=NET.on?'🟢 Server: ulangan':'⚪ Oflayn rejim — natijalar saqlanmaydi'}
+const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBadge()};
+async function netInit(){if(!NET.booting)return;
+ try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;
+  ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+  const lv=document.querySelector('.live');if(lv)lv.hidden=true;applyProfile(r.profile);connectWs()}
+ catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim')}
+ finally{NET.booting=false;netBadge()}}
 netInit();
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
