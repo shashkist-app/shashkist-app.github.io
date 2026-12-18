@@ -298,16 +298,14 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 /* moving piece is drawn above its neighbours and is not clipped by its square */
 /* hints glow instead of shrinking: pieces never wobble */
 #board .p.must,#board .p.can.first{animation:glow 1.4s ease-in-out infinite}
-#board .p.must.new,#board .p.can.first.new{animation:slide .38s cubic-bezier(.45,.05,.25,1),glow 1.4s ease-in-out .38s infinite}
-@keyframes glow{50%{outline-color:#f3b24a00;filter:brightness(1.12)}}
+#board .p.must.new,#board .p.can.first.new{animation:slide .2s cubic-bezier(.2,.7,.3,1),glow 1.4s ease-in-out .2s infinite}
+@keyframes glow{50%{outline-color:#f3b24a00}}
 #board .p.must{outline:3px solid #f3b24acc;outline-offset:2px}
 #board .c{overflow:visible}#board .p.new{z-index:4}
-.p.new{animation:slide .38s cubic-bezier(.45,.05,.25,1)}
-@keyframes slide{from{transform:translate(calc(var(--dx)*125%),calc(var(--dy)*125%))}
- 50%{transform:translate(calc(var(--dx)*62%),calc(var(--dy)*62%)) scale(1.07);filter:drop-shadow(0 8px 8px #0006)}
- to{transform:none}}
+.p.new{animation:slide .2s cubic-bezier(.2,.7,.3,1);will-change:transform}
+@keyframes slide{from{transform:translate(calc(var(--dx)*125%),calc(var(--dy)*125%))}to{transform:none}}
 /* captured piece: quiet fade, no red flash */
-.p.gone{animation:gone .42s ease-in forwards!important;box-shadow:none!important}
+.p.gone{animation:gone .28s ease-in forwards!important;box-shadow:none!important}
 @keyframes gone{to{transform:scale(.6);opacity:0}}
 .ctl #phrB,.ctl #emoB{flex:0 0 52px}
 </style>
@@ -1084,19 +1082,19 @@ const _draw=draw;draw=function(){_draw();const el=$('board').querySelector('.p.n
  if(sig===slidSig)el.classList.remove('new');else slidSig=sig};
 
 // ------------------------------------------------------------ soft sound set: muted wooden taps, low warm tones
-function softTap(at=0,v=.32,f=700){if(!S.snd)return;try{const a=ac(),len=.09,n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+function softTap(at=0,v=.32,f=700){if(!S.snd)return;try{const a=ac(),len=.035,n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,9);
- const src=a.createBufferSource(),lp=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime+at;src.buffer=buf;lp.type='lowpass';lp.frequency.value=f;lp.Q.value=.7;
+ const src=a.createBufferSource(),lp=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime+at;src.buffer=buf;lp.type='bandpass';lp.frequency.value=f;lp.Q.value=1.2;
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.004);g.gain.exponentialRampToValueAtTime(.001,t0+len);
- src.connect(lp).connect(g).connect(MST);src.start(t0);snd(150,.08,'sine',v*.22,at)}catch(e){}}
+ src.connect(lp).connect(g).connect(MST);src.start(t0)}catch(e){}}
 function warm(notes,step=.16,v=.045){notes.forEach((f,i)=>{snd(f,.55,'sine',v,i*step);snd(f*2,.35,'sine',v*.25,i*step)})}
 Object.assign(sfx,{
- move:()=>softTap(0,.3,650+Math.random()*80),
- cap:()=>{softTap(0,.34,600);softTap(.07,.22,480)},
+ move:()=>softTap(0,.22,2400+Math.random()*200),
+ cap:()=>{softTap(0,.26,2200);softTap(.06,.18,2700)},
  king:()=>warm([392,494,587]),
  win:()=>warm([392,494,587,784],.18),
  lose:()=>warm([392,330,262],.22,.04),
- tick:()=>softTap(0,.08,900),
+ tick:()=>softTap(0,.06,3000),
  coin:()=>warm([659,784],.09,.035),
  ring:()=>{warm([523,659],.2,.05);buzz([90,60,90])},
  found:()=>{warm([440,554,659],.12);buzz([80])},
