@@ -469,14 +469,15 @@ $('shPay').onclick=()=>{if(!shBuy)return;const {prem,pk,stars}=shBuy;$('shPay').
  setTimeout(()=>{$('shPay').disabled=false;$('sheet').classList.remove('on');if(prem){S.prem=1;if(!S.owned.includes(4))S.owned.push(4);if(!S.ownP.includes(5))S.ownP.push(5);if(!S.ownC.includes(5))S.ownC.push(5);if(!S.ownS.includes(5))S.ownS.push(5);if(!S.ownE.includes(5))S.ownE.push(5)}else S.coins+=pk[0];
   (S.sales??=[]).push({at:Date.now(),stars,item:prem?'Premium':pk[0]+' tanga',who:full()});save();sfx.win();confetti();toastG('✅ '+t('payOk'));render('pay')},1200)};
 $('tourB').onclick=()=>{S.tour=1;S.tp=0;save();sfx.win();confetti();render('tour')};
-const refLink=()=>'https://t.me/ShashkistGameBot?start=ref_'+S.tag;
-function share(group){const txt=t('shareTxt');let ok=false;
- try{if(tg?.switchInlineQuery&&group){tg.switchInlineQuery(txt,['groups']);ok=true}
-  else if(tg?.openTelegramLink){tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent(txt));ok=true}}catch(e){}
+const refLink=()=>'https://t.me/ShashkistGameBot?start=ref_'+(S.netId||S.tag);
+function share(group){const txt=t('shareTxt'),url='https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent(txt);let ok=false;
+ // Opens Telegram's own "send to chat" picker (works for friends and groups; inline mode is not needed).
+ try{if(tg?.openTelegramLink){tg.openTelegramLink(url);ok=true}else{ok=!!window.open(url,'_blank')}}catch(e){}
  if(!ok){try{navigator.clipboard.writeText(txt+' '+refLink())}catch(e){}$('copied').textContent=t('copied')}
- // DEMO: do'st qo'shilishini imitatsiya
+ if(typeof NET!=='undefined'&&(NET.on||NET.booting))return; // real bonus comes from the server when the friend plays
+ // DEMO (offline prototype only): simulate a friend joining
  setTimeout(()=>{S.invN++;S.coins+=200;save();sfx.coin();confetti();toastG('🎉 '+NAMES[Math.random()*10|0][0]+' — '+t('friendJoined'));render('invite')},2500)}
-$('shareF').onclick=()=>share(false);$('shareG').onclick=()=>share(true);
+$('shareF').onclick=()=>share(false);$('link').onclick=()=>share(false);$('link').style.cursor='pointer';$('shareG').onclick=()=>share(true);
 function shake(){const b=$('board');b.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:300})}
 function toastG(s){let e=$('gt');if(!e){e=document.createElement('div');e.id='gt';e.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#ffb526;color:#2a1a05;font-weight:800;padding:12px 18px;border-radius:14px;z-index:20;box-shadow:0 8px 20px #0007;max-width:92vw;text-align:center';document.body.append(e)}
  e.textContent=s;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
