@@ -25,6 +25,11 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* online: hide prototype-only parts (fake online counter, tournament that the backend doesn't run yet) */
 .online .live,.online [data-go="tour"]{display:none!important}
+.onlyOnline{display:none!important}.online .onlyOnline{display:flex!important;justify-content:center;align-items:center;gap:6px}
+#wBoard{max-width:min(100%,calc(100dvh - 300px));margin:10px auto}
+.wl{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid #ffffff14;cursor:pointer}.wl:first-child{border-top:0}
+.wl .x{flex:1;min-width:0}.wl .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}.wpl .turn{color:var(--acc,#f3b24a)}
 </style></head><body><div class="wrap">
 
 <style>
@@ -65,6 +70,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
   
   <button data-go="invite">🔗 <span data-t="invite"></span></button>
   <button data-go="rules">📖 <span data-t="rules"></span></button>
+  <button data-go="watch" class="onlyOnline" style="grid-column:1/-1" id="watchBtn">👀 <span id="watchBtnT"></span></button>
   <button data-go="fb" style="grid-column:1/-1">💬 <span data-t="fb"></span></button>
   <button data-go="pay" style="grid-column:1/-1;border:1px solid #f3b24a88">⭐ <span data-t="payT"></span></button>
   <button data-go="tour" style="grid-column:1/-1;background:linear-gradient(90deg,#46557a,#b9773a);font-weight:700">🏟 <span data-t="tourT"></span> · 5 000 ⭐</button>
@@ -99,6 +105,12 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
  <div class="tabs" id="ltabs"></div>
  <div class="mut" data-t="sample"></div>
  <div class="card" id="lead"></div>
+</section>
+<section class="scr" id="s-watch">
+ <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 id="wTitle"></h2>
+ <div id="wListBox"><div class="card" id="wList"></div><p class="mut" id="wHint"></p></div>
+ <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="mut" id="wTurn"></span></div></div>
 </section>
 <section class="scr" id="s-tasks">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
@@ -188,7 +200,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .tm{font-weight:800;font-size:20px;min-width:58px;text-align:end;font-variant-numeric:tabular-nums}.tm.low{color:var(--red);animation:pulse 1s infinite}
 .cap{font-size:13px;color:var(--mut)}.capn{color:var(--acc);font-weight:800;font-size:15px}.capi{letter-spacing:-3px;font-size:11px}
 .bw{position:relative}
-#board{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:10px;overflow:hidden;border:7px solid var(--frame);box-shadow:0 12px 30px #0009;touch-action:manipulation}
+#board,#wBoard{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:10px;overflow:hidden;border:7px solid var(--frame);box-shadow:0 12px 30px #0009;touch-action:manipulation}
 .c{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0}.c.l{background:var(--lt)}.c.d{background:var(--dk)}
 .c.sel{filter:brightness(1.35)}.c.hint::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#f2b84bd0}
 .c.last{box-shadow:inset 0 0 0 100px #f3b24a2e}
@@ -789,6 +801,37 @@ async function netInit(){if(!NET.booting)return;
  catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
  finally{NET.booting=false;netBadge()}}
 netInit();
+
+// ------------------------------------------------------------ spectator mode (online only)
+const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
+ ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
+ en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
+const wt=i=>(WT[S.lang]||(['uzc','kaa'].includes(S.lang)?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
+const W={on:false,id:null,timer:null};
+function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
+ clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
+function watchList(games){if(W.id)return;
+ $('wList').innerHTML=games.length?games.map(g=>`<div class="wl" data-w="${g.id}"><span>${g.botLevel?'🤖':'⚔️'}</span><div class="x"><div>⚪ ${esc(g.white)} <span class="mut">${g.whiteRating}</span> — ⚫ ${esc(g.black)} <span class="mut">${g.blackRating}</span></div><div class="mut">${g.moveNo} ${wt(4)}${g.watchers?' · 👀 '+g.watchers:''}</div></div><b>›</b></div>`).join(''):`<p class="mut" style="padding:12px">${wt(1)}</p>`;
+ $('wHint').textContent=games.length?wt(2):''}
+function watchState(m){if(!W.id||m.gameId!==W.id)return false;
+ $('wListBox').hidden=true;$('wGame').hidden=false;
+ $('wWhite').textContent='⚪ '+m.white.name+' · '+m.white.rating;$('wBlack').textContent='⚫ '+m.black.name+' · '+m.black.rating;
+ $('wInfo').textContent=m.moveNo+' '+wt(4);$('wTurn').textContent=m.turn==='WHITE'?wt(6):wt(7);
+ const lm=m.lastMove?m.lastMove.map(q=>q.join()):[];let h='';
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;
+  h+=`<div class="c ${(r+c)%2?'d':'l'} ${lm.includes(k)?'last':''}">${v?`<div class="p ${v>0?'w':'b'}">${Math.abs(v)===2?'<span class="cr">♛</span>':''}</div>`:''}</div>`}
+ $('wBoard').innerHTML=h;return true}
+$('wList').addEventListener('click',e=>{const el=e.target.closest('[data-w]');if(!el)return;W.id=el.dataset.w;wsSend({type:'watch.join',gameId:W.id})});
+$('wBack').onclick=()=>{if(W.id){wsSend({type:'watch.leave'});watchOpen()}else show('menu')};
+const _show2=show;show=function(id){if(id!=='watch'&&W.id){wsSend({type:'watch.leave'});W.id=null}_show2(id);if(id==='watch')watchOpen();if(id==='menu'&&$('watchBtnT'))$('watchBtnT').textContent=wt(0)};
+const _onNet2=onNet;onNet=function(m){
+ if(m.type==='watch.list')return watchList(m.games||[]);
+ if(m.type==='watch.end'){if(W.id===m.gameId){toastG('🏁 '+wt(3));W.id=null;setTimeout(watchOpen,1500)}return}
+ if(m.type==='game.state'&&m.you===null&&watchState(m))return;
+ if(m.type==='error'&&(m.code==='GAME_NOT_FOUND'||m.code==='WATCHERS_FULL')&&W.id){W.id=null;watchOpen();return}
+ return _onNet2(m)};
+$('watchBtnT').textContent=wt(0);
+window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
 setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);
