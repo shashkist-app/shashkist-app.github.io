@@ -269,6 +269,13 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 <style>
 /* calm game screen: board first, chat tools open on demand */
 #s-game #chat{position:relative;min-height:64px}
+.pl{position:relative}
+.bub{position:absolute;left:64px;right:8px;z-index:7;background:#fff;color:#1b1d24;font-weight:600;font-size:16px;line-height:1.25;padding:8px 12px;border-radius:14px;box-shadow:0 6px 18px #0008;animation:bubIn .18s ease-out;pointer-events:none;word-break:break-word;width:max-content;max-width:calc(100% - 72px)}
+.bub.emo{font-size:30px;padding:4px 10px}
+#pOpp .bub{top:calc(100% - 6px);border-top-left-radius:4px}
+#pMe .bub{bottom:calc(100% - 6px);border-bottom-left-radius:4px}
+.bub.out{opacity:0;transition:opacity .4s}
+@keyframes bubIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 #msgs{scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
 #msgs .m{font-size:15px;line-height:1.25;background:#ffffff0d;border-radius:12px;padding:6px 10px;margin:3px 0;max-width:80%}
 #msgs .m.emo{font-size:30px;background:none;padding:0 4px}
@@ -1042,6 +1049,12 @@ document.addEventListener('click',e=>{if(e.target.closest('#phrCat'))return;
 // emoji-only chat lines stay big, text lines stay small
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('m')){const tx=n.firstChild?.textContent||'';if(!/[\p{L}\p{N}]/u.test(tx))n.classList.add('emo')}}))).observe($('msgs'),{childList:true});
 const _sh5=show;show=function(id){closeSheets();return _sh5(id)};
+
+// ------------------------------------------------------------ chat bubble next to the sender's name (always visible)
+const _say=say;say=function(s,me){_say(s,me);const pl=$(me?'pMe':'pOpp');if(!pl)return;
+ pl.querySelector('.bub')?.remove();const b=document.createElement('div');b.className='bub';b.textContent=String(s);
+ if(!/[\p{L}\p{N}]/u.test(String(s)))b.classList.add('emo');pl.append(b);
+ setTimeout(()=>b.classList.add('out'),3600);setTimeout(()=>b.remove(),4100)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
