@@ -1100,6 +1100,20 @@ Object.assign(sfx,{
  found:()=>{warm([440,554,659],.12);buzz([80])},
  ping:()=>snd(587,.35,'sine',.035),
  combo:n=>warm(n>2?[440,554,659,880]:[440,554,659],.1,.04)});
+
+// ------------------------------------------------------------ "X is looking for a game" for idle players
+const CL={uz:['o\'yin qidiryapti','Hozir o\'ynaysizmi?','Qo\'shilish','Keyinroq','Kimdir sizdan oldin qo\'shildi'],
+ ru:['ищет соперника','Сыграете сейчас?','Играть','Позже','Кто-то успел раньше'],
+ en:['is looking for a game','Play now?','Join','Later','Someone joined first']};
+const cl=i=>(CL[S.lang]||(['uzc','kaa'].includes(S.lang)?CL.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CL.ru:CL.en))[i];
+let callOpen=0;
+const _onNet7=onNet;onNet=function(m){
+ if(m.type==='mm.call'){if(NET.game&&!over)return;const f=m.from,id=++callOpen;try{sfx.ping()}catch(_){}vib('n','success');
+  dialog('🎮',(f.flag||'')+' '+f.name+' · ⭐ '+f.rating,`<p class="mut">${cl(0)}. ${cl(1)}</p>`,
+   [[cl(3),()=>{}],[cl(2),()=>wsSend({type:'mm.call.accept',from:f.id}),1]]);
+  setTimeout(()=>{if(callOpen===id&&$('dlg').classList.contains('on')&&$('dT').textContent.includes(f.name))$('dlg').classList.remove('on')},(m.ttlSeconds||25)*1000);return}
+ if(m.type==='mm.call.gone')return toastG('⌛ '+cl(4));
+ return _onNet7(m)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
