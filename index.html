@@ -30,6 +30,10 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .wl{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid #ffffff14;cursor:pointer}.wl:first-child{border-top:0}
 .wl .x{flex:1;min-width:0}.wl .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}.wpl .turn{color:var(--acc,#f3b24a)}
+.pr{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid #ffffff14}.pr:first-child{border-top:0}
+.pr .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-weight:700;flex:none}
+.pr .x{flex:1;min-width:0}.pr .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.pr button{flex:none;padding:7px 12px;border-radius:10px;font-size:13px}.pr .busy{font-size:12px;opacity:.6}
 </style></head><body><div class="wrap">
 
 <style>
@@ -70,6 +74,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
   
   <button data-go="invite">🔗 <span data-t="invite"></span></button>
   <button data-go="rules">📖 <span data-t="rules"></span></button>
+  <button data-go="players" class="onlyOnline" style="grid-column:1/-1" id="playersBtn">🟢 <span id="playersBtnT"></span></button>
   <button class="onlyOnline" style="grid-column:1/-1" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
   <button data-go="watch" class="onlyOnline" style="grid-column:1/-1" id="watchBtn">👀 <span id="watchBtnT"></span></button>
   <button data-go="fb" style="grid-column:1/-1">💬 <span data-t="fb"></span></button>
@@ -106,6 +111,11 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
  <div class="tabs" id="ltabs"></div>
  <div class="mut" data-t="sample"></div>
  <div class="card" id="lead"></div>
+</section>
+<section class="scr" id="s-players">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 id="plTitle"></h2><p class="mut" id="plHint"></p>
+ <div class="card" id="plList"></div>
 </section>
 <section class="scr" id="s-watch">
  <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
@@ -855,6 +865,31 @@ const _onNet3=onNet;onNet=function(m){
 // opened from a friend's link: t.me/ShashkistGameBot/play?startapp=game_CODE
 const _sp=(tg?.initDataUnsafe?.start_param||'');
 if(_sp.startsWith('game_'))NET.pendingJoin=_sp.slice(5);
+
+// ------------------------------------------------------------ online players & direct challenge (online only)
+const PT={uz:['Onlayn o\'yinchilar','Hozir onlayn: ','Hozircha boshqa hech kim onlayn emas','Chaqirish','o\'ynayapti','Sizni o\'yinga chaqiryapti','Qabul','Rad etish','Taklif yuborildi — javob kutilmoqda','Taklif rad etildi','Javob bo\'lmadi','O\'yinchi hozir band','Reytingingizga yaqin o\'yinchilar birinchi turadi'],
+ ru:['Игроки онлайн','Сейчас онлайн: ','Пока больше никого нет онлайн','Вызвать','играет','Вызывает вас на партию','Принять','Отклонить','Вызов отправлен — ждём ответа','Вызов отклонён','Нет ответа','Игрок сейчас занят','Сначала игроки близкие по рейтингу'],
+ en:['Players online','Online now: ','Nobody else is online yet','Challenge','playing','Challenges you to a game','Accept','Decline','Challenge sent — waiting for an answer','Challenge declined','No answer','The player is busy right now','Players close to your rating come first']};
+const pt=i=>(PT[S.lang]||(['uzc','kaa'].includes(S.lang)?PT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PT.ru:PT.en))[i];
+$('playersBtnT').textContent=pt(0);
+const PL={timer:null};
+function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';wsSend({type:'players.online'});
+ clearInterval(PL.timer);PL.timer=setInterval(()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'});else clearInterval(PL.timer)},8000)}
+function playersList(m){$('plTitle').textContent='🟢 '+pt(0)+' · '+m.total;
+ $('plList').innerHTML=m.players.length?m.players.map(p=>`<div class="pr"><div class="av">${esc((p.name||'?')[0].toUpperCase())}</div><div class="x"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}">⚔️ ${pt(3)}</button>`}</div>`).join(''):`<p class="mut" style="padding:12px">${pt(2)}</p>`}
+$('plList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;b.disabled=true;wsSend({type:'challenge.send',to:+b.dataset.ch})});
+function challengeIncoming(m){vib('n','success');try{sfx.found()}catch(_){}
+ dialog('⚔️',(m.from.flag||'')+' '+m.from.name,`<p class="mut">${pt(5)} · ⭐ ${m.from.rating}</p>`,
+  [[pt(7),()=>wsSend({type:'challenge.answer',id:m.id,accept:false})],[pt(6),()=>wsSend({type:'challenge.answer',id:m.id,accept:true}),1]])}
+const _show3=show;show=function(id){_show3(id);if(id==='players')playersOpen();if(id==='menu'&&$('playersBtnT'))$('playersBtnT').textContent=pt(0)};
+const _onNet4=onNet;onNet=function(m){
+ if(m.type==='players.online')return playersList(m);
+ if(m.type==='challenge.incoming')return challengeIncoming(m);
+ if(m.type==='challenge.sent')return toastG('⚔️ '+pt(8));
+ if(m.type==='challenge.declined'){toastG('😅 '+pt(9));if($('s-players').classList.contains('on'))wsSend({type:'players.online'});return}
+ if(m.type==='challenge.expired'){toastG('⌛ '+pt(10));if($('s-players').classList.contains('on'))wsSend({type:'players.online'});return}
+ if(m.type==='challenge.failed'){toastG('⚠️ '+(m.code==='BUSY'?pt(11):pt(10)));$('dlg').classList.remove('on');return}
+ return _onNet4(m)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
