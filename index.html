@@ -1131,6 +1131,15 @@ const _onNet8=onNet;onNet=function(m){
  if(m.type==='game.end'||m.type==='game.over')clearAway();
  return _onNet8(m)};
 const _sh6=show;show=function(id){if(id!=='game')clearAway();return _sh6(id)};
+
+// ------------------------------------------------------------ feedback decision arrives live
+const FBS={uz:{ACCEPTED:'✅ Taklifingiz qabul qilindi',REJECTED:'Taklifingiz ko\'rib chiqildi',DONE:'🎉 Taklifingiz bajarildi'},
+ ru:{ACCEPTED:'✅ Ваше предложение принято',REJECTED:'Ваше предложение рассмотрено',DONE:'🎉 Ваше предложение выполнено'},
+ en:{ACCEPTED:'✅ Your suggestion was accepted',REJECTED:'Your suggestion was reviewed',DONE:'🎉 Your suggestion is done'}};
+const _onNet9=onNet;onNet=function(m){
+ if(m.type==='feedback.status'){const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lang)?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
+  if(L_[m.status])toastG(L_[m.status]+' · #'+m.id);netFeedback();return}
+ return _onNet9(m)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
