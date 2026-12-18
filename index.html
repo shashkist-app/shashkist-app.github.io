@@ -41,6 +41,12 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .stk3 i{font-style:normal;padding:1px 5px;border-radius:6px;background:#ffffff10}.stk3 .w{color:#7fd4a0}.stk3 .l{color:#ef8f86}
 .c .co{position:absolute;font-size:9px;line-height:1;opacity:.55;pointer-events:none;font-weight:600}.c .co.f{right:2px;bottom:1px}.c .co.r{left:2px;top:1px}
 #wCnt{font-size:13px;align-self:center;padding:0 6px}
+#emoBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;border-radius:16px;background:#1d2027ee;box-shadow:0 8px 24px #0008;z-index:5}
+#emoBar button{font-size:30px;line-height:1;padding:6px 8px;border-radius:12px;background:#ffffff0d}
+.bw{position:relative}.emoPop{position:absolute;left:50%;font-size:72px;line-height:1;pointer-events:none;z-index:6;animation:emoPop 1.9s ease-out forwards;filter:drop-shadow(0 6px 14px #0009)}
+.emoPop.me{bottom:6%}.emoPop.op{top:6%}
+@keyframes emoPop{0%{transform:translateX(-50%) scale(.2);opacity:0}15%{transform:translateX(-50%) scale(1.15);opacity:1}30%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{transform:translateX(-50%) translateY(-18px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.emoPop{animation:none;opacity:1}}
 </style></head><body><div class="wrap">
 
 <style>
@@ -257,9 +263,9 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 </style>
 <section class="scr" id="s-game">
  <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
- <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
+ <div class="bw"><div id="board"></div><div class="toast" id="toast"></div><div id="emoBar" hidden></div></div>
  <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="emoB" aria-label="emote">😊</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs"></div><div id="stk"></div><div id="phrCat"></div><div id="phr"></div></div>
 </section>
 
@@ -681,6 +687,19 @@ $('phrCat').onclick=e=>{const c=e.target.closest('[data-pc]');if(c){phrCat=+c.da
 $('phr').onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;const code='p:'+b.dataset.ph;say(phrText(code),true);
  if(typeof NET!=='undefined'&&NET.game){wsSend({type:'chat.sticker',code});return}
  task(3);if(!opp.bot&&!S.chatMute&&Math.random()<.5){const r=['p:thx','p:gl','p:nice','p:gg'];setTimeout(()=>say(phrText(r[Math.random()*4|0]),false),1100)}};
+
+// ------------------------------------------------------------ big emotes over the board (free for everyone)
+const EMOTES=['😆','😭','😜','😡','👍','🤝'];
+let emoLast=0;
+function emotePop(e,me){if(!me&&S.chatMute)return;const d=document.createElement('div');d.className='emoPop '+(me?'me':'op');d.textContent=e;
+ document.querySelector('.bw').append(d);setTimeout(()=>d.remove(),2000);try{vib('l')}catch(_){}}
+$('emoBar').innerHTML=EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join('');
+$('emoB').onclick=()=>{$('emoBar').hidden=!$('emoBar').hidden};
+$('emoBar').onclick=ev=>{const b=ev.target.closest('[data-emo]');if(!b)return;$('emoBar').hidden=true;
+ if(Date.now()-emoLast<2500)return; // gentle spam guard
+ emoLast=Date.now();const e=b.dataset.emo;emotePop(e,true);
+ if(typeof NET!=='undefined'&&NET.game){wsSend({type:'chat.sticker',code:e});return}
+ if(!opp.bot&&Math.random()<.4)setTimeout(()=>emotePop(EMOTES[Math.random()*6|0],false),1300)};
 let fbType=0;
 $('retG').onclick=()=>show('game');
 let hiddenAt=0,oppIv=null;
@@ -783,7 +802,7 @@ function onNet(m){switch(m.type){
  case 'opponent.away':{$('oppBar')?.remove();let left=m.data||30;const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
   clearInterval(oppIv);const tk=()=>{bar.textContent='📡 '+t('oppGone')+' '+Math.max(0,left--)};tk();oppIv=setInterval(tk,1000);break}
  case 'opponent.back':clearInterval(oppIv);oppIv=null;$('oppBar')?.remove();break;
- case 'chat.sticker':{if(S.chatMute)break;const tx=phrText(String(m.data));if(tx)say(tx.slice(0,60),false);break}
+ case 'chat.sticker':{if(S.chatMute)break;if(EMOTES.includes(String(m.data))){emotePop(String(m.data),false);break}const tx=phrText(String(m.data));if(tx)say(tx.slice(0,60),false);break}
  case 'error':if(m.code!=='ILLEGAL_MOVE')console.warn('server:',m.code);break}}
 function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
  NET.deadline=Date.now()+(m.deadline?m.deadline-m.serverNow:0);
