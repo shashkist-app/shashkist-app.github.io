@@ -232,8 +232,8 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .bw{position:relative}
 #board,#wBoard{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:10px;overflow:hidden;border:7px solid var(--frame);box-shadow:0 12px 30px #0009;touch-action:manipulation}
 .c{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0}.c.l{background:var(--lt)}.c.d{background:var(--dk)}
-.c.sel{filter:brightness(1.35)}.c.hint::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#f2b84bd0}
-.c.last{box-shadow:inset 0 0 0 100px #f3b24a2e}
+.c.sel{box-shadow:inset 0 0 0 3px #f3b24acc}.c.hint::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#f2b84bd0}
+.c.last::before{content:"";position:absolute;inset:0;background:#f3b24a;opacity:.22;pointer-events:none}.c.d.last::before{opacity:.28}
 .p{width:80%;aspect-ratio:1;height:auto;line-height:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(12px,4.5vw,24px);transition:transform .18s;z-index:1}
 .p{position:relative}.p::before{content:"";position:absolute;inset:17%;border-radius:50%;border:2px solid var(--ring);opacity:.6}.p::after{content:"";position:absolute;left:22%;top:14%;width:34%;height:20%;border-radius:50%;background:#ffffff55;filter:blur(1px);transform:rotate(-20deg)}
 .p .cr{position:relative;z-index:1;font-size:clamp(13px,4.6vw,24px);filter:drop-shadow(0 1px 1px #0007)}.p.new .cr{animation:crown .4s ease-out}@keyframes crown{from{transform:translateY(-60%) scale(1.6);opacity:0}}
@@ -688,11 +688,11 @@ function draw(){const iAmBlack=typeof NET!=='undefined'&&!!NET.game&&NET.game.yo
  $('board').innerHTML=h;newSq='';document.querySelector('.bw').classList.toggle('myturn',turn===1&&!over);
  const P_=count(),lab={uz:['urdi','qoldi'],ru:['взял','осталось'],tg:['зад','монд'],ky:['урду','калды'],uzc:['урди','қолди'],kaa:['urdı','qaldı']}[S.lang]||(S.lang==='kk'?['ұрды','қалды']:['took','left']);$('gMc').innerHTML=`<span class="capn">🎯 ${capB} ${lab[0]}</span> · ${P_.w} ${lab[1]} <span class="capi">${(iAmBlack?'⚪':'⚫').repeat(capB)}</span>`;$('gOc').innerHTML=`<span class="capn">🎯 ${capW} ${lab[0]}</span> · ${P_.b} ${lab[1]} <span class="capi">${(iAmBlack?'⚫':'⚪').repeat(capW)}</span>`}
 $('board').onclick=e=>{const el=e.target.closest('.c');if(!el||turn!==1||over||animating)return;const r=+el.dataset.r,c=+el.dataset.c;
- if(!partial&&side(B[r][c])===1&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)){sel=[r,c];vib('s');hit(matOf(1));draw();return}
+ if(!partial&&side(B[r][c])===1&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)){sel=[r,c];vib('s');softTap(0,.1,1700);draw();return}
  if(!sel)return;const nx=[...(partial||[sel]),[r,c]];
  const cand=legal.filter(m=>nx.every((p,i)=>m.path[i]&&m.path[i][0]===p[0]&&m.path[i][1]===p[1]));
  if(!cand.length)return;const done=cand.find(m=>m.path.length===nx.length);
- if(done)doMove(done);else{partial=nx;sfx.cap(1);draw()}};
+ if(done)doMove(done);else{partial=nx;softTap(0,.14,1500);draw()}};
 let animating=false,goneSq=null,lastBefore=null,lastMv=null;
 function playSeq(before,m,done){const s=m.path[0],v0=before[s[0]][s[1]];let i=1;
  const step=()=>{if(i>=m.path.length){goneSq=null;return done()}
