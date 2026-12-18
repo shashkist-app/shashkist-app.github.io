@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>/* Backend address. Empty = offline prototype mode. */ window.SHASHKIST_API = window.SHASHKIST_API || "";</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Shashkist</title>
 <meta name="claude:search" content="Telegram Mini App uchun shashka (rus shashkasi) o'yini prototipi, 4 tilda: o'zbek, rus, tojik, qirg'iz. Raqib qidirish, 30 soniyalik taymer, ELO reyting, tangalar, kunlik vazifalar, taxta dizaynlari do'koni, reklama joylari va stikerli chat. To'q yashil uslub, yog'och taxta.">
@@ -326,6 +327,7 @@ for(const k in L){const v=W[k]||(k==='uzc'?W.uz.map(cyr):['uz','kaa'].includes(k
 {const A={uz:{away:"Siz 30 soniyadan ko'p o'yindan tashqarida bo'ldingiz",oppAway:"Raqib 30 soniyadan ko'p qaytmadi",resT:"O'yin sizni kutyapti!",resS:"Qaytmasangiz, g'alaba raqibga beriladi",resB:"▶ O'yinni davom ettirish",oppGone:"Raqib uzildi… kutilmoqda",back:"Qaytdingiz! O'yin davom etmoqda"},ru:{away:"Вы отсутствовали больше 30 секунд",oppAway:"Соперник не вернулся за 30 секунд",resT:"Партия ждёт вас!",resS:"Если не вернётесь, победа достанется сопернику",resB:"▶ Продолжить партию",oppGone:"Соперник отключился… ждём",back:"Вы вернулись! Партия продолжается"},en:{away:"You were away for more than 30 seconds",oppAway:"Opponent did not return within 30 seconds",resT:"Your game is waiting!",resS:"If you don't return, your opponent wins",resB:"▶ Continue game",oppGone:"Opponent disconnected… waiting",back:"Welcome back! The game continues"}};
 for(const k in L){const v=A[k]||(k==='uzc'?deep(A.uz,cyr):['uz','kaa'].includes(k)?A.uz:['ru','kk','ky','tg'].includes(k)?A.ru:A.en);L[k].why=Object.assign({},L[k].why,{away:v.away,oppAway:v.oppAway});L[k].resT=v.resT;L[k].resS=v.resS;L[k].resB=v.resB;L[k].oppGone=v.oppGone;L[k].backMsg=v.back}}
 {const R={uz:"O'yinga qaytish — raqib kutyapti",ru:'Вернуться в партию — соперник ждёт',en:'Back to game — opponent is waiting'};for(const k in L)L[k].retG=R[k]||(k==='uzc'?cyr(R.uz):['kaa'].includes(k)?R.uz:['kk','ky','tg'].includes(k)?R.ru:R.en)}
+{const OR={uz:"Raqib taslim bo'ldi",ru:'Соперник сдался',en:'Opponent resigned'};for(const k in L){L[k].why=Object.assign({},L[k].why,{oppResigned:OR[k]||(['kk','ky','tg'].includes(k)?OR.ru:['uzc'].includes(k)?cyr(OR.uz):['kaa'].includes(k)?OR.uz:OR.en)})}}
 const RTL=new Set(['fa','ps','ug']);
 const LNAME={uz:"🇺🇿 O'zbekcha (lotin)",uzc:'🇺🇿 Ўзбекча (кирилл)',kaa:'🇺🇿 Qaraqalpaqsha',ru:'🇷🇺 Русский',kk:'🇰🇿 Қазақша',ky:'🇰🇬 Кыргызча',tg:'🇹🇯 Тоҷикӣ',tk:'🇹🇲 Türkmençe',az:'🇦🇿 Azərbaycanca',fa:'🇦🇫 دری / فارسی',ps:'🇦🇫 پښتو',ug:'ئۇيغۇرچە (Uyghur)',en:'🌍 English'},LSHORT={uz:"O'Z",uzc:'ЎЗ',kaa:'QQ',ru:'RU',kk:'KZ',ky:'KG',tg:'TJ',tk:'TM',az:'AZ',fa:'FA',ps:'PS',ug:'UG',en:'EN'},LHTML={uz:'uz',uzc:'uz-Cyrl',kaa:'kaa',ru:'ru',kk:'kk',ky:'ky',tg:'tg',tk:'tk',az:'az',fa:'fa',ps:'ps',ug:'ug',en:'en'};
 const BOTLV=[{d:1,r:3},{d:2,r:.8},{d:4,r:.25},{d:6,r:0}];
@@ -398,7 +400,7 @@ const vib=(k,s)=>{try{k==='n'?tg?.HapticFeedback?.notificationOccurred(s):k==='i
 
 // ---------- navigation & render
 const NAVI=[['menu','🏠','home'],['shop','🎨','shop'],['tour','🏟','tourS'],['rating','🏆','top'],['profile','👤','profile']];
-function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&S.active&&B;rg.hidden=!(live&&id!=='game');rg.textContent='⚔️ '+(t('retG')||'');if(hide)return;
+function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.textContent='⚔️ '+(t('retG')||'');if(hide)return;
  n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${ic}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}
 try{window.Telegram?.WebApp?.BackButton?.onClick(()=>{if($('dlg').classList.contains('on'))return;if(!$('s-game').classList.contains('on'))show('menu')})}catch(e){}
@@ -423,7 +425,7 @@ function render(id){i18n();applySkin();
   $('achL').innerHTML=t('ach').map((x,i)=>{const ok=[S.w>=1,S.w>=10,S.maxStreak>=3,S.rating>=1400,S.games>=50,S.bought][i];return `<div class="lb" style="opacity:${ok?1:.4}"><span>${['🥇','🏅','🔥','💎','🎮','🛍'][i]}</span><span class="x">${x}</span><b>${ok?'✓':'🔒'}</b></div>`}).join('');
   $('hist').innerHTML=S.hist.length?S.hist.slice(-8).reverse().map(h=>`<div class="lb"><span>${h.r==='w'?'🏆':h.r==='l'?'❌':'🤝'}</span><div class="x">${esc(h.o)}</div><b class="${h.d>=0?'up':'dn'}">${h.d>=0?'+':''}${h.d}</b></div>`).join(''):`<p class="mut">${t('noGames')}</p>`}
  if(id==='rating'){$('ltabs').innerHTML=[t('week'),t('all'),t('country')].map((x,i)=>`<button class="${i===ltab?'on':''}" data-lt="${i}">${x}</button>`).join('');
-  let rows=[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');
+  let rows=NET.on?(NET.top||[]).map(r=>[r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
   rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"><span class="n">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
  if(id==='tasks')$('taskL').innerHTML=t('tasksL').map((x,i)=>{const v=Math.min(S.tasks.v[i],TGOAL[i]),dn=v>=TGOAL[i],g=S.tasks.got[i];
   return `<div class="task"><div class="x"><b>${x}</b><div class="mut">${v}/${TGOAL[i]} · +${TREW[i]} 🪙</div><div class="prog"><i style="width:${v/TGOAL[i]*100}%"></i></div></div><button class="${dn&&!g?'pri':''}" data-tk="${i}" ${!dn||g?'disabled':''}>${g?'✓':t('take')}</button></div>`}).join('');
@@ -436,7 +438,7 @@ function render(id){i18n();applySkin();
   const efx=EFX.map((q,i)=>`<div class="skin ${S.efx===i?'on':''}"><div class="pv" style="background:var(--pan2);font-size:34px" data-ex="${i}">${q.i}</div><b style="font-size:14px">${nm(q.n)}</b>${btn(S.ownE.includes(i),S.efx===i,q.p,`data-ef="${i}"`)}</div>`).join('');
   $('skinL').innerHTML=`<div class="stabs" style="grid-column:1/-1">${(STABS[S.lang]||(S.lang==='uzc'?STABS.uz.map(cyr):S.lang==='kaa'?STABS.uz:S.lang==='kk'?STABS.ru:STABS.en)).map((x,i)=>`<button class="${i===stab?'on':''}" data-st="${i}">${x}</button>`).join('')}</div>`+[boards,pcs,crs,stk,efx][stab]}
  if(id==='rules')$('rulesT').innerHTML=t('rulesL').map(x=>`<p>• ${x}</p>`).join('');
- if(id==='invite'){$('link').textContent='https://t.me/ShashkistGameBot?start=ref_'+S.tag;$('invN').textContent=S.invN;$('copied').textContent=''}
+ if(id==='invite'){$('link').textContent='https://t.me/ShashkistGameBot?start=ref_'+(S.netId||S.tag);$('invN').textContent=S.invN;$('copied').textContent=''}
  if(id==='invite')$('tierL').innerHTML=TIERS.map((n,i)=>{const ok=S.invN>=n;return `<div class="tr" style="opacity:${ok?1:.75}"><span style="font-size:24px">${ok?'✅':'🎁'}</span><div class="x"><b>${n} 👥</b><div class="prog"><i style="width:${Math.min(100,S.invN/n*100)}%"></i></div></div><b>${t('tierR')[i]}</b></div>`}).join('');
  if(id==='tour'){S.tp??=0;const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,0,0);const ms=end-new Date();
   $('tourC').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h';$('tourN').textContent=(8400+S.tag%900).toLocaleString();
@@ -505,24 +507,24 @@ function addCoins(n){S.coins+=n;save();sfx.coin();vib('n','success');render(docu
 function task(i,n=1){S.tasks.v[i]+=n;save()}
 document.addEventListener('click',e=>{
  const lt=e.target.closest('[data-lt]');if(lt){ltab=+lt.dataset.lt;render('rating')}
- const tk=e.target.closest('[data-tk]');if(tk){const i=+tk.dataset.tk;S.tasks.got[i]=1;addCoins(TREW[i])}
+ const tk=e.target.closest('[data-tk]');if(tk){const i=+tk.dataset.tk;if(NET.on){api('/tasks/'+i+'/claim',{}).then(()=>{sfx.coin();netRefresh()}).catch(netErr);return}S.tasks.got[i]=1;addCoins(TREW[i])}
  const st=e.target.closest('[data-st]');if(st){stab=+st.dataset.st;render('shop');return}
- const buyX=(list,own,key,i)=>{const q=list[i];if(own.includes(i)){S[key]=i;save();render('shop');return}if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;own.push(i);S.bought=1;S[key]=i;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])};
+ const buyX=(list,own,key,i)=>{const q=list[i];if(NET.on){netBuy({PIECES:'piece',CROWNS:'crown',EFX:'effect'}[list===PIECES?'PIECES':list===CROWNS?'CROWNS':'EFX']+':'+i,q.p);return}if(own.includes(i)){S[key]=i;save();render('shop');return}if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;own.push(i);S.bought=1;S[key]=i;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])};
  const ps=e.target.closest('[data-ps]');if(ps){buyX(PIECES,S.ownP,'pskin',+ps.dataset.ps);hit(MAT[+ps.dataset.ps],1);return}
  const pv=e.target.closest('.pv');if(pv){const card=pv.closest('.skin'),b=card?.querySelector('[data-ps]');if(b)hit(MAT[+b.dataset.ps],1)}
  const cr=e.target.closest('[data-cr]');if(cr){buyX(CROWNS,S.ownC,'crown',+cr.dataset.cr);return}
- const sp=e.target.closest('[data-sp]');if(sp){const i=+sp.dataset.sp,q=STKP[i];if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;S.ownS.push(i);S.bought=1;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]]);return}
+ const sp=e.target.closest('[data-sp]');if(sp){const i=+sp.dataset.sp,q=STKP[i];if(NET.on){netBuy('stickers:'+i,q.p);return}if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;S.ownS.push(i);S.bought=1;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]]);return}
  const ef=e.target.closest('[data-ef]');if(ef){buyX(EFX,S.ownE,'efx',+ef.dataset.ef);return}
  const ex=e.target.closest('[data-ex]');if(ex){const k=S.efx;S.efx=+ex.dataset.ex;confetti();S.efx=k;return}
- const sk=e.target.closest('[data-sk]');if(sk){const i=+sk.dataset.sk,k=SKINS[i];
+ const sk=e.target.closest('[data-sk]');if(sk){const i=+sk.dataset.sk,k=SKINS[i];if(NET.on){netBuy('board:'+i,k.p);return}
   if(S.owned.includes(i)){S.skin=i;save();render('shop')}
   else if(k.p<0)$('premB').click();
   else if(S.coins>=k.p){S.coins-=k.p;S.owned.push(i);S.bought=1;S.skin=i;save();sfx.coin();render('shop')}
   else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])}
 });
 function yday(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-$('dailyB').onclick=()=>{if(S.day===today())return;S.ls=S.day===yday()?S.ls+1:1;S.day=today();addCoins(DR[(S.ls-1)%7])};
-$('langB').onclick=()=>dialog('🌐','Til / Язык','',LANGS.map(([c,n])=>[(c===S.lang?'✓ ':'')+n,()=>{S.lang=c;save();render('menu')},c===S.lang]),1);
+$('dailyB').onclick=()=>{if(S.day===today())return;if(NET.on){api('/daily/claim',{}).then(r=>{sfx.coin();confetti();toastG('+'+r.coins+' 🪙');netRefresh()}).catch(netErr);return}S.ls=S.day===yday()?S.ls+1:1;S.day=today();addCoins(DR[(S.ls-1)%7])};
+$('langB').onclick=()=>dialog('🌐','Til / Язык','',LANGS.map(([c,n])=>[(c===S.lang?'✓ ':'')+n,()=>{S.lang=c;save();render('menu');if(NET.on)api('/me/settings',{lang:c}).catch(()=>{})},c===S.lang]),1);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('copied').textContent=t('copied')}catch(e){$('copied').textContent=$('link').textContent}};
 $('premB').onclick=()=>show('pay');
 function showAd(done){let s=5;dialog('📺',t('adPlay'),`<p class="delta" id="adS">${s}</p><p class="mut">Adsgram / Monetag</p>`,[]);
@@ -641,10 +643,10 @@ function maybeOppDrop(){if(over||opp?.bot||turn!==-1||oppIv||Math.random()>.04)r
  const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
  const tickD=()=>{bar.textContent='📡 '+t('oppGone')+' '+left;if(left--<=0){clearInterval(oppIv);oppIv=null;bar.remove();finish('w','oppAway')}};tickD();clearInterval(timer);
  oppIv=setInterval(()=>{tickD();if(left===18&&Math.random()<.5){clearInterval(oppIv);oppIv=null;bar.remove();startTurn()}},1000);return false}
-$('showOpp').onchange=e=>{S.showOpp=e.target.checked;save()};
+$('showOpp').onchange=e=>{S.showOpp=e.target.checked;save();if(NET.on)api('/me/settings',{showOppStyle:S.showOpp}).catch(()=>{})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fbt]');if(b){fbType=+b.dataset.fbt;render('fb')}});
 $('fbTx').oninput=e=>$('fbN').textContent=e.target.value.length;
-$('fbF').onsubmit=e=>{e.preventDefault();const tx=$('fbTx').value.trim();if(tx.length<5)return;
+$('fbF').onsubmit=e=>{e.preventDefault();const tx=$('fbTx').value.trim();if(tx.length<5)return;if(NET.on){api('/feedback',{kind:['IDEA','COMPLAINT','BUG'][fbType],text:tx}).then(()=>{$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));netFeedback()}).catch(netErr);return}
  // Haqiqiy versiya: POST /api/feedback (JWT bilan) -> bot admin chatiga [✅ Tasdiqlash] [❌ Rad] tugmalari bilan yuboradi
  (S.fb??=[]).push({type:fbType,text:tx,at:Date.now(),st:'new'});save();$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));sfx.coin();render('fb')};
 $('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').textContent=S.snd?'🔊':'🔇'};
@@ -670,18 +672,103 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
  const ti={w:['🏆',t('win')],l:['😔',t('loss')],d:['🤝',t('drawN')],c:['⏱',t('cancelled')]}[res];
  const body=(res!=='c'?`<img id="card" alt="" src="${resultCard(res,opp.bot?0:d)}">`:'')+`<p class="mut">${t('why')[why]}</p>`+(res==='c'?`<p>${t('noChange')}</p>`:'')+(res==='l'?`<p>${t('goodGame')}</p>`:'')+(res!=='c'?`<p>+${xpG} XP${coins?` · +${coins} 🪙`:''}</p>`:'')+(lvUp?`<p class="lvup">⭐ ${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')+(S.streak>1?`<p>🔥 ${t('streak')}: ${S.streak}</p>`:'');
  const again=()=>{const go=()=>show(opp.bot?'bot':'search');S.games%3===0&&res!=='c'?showAd(go):go()};
- setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{show('game');newGame()}]]:[]),[t('again'),again,1]]),500)}
+ setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):show('search')}else{show('game');newGame()}}]]:[]),[t('again'),again,1]]),500)}
 
 // ---------- incoming invite (namuna: real versiyada WebSocket orqali keladi)
-function incoming(){if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
+function incoming(){if(NET.on)return;if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
  const o=mkOpp();let s=15;vib('n','warning');sfx.ring();
  dialog('⚔️',t('incT'),`<div class="av" style="margin:8px auto;width:64px;height:64px;font-size:28px;background:var(--lt)">${esc(o.name[0])}</div><p><b>${esc(o.flag+' '+o.name)}</b> ${t('incS')}</p><p class="mut">${t('rating')}: ${o.rating} · ${league(o.rating)}</p><p class="delta" id="incS">${s}</p>`,
   [[t('decline'),()=>clearInterval(iv)],[t('accept'),()=>{clearInterval(iv);opp=o;show('game');newGame()},1]]);
  const iv=setInterval(()=>{s--;const e=$('incS');if(e)e.textContent=s;if(e&&s>0&&s%4===0){sfx.ring();vib('n','warning')}if(s<=0||!e){clearInterval(iv);if(s<=0)$('dlg').classList.remove('on')}},1000)}
 setTimeout(incoming,8000);setInterval(()=>Math.random()<.7&&incoming(),25000);
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor?.('#1c202b');tg.setBackgroundColor?.('#1c202b')}catch(e){}}
+
+// ============================================================ ONLINE MODE (backend)
+// Active only when window.SHASHKIST_API is set and the page runs inside Telegram. Otherwise the offline prototype stays as is.
+const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
+const NET={on:false,token:null,ws:null,game:null,pending:[],retry:500};
+const LVL=['EASY','MEDIUM','HARD','MASTER'];
+const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'';
+async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status});return j}
+function netErr(e){const c=e&&e.code;if(c==='NO_COINS')dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);else if(c==='PREMIUM_ONLY')show('pay');else toastG('⚠️ '+(c||'Error'))}
+function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,netId:p.id,country:p.country,showOpp:p.showOppStyle});
+ S.day=p.dailyClaimed?today():(S.day===today()?'':S.day);
+ S.tasks={d:today(),v:p.tasks.progress,got:p.tasks.claimed.map(x=>x?1:0)};
+ const own=k=>p.owned.filter(c=>c.startsWith(k+':')).map(c=>+c.split(':')[1]),eq=k=>+String(p.equipped[k]||(k+':0')).split(':')[1];
+ S.owned=own('board');S.ownP=own('piece');S.ownC=own('crown');S.ownS=own('stickers');S.ownE=own('effect');
+ S.skin=eq('board');S.pskin=eq('piece');S.crown=eq('crown');S.efx=eq('effect');
+ if(p.lang&&L[p.lang])S.lang=p.lang;save();const cur=document.querySelector('.scr.on')?.id.slice(2)||'menu';if(cur!=='game')render(cur)}
+function netRefresh(){return api('/me').then(applyProfile).catch(()=>{})}
+function netBuy(code,price){api('/shop/buy',{code}).then(p=>{if(price>0){sfx.coin();confetti()}applyProfile(p)}).catch(netErr)}
+function netFeedback(){api('/feedback').then(list=>{S.fb=list.map(f=>({type:['IDEA','COMPLAINT','BUG'].indexOf(f.kind),text:f.text,st:{NEW:'new',ACCEPTED:'ok',REJECTED:'no',DONE:'done'}[f.status]||'new'}));save();if($('s-fb').classList.contains('on'))render('fb')}).catch(()=>{})}
+function connectWs(){if(!NET.token||NET.ws)return;const ws=new WebSocket(API_URL.replace(/^http/,'ws')+'/ws?token='+encodeURIComponent(NET.token));NET.ws=ws;
+ ws.onopen=()=>{NET.retry=500;NET.pending.splice(0).forEach(x=>ws.send(x))};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}try{onNet(m)}catch(err){console.error(err)}};
+ ws.onclose=()=>{NET.ws=null;if(NET.on){setTimeout(connectWs,NET.retry);NET.retry=Math.min(8000,NET.retry*2)}}}
+function wsSend(o){const x=JSON.stringify(o);if(NET.ws&&NET.ws.readyState===1)NET.ws.send(x);else{NET.pending.push(x);connectWs()}}
+setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},20000);
+const flipped=()=>NET.game&&NET.game.you==='BLACK';
+const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>-v)):b.map(r=>r.slice());
+const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
+function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
+ return{name:o.bot?t('vsBot'):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
+function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
+function onNet(m){switch(m.type){
+ case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
+ case 'mm.waiting':break;
+ case 'mm.found':{clearInterval(sIv);opp={name:m.opponent.name,flag:m.opponent.flag||'',rating:m.opponent.rating};NET.prop=m.id;$('searching').hidden=true;$('found').hidden=false;
+  $('oav').textContent=(opp.name||'?')[0];$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
+  $('ochance').textContent=t('chance')+': '+Math.round(100/(1+10**((opp.rating-S.rating)/400)))+'%';vib('n','success');sfx.found();
+  let a=m.acceptSeconds||10;$('accT').textContent=a;clearInterval(accIv);accIv=setInterval(()=>{$('accT').textContent=Math.max(0,--a);if(a<=0)clearInterval(accIv)},1000);break}
+ case 'mm.failed':clearInterval(accIv);if(m.requeued&&$('s-search').classList.contains('on')){$('found').hidden=true;$('searching').hidden=false}else if($('s-search').classList.contains('on'))startSearch();break;
+ case 'game.state':netState(m);break;
+ case 'game.end':netEnd(m);break;
+ case 'draw.offered':dialog('🤝',t('offered'),'',[[t('no'),()=>wsSend({type:'game.draw.answer',accept:false})],[t('yes'),()=>wsSend({type:'game.draw.answer',accept:true}),1]]);break;
+ case 'draw.declined':say('😅',false);toast(t('refused'));break;
+ case 'opponent.away':{$('oppBar')?.remove();let left=m.data||30;const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
+  clearInterval(oppIv);const tk=()=>{bar.textContent='📡 '+t('oppGone')+' '+Math.max(0,left--)};tk();oppIv=setInterval(tk,1000);break}
+ case 'opponent.back':clearInterval(oppIv);oppIv=null;$('oppBar')?.remove();break;
+ case 'chat.sticker':say(String(m.data).slice(0,8),false);break;
+ case 'error':if(m.code!=='ILLEGAL_MOVE')console.warn('server:',m.code);break}}
+function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
+ NET.deadline=Date.now()+(m.deadline?m.deadline-m.serverNow:0);
+ if(first){NET.game={id:m.gameId,you:m.you};opp=netOpp(m);stopSearch();show('game');newGame()}
+ const nb=tBoard(m.board),mine=m.turn===m.you,lm=m.lastMove?m.lastMove.map(tSq):null,before=B;
+ if(!first&&lm&&mine&&m.moveNo>moveNo&&!animating){const mv=moves(before,-1).find(x=>x.path.length===lm.length&&x.path.every((q,i)=>q[0]===lm[i][0]&&q[1]===lm[i][1]));
+  if(mv){animating=true;clearInterval(timer);playSeq(before,mv,()=>{animating=false;if(mv.cap.length)capW+=mv.cap.length;else sfx.move(-1);netApply(m,nb,lm)});return}}
+ netApply(m,nb,lm)}
+function netApply(m,nb,lm){B=nb;moveNo=m.moveNo;turn=m.turn===NET.game.you?1:-1;if(lm){last=[lm[0].join(),lm.at(-1).join()]}sel=partial=null;
+ if(m.result!=='ONGOING'){draw();return}startTurn()}
+function netEnd(m){if(!NET.game)return;const s=m.summary||{};NET.ending=true;clearInterval(oppIv);$('oppBar')?.remove();
+ const res=s.outcome==='WIN'?'w':s.outcome==='LOSS'?'l':s.outcome==='DRAW'?'d':'c',W=res==='w';
+ const why={RESIGN:W?'oppResigned':'resigned',TIMEOUT:W?'oppTime':'time',AWAY:W?'oppAway':'away',CANCELLED:'first',NO_PIECES:W?'oppNone':'meNone',NO_MOVES:W?'oppNoMoves':'noMoves',ONE_KING_EACH:'kings',NO_PROGRESS:'stall',AGREED:'agreed'}[m.reason]||'agreed';
+ NET.sum=s;finish(res,why);NET.ending=false;NET.sum=null;NET.game=null;netRefresh()}
+// --- overrides of the offline flow
+const _startTurn=startTurn;startTurn=function(){if(!NET.game)return _startTurn();legal=over?[]:moves(B,turn);draw();if(turn===1&&legal[0]&&legal[0].cap.length)toast(t('mustCap'));clearInterval(timer);tick();timer=setInterval(tick,1000)};
+const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Math.round((NET.deadline-Date.now())/1000));$('tMe').textContent=turn===1?'⏱ '+left:'';$('tOpp').textContent=turn===-1?'⏱ '+left:'';
+ [$('tMe'),$('tOpp')].forEach(e=>e.classList.toggle('low',left<=10));$('pMe').classList.toggle('turn',turn===1);$('pOpp').classList.toggle('turn',turn===-1);if(turn===1&&left<=5&&left>0)sfx.tick()};
+const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m)};
+const _finish=finish;finish=function(res,why){if(NET.game&&!NET.ending)return;if(NET.sum){S.rating-=0}return _finish(res,why)};
+const _startSearch=startSearch;startSearch=function(){if(!NET.on)return _startSearch();stopSearch();$('searching').hidden=false;$('found').hidden=true;$('rng').textContent='±100';
+ $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend({type:'mm.join'})};
+$('cancelS').onclick=()=>{if(NET.on)wsSend({type:'mm.leave'});stopSearch();show('menu')};
+$('acc').onclick=()=>{if(!NET.on){stopSearch();show('game');newGame();return}clearInterval(accIv);wsSend({type:'mm.answer',id:NET.prop,accept:true});$('accT').textContent='…'};
+$('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',id:NET.prop,accept:false});startSearch()};
+$('resB').onclick=()=>!over&&dialog('🏳',t('resignQ'),`<p class="mut">${t('resignS')}</p>`,[[t('no'),()=>{}],[t('yes'),()=>NET.game?wsSend({type:'game.resign'}):finish('l','resigned'),1]]);
+const _drawB=$('drawB').onclick;$('drawB').onclick=()=>{if(!NET.game)return _drawB();if(over||moveNo<2)return;say('🤝',true);toast(t('offered'));wsSend({type:'game.draw.offer'})};
+const _stk=$('stk').onclick;$('stk').onclick=e=>{if(!NET.game)return _stk(e);const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);wsSend({type:'chat.sticker',code:b.dataset.s})};
+const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();toastG('📺 Soon')};
+const _shPay=$('shPay').onclick;$('shPay').onclick=()=>{if(!NET.on)return _shPay();if(!shBuy)return;const product=shBuy.prem?'premium':['coins_500','coins_1200','coins_3000','coins_7000'][PACKS.indexOf(shBuy.pk)];
+ $('shPay').disabled=true;api('/pay/invoice',{product}).then(r=>{$('sheet').classList.remove('on');$('shPay').disabled=false;
+  tg.openInvoice(r.link,st=>{if(st==='paid'){sfx.win();confetti();toastG('✅ '+t('payOk'));setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(e=>{$('shPay').disabled=false;netErr(e)})};
+const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{S.botLv=i;save();netBot(i)},i===(S.botLv??0)]),1);return}if(NET.on&&id==='fb')netFeedback();return _show(id)};
+async function netInit(){if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
+ try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;applyProfile(r.profile);connectWs();const lv=document.querySelector('.live');if(lv)lv.hidden=true}
+ catch(e){console.warn('Shashkist: offline mode',e)}}
+netInit();
 render('menu');
-setTimeout(checkResume,300);
+setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
 setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);
 }
 </script>
