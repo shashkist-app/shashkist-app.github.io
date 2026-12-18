@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Shashkist · Admin</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{--bg:#14161b;--card:#1d2027;--line:#2a2e37;--tx:#e9e6df;--mut:#9aa0ab;--acc:#d9a441;--ok:#5fb37a;--bad:#e0645c;--info:#6aa6e8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 14px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h1 small{color:var(--mut);font-weight:400;font-size:12px;margin-left:auto}
+  nav{display:flex;gap:4px;overflow-x:auto}
+  nav button{flex:none;background:none;border:0;color:var(--mut);padding:8px 12px;font:inherit;border-bottom:2px solid transparent;cursor:pointer}
+  nav button.on{color:var(--tx);border-color:var(--acc)}
+  main{padding:14px;max-width:960px;margin:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .kpi span{color:var(--mut);font-size:12px}
+  .kpi.live b{color:var(--ok)}
+  h2{font-size:15px;margin:18px 0 8px;color:var(--mut);font-weight:600}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row .main{flex:1;min-width:0}
+  .row .main div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{color:var(--mut);font-size:12px}
+  .tag{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+  .tag.ok{color:var(--ok);border-color:var(--ok)} .tag.bad{color:var(--bad);border-color:var(--bad)} .tag.new{color:var(--acc);border-color:var(--acc)}
+  .empty{padding:18px;color:var(--mut);text-align:center}
+  input,select{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+  .bar{display:flex;gap:8px;margin-bottom:12px}
+  .bar select{width:auto}
+  button.act{background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+  button.act.bad{color:var(--bad);border-color:var(--bad)} button.act.ok{color:var(--ok);border-color:var(--ok)}
+  .fbtext{white-space:pre-wrap;word-break:break-word;margin:4px 0}
+  .gate{padding:40px 20px;text-align:center;color:var(--mut)}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛠 Shashkist admin <small id="updated"></small></h1>
+  <nav id="tabs">
+    <button data-tab="dash" class="on">Bugun</button>
+    <button data-tab="users">O'yinchilar</button>
+    <button data-tab="feedback">Takliflar</button>
+    <button data-tab="payments">To'lovlar</button>
+  </nav>
+</header>
+<main id="view"><div class="gate">Yuklanmoqda…</div></main>
+
+<script>
+/* Owner-only admin panel. Opens inside Telegram via the bot's /admin command.
+   Login = the same Telegram initData as players; the server checks ADMIN_TG_ID on every request. */
+const API = (window.SHASHKIST_API || "https://api.shashkist.games").replace(/\/$/, "");
+const tg = window.Telegram && Telegram.WebApp;
+const state = { token: null, tab: "dash", timer: null, userQuery: "", fbStatus: "NEW" };
+
+// ---------------------------------------------------------------- small helpers
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Number(n || 0).toLocaleString("ru-RU");
+const time = (iso) => iso ? new Date(iso).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+const ago = (iso) => {
+  if (!iso) return "—";
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 1 ? "hozir" : m < 60 ? m + " daq oldin" : m < 1440 ? Math.round(m / 60) + " soat oldin" : Math.round(m / 1440) + " kun oldin";
+};
+const flag = (cc) => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)) : "";
+
+async function api(path, body) {
+  const res = await fetch(API + "/api" + path, {
+    method: body ? "POST" : "GET",
+    headers: Object.assign({ "Content-Type": "application/json" }, state.token ? { Authorization: "Bearer " + state.token } : {}),
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (res.status === 401 || res.status === 403) throw new Error("FORBIDDEN");
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+function gate(text) {
+  clearInterval(state.timer);
+  $("#view").innerHTML = `<div class="gate">${esc(text)}</div>`;
+}
+
+// ---------------------------------------------------------------- views
+const RESULT = { WHITE_WINS: "Oq yutdi", BLACK_WINS: "Qora yutdi", DRAW: "Durang", CANCELLED: "Bekor" };
+
+async function renderDash() {
+  const [s, live, games, users] = await Promise.all([
+    api("/admin/stats"), api("/admin/live"), api("/admin/games?limit=15"), api("/admin/users?limit=10"),
+  ]);
+  const kpis = [
+    ["Hozir onlayn", s.online, "live"], ["Hozir o'yinda", s.liveGames, "live"],
+    ["Bugun partiya", s.gamesToday], ["Shundan odam vs odam", s.pvpToday],
+    ["Bugun yangi", s.usersToday], ["Bugun faol", s.activeToday],
+    ["Jami o'yinchi", s.usersTotal], ["Jami partiya", s.gamesTotal],
+    ["Bugun ⭐", s.starsToday], ["Jami ⭐", s.starsTotal],
+    ["Yangi takliflar", s.feedbackNew], ["Bloklangan", s.banned],
+  ];
+  $("#view").innerHTML = `
+    <div class="grid">${kpis.map(([l, v, c]) => `<div class="kpi ${c || ""}"><b>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
+    <h2>Hozir o'ynalayotgan partiyalar</h2>
+    <div class="list">${live.length ? live.map((g) => `
+      <div class="row"><div class="main">
+        <div>${esc(g.white)} <span class="sub">${g.whiteRating}</span> — ${esc(g.black)} <span class="sub">${g.blackRating}</span></div>
+        <div class="sub">${g.botLevel ? "🤖 " + g.botLevel + " · " : ""}${g.moveNo}-yurish · ${ago(g.startedAt)} boshlangan</div>
+      </div></div>`).join("") : `<div class="empty">Hozir hech kim o'ynamayapti</div>`}</div>
+    <h2>Oxirgi partiyalar</h2>
+    <div class="list">${games.length ? games.map((g) => `
+      <div class="row"><div class="main">
+        <div>${esc(g.white)} — ${esc(g.black)}</div>
+        <div class="sub">${RESULT[g.result] || g.result} · ${esc(g.reason)}${g.botLevel ? " · 🤖 " + g.botLevel : ""}</div>
+      </div><span class="sub">${ago(g.endedAt)}</span></div>`).join("") : `<div class="empty">Hali partiya yo'q</div>`}</div>
+    <h2>Yangi qo'shilganlar</h2>
+    <div class="list">${users.map(userRow).join("") || `<div class="empty">Hali o'yinchi yo'q</div>`}</div>`;
+}
+
+function userRow(u) {
+  return `<div class="row"><div class="main">
+      <div>${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span> ${u.bannedAt ? '<span class="tag bad">bloklangan</span>' : ""}</div>
+      <div class="sub num">⭐ ${u.rating} · ${u.games} partiya · 🪙 ${fmt(u.coins)} · ${esc(u.lang)} · qo'shildi ${time(u.createdAt)} · ko'rindi ${ago(u.lastSeenAt)}</div>
+    </div>
+    ${state.tab === "users" ? `<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>` : ""}
+  </div>`;
+}
+
+async function renderUsers() {
+  const list = await api("/admin/users?limit=100&q=" + encodeURIComponent(state.userQuery));
+  $("#view").innerHTML = `
+    <div class="bar"><input id="q" placeholder="Ism, ism#teg yoki ID bo'yicha qidirish" value="${esc(state.userQuery)}"></div>
+    <div class="list">${list.map(userRow).join("") || `<div class="empty">Topilmadi</div>`}</div>`;
+  const q = $("#q");
+  q.addEventListener("change", () => { state.userQuery = q.value; show(); });
+}
+
+const FB_KIND = { IDEA: "💡 Taklif", COMPLAINT: "😠 Shikoyat", BUG: "🐞 Xato" };
+const FB_TAG = { NEW: "new", ACCEPTED: "ok", DONE: "ok", REJECTED: "bad" };
+
+async function renderFeedback() {
+  const list = await api("/admin/feedback?limit=100&status=" + state.fbStatus);
+  $("#view").innerHTML = `
+    <div class="bar"><select id="fbs">${["NEW", "ACCEPTED", "DONE", "REJECTED", ""].map((s) =>
+      `<option value="${s}" ${s === state.fbStatus ? "selected" : ""}>${s || "Hammasi"}</option>`).join("")}</select></div>
+    <div class="list">${list.map((f) => `
+      <div class="row"><div class="main">
+        <div>${FB_KIND[f.kind] || f.kind} · ${esc(f.player)} <span class="tag ${FB_TAG[f.status] || ""}">${f.status}</span></div>
+        <div class="fbtext">${esc(f.text)}</div>
+        <div class="sub">#${f.id} · ${time(f.createdAt)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${f.status !== "ACCEPTED" ? `<button class="act ok" data-fb="${f.id}" data-st="ACCEPTED">Qabul</button>` : ""}
+        ${f.status !== "DONE" ? `<button class="act" data-fb="${f.id}" data-st="DONE">Bajarildi</button>` : ""}
+        ${f.status !== "REJECTED" ? `<button class="act bad" data-fb="${f.id}" data-st="REJECTED">Rad</button>` : ""}
+      </div></div>`).join("") || `<div class="empty">Bo'sh</div>`}</div>`;
+  $("#fbs").addEventListener("change", (e) => { state.fbStatus = e.target.value; show(); });
+}
+
+async function renderPayments() {
+  const list = await api("/admin/payments?limit=100");
+  const total = list.filter((p) => p.status === "PAID").reduce((a, p) => a + p.stars, 0);
+  $("#view").innerHTML = `
+    <div class="grid"><div class="kpi"><b>${fmt(total)} ⭐</b><span>Oxirgi ${list.length} ta to'lov</span></div></div>
+    <div class="list">${list.map((p) => `
+      <div class="row"><div class="main">
+        <div>${esc(p.player)} · ${esc(p.product)}</div>
+        <div class="sub">${time(p.createdAt)}</div>
+      </div><b class="num">${p.stars} ⭐</b> <span class="tag ${p.status === "PAID" ? "ok" : ""}">${p.status}</span></div>`).join("")
+      || `<div class="empty">Hali to'lov yo'q</div>`}</div>`;
+}
+
+const VIEWS = { dash: renderDash, users: renderUsers, feedback: renderFeedback, payments: renderPayments };
+
+async function show() {
+  try {
+    await VIEWS[state.tab]();
+    $("#updated").textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  } catch (e) {
+    gate(e.message === "FORBIDDEN" ? "Bu sahifa faqat egasi uchun." : "Server bilan aloqa yo'q. Keyinroq urinib ko'ring.");
+  }
+}
+
+// ---------------------------------------------------------------- events
+$("#tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tab]");
+  if (!b) return;
+  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  state.tab = b.dataset.tab;
+  show();
+});
+
+$("#view").addEventListener("click", async (e) => {
+  const ban = e.target.closest("[data-ban]");
+  if (ban) {
+    const banning = ban.dataset.to === "true";
+    if (banning && !confirm("Bu o'yinchini bloklaysizmi?")) return;
+    await api(`/admin/users/${ban.dataset.ban}/ban`, { banned: banning }).catch(() => {});
+    return show();
+  }
+  const fb = e.target.closest("[data-fb]");
+  if (fb) {
+    await api(`/admin/feedback/${fb.dataset.fb}`, { status: fb.dataset.st }).catch(() => {});
+    return show();
+  }
+});
+
+// ---------------------------------------------------------------- start
+(async function start() {
+  if (!tg || !tg.initData) return gate("Adminkani botdagi /admin buyrug'i orqali Telegram ichida oching.");
+  tg.ready(); tg.expand();
+  try {
+    state.token = (await api("/auth", { initData: tg.initData })).token;
+  } catch (e) {
+    return gate("Kirish rad etildi.");
+  }
+  await show();
+  // the "today" tab refreshes itself so live games and counters stay current
+  state.timer = setInterval(() => { if (state.tab === "dash") show(); }, 10000);
+})();
+</script>
+</body>
+</html>
