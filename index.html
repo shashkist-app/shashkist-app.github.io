@@ -769,7 +769,7 @@ async function netInit(){if(!NET.booting)return;
  try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;
   ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
   const lv=document.querySelector('.live');if(lv)lv.hidden=true;applyProfile(r.profile);connectWs()}
- catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim')}
+ catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
  finally{NET.booting=false;netBadge()}}
 netInit();
 render('menu');
