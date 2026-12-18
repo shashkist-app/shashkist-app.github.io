@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
 <script>/* Backend address. Empty = offline prototype mode. */ window.SHASHKIST_API = window.SHASHKIST_API || "https://api.shashkist.games";</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Shashkist</title>
@@ -689,6 +690,7 @@ if(tg){try{tg.ready();tg.expand();tg.setHeaderColor?.('#1c202b');tg.setBackgroun
 // ============================================================ ONLINE MODE (backend)
 // Active only when window.SHASHKIST_API is set and the page runs inside Telegram. Otherwise the offline prototype stays as is.
 const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
+const ADS_BLOCK='66317'; // AdsGram Reward block (public id)
 const NET={booting:!!(API_URL&&window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData),on:false,token:null,ws:null,game:null,pending:[],retry:500};
 const LVL=['EASY','MEDIUM','HARD','MASTER'];
 const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'';
@@ -761,7 +763,13 @@ $('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',
 $('resB').onclick=()=>!over&&dialog('🏳',t('resignQ'),`<p class="mut">${t('resignS')}</p>`,[[t('no'),()=>{}],[t('yes'),()=>NET.game?wsSend({type:'game.resign'}):finish('l','resigned'),1]]);
 const _drawB=$('drawB').onclick;$('drawB').onclick=()=>{if(!NET.game)return _drawB();if(over||moveNo<2)return;say('🤝',true);toast(t('offered'));wsSend({type:'game.draw.offer'})};
 const _stk=$('stk').onclick;$('stk').onclick=e=>{if(!NET.game)return _stk(e);const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);wsSend({type:'chat.sticker',code:b.dataset.s})};
-const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();toastG('📺 Soon')};
+const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();
+ // AdsGram rewarded video. The coins are granted by the server when AdsGram calls our reward URL,
+ // so the client only shows the ad and then refreshes the balance.
+ if(!window.Adsgram){toastG('📺 '+(t('adPlay')||'…'));return}
+ const ctl=window.Adsgram.init({blockId:ADS_BLOCK});
+ ctl.show().then(r=>{if(r&&r.done){sfx.coin();toastG('+50 🪙');setTimeout(netRefresh,2000);setTimeout(netRefresh,6000)}})
+  .catch(()=>toastG('📺 —'))};
 const _shPay=$('shPay').onclick;$('shPay').onclick=()=>{if(!NET.on)return _shPay();if(!shBuy)return;const product=shBuy.prem?'premium':['coins_500','coins_1200','coins_3000','coins_7000'][PACKS.indexOf(shBuy.pk)];
  $('shPay').disabled=true;api('/pay/invoice',{product}).then(r=>{$('sheet').classList.remove('on');$('shPay').disabled=false;
   tg.openInvoice(r.link,st=>{if(st==='paid'){sfx.win();confetti();toastG('✅ '+t('payOk'));setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(e=>{$('shPay').disabled=false;netErr(e)})};
