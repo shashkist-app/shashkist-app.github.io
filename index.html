@@ -34,6 +34,13 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .pr .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-weight:700;flex:none}
 .pr .x{flex:1;min-width:0}.pr .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .pr button{flex:none;padding:7px 12px;border-radius:10px;font-size:13px}.pr .busy{font-size:12px;opacity:.6}
+#phrCat{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 2px;scrollbar-width:none}#phrCat::-webkit-scrollbar{display:none}
+#phrCat button{flex:none;padding:5px 11px;border-radius:99px;font-size:12px;opacity:.75}#phrCat button.on{opacity:1;outline:1px solid var(--acc,#f3b24a)}
+#phr{display:flex;gap:6px;flex-wrap:wrap;padding:6px 2px}#phr button{padding:6px 10px;border-radius:12px;font-size:13px}
+.stk3{display:inline-flex;gap:2px;margin-inline-start:6px;font-size:11px;font-weight:600;vertical-align:middle}
+.stk3 i{font-style:normal;padding:1px 5px;border-radius:6px;background:#ffffff10}.stk3 .w{color:#7fd4a0}.stk3 .l{color:#ef8f86}
+.c .co{position:absolute;font-size:9px;line-height:1;opacity:.55;pointer-events:none;font-weight:600}.c .co.f{right:2px;bottom:1px}.c .co.r{left:2px;top:1px}
+#wCnt{font-size:13px;align-self:center;padding:0 6px}
 </style></head><body><div class="wrap">
 
 <style>
@@ -249,11 +256,11 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 #stk{display:flex;gap:2px;overflow-x:auto;padding-top:4px;border-top:1px solid #24493c}#stk button{font-size:26px;background:transparent;padding:4px 7px;flex:none}
 </style>
 <section class="scr" id="s-game">
- <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
+ <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
- <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
- <div id="chat"><div id="msgs"></div><div id="stk"></div></div>
+ <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div id="chat"><div id="msgs"></div><div id="stk"></div><div id="phrCat"></div><div id="phr"></div></div>
 </section>
 
 <style>
@@ -603,7 +610,7 @@ let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newS
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
  turn=1;kmv=0;lastMv=null;animating=false;goneSq=null;sel=partial=null;moveNo=0;last=[];over=false;newSq='';capW=capB=0;$('msgs').innerHTML='';applySkin();
  if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0]:opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
- $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').textContent=S.snd?'🔊':'🔇';
+ $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').textContent=S.snd?'🔊':'🔇';renderPhrases();
  toast(t('yourMove'));startTurn()}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
 function saveActive(){if(over)return;S.active={B,turn,moveNo,opp,capW,capB,kmv,ts:Date.now()};save()}
@@ -622,7 +629,8 @@ function draw(){const iAmBlack=typeof NET!=='undefined'&&!!NET.game&&NET.game.yo
  if(sel&&turn===1){const pre=partial||[sel];legal.filter(m=>pre.every((p,i)=>m.path[i]&&m.path[i][0]===p[0]&&m.path[i][1]===p[1])).forEach(m=>{const n=m.path[pre.length];if(n)hints.add(n.join())})}
  const cur=(partial?partial[partial.length-1]:sel)?.join();let h='';
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=B[r][c],k=r+','+c;
-  h+=`<div class="c ${(r+c)%2?'d':'l'} ${cur===k?'sel':''} ${hints.has(k)?'hint':''} ${last.includes(k)?'last':''}" data-r="${r}" data-c="${c}">${v?`<div class="p ${col(v>0)} ${must.has(k)&&!sel?'must':''} ${turn===1&&!sel&&!over&&!must.size&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)?'can'+(moveNo<1?' first':''):''} ${newSq===k?'new':''}" ${newSq===k?`style="--dx:${fromSq[1]-c};--dy:${fromSq[0]-r}"`:''}>${Math.abs(v)===2?`<span class="cr">${CROWNS[v>0||S.showOpp===false||!opp?S.crown:(opp.cr??S.crown)].c}</span>`:''}</div>`:goneSq&&goneSq.k===k?`<div class="p ${col(!!goneSq.w)} gone"></div>`:''}</div>`}
+  const coord=(c===0?`<span class="co r">${iAmBlack?r+1:8-r}</span>`:'')+(r===7?`<span class="co f">${'abcdefgh'[iAmBlack?7-c:c]}</span>`:'');
+  h+=`<div class="c ${(r+c)%2?'d':'l'} ${cur===k?'sel':''} ${hints.has(k)?'hint':''} ${last.includes(k)?'last':''}" data-r="${r}" data-c="${c}">${v?`<div class="p ${col(v>0)} ${must.has(k)&&!sel?'must':''} ${turn===1&&!sel&&!over&&!must.size&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)?'can'+(moveNo<1?' first':''):''} ${newSq===k?'new':''}" ${newSq===k?`style="--dx:${fromSq[1]-c};--dy:${fromSq[0]-r}"`:''}>${Math.abs(v)===2?`<span class="cr">${CROWNS[v>0||S.showOpp===false||!opp?S.crown:(opp.cr??S.crown)].c}</span>`:''}</div>`:goneSq&&goneSq.k===k?`<div class="p ${col(!!goneSq.w)} gone"></div>`:''}${coord}</div>`}
  $('board').innerHTML=h;newSq='';document.querySelector('.bw').classList.toggle('myturn',turn===1&&!over);
  const P_=count(),lab={uz:['urdi','qoldi'],ru:['взял','осталось'],tg:['зад','монд'],ky:['урду','калды'],uzc:['урди','қолди'],kaa:['urdı','qaldı']}[S.lang]||(S.lang==='kk'?['ұрды','қалды']:['took','left']);$('gMc').innerHTML=`<span class="capn">🎯 ${capB} ${lab[0]}</span> · ${P_.w} ${lab[1]} <span class="capi">${(iAmBlack?'⚪':'⚫').repeat(capB)}</span>`;$('gOc').innerHTML=`<span class="capn">🎯 ${capW} ${lab[0]}</span> · ${P_.b} ${lab[1]} <span class="capi">${(iAmBlack?'⚫':'⚪').repeat(capW)}</span>`}
 $('board').onclick=e=>{const el=e.target.closest('.c');if(!el||turn!==1||over||animating)return;const r=+el.dataset.r,c=+el.dataset.c;
@@ -655,6 +663,24 @@ function finishMove(before,m){const s=m.path[0],v=before[s[0]][s[1]];kmv=(Math.a
 // ---------- chat
 function say(s,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=s;const sm=document.createElement('small');sm.textContent=me?S.name:opp.name.split('#')[0];d.append(sm);$('msgs').append(d);$('msgs').scrollTop=1e5;snd(me?700:500,.05)}
 $('stk').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);task(3);if(!opp.bot&&Math.random()<.5)setTimeout(()=>say(OPP_STK[Math.random()*9|0],false),900)};
+
+// ------------------------------------------------------------ quick phrases (no free text: nothing to moderate)
+const PHR_CATS=[['👋',['hi','salam','luck','gl']],['♟',['think','nice','oops','close']],['👏',['wow','strong','well','respect']],['😅',['haha','sad','phew','thx']],['🏁',['gg','again','bye']]];
+const PHR={uz:{c:['Salom','O\'yin','Maqtov','Hissiyot','Xayr'],hi:'👋 Salom!',salam:'🤝 Assalomu alaykum!',luck:'🍀 Omad!',gl:'😊 Yaxshi o\'yin tilayman!',think:'🤔 O\'ylayapman…',nice:'👍 Zo\'r yurish!',oops:'🙈 Xato qildim',close:'😬 Yaqin keldi!',wow:'🤩 Voy-bo\'!',strong:'💪 Kuchli o\'ynaysiz',well:'👏 Barakalla!',respect:'🫡 Hurmat!',haha:'😂 Ha-ha',sad:'😢 Afsus',phew:'😮‍💨 Uf, qutuldim',thx:'🙏 Rahmat!',gg:'🤝 Yaxshi o\'yin bo\'ldi!',again:'🔁 Yana bittami?',bye:'👋 Xayr!'},
+ ru:{c:['Привет','Игра','Похвала','Эмоции','Пока'],hi:'👋 Привет!',salam:'🤝 Ассалому алейкум!',luck:'🍀 Удачи!',gl:'😊 Хорошей игры!',think:'🤔 Думаю…',nice:'👍 Отличный ход!',oops:'🙈 Ошибся',close:'😬 Было близко!',wow:'🤩 Ого!',strong:'💪 Сильно играете',well:'👏 Молодец!',respect:'🫡 Уважение!',haha:'😂 Ха-ха',sad:'😢 Жаль',phew:'😮‍💨 Фух, спасся',thx:'🙏 Спасибо!',gg:'🤝 Хорошая игра!',again:'🔁 Ещё одну?',bye:'👋 Пока!'},
+ en:{c:['Hello','Game','Praise','Feelings','Bye'],hi:'👋 Hi!',salam:'🤝 Assalamu alaikum!',luck:'🍀 Good luck!',gl:'😊 Have a good game!',think:'🤔 Thinking…',nice:'👍 Nice move!',oops:'🙈 My mistake',close:'😬 That was close!',wow:'🤩 Wow!',strong:'💪 You play strong',well:'👏 Well done!',respect:'🫡 Respect!',haha:'😂 Haha',sad:'😢 Too bad',phew:'😮‍💨 Phew, escaped',thx:'🙏 Thanks!',gg:'🤝 Good game!',again:'🔁 One more?',bye:'👋 Bye!'}};
+const phrL=()=>PHR[S.lang]||(['uzc','kaa'].includes(S.lang)?PHR.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PHR.ru:PHR.en);
+// a phrase travels as a short code ("p:gg"); every player sees it in their own language
+const phrText=code=>code&&code.startsWith('p:')?(phrL()[code.slice(2)]||null):code;
+let phrCat=0;
+function renderPhrases(){const L=phrL();
+ $('phrCat').innerHTML=PHR_CATS.map((c,i)=>`<button data-pc="${i}" class="${i===phrCat?'on':''}">${c[0]} ${L.c[i]}</button>`).join('')+`<button data-mute="1">${S.chatMute?'🔕':'🔔'}</button>`;
+ $('phr').innerHTML=PHR_CATS[phrCat][1].map(k=>`<button data-ph="${k}">${L[k]}</button>`).join('')}
+$('phrCat').onclick=e=>{const c=e.target.closest('[data-pc]');if(c){phrCat=+c.dataset.pc;renderPhrases();return}
+ if(e.target.closest('[data-mute]')){S.chatMute=!S.chatMute;save();renderPhrases();toast(S.chatMute?'🔕':'🔔')}};
+$('phr').onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;const code='p:'+b.dataset.ph;say(phrText(code),true);
+ if(typeof NET!=='undefined'&&NET.game){wsSend({type:'chat.sticker',code});return}
+ task(3);if(!opp.bot&&!S.chatMute&&Math.random()<.5){const r=['p:thx','p:gl','p:nice','p:gg'];setTimeout(()=>say(phrText(r[Math.random()*4|0]),false),1100)}};
 let fbType=0;
 $('retG').onclick=()=>show('game');
 let hiddenAt=0,oppIv=null;
@@ -720,7 +746,7 @@ const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()]
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status});return j}
 function netErr(e){const c=e&&e.code;if(c==='NO_COINS')dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);else if(c==='PREMIUM_ONLY')show('pay');else toastG('⚠️ '+(c||'Error'))}
-function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,netId:p.id,country:p.country,showOpp:p.showOppStyle});
+function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,invActive:p.invitedActive||0,refRule:p.referral,netId:p.id,country:p.country,showOpp:p.showOppStyle});
  S.day=p.dailyClaimed?today():(S.day===today()?'':S.day);
  S.tasks={d:today(),v:p.tasks.progress,got:p.tasks.claimed.map(x=>x?1:0)};
  const own=k=>p.owned.filter(c=>c.startsWith(k+':')).map(c=>+c.split(':')[1]),eq=k=>+String(p.equipped[k]||(k+':0')).split(':')[1];
@@ -757,7 +783,7 @@ function onNet(m){switch(m.type){
  case 'opponent.away':{$('oppBar')?.remove();let left=m.data||30;const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
   clearInterval(oppIv);const tk=()=>{bar.textContent='📡 '+t('oppGone')+' '+Math.max(0,left--)};tk();oppIv=setInterval(tk,1000);break}
  case 'opponent.back':clearInterval(oppIv);oppIv=null;$('oppBar')?.remove();break;
- case 'chat.sticker':say(String(m.data).slice(0,8),false);break;
+ case 'chat.sticker':{if(S.chatMute)break;const tx=phrText(String(m.data));if(tx)say(tx.slice(0,60),false);break}
  case 'error':if(m.code!=='ILLEGAL_MOVE')console.warn('server:',m.code);break}}
 function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
  NET.deadline=Date.now()+(m.deadline?m.deadline-m.serverNow:0);
@@ -890,6 +916,27 @@ const _onNet4=onNet;onNet=function(m){
  if(m.type==='challenge.expired'){toastG('⌛ '+pt(10));if($('s-players').classList.contains('on'))wsSend({type:'players.online'});return}
  if(m.type==='challenge.failed'){toastG('⚠️ '+(m.code==='BUSY'?pt(11):pt(10)));$('dlg').classList.remove('on');return}
  return _onNet4(m)};
+
+// ------------------------------------------------------------ referral progress from the server (online only)
+const RT={uz:['Faol do\'stlar','Do\'stingiz havolangiz orqali kirib, kamida {g} ta o\'yinni yakunlasin (har birida kamida {m} ta yurish). Shunda ikkalangizga {c} 🪙.','{n} ta faol do\'st — {d} kunlik Premium','Premium berildi ✅','Kirganlar'],
+ ru:['Активные друзья','Друг заходит по вашей ссылке и завершает минимум {g} партии (в каждой от {m} ходов). Тогда вам обоим {c} 🪙.','{n} активных друзей — Premium на {d} дней','Premium получен ✅','Пришли'],
+ en:['Active friends','Your friend joins with your link and finishes at least {g} games ({m}+ moves each). Then you both get {c} 🪙.','{n} active friends — {d} days of Premium','Premium received ✅','Joined']};
+const rt=i=>(RT[S.lang]||(['uzc','kaa'].includes(S.lang)?RT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RT.ru:RT.en))[i];
+function renderReferral(){const r=S.refRule;if(!r)return;const n=S.invActive||0,goal=r.friendsForPremium,f=s=>s.replace('{g}',r.games).replace('{m}',r.minMoves).replace('{c}',r.coins).replace('{n}',goal).replace('{d}',r.premiumDays);
+ $('invN').textContent=n+' / '+(S.invN||0);
+ $('tierL').innerHTML=`<p class="mut" style="margin:6px 0 12px">${f(rt(1))}</p>
+  <div class="tr"><span style="font-size:24px">${r.premiumGiven?'✅':'👑'}</span><div class="x"><b>${r.premiumGiven?rt(3):f(rt(2))}</b><div class="prog"><i style="width:${Math.min(100,n/goal*100)}%"></i></div></div><b>${Math.min(n,goal)}/${goal}</b></div>
+  <p class="mut" style="font-size:12px;margin-top:8px">${rt(0)}: ${n} · ${rt(4)}: ${S.invN||0}</p>`}
+const _render2=render;render=function(id){_render2(id);if(NET.on&&id==='invite')renderReferral()};
+
+// ------------------------------------------------------------ rating at stake & spectators (online ranked games)
+function stakeHtml(a){return a?`<i class="w">+${a[0]}</i><i>${a[1]>=0?'+':''}${a[1]}</i><i class="l">${a[2]}</i>`:''}
+const _onNet5=onNet;onNet=function(m){
+ if(m.type==='game.state'&&m.you){const me=m.you==='WHITE'?'white':'black',op=me==='white'?'black':'white';
+  setTimeout(()=>{$('gMst').innerHTML=stakeHtml(m.stakes&&m.stakes[me]);$('gOst').innerHTML=stakeHtml(m.stakes&&m.stakes[op]);
+   const w=$('wCnt');w.hidden=!m.watchers;w.textContent='👁 '+(m.watchers||0)},0)}
+ if(m.type==='game.end'){setTimeout(()=>{$('gMst').innerHTML=$('gOst').innerHTML='';$('wCnt').hidden=true},0)}
+ return _onNet5(m)};
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
