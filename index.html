@@ -70,6 +70,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
   
   <button data-go="invite">🔗 <span data-t="invite"></span></button>
   <button data-go="rules">📖 <span data-t="rules"></span></button>
+  <button class="onlyOnline" style="grid-column:1/-1" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
   <button data-go="watch" class="onlyOnline" style="grid-column:1/-1" id="watchBtn">👀 <span id="watchBtnT"></span></button>
   <button data-go="fb" style="grid-column:1/-1">💬 <span data-t="fb"></span></button>
   <button data-go="pay" style="grid-column:1/-1;border:1px solid #f3b24a88">⭐ <span data-t="payT"></span></button>
@@ -797,7 +798,7 @@ function netHistory(){NET.histBusy=1;api('/me/games').then(list=>{NET.hist=list.
 async function netInit(){if(!NET.booting)return;
  try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;
   ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
-  document.body.classList.add('online');applyProfile(r.profile);connectWs()}
+  document.body.classList.add('online');applyProfile(r.profile);connectWs();if(NET.pendingJoin){wsSend({type:'friend.join',code:NET.pendingJoin});NET.pendingJoin=null}}
  catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
  finally{NET.booting=false;netBadge()}}
 netInit();
@@ -831,6 +832,29 @@ const _onNet2=onNet;onNet=function(m){
  if(m.type==='error'&&(m.code==='GAME_NOT_FOUND'||m.code==='WATCHERS_FULL')&&W.id){W.id=null;watchOpen();return}
  return _onNet2(m)};
 $('watchBtnT').textContent=wt(0);
+
+// ------------------------------------------------------------ play with a friend by link (online only)
+const FT={uz:['Do\'st bilan o\'ynash','Havolani do\'stingizga yuboring. U ochishi bilan o\'yin boshlanadi.','Havola 15 daqiqa amal qiladi','Yuborish','Bekor qilish','Do\'stona o\'yin — reyting va tangalar o\'zgarmaydi','Havola eskirgan yoki ishlatilgan','Bu sizning havolangiz — do\'stingizga yuboring','Do\'stingiz hozir band yoki onlayn emas','Kel, shashka o\'ynaymiz! ♟'],
+ ru:['Играть с другом','Отправьте ссылку другу — игра начнётся, как только он её откроет.','Ссылка действует 15 минут','Отправить','Отмена','Дружеская партия — рейтинг и монеты не меняются','Ссылка устарела или уже использована','Это ваша ссылка — отправьте её другу','Друг сейчас занят или не в сети','Давай сыграем в шашки! ♟'],
+ en:['Play with a friend','Send the link to a friend — the game starts as soon as they open it.','The link is valid for 15 minutes','Send','Cancel','Friendly game — rating and coins do not change','The link has expired or was already used','This is your own link — send it to a friend','Your friend is busy or offline','Let\'s play checkers! ♟']};
+const ft=i=>(FT[S.lang]||(['uzc','kaa'].includes(S.lang)?FT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FT.ru:FT.en))[i];
+const friendLink=c=>'https://t.me/ShashkistGameBot/play?startapp=game_'+c;
+$('friendBtnT').textContent=ft(0);
+$('friendBtn').onclick=()=>wsSend({type:'friend.create'});
+function friendCreated(code){const link=friendLink(code);
+ dialog('🤝',ft(0),`<p class="mut">${ft(1)}</p><p><code style="word-break:break-all;font-size:13px">${link}</code></p><p class="mut" style="font-size:12px">${ft(2)}</p>`,
+  [[ft(4),()=>wsSend({type:'friend.cancel'})],[ft(3),()=>{const url='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(ft(9));
+    try{tg?.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}catch(e){try{navigator.clipboard.writeText(link)}catch(_){}}},1]])}
+const FAIL={EXPIRED:6,OWN_LINK:7,HOST_BUSY:8};
+const _onNet3=onNet;onNet=function(m){
+ if(m.type==='friend.created')return friendCreated(m.code);
+ if(m.type==='friend.failed')return toastG('⚠️ '+ft(FAIL[m.code]??6));
+ if(m.type==='game.state'&&m.friendly&&(!NET.game||NET.game.id!==m.gameId))setTimeout(()=>toastG('🤝 '+ft(5)),1800);
+ if(m.type==='game.state'&&m.you&&(!NET.game||NET.game.id!==m.gameId))$('dlg').classList.remove('on'); // close the invite dialog when the friend arrives
+ return _onNet3(m)};
+// opened from a friend's link: t.me/ShashkistGameBot/play?startapp=game_CODE
+const _sp=(tg?.initDataUnsafe?.start_param||'');
+if(_sp.startsWith('game_'))NET.pendingJoin=_sp.slice(5);
 window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
