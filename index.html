@@ -240,6 +240,11 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .p.w{--ring:var(--wE);background:radial-gradient(circle at 32% 28%,var(--wA),var(--wB) 72%);box-shadow:inset 0 -5px 0 var(--wE),inset 0 2px 3px #fff9,0 3px 6px #0008;color:var(--wk)}
 .p.b{--ring:var(--bE);background:radial-gradient(circle at 32% 28%,var(--bA),var(--bB) 72%);box-shadow:inset 0 -5px 0 var(--bE),inset 0 2px 3px #fff3,0 3px 6px #0008;color:var(--bk)}
 .shopGo{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px max(12px,calc(50% - 248px)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}.shopGo button{flex:1;min-height:52px;font-size:17px}.shopGo .pri{flex:1.6}
+/* compact play bar in the shop: never hides the cards under it */
+.shopGo{padding-top:6px;padding-bottom:6px;background:linear-gradient(transparent,var(--bg) 45%)}
+.shopGo button{min-height:42px;font-size:15px;padding:6px 10px;border-radius:12px}
+.shopGo .pri{flex:1.3}
+#s-shop{padding-bottom:140px}
 .bi{width:1.2em;height:1.2em;vertical-align:-.25em}.bi.big{width:64px;height:64px}#gOav .bi{width:100%;height:100%}#gOav:has(.bi){background:none}
 .hdr{display:flex;align-items:center;gap:8px;margin:0;background:none;padding:0 4px 0 0;text-align:start;min-height:44px}.hdr .av{width:38px;height:38px;font-size:17px}.hdr .hn{line-height:1.2;min-width:0}.hdr .hn b#nm{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}.hdr .mut{font-size:12.5px}
 .hero{display:grid!important;grid-template-columns:minmax(0,1fr) 30%;column-gap:8px;align-items:center}.hero>*{grid-column:1}
