@@ -92,9 +92,13 @@ function gate(text) {
 // ---------------------------------------------------------------- views
 const RESULT = { WHITE_WINS: "Oq yutdi", BLACK_WINS: "Qora yutdi", DRAW: "Durang", CANCELLED: "Bekor" };
 
+const SRC = { organic: "O'zi topgan / noma'lum", referral: "Do'st taklifi" };
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0) + "%";
+
 async function renderDash() {
-  const [s, live, games, users] = await Promise.all([
+  const [s, live, games, users, sources] = await Promise.all([
     api("/admin/stats"), api("/admin/live"), api("/admin/games?limit=15"), api("/admin/users?limit=10"),
+    api("/admin/sources").catch(() => []),
   ]);
   const kpis = [
     ["Hozir onlayn", s.online, "live"], ["Hozir o'yinda", s.liveGames, "live"],
@@ -106,6 +110,13 @@ async function renderDash() {
   ];
   $("#view").innerHTML = `
     <div class="grid">${kpis.map(([l, v, c]) => `<div class="kpi ${c || ""}"><b>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
+    <h2>Qayerdan kelishdi</h2>
+    <div class="sub" style="margin:-4px 0 8px">Reklama havolasi: <code>t.me/ShashkistGameBot?start=ad_NOM</code> (masalan <code>ad_tingla</code>)</div>
+    <div class="list">${sources.length ? sources.map((x) => `
+      <div class="row"><div class="main">
+        <div><b>${esc(SRC[x.source] || x.source)}</b> <span class="sub">· bugun +${fmt(x.today)}</span></div>
+        <div class="sub">${fmt(x.users)} kishi · o'ynadi ${fmt(x.played)} (${pct(x.played, x.users)}) · qaytdi ${fmt(x.returned)} (${pct(x.returned, x.users)})</div>
+      </div></div>`).join("") : `<div class="empty">Hali ma'lumot yo'q</div>`}</div>
     <h2>Hozir o'ynalayotgan partiyalar</h2>
     <div class="list">${live.length ? live.map((g) => `
       <div class="row"><div class="main">
