@@ -216,6 +216,11 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 .chips button{flex:1 1 calc(50% - 8px);min-height:40px;font-size:14px;padding:8px 10px;background:var(--pan);border-radius:12px}
 body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 .menu .onlyOnline{grid-column:auto!important}
+/* icon stays next to its label even when the label wraps to two lines */
+.menu button{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.2}
+.menu button.pri{text-align:center}
+.menu button>span{min-width:0}
+#s-menu>.chips{margin-top:8px}
 </style>
 </head><body><div class="wrap">
 
