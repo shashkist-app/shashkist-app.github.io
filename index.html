@@ -224,6 +224,12 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 /* secondary actions: same layout in every tile (icon column on the left, label next to it), same height */
 .menu button:not(.pri){justify-content:flex-start;padding:10px 14px;min-height:64px;font-size:15px}
 .menu .ic,.menu button:not(.pri)>svg{flex:0 0 24px;width:24px;height:24px;font-style:normal;font-size:20px;line-height:24px;text-align:center}
+.menu .wide{grid-column:1/-1!important;min-height:52px!important}
+/* computer players in the online list */
+.pr.bot .av{font-size:20px;background:#2d3352}
+.pr .two{display:flex;flex-direction:column;gap:6px}
+.pr .go{background:var(--acc);color:#2a1a05;font-weight:800;border-radius:10px;padding:6px 10px;min-height:34px;font-size:13px;white-space:nowrap}
+.pr .go.bz{background:#ffffff14;color:var(--txt,#ebe7de);border:1px solid #f3b24a66}
 </style>
 </head><body><div class="wrap">
 
@@ -242,6 +248,7 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
   <div class="week" id="week"></div><div class="mut" data-t="dailyS"></div></div>
  <div class="firstG" id="firstM" hidden></div><div class="menu">
   <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
+  <button class="onlyOnline wide" id="blitzBtn"><i class="ic">⚡</i><span id="blitzBtnT"></span></button>
   <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
   <button class="onlyOnline" id="friendBtn"><i class="ic">🤝</i><span id="friendBtnT"></span></button>
   <button data-go="players" class="onlyOnline" id="playersBtn"><i class="ic">🟢</i><span id="playersBtnT"></span></button>
@@ -894,7 +901,7 @@ const flipped=()=>NET.game&&NET.game.you==='BLACK';
 const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>-v)):b.map(r=>r.slice());
 const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
 function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
- return{name:o.bot?t('vsBot'):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
+ return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
 function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
 function onNet(m){switch(m.type){
  case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
@@ -952,7 +959,7 @@ const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Mat
 const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m)};
 const _finish=finish;finish=function(res,why){if(NET.game&&!NET.ending)return;if(NET.sum){S.rating-=0}return _finish(res,why)};
 const _startSearch=startSearch;startSearch=function(){if(!NET.on)return _startSearch();stopSearch();$('searching').hidden=false;$('found').hidden=true;$('rng').textContent='±100';
- $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend({type:'mm.join'})};
+ $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend(NET.blitz?{type:'mm.join',blitz:true}:{type:'mm.join'})};
 $('cancelS').onclick=()=>{if(NET.on)wsSend({type:'mm.leave'});stopSearch();show('menu')};
 $('acc').onclick=()=>{if(!NET.on){stopSearch();show('game');newGame();return}clearInterval(accIv);wsSend({type:'mm.answer',id:NET.prop,accept:true});$('accT').textContent='…'};
 $('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',id:NET.prop,accept:false});startSearch()};
@@ -1044,9 +1051,12 @@ $('playersBtnT').textContent=pt(0);
 const PL={timer:null};
 function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';wsSend({type:'players.online'});
  clearInterval(PL.timer);PL.timer=setInterval(()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'});else clearInterval(PL.timer)},8000)}
-function playersList(m){$('plTitle').textContent='🟢 '+pt(0)+' · '+m.total;
- $('plList').innerHTML=m.players.length?m.players.map(p=>`<div class="pr"><div class="av" data-pid="${+p.id}">${esc((p.name||'?')[0].toUpperCase())}</div><div class="x" data-pid="${+p.id}"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}">⚔️ ${pt(3)}</button>`}</div>`).join(''):`<p class="mut" style="padding:12px">${pt(2)}</p>`}
-$('plList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;b.disabled=true;wsSend({type:'challenge.send',to:+b.dataset.ch})});
+function playerRow(p){
+ if(p.bot)return`<div class="pr bot"><div class="av">🤖</div><div class="x"><div>${esc(p.name)} <span class="mut">· ${cpStyle(p.style)}</span></div><div class="mut">⭐ ${p.rating} · ${cpT(0)}</div></div><span class="two"><button class="go" data-ch="${p.id}">⚔️ ${pt(3)}</button><button class="go bz" data-ch="${p.id}" data-bz="1">⚡ 15s</button></span></div>`;
+ return`<div class="pr"><div class="av" data-pid="${+p.id}">${esc((p.name||'?')[0].toUpperCase())}</div><div class="x" data-pid="${+p.id}"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}">⚔️ ${pt(3)}</button>`}</div>`}
+function playersList(m){const humans=m.players.filter(p=>!p.bot).length;$('plTitle').textContent='🟢 '+pt(0)+' · '+m.total;
+ $('plList').innerHTML=(humans?'':`<p class="mut" style="padding:6px 4px">${cpT(1)}</p>`)+m.players.map(playerRow).join('')}
+$('plList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;b.disabled=true;wsSend(b.dataset.bz?{type:'challenge.send',to:+b.dataset.ch,blitz:true}:{type:'challenge.send',to:+b.dataset.ch})});
 function challengeIncoming(m){vib('n','success');try{sfx.found()}catch(_){}
  dialog('⚔️',(m.from.flag||'')+' '+m.from.name,`<p class="mut">${pt(5)} · ⭐ ${m.from.rating}</p>`,
   [[pt(7),()=>wsSend({type:'challenge.answer',id:m.id,accept:false})],[pt(6),()=>wsSend({type:'challenge.answer',id:m.id,accept:true}),1]])}
@@ -1291,7 +1301,7 @@ const _apHonest=applyProfile;applyProfile=function(p){_apHonest(p);const i=NAVI.
 
 // say it plainly when the server gave us the computer because nobody was searching
 handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId,o=m.you==='WHITE'?m.black:m.white;
- if(isNew&&o?.bot&&$('s-search').classList.contains('on'))setTimeout(()=>toastG('🤖 '+hu(0)),600)});
+ if(isNew&&o?.bot&&$('s-search').classList.contains('on'))setTimeout(()=>toastG(o.persona?cpT(4).replace('{n}',o.name):'🤖 '+hu(0)),600)});
 
 // Telegram asks "close anyway?" while a game is running, so a stray tap on ✕ does not lose it
 function guardExit(on){try{on?tg?.enableClosingConfirmation():tg?.disableClosingConfirmation()}catch(_){}}
@@ -1360,6 +1370,25 @@ const _shTut=show;show=function(id){
   b.textContent=PV[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?PV.ru:['uzc','kaa'].includes(S.lang)?PV.uz:PV.en);
   b.onclick=()=>{try{tg?.openLink?tg.openLink(url()):open(url(),'_blank')}catch(_){open(url(),'_blank')}};
   $('s-profile').append(b)}return r}}
+
+// ===== 34-computer-players-blitz.js
+// ---------- always-online computer players (🤖, clearly marked) and ⚡ blitz games (15 s per move)
+const CP={uz:{t:['kompyuter','Hozircha boshqa odam yo\'q — kompyuter o\'yinchilar bilan o\'ynang: ⚔️ oddiy, ⚡ tezkor.','Tezkor o\'yin · 15 soniya','⚡ Tezkor o\'yin: har yurishga 15 soniya','raqib topilmadi — 🤖 {n} (kompyuter) bilan o\'ynaysiz'],
+  s:{calm:'xotirjam',attacker:'hujumchi',tricky:'ayyor',solid:'puxta',master:'usta'}},
+ ru:{t:['компьютер','Других людей пока нет — сыграйте с компьютерными игроками: ⚔️ обычная, ⚡ быстрая.','Быстрая игра · 15 секунд','⚡ Быстрая игра: 15 секунд на ход','соперник не найден — играете с 🤖 {n} (компьютер)'],
+  s:{calm:'спокойный',attacker:'атакующий',tricky:'хитрый',solid:'надёжный',master:'мастер'}},
+ en:{t:['computer','No other people right now — play the computer players: ⚔️ normal, ⚡ quick.','Quick game · 15 seconds','⚡ Quick game: 15 seconds per move','no opponent found — you play 🤖 {n} (computer)'],
+  s:{calm:'calm',attacker:'attacker',tricky:'tricky',solid:'solid',master:'master'}}};
+const cpL=()=>CP[S.lang]||(['uzc','kaa'].includes(S.lang)?CP.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CP.ru:CP.en);
+const cpT=i=>cpL().t[i];
+const cpStyle=k=>cpL().s[k]||'';
+
+// ⚡ button on the home screen: the same search, in the blitz queue
+$('blitzBtn').onclick=()=>{NET.blitz=true;NET._bz=1;show('search');toastG(cpT(3))};
+const _shCp=show;show=function(id){if(id==='search'){if(!NET._bz)NET.blitz=false;NET._bz=0}
+ const r=_shCp(id);if(id==='menu')$('blitzBtnT').textContent=cpT(2);return r};
+$('blitzBtnT').textContent=cpT(2);
+after('game.end',()=>{NET.blitz=false});
 
 }
 </script>

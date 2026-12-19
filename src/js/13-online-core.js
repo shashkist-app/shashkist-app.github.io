@@ -28,7 +28,7 @@ const flipped=()=>NET.game&&NET.game.you==='BLACK';
 const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>-v)):b.map(r=>r.slice());
 const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
 function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
- return{name:o.bot?t('vsBot'):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
+ return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
 function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
 function onNet(m){switch(m.type){
  case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
@@ -86,7 +86,7 @@ const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Mat
 const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m)};
 const _finish=finish;finish=function(res,why){if(NET.game&&!NET.ending)return;if(NET.sum){S.rating-=0}return _finish(res,why)};
 const _startSearch=startSearch;startSearch=function(){if(!NET.on)return _startSearch();stopSearch();$('searching').hidden=false;$('found').hidden=true;$('rng').textContent='±100';
- $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend({type:'mm.join'})};
+ $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend(NET.blitz?{type:'mm.join',blitz:true}:{type:'mm.join'})};
 $('cancelS').onclick=()=>{if(NET.on)wsSend({type:'mm.leave'});stopSearch();show('menu')};
 $('acc').onclick=()=>{if(!NET.on){stopSearch();show('game');newGame();return}clearInterval(accIv);wsSend({type:'mm.answer',id:NET.prop,accept:true});$('accT').textContent='…'};
 $('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',id:NET.prop,accept:false});startSearch()};

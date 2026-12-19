@@ -11,3 +11,9 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 /* secondary actions: same layout in every tile (icon column on the left, label next to it), same height */
 .menu button:not(.pri){justify-content:flex-start;padding:10px 14px;min-height:64px;font-size:15px}
 .menu .ic,.menu button:not(.pri)>svg{flex:0 0 24px;width:24px;height:24px;font-style:normal;font-size:20px;line-height:24px;text-align:center}
+.menu .wide{grid-column:1/-1!important;min-height:52px!important}
+/* computer players in the online list */
+.pr.bot .av{font-size:20px;background:#2d3352}
+.pr .two{display:flex;flex-direction:column;gap:6px}
+.pr .go{background:var(--acc);color:#2a1a05;font-weight:800;border-radius:10px;padding:6px 10px;min-height:34px;font-size:13px;white-space:nowrap}
+.pr .go.bz{background:#ffffff14;color:var(--txt,#ebe7de);border:1px solid #f3b24a66}

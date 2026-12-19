@@ -19,7 +19,7 @@ const _apHonest=applyProfile;applyProfile=function(p){_apHonest(p);const i=NAVI.
 
 // say it plainly when the server gave us the computer because nobody was searching
 handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId,o=m.you==='WHITE'?m.black:m.white;
- if(isNew&&o?.bot&&$('s-search').classList.contains('on'))setTimeout(()=>toastG('🤖 '+hu(0)),600)});
+ if(isNew&&o?.bot&&$('s-search').classList.contains('on'))setTimeout(()=>toastG(o.persona?cpT(4).replace('{n}',o.name):'🤖 '+hu(0)),600)});
 
 // Telegram asks "close anyway?" while a game is running, so a stray tap on ✕ does not lose it
 function guardExit(on){try{on?tg?.enableClosingConfirmation():tg?.disableClosingConfirmation()}catch(_){}}
