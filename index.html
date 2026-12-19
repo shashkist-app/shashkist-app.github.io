@@ -430,7 +430,7 @@ for(const k in L){const v=A[k]||(k==='uzc'?deep(A.uz,cyr):['uz','kaa'].includes(
 {const OR={uz:"Raqib taslim bo'ldi",ru:'Соперник сдался',en:'Opponent resigned'};for(const k in L){L[k].why=Object.assign({},L[k].why,{oppResigned:OR[k]||(['kk','ky','tg'].includes(k)?OR.ru:['uzc'].includes(k)?cyr(OR.uz):['kaa'].includes(k)?OR.uz:OR.en)})}}
 const RTL=new Set(['fa','ps','ug']);
 const LNAME={uz:"🇺🇿 O'zbekcha (lotin)",uzc:'🇺🇿 Ўзбекча (кирилл)',kaa:'🇺🇿 Qaraqalpaqsha',ru:'🇷🇺 Русский',kk:'🇰🇿 Қазақша',ky:'🇰🇬 Кыргызча',tg:'🇹🇯 Тоҷикӣ',tk:'🇹🇲 Türkmençe',az:'🇦🇿 Azərbaycanca',fa:'🇦🇫 دری / فارسی',ps:'🇦🇫 پښتو',ug:'ئۇيغۇرچە (Uyghur)',en:'🌍 English'},LSHORT={uz:"O'Z",uzc:'ЎЗ',kaa:'QQ',ru:'RU',kk:'KZ',ky:'KG',tg:'TJ',tk:'TM',az:'AZ',fa:'FA',ps:'PS',ug:'UG',en:'EN'},LHTML={uz:'uz',uzc:'uz-Cyrl',kaa:'kaa',ru:'ru',kk:'kk',ky:'ky',tg:'tg',tk:'tk',az:'az',fa:'fa',ps:'ps',ug:'ug',en:'en'};
-const BOTLV=[{d:1,r:3},{d:2,r:.8},{d:4,r:.25},{d:6,r:0},{d:7,r:0}];
+const BOTLV=[{d:1,r:3},{d:2,r:.8},{d:4,r:.25},{d:6,r:0},{d:7,r:0},{d:8,r:0}];
 const PACKS=[[500,50],[1200,100,'popular'],[3000,220],[7000,450,'best']];
 const DR=[20,30,40,60,80,100,200];
 const lvlOf=x=>Math.floor(Math.sqrt(x/50))+1,xpAt=l=>50*(l-1)**2;
@@ -821,7 +821,7 @@ if(tg){try{tg.ready();tg.expand();tg.setHeaderColor?.('#1c202b');tg.setBackgroun
 const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
 const ADS_BLOCK='66317'; // AdsGram Reward block (public id)
 const NET={booting:!!(API_URL&&window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData),on:false,token:null,ws:null,game:null,pending:[],retry:500};
-const LVL=['EASY','MEDIUM','HARD','MASTER','MERCILESS'];
+const LVL=['EASY','MEDIUM','HARD','MASTER','MERCILESS','LEGEND'];
 const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'';
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status});return j}
@@ -879,7 +879,8 @@ function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
 function netApply(m,nb,lm){B=nb;moveNo=m.moveNo;turn=m.turn===NET.game.you?1:-1;if(lm){last=[lm[0].join(),lm.at(-1).join()]}sel=partial=null;
  if(m.result!=='ONGOING'){draw();return}startTurn()}
 function netEnd(m){if(!NET.game)return;const s=m.summary||{};NET.ending=true;clearInterval(oppIv);$('oppBar')?.remove();
- const res=s.outcome==='WIN'?'w':s.outcome==='LOSS'?'l':s.outcome==='DRAW'?'d':'c',W=res==='w';
+ const mine=NET.game.you==='WHITE'?'WHITE_WINS':'BLACK_WINS',byRes=m.result==='DRAW'?'d':m.result===mine?'w':m.result&&m.result!=='ONGOING'&&m.reason!=='CANCELLED'?'l':'c';
+ const res=s.outcome==='WIN'?'w':s.outcome==='LOSS'?'l':s.outcome==='DRAW'?'d':s.outcome==='CANCELLED'?'c':byRes,W=res==='w';
  const why={RESIGN:W?'oppResigned':'resigned',TIMEOUT:W?'oppTime':'time',AWAY:W?'oppAway':'away',CANCELLED:'first',NO_PIECES:W?'oppNone':'meNone',NO_MOVES:W?'oppNoMoves':'noMoves',ONE_KING_EACH:'kings',NO_PROGRESS:'stall',AGREED:'agreed'}[m.reason]||'agreed';
  NET.sum=s;finish(res,why);NET.ending=false;NET.sum=null;NET.game=null;netRefresh()}
 // --- overrides of the offline flow
@@ -1170,7 +1171,7 @@ const _sh7=show;show=function(id){const r=_sh7(id);if(id==='menu'||id==='rating'
 const MER={uz:['💀 Shavqatsiz — yutib bo\'lmaydi','SHAVQATSIZNI YENGDINGIZ!','Siz buni uddaladingiz. Bunga juda kam odam erishadi.','Durang — Shavqatsizga qarshi!','Uni to\'xtatish ham katta yutuq.','Ajoyib!','Birinchi g\'alaba bonusi'],
  ru:['💀 Беспощадный — победить невозможно','ВЫ ПОБЕДИЛИ БЕСПОЩАДНОГО!','У вас получилось. Это удаётся единицам.','Ничья против Беспощадного!','Остановить его — уже подвиг.','Супер!','Бонус за первую победу'],
  en:['💀 Merciless — unbeatable','YOU BEAT THE MERCILESS!','You did it. Very few players ever do.','Draw against the Merciless!','Holding it to a draw is a feat.','Awesome!','First-win bonus']};
-const mer=i=>(MER[S.lang]||(['uzc','kaa'].includes(S.lang)?MER.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MER.ru:MER.en))[i];
+let mer=i=>(MER[S.lang]||(['uzc','kaa'].includes(S.lang)?MER.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MER.ru:MER.en))[i];
 for(const k in L){if(Array.isArray(L[k].lv)&&L[k].lv.length===4)L[k].lv=[...L[k].lv,(MER[k]||(['uzc','kaa'].includes(k)?MER.uz:['kk','ky','tg','tk','az'].includes(k)?MER.ru:MER.en))[0]]}
 function wow(sp,s){const win=sp!=='MERCILESS_DRAW',el=document.createElement('div');el.className='wow';
  el.innerHTML=`<div class="tr">${win?'🏆':'🛡️'}</div><h1>${win?mer(1):mer(3)}</h1><p>${win?mer(2):mer(4)}</p>
@@ -1179,7 +1180,27 @@ function wow(sp,s){const win=sp!=='MERCILESS_DRAW',el=document.createElement('di
  try{warm([392,494,587,784,988],.16,.06);vib('n','success')}catch(_){}
  if(win){confetti();setTimeout(confetti,700);setTimeout(confetti,1500)}}
 const _onNet11=onNet;onNet=function(m){const sp=m.type==='game.end'&&m.summary?.special;const r=_onNet11(m);if(sp)setTimeout(()=>wow(sp,m.summary),900);return r};
-window.__shkTest={net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
+
+// ------------------------------------------------------------ Legend level, rewards shown before the game
+const LEG={uz:['🐉 Afsona — eng kuchlisi','AFSONANI YENGDINGIZ!','Siz tarixga kirdingiz. Bu deyarli imkonsiz edi.','Durang — Afsonaga qarshi!','Afsonani to\'xtatgan kam.'],
+ ru:['🐉 Легенда — сильнейший','ВЫ ПОБЕДИЛИ ЛЕГЕНДУ!','Вы вошли в историю. Это было почти невозможно.','Ничья против Легенды!','Мало кто может остановить Легенду.'],
+ en:['🐉 Legend — the strongest','YOU BEAT THE LEGEND!','You made history. This was nearly impossible.','Draw against the Legend!','Few can hold the Legend.']};
+const lgOf=k=>LEG[k]||(['uzc','kaa'].includes(k)?LEG.uz:['kk','ky','tg','tk','az'].includes(k)?LEG.ru:LEG.en);
+for(const k in L){if(Array.isArray(L[k].lv)&&L[k].lv.length===5)L[k].lv=[...L[k].lv,lgOf(k)[0]]}
+const LV_BASE={};for(const k in L)if(Array.isArray(L[k].lv))LV_BASE[k]=L[k].lv.slice();
+const RWT={uz:['g\'alaba','1-g\'alaba'],ru:['победа','1-я победа'],en:['win','1st win']};
+const rwt=i=>(RWT[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?RWT.ru:RWT.uz))[i];
+function paintRewards(){const rw=NET.botRw;if(!rw)return;for(const k in LV_BASE){const tr=RWT[k]||(['kk','ky','tg','tk','az'].includes(k)?RWT.ru:['uz','uzc','kaa'].includes(k)?RWT.uz:RWT.en);
+  L[k].lv=LV_BASE[k].map((x,i)=>{const r=rw[i];if(!r)return x;return x+(r.firstWin?` · 🏆 ${tr[1]}: +${r.firstWin} 🪙`:` · ${tr[0]}: +${r.win} 🪙`)})}}
+const _ap3=applyProfile;applyProfile=function(p){_ap3(p);if(!NET.botRw)api('/catalog').then(c=>{NET.botRw=c.botRewards;paintRewards()}).catch(()=>{})};
+// in a game against the computer: what a win pays, next to its name
+const _ns2=netState;netState=function(m){_ns2(m);const o=m.you==='WHITE'?m.black:m.white;if(!o?.bot||!NET.botRw)return;
+ const r=NET.botRw.find(x=>x.level===o.botLevel);if(!r)return;$('gOst').textContent=r.firstWin?`🏆 +${r.firstWin} 🪙`:`🏆 +${r.win} 🪙`};
+// celebration screen for Legend too
+const _wow=wow;wow=function(sp,s_){if(!sp.startsWith('LEGEND'))return _wow(sp,s_);const save=MER[S.lang]?MER:null,lg=lgOf(S.lang);
+ const bak=mer;const tmp=(i)=>i===1?lg[1]:i===2?lg[2]:i===3?lg[3]:i===4?lg[4]:bak(i);
+ mer=tmp;try{_wow(sp.replace('LEGEND','MERCILESS'),s_)}finally{mer=bak}document.querySelector('.wow:last-of-type .tr').textContent=sp.endsWith('DRAW')?'🛡️':'🐉'};
+window.__shkTest={rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
 setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);
