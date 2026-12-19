@@ -221,6 +221,9 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 .menu button.pri{text-align:center}
 .menu button>span{min-width:0}
 #s-menu>.chips{margin-top:8px}
+/* secondary actions: same layout in every tile (icon column on the left, label next to it), same height */
+.menu button:not(.pri){justify-content:flex-start;padding:10px 14px;min-height:64px;font-size:15px}
+.menu .ic,.menu button:not(.pri)>svg{flex:0 0 24px;width:24px;height:24px;font-style:normal;font-size:20px;line-height:24px;text-align:center}
 </style>
 </head><body><div class="wrap">
 
@@ -240,9 +243,9 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
  <div class="firstG" id="firstM" hidden></div><div class="menu">
   <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
   <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
-  <button class="onlyOnline" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
-  <button data-go="players" class="onlyOnline" id="playersBtn">🟢 <span id="playersBtnT"></span></button>
-  <button data-go="watch" class="onlyOnline" id="watchBtn">👀 <span id="watchBtnT"></span></button>
+  <button class="onlyOnline" id="friendBtn"><i class="ic">🤝</i><span id="friendBtnT"></span></button>
+  <button data-go="players" class="onlyOnline" id="playersBtn"><i class="ic">🟢</i><span id="playersBtnT"></span></button>
+  <button data-go="watch" class="onlyOnline" id="watchBtn"><i class="ic">👀</i><span id="watchBtnT"></span></button>
  </div>
  <div class="chips">
   <button data-go="tasks">✅ <span data-t="tasks"></span></button>

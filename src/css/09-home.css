@@ -8,3 +8,6 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 .menu button.pri{text-align:center}
 .menu button>span{min-width:0}
 #s-menu>.chips{margin-top:8px}
+/* secondary actions: same layout in every tile (icon column on the left, label next to it), same height */
+.menu button:not(.pri){justify-content:flex-start;padding:10px 14px;min-height:64px;font-size:15px}
+.menu .ic,.menu button:not(.pri)>svg{flex:0 0 24px;width:24px;height:24px;font-style:normal;font-size:20px;line-height:24px;text-align:center}
