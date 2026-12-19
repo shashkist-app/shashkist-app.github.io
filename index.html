@@ -1154,6 +1154,7 @@ const _ap2=applyProfile;applyProfile=function(p){_ap2(p);S.srvGames=p.games;pain
 function paintFirst(){const n=NET.on?S.srvGames:(S.games||0);const show_=n===0;
  ['firstM','firstR'].forEach(k=>{const el=$(k);if(!el)return;el.hidden=!show_;
   if(show_)el.innerHTML=`<span class="e">🏁</span><p>${fg(0)}<small>${fg(1)}</small></p><button data-go="search">▶ ${fg(2)}</button>`})}
+const _onNet10=onNet;onNet=function(m){const r=_onNet10(m);if(m.type==='game.end')api('/me').then(p=>applyProfile(p.profile||p)).catch(()=>{});return r};
 const _sh7=show;show=function(id){const r=_sh7(id);if(id==='menu'||id==='rating')paintFirst();return r};paintFirst();
 window.__shkTest={net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
