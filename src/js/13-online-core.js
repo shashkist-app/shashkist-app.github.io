@@ -114,4 +114,7 @@ async function netInit(){if(!NET.booting)return;
   document.body.classList.add('online');applyProfile(r.profile);connectWs();if(NET.pendingJoin){wsSend({type:'friend.join',code:NET.pendingJoin});NET.pendingJoin=null}}
  catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
  finally{NET.booting=false;netBadge()}}
-netInit();
+// the splash (#boot) stays until we know whether we are online, at most 8 s
+function bootDone(){const b=$('boot');if(!b||b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),450)}
+setTimeout(bootDone,8000);
+netInit().finally(bootDone);

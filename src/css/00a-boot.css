@@ -1,0 +1,15 @@
+/* first-load splash: dark like the app, a 2x2 board that "plays", a thin progress line */
+#boot{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+ background:radial-gradient(circle at 50% 40%,#2a2f40,#161a24 70%);transition:opacity .4s ease}
+#boot.out{opacity:0;pointer-events:none}
+#boot b{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:28px;letter-spacing:.5px;color:#f3b24a}
+.bootLogo{display:grid;grid-template-columns:repeat(2,34px);grid-template-rows:repeat(2,34px);border-radius:8px;overflow:hidden;box-shadow:0 10px 30px #0008}
+.bootLogo i{display:block;position:relative;background:#ecdcbd}
+.bootLogo i:nth-child(2),.bootLogo i:nth-child(3){background:#8a5b3b}
+.bootLogo i:nth-child(2)::after,.bootLogo i:nth-child(3)::after{content:"";position:absolute;inset:6px;border-radius:50%;animation:bootHop 1.6s ease-in-out infinite}
+.bootLogo i:nth-child(2)::after{background:#2b2b2e}
+.bootLogo i:nth-child(3)::after{background:#f6efe0;animation-delay:.8s}
+@keyframes bootHop{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+.bootBar{width:120px;height:3px;border-radius:3px;background:#ffffff1a;overflow:hidden}
+.bootBar span{display:block;width:40%;height:100%;background:#f3b24a;border-radius:3px;animation:bootRun 1.1s ease-in-out infinite}
+@keyframes bootRun{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
