@@ -1,0 +1,13 @@
+{
+  "name": "shashkist-app",
+  "private": true,
+  "description": "Shashkist Telegram Mini App (static page served by GitHub Pages)",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "test": "node build.mjs && node tests/run.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

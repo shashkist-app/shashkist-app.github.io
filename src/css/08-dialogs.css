@@ -1,0 +1,7 @@
+.dlg{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:9}.dlg.on{display:grid}
+.dlg .card{max-height:88vh;overflow-y:auto;max-width:370px;width:100%;text-align:center;padding:22px;animation:in .25s}.big{font-size:58px;line-height:1}
+.delta{font-size:28px;font-weight:800;line-height:1.2;margin:6px 0}.dlg .row{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.dlg .row button{flex:1 1 90px}
+.dlg .row button{background:var(--pan2);font-weight:600;font-size:15px;white-space:normal;line-height:1.2;padding:10px 6px}.dlg .row.col{flex-direction:column}.dlg .row.col button{flex:none;width:100%;text-align:start;padding:12px 16px;font-size:16px}.dlg .row.col .pri{order:0}
+.dlg .row .pri{flex-basis:100%;order:-1;background:var(--acc);font-size:18px;font-weight:800}
+.dlg h2{font-weight:800;margin:6px 0}.dlg p{margin:6px 0}.lvup{font-size:20px;font-weight:800;color:var(--grn);margin:8px 0}
+.langs{display:grid;gap:8px}

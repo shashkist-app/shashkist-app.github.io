@@ -8,6 +8,7 @@
 <meta name="claude:search" content="Telegram Mini App uchun shashka (rus shashkasi) o'yini prototipi, 4 tilda: o'zbek, rus, tojik, qirg'iz. Raqib qidirish, 30 soniyalik taymer, ELO reyting, tangalar, kunlik vazifalar, taxta dizaynlari do'koni, reklama joylari va stikerli chat. To'q yashil uslub, yog'och taxta.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* 00-base.css */
 :root{--bg:#1c202b;--pan:#272c3a;--pan2:#31374a;--ink:#ebe7de;--mut:#a9adb9;--acc:#e9b356;--red:#e07a5f;--grn:#8fd19e;--lt:#e9d3a6;--dk:#6b3f22;--frame:#4a2a14}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3e4a6a40,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2f5a5530,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;letter-spacing:.1px;overflow-x:clip;min-height:100vh;user-select:none}
@@ -52,9 +53,8 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .emoPop.me{bottom:6%}.emoPop.op{top:6%}
 @keyframes emoPop{0%{transform:translateX(-50%) scale(.2);opacity:0}15%{transform:translateX(-50%) scale(1.15);opacity:1}30%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{transform:translateX(-50%) translateY(-18px) scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.emoPop{animation:none;opacity:1}}
-</style></head><body><div class="wrap">
 
-<style>
+/* 01-menu.css */
 .bar{display:flex;align-items:center;gap:8px}.bar .x{flex:1}
 .coin{background:var(--pan);border-radius:999px;padding:6px 12px;font-weight:800;display:flex;gap:6px;align-items:center}
 .lang{background:var(--pan);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
@@ -69,40 +69,8 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.menu button{padding:16px 10px;font-size:16px}
 .menu .pri{grid-column:1/-1;font-size:22px;padding:20px}
 .daily{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#f2b84b22,transparent);border:1px solid #f2b84b55}
-</style>
-<section class="scr on" id="s-menu">
- <div class="bar"><button class="x me hdr" data-go="profile"><div class="av" id="av">A</div><div class="hn"><b id="nm"></b><div class="mut"><b id="rt"></b> · <span id="league"></span></div></div></button><button class="coin" data-go="pay" style="min-height:36px">🪙 <span id="coins">0</span> ＋</button><button class="lang" id="langB">🌐 UZ</button></div>
- <div class="hero">
-  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="46" r="32" fill="#f6efe0"/><circle cx="48" cy="46" r="24" fill="none" stroke="#c9bfa8" stroke-width="3"/><circle cx="70" cy="70" r="27" fill="#262626"/><circle cx="70" cy="70" r="19" fill="none" stroke="#555" stroke-width="3"/><text x="70" y="78" font-size="22" text-anchor="middle" fill="#f2b84b">♛</text></svg>
-  <h1 class="ht">Shashkist</h1>
-  <div class="mut" data-t="tagline"></div>
-  <div class="what" id="what"></div>
-  <div class="live"><i></i><span id="liveN">12 340</span>&nbsp;<span data-t="online"></span></div>
-   </div>
- <div class="card lvlC"><div class="bar"><b class="x"><span data-t="lvl"></span> <span id="lvN"></span></b><span class="mut" id="xpT"></span></div><div class="xp"><i id="xpB"></i></div>
-  <div class="mut" id="lgT"></div><div class="xp" style="height:6px"><i id="lgB"></i></div></div>
- <div class="card daily" id="dailyC" style="display:block"><div class="bar"><div style="font-size:30px">🎁</div><div class="x"><b data-t="dailyT"></b> · 🔥 <b id="lsN"></b></div><button class="pri" id="dailyB" data-t="take"></button></div>
-  <div class="week" id="week"></div><div class="mut" data-t="dailyS"></div></div>
- <div class="firstG" id="firstM" hidden></div><div class="menu">
-  <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
-  <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
-  <button data-go="tasks">✅ <span data-t="tasks"></span></button>
-  
-  
-  
-  <button data-go="invite">🔗 <span data-t="invite"></span></button>
-  <button data-go="rules">📖 <span data-t="rules"></span></button>
-  <button data-go="players" class="onlyOnline" style="grid-column:1/-1" id="playersBtn">🟢 <span id="playersBtnT"></span></button>
-  <button class="onlyOnline" style="grid-column:1/-1" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
-  <button data-go="watch" class="onlyOnline" style="grid-column:1/-1" id="watchBtn">👀 <span id="watchBtnT"></span></button>
-  <button data-go="fb" style="grid-column:1/-1">💬 <span data-t="fb"></span></button>
-  <button data-go="pay" style="grid-column:1/-1;border:1px solid #f3b24a88">⭐ <span data-t="payT"></span></button>
-  <button data-go="tour" style="grid-column:1/-1;background:linear-gradient(90deg,#46557a,#b9773a);font-weight:700">🏟 <span data-t="tourT"></span> · 5 000 ⭐</button>
- </div>
- <p class="mut" data-t="proto" id="protoNote"></p>
-</section>
 
-<style>
+/* 02-profile.css */
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}.st b{display:block;font-size:24px}
 .lb{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid #24493c}.lb .n{width:30px;font-weight:800;color:var(--acc)}.lb .x{flex:1}.lb.you{background:var(--pan2);border-radius:10px}
 .tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;min-height:38px;font-size:14px}.tabs .on{background:var(--acc);color:#2a1a05}
@@ -113,118 +81,28 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .mini{display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:1;border-radius:8px;overflow:hidden;margin-bottom:8px}
 .mini i{display:grid;place-items:center}.mini b{width:70%;height:70%;border-radius:50%}
 .adbox{display:flex;gap:10px;align-items:center;border:1px dashed #f2b84b88}
-</style>
-<section class="scr" id="s-profile">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 data-t="profile"></h2>
- <div class="card"><div class="me" style="margin:0"><div class="av" id="av2">A</div><div><b id="nm2"></b><div class="mut" id="uid"></div></div></div></div>
- <div class="card st" id="stats"></div>
- <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
- <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
- <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
- <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
-</section>
-<section class="scr" id="s-rating"><div class="firstG" id="firstR" hidden></div>
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 data-t="top"></h2>
- <div class="tabs" id="ltabs"></div>
- <div class="mut" data-t="sample"></div>
- <div class="card" id="lead"></div>
-</section>
-<section class="scr" id="s-players">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 id="plTitle"></h2><p class="mut" id="plHint"></p>
- <div class="card" id="plList"></div>
-</section>
-<section class="scr" id="s-watch">
- <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 id="wTitle"></h2>
- <div id="wListBox"><div class="card" id="wList"></div><p class="mut" id="wHint"></p></div>
- <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="mut" id="wTurn"></span></div></div>
-</section>
-<section class="scr" id="s-tasks">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 data-t="tasks"></h2><div class="card" id="taskL"></div>
- <div class="card adbox"><div style="font-size:30px">📺</div><div style="flex:1"><b data-t="adT"></b><div class="mut" data-t="adS"></div></div><button class="pri" id="adB">+50 🪙</button></div>
-</section>
-<section class="scr" id="s-shop">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins2">0</span></div></div>
- <h2 data-t="shop"></h2><div class="skins" id="skinL"></div>
- <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="showOpp" style="width:22px;height:22px"><span><b data-t="soT"></b><br><span class="mut" data-t="soS"></span></span></label>
- <div class="shopGo"><button class="pri" data-go="search">▶ <span data-t="play"></span></button><button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button></div>
- <div style="height:76px"></div>
- <div class="card"><b>⭐ Premium</b><div class="mut" data-t="premS"></div><button style="margin-top:8px;width:100%" id="premB">⭐ 150 Stars</button></div>
-</section>
-<section class="scr" id="s-fb">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 data-t="fb"></h2><p class="mut" data-t="fbS"></p>
- <form id="fbF" class="card" style="display:grid;gap:10px">
-  <div class="tabs" id="fbType"></div>
-  <textarea id="fbTx" maxlength="1000" rows="6" required style="font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #31374a;border-radius:12px;padding:10px;resize:vertical"></textarea>
-  <div class="mut" style="text-align:end"><span id="fbN">0</span>/1000</div>
-  <button class="pri" data-t="fbSend"></button>
- </form>
- <div class="card"><b data-t="fbMine"></b><div id="fbL"></div></div>
-</section>
-<section class="scr" id="s-rules">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 data-t="rules"></h2><div class="card" id="rulesT"></div>
-</section>
-<section class="scr" id="s-invite">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2 data-t="invite"></h2>
- <div class="card"><div style="font-size:40px">🎁</div><b data-t="invT"></b><div class="mut" data-t="invS"></div>
- <div style="display:grid;gap:8px;margin-top:12px"><button class="pri" id="shareF">📨 <span data-t="sendFriend"></span></button><button id="shareG">👥 <span data-t="sendGroup"></span></button><button id="copy" data-t="copy"></button></div>
- <p><code id="link" style="word-break:break-all;font-size:13px"></code></p><p class="mut" id="copied"></p></div>
- <div class="card"><div class="bar"><b class="x" data-t="tiers"></b><span><span data-t="invited"></span>: <b id="invN">0</b></span></div><div id="tierL"></div></div>
-</section>
-<style>.tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2e2660}.tr .x{flex:1}.prize{font-size:30px;font-weight:800;color:var(--acc)}
-#card{width:100%;border-radius:16px;margin:0 0 8px;box-shadow:0 10px 30px #0008;display:block}.dlg .big:empty,.dlg h2:empty{display:none}</style>
-<style>.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk button{display:block;padding:14px 8px;background:var(--pan);border:1px solid #f3b24a44;text-align:center}.pk b{display:block;font-size:22px}.pk .best{border-color:var(--acc);background:linear-gradient(180deg,#f3b24a22,var(--pan))}.tag{display:inline-block;background:var(--acc);color:#2a1a05;border-radius:8px;padding:0 6px;font-size:12px;font-weight:800}</style>
-<section class="scr" id="s-pay">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins3">0</span></div></div>
- <h2 data-t="payT"></h2><div class="mut" data-t="payS"></div>
- <div class="pk" id="packs" style="margin-top:12px"></div>
- <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#4a4fa3,#1f5c63)"><b style="font-size:20px">⭐ Premium</b><div class="mut" style="color:#dfe2f5" data-t="premS"></div><button class="pri" style="width:100%;margin-top:10px" data-pk="prem">⭐ 150 Stars / 30</button></div>
- <p class="mut" data-t="payNote"></p>
-</section>
-<style>.sheet{position:fixed;left:0;right:0;bottom:0;background:#1e2235;border-radius:20px 20px 0 0;padding:18px 18px 26px;z-index:40;transform:translateY(110%);transition:transform .3s;max-width:520px;margin:0 auto;box-shadow:0 -10px 40px #000a}.sheet.on{transform:none}
+
+/* 03-lists.css */
+.tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2e2660}.tr .x{flex:1}.prize{font-size:30px;font-weight:800;color:var(--acc)}
+#card{width:100%;border-radius:16px;margin:0 0 8px;box-shadow:0 10px 30px #0008;display:block}.dlg .big:empty,.dlg h2:empty{display:none}
+
+/* 04-shop.css */
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk button{display:block;padding:14px 8px;background:var(--pan);border:1px solid #f3b24a44;text-align:center}.pk b{display:block;font-size:22px}.pk .best{border-color:var(--acc);background:linear-gradient(180deg,#f3b24a22,var(--pan))}.tag{display:inline-block;background:var(--acc);color:#2a1a05;border-radius:8px;padding:0 6px;font-size:12px;font-weight:800}
+
+/* 05-sheets.css */
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#1e2235;border-radius:20px 20px 0 0;padding:18px 18px 26px;z-index:40;transform:translateY(110%);transition:transform .3s;max-width:520px;margin:0 auto;box-shadow:0 -10px 40px #000a}.sheet.on{transform:none}
 .sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.sheet .ic{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#4a4fa3,#1f5c63);display:grid;place-items:center;font-size:26px}
 .sheet .ln{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2d3352;font-size:15px}.payb{width:100%;margin-top:14px;background:#3390ec;color:#fff;font-weight:800;font-size:17px}
-.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi div{background:var(--pan);border-radius:16px;padding:12px}.kpi b{display:block;font-size:26px;line-height:1.2}</style>
-<div class="sheet" id="sheet"><div class="hd"><div class="ic">♛</div><div style="flex:1"><b>Shashkist</b><div class="mut" id="shItem"></div></div><button class="back" id="shX">✕</button></div>
- <div class="ln"><span class="mut">Narx</span><b id="shPrice"></b></div><div class="ln"><span class="mut">Balansingiz</span><b id="shBal">⭐ 1 250 (demo)</b></div>
- <button class="payb" id="shPay"></button><p class="mut" style="text-align:center;font-size:12px;margin:8px 0 0"><span id="shDemo">Telegram Stars orqali to'lov · demo</span></p></div>
-<section class="scr" id="s-admin">
- <div class="top"><button class="back" data-go="profile"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <h2>📊 Daromad paneli</h2><div class="mut">Faqat egasi ko'radi. Raqamlar shu prototipdagi demo xaridlardan.</div>
- <div class="kpi" style="margin-top:12px" id="kpi"></div>
- <div class="card"><b>Stars qayerda ko'rinadi?</b><p class="mut" id="howto"></p></div>
- <div class="card"><b>Oxirgi tushumlar</b><div id="txL"></div></div>
-</section>
-<section class="scr" id="s-tour">
- <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
- <div class="hero" style="margin-top:0"><div class="mut" data-t="tourW"></div><h1 data-t="tourT"></h1><div class="prize">🏆 5 000 ⭐</div><div class="mut"><span data-t="ends"></span>: <b id="tourC"></b> · <span id="tourN"></span> <span data-t="players"></span></div></div>
- <button class="pri" style="width:100%;margin-top:12px;font-size:20px" id="tourB"></button>
- <div class="card"><div class="mut" data-t="prizes"></div><div class="tr"><span>🥇</span><span class="x">1</span><b>2 500 ⭐</b></div><div class="tr"><span>🥈</span><span class="x">2</span><b>1 500 ⭐</b></div><div class="tr"><span>🥉</span><span class="x">3</span><b>1 000 ⭐</b></div></div>
- <div class="card" id="tourL"></div>
-</section>
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi div{background:var(--pan);border-radius:16px;padding:12px}.kpi b{display:block;font-size:26px;line-height:1.2}
 
-<style>
+/* 06-search.css */
 .radar{width:190px;height:190px;margin:26px auto;border-radius:50%;border:2px solid #2f6b54;position:relative;display:grid;place-items:center;background:radial-gradient(circle,transparent 30%,#2f6b5422 31%,transparent 32%,transparent 60%,#2f6b5422 61%,transparent 62%)}
 .radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 70%,#f2b84b88);animation:spin 1.6s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .opp{text-align:center}.opp .av{margin:10px auto;width:74px;height:74px;font-size:32px;background:var(--lt)}
 .ctr{text-align:center}
-</style>
-<section class="scr" id="s-search">
- <div class="top"><button class="back" id="cancelS"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="cancel"></span></button></div>
- <div id="searching"><div class="radar"><b id="rng">±100</b></div><h2 class="ctr" data-t="searching"></h2><p class="mut ctr"><span data-t="online"></span>: <b id="onl"></b> · <span id="secs">0</span>s</p></div>
- <div id="found" hidden class="card opp"><div class="mut" data-t="found"></div><div class="av" id="oav">?</div><h2 id="onm"></h2><div class="mut"><span data-t="rating"></span>: <b id="ort"></b> · <span id="oflag"></span></div><p class="mut" id="ochance"></p>
- <div class="row"><button id="decl" data-t="decline"></button><button class="pri" id="acc"><span data-t="accept"></span> (<span id="accT">10</span>)</button></div></div>
-</section>
 
-<style>
+/* 07-game.css */
 .pl{display:flex;align-items:center;gap:10px;background:var(--pan);border-radius:14px;padding:8px 10px;margin:6px 0;transition:box-shadow .2s}
 .pl .av{width:38px;height:38px;font-size:16px}.pl .x{flex:1;line-height:1.25}.pl.turn{box-shadow:0 0 0 2px var(--acc)}
 .tm{font-weight:800;font-size:20px;min-width:58px;text-align:end;font-variant-numeric:tabular-nums}.tm.low{color:var(--red);animation:pulse 1s infinite}
@@ -321,16 +199,8 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 .firstG[hidden]{display:none!important}.firstG{display:flex;align-items:center;gap:12px;border:1px solid #f3b24a66;background:#f3b24a14;border-radius:16px;padding:12px 14px;margin:8px 0}
 .firstG .e{font-size:28px}.firstG p{margin:0;flex:1;font-weight:700;line-height:1.3}.firstG small{display:block;font-weight:500;color:var(--mut)}
 .firstG button{flex:0 0 auto;background:var(--acc);color:#2a1a05;font-weight:800;border-radius:12px;padding:8px 14px;min-height:40px}
-</style>
-<section class="scr" id="s-game">
- <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
- <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
- <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home">🏠</button><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
- <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
-</section>
 
-<style>
+/* 08-dialogs.css */
 .dlg{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:9}.dlg.on{display:grid}
 .dlg .card{max-height:88vh;overflow-y:auto;max-width:370px;width:100%;text-align:center;padding:22px;animation:in .25s}.big{font-size:58px;line-height:1}
 .delta{font-size:28px;font-weight:800;line-height:1.2;margin:6px 0}.dlg .row{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.dlg .row button{flex:1 1 90px}
@@ -339,14 +209,155 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 .dlg h2{font-weight:800;margin:6px 0}.dlg p{margin:6px 0}.lvup{font-size:20px;font-weight:800;color:var(--grn);margin:8px 0}
 .langs{display:grid;gap:8px}
 </style>
+</head><body><div class="wrap">
+
+<section class="scr on" id="s-menu">
+ <div class="bar"><button class="x me hdr" data-go="profile"><div class="av" id="av">A</div><div class="hn"><b id="nm"></b><div class="mut"><b id="rt"></b> · <span id="league"></span></div></div></button><button class="coin" data-go="pay" style="min-height:36px">🪙 <span id="coins">0</span> ＋</button><button class="lang" id="langB">🌐 UZ</button></div>
+ <div class="hero">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="46" r="32" fill="#f6efe0"/><circle cx="48" cy="46" r="24" fill="none" stroke="#c9bfa8" stroke-width="3"/><circle cx="70" cy="70" r="27" fill="#262626"/><circle cx="70" cy="70" r="19" fill="none" stroke="#555" stroke-width="3"/><text x="70" y="78" font-size="22" text-anchor="middle" fill="#f2b84b">♛</text></svg>
+  <h1 class="ht">Shashkist</h1>
+  <div class="mut" data-t="tagline"></div>
+  <div class="what" id="what"></div>
+  <div class="live"><i></i><span id="liveN">12 340</span>&nbsp;<span data-t="online"></span></div>
+   </div>
+ <div class="card lvlC"><div class="bar"><b class="x"><span data-t="lvl"></span> <span id="lvN"></span></b><span class="mut" id="xpT"></span></div><div class="xp"><i id="xpB"></i></div>
+  <div class="mut" id="lgT"></div><div class="xp" style="height:6px"><i id="lgB"></i></div></div>
+ <div class="card daily" id="dailyC" style="display:block"><div class="bar"><div style="font-size:30px">🎁</div><div class="x"><b data-t="dailyT"></b> · 🔥 <b id="lsN"></b></div><button class="pri" id="dailyB" data-t="take"></button></div>
+  <div class="week" id="week"></div><div class="mut" data-t="dailyS"></div></div>
+ <div class="firstG" id="firstM" hidden></div><div class="menu">
+  <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
+  <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
+  <button data-go="tasks">✅ <span data-t="tasks"></span></button>
+  
+  
+  
+  <button data-go="invite">🔗 <span data-t="invite"></span></button>
+  <button data-go="rules">📖 <span data-t="rules"></span></button>
+  <button data-go="players" class="onlyOnline" style="grid-column:1/-1" id="playersBtn">🟢 <span id="playersBtnT"></span></button>
+  <button class="onlyOnline" style="grid-column:1/-1" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
+  <button data-go="watch" class="onlyOnline" style="grid-column:1/-1" id="watchBtn">👀 <span id="watchBtnT"></span></button>
+  <button data-go="fb" style="grid-column:1/-1">💬 <span data-t="fb"></span></button>
+  <button data-go="pay" style="grid-column:1/-1;border:1px solid #f3b24a88">⭐ <span data-t="payT"></span></button>
+  <button data-go="tour" style="grid-column:1/-1;background:linear-gradient(90deg,#46557a,#b9773a);font-weight:700">🏟 <span data-t="tourT"></span> · 5 000 ⭐</button>
+ </div>
+ <p class="mut" data-t="proto" id="protoNote"></p>
+</section>
+
+<section class="scr" id="s-profile">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 data-t="profile"></h2>
+ <div class="card"><div class="me" style="margin:0"><div class="av" id="av2">A</div><div><b id="nm2"></b><div class="mut" id="uid"></div></div></div></div>
+ <div class="card st" id="stats"></div>
+ <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
+ <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
+ <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
+ <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
+</section>
+<section class="scr" id="s-rating"><div class="firstG" id="firstR" hidden></div>
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 data-t="top"></h2>
+ <div class="tabs" id="ltabs"></div>
+ <div class="mut" data-t="sample"></div>
+ <div class="card" id="lead"></div>
+</section>
+<section class="scr" id="s-players">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 id="plTitle"></h2><p class="mut" id="plHint"></p>
+ <div class="card" id="plList"></div>
+</section>
+<section class="scr" id="s-watch">
+ <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 id="wTitle"></h2>
+ <div id="wListBox"><div class="card" id="wList"></div><p class="mut" id="wHint"></p></div>
+ <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="mut" id="wTurn"></span></div></div>
+</section>
+<section class="scr" id="s-tasks">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 data-t="tasks"></h2><div class="card" id="taskL"></div>
+ <div class="card adbox"><div style="font-size:30px">📺</div><div style="flex:1"><b data-t="adT"></b><div class="mut" data-t="adS"></div></div><button class="pri" id="adB">+50 🪙</button></div>
+</section>
+<section class="scr" id="s-shop">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins2">0</span></div></div>
+ <h2 data-t="shop"></h2><div class="skins" id="skinL"></div>
+ <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="showOpp" style="width:22px;height:22px"><span><b data-t="soT"></b><br><span class="mut" data-t="soS"></span></span></label>
+ <div class="shopGo"><button class="pri" data-go="search">▶ <span data-t="play"></span></button><button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button></div>
+ <div style="height:76px"></div>
+ <div class="card"><b>⭐ Premium</b><div class="mut" data-t="premS"></div><button style="margin-top:8px;width:100%" id="premB">⭐ 150 Stars</button></div>
+</section>
+<section class="scr" id="s-fb">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 data-t="fb"></h2><p class="mut" data-t="fbS"></p>
+ <form id="fbF" class="card" style="display:grid;gap:10px">
+  <div class="tabs" id="fbType"></div>
+  <textarea id="fbTx" maxlength="1000" rows="6" required style="font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #31374a;border-radius:12px;padding:10px;resize:vertical"></textarea>
+  <div class="mut" style="text-align:end"><span id="fbN">0</span>/1000</div>
+  <button class="pri" data-t="fbSend"></button>
+ </form>
+ <div class="card"><b data-t="fbMine"></b><div id="fbL"></div></div>
+</section>
+<section class="scr" id="s-rules">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 data-t="rules"></h2><div class="card" id="rulesT"></div>
+</section>
+<section class="scr" id="s-invite">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2 data-t="invite"></h2>
+ <div class="card"><div style="font-size:40px">🎁</div><b data-t="invT"></b><div class="mut" data-t="invS"></div>
+ <div style="display:grid;gap:8px;margin-top:12px"><button class="pri" id="shareF">📨 <span data-t="sendFriend"></span></button><button id="shareG">👥 <span data-t="sendGroup"></span></button><button id="copy" data-t="copy"></button></div>
+ <p><code id="link" style="word-break:break-all;font-size:13px"></code></p><p class="mut" id="copied"></p></div>
+ <div class="card"><div class="bar"><b class="x" data-t="tiers"></b><span><span data-t="invited"></span>: <b id="invN">0</b></span></div><div id="tierL"></div></div>
+</section>
+<section class="scr" id="s-pay">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins3">0</span></div></div>
+ <h2 data-t="payT"></h2><div class="mut" data-t="payS"></div>
+ <div class="pk" id="packs" style="margin-top:12px"></div>
+ <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#4a4fa3,#1f5c63)"><b style="font-size:20px">⭐ Premium</b><div class="mut" style="color:#dfe2f5" data-t="premS"></div><button class="pri" style="width:100%;margin-top:10px" data-pk="prem">⭐ 150 Stars / 30</button></div>
+ <p class="mut" data-t="payNote"></p>
+</section>
+<div class="sheet" id="sheet"><div class="hd"><div class="ic">♛</div><div style="flex:1"><b>Shashkist</b><div class="mut" id="shItem"></div></div><button class="back" id="shX">✕</button></div>
+ <div class="ln"><span class="mut">Narx</span><b id="shPrice"></b></div><div class="ln"><span class="mut">Balansingiz</span><b id="shBal">⭐ 1 250 (demo)</b></div>
+ <button class="payb" id="shPay"></button><p class="mut" style="text-align:center;font-size:12px;margin:8px 0 0"><span id="shDemo">Telegram Stars orqali to'lov · demo</span></p></div>
+<section class="scr" id="s-admin">
+ <div class="top"><button class="back" data-go="profile"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <h2>📊 Daromad paneli</h2><div class="mut">Faqat egasi ko'radi. Raqamlar shu prototipdagi demo xaridlardan.</div>
+ <div class="kpi" style="margin-top:12px" id="kpi"></div>
+ <div class="card"><b>Stars qayerda ko'rinadi?</b><p class="mut" id="howto"></p></div>
+ <div class="card"><b>Oxirgi tushumlar</b><div id="txL"></div></div>
+</section>
+<section class="scr" id="s-tour">
+ <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
+ <div class="hero" style="margin-top:0"><div class="mut" data-t="tourW"></div><h1 data-t="tourT"></h1><div class="prize">🏆 5 000 ⭐</div><div class="mut"><span data-t="ends"></span>: <b id="tourC"></b> · <span id="tourN"></span> <span data-t="players"></span></div></div>
+ <button class="pri" style="width:100%;margin-top:12px;font-size:20px" id="tourB"></button>
+ <div class="card"><div class="mut" data-t="prizes"></div><div class="tr"><span>🥇</span><span class="x">1</span><b>2 500 ⭐</b></div><div class="tr"><span>🥈</span><span class="x">2</span><b>1 500 ⭐</b></div><div class="tr"><span>🥉</span><span class="x">3</span><b>1 000 ⭐</b></div></div>
+ <div class="card" id="tourL"></div>
+</section>
+
+<section class="scr" id="s-search">
+ <div class="top"><button class="back" id="cancelS"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="cancel"></span></button></div>
+ <div id="searching"><div class="radar"><b id="rng">±100</b></div><h2 class="ctr" data-t="searching"></h2><p class="mut ctr"><span data-t="online"></span>: <b id="onl"></b> · <span id="secs">0</span>s</p></div>
+ <div id="found" hidden class="card opp"><div class="mut" data-t="found"></div><div class="av" id="oav">?</div><h2 id="onm"></h2><div class="mut"><span data-t="rating"></span>: <b id="ort"></b> · <span id="oflag"></span></div><p class="mut" id="ochance"></p>
+ <div class="row"><button id="decl" data-t="decline"></button><button class="pri" id="acc"><span data-t="accept"></span> (<span id="accT">10</span>)</button></div></div>
+</section>
+
+<section class="scr" id="s-game">
+ <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
+ <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
+ <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home">🏠</button><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
+</section>
+
 <nav class="bnav" id="bnav" aria-label="Navigatsiya"></nav><button class="retG" id="retG" hidden></button>
 <div class="dlg" id="dlg"><div class="card"><div class="big" id="dI"></div><h2 id="dT"></h2><div id="dB"></div><div class="row" id="dBtns"></div></div></div>
 </div>
 
 <script>
 {
+// ===== 00-dom-helpers.js
 const $=i=>document.getElementById(i);
 const tg=window.Telegram?.WebApp;
+
+// ===== 01-i18n.js
 // ---------- i18n
 const L={
 uz:{tagline:"Onlayn shashka — reyting uchun o'yna",rating:"Reyting",play:"O'ynash",vsBot:"Kompyuter",tasks:"Vazifalar",shop:"Do'kon",top:"Reyting",profile:"Profil",invite:"Taklif",rules:"Qoidalar",back:"Orqaga",cancel:"Bekor qilish",searching:"Raqib qidirilmoqda…",online:"Onlayn",found:"Raqib topildi",accept:"Qabul",decline:"Rad etish",draw:"Durang",resign:"Taslim",history:"Oxirgi o'yinlar",noGames:"Hali o'yin yo'q",win:"G'alaba",loss:"Mag'lubiyat",drawN:"Durang",cancelled:"O'yin bekor qilindi",again:"Yana",menu:"Menyu",share:"Ulashish",newR:"Yangi reyting",noChange:"Reyting o'zgarmadi",streak:"Seriya",chance:"G'alaba ehtimoli",yourMove:"Sizning yurishingiz",oppMove:"Raqib yurmoqda",mustCap:"Urish majburiy!",king:"Damka!",dailyT:"Kunlik sovg'a",dailyS:"Har kuni kirib tanga oling",take:"Olish",taken:"Olindi",sample:"Namuna ma'lumotlar",week:"Hafta",all:"Hammasi",country:"Mamlakat",adT:"Reklama ko'rish",adS:"30 soniyalik video — 50 tanga",adPlay:"Reklama ko'rsatilmoqda…",invT:"Do'st taklif qiling — ikkalangiz 200 🪙 olasiz",invS:"Do'stingiz havola orqali kirsa, bonus avtomatik tushadi",copy:"Nusxa olish",copied:"Nusxa olindi",invited:"Taklif qilinganlar",buy:"Sotib olish",use:"Tanlash",using:"Tanlangan",noCoins:"Tanga yetmaydi",premS:"Reklamasiz, oltin taxta, maxsus stikerlar",resignQ:"Taslim bo'lasizmi?",resignS:"Reytingingiz kamayadi.",yes:"Ha",no:"Yo'q",offered:"Durang taklif qilindi",refused:"Raqib rad etdi",proto:"Prototip: raqiblar va jadval namuna uchun, raqibni kompyuter boshqaradi. Reklama va Stars to'lovi soxta.",
@@ -436,6 +447,7 @@ const DR=[20,30,40,60,80,100,200];
 const lvlOf=x=>Math.floor(Math.sqrt(x/50))+1,xpAt=l=>50*(l-1)**2;
 const LANGS=Object.entries(LNAME);
 
+// ===== 02-state.js
 // ---------- state
 let S;try{S=JSON.parse(localStorage.getItem('shashka2')||'null')}catch(e){}
 if(!S){const u=tg?.initDataUnsafe?.user,lc=(u?.language_code||navigator.language||'uz').slice(0,2);
@@ -472,6 +484,7 @@ const LEAD=Array.from({length:100},(_,i)=>{const n=LN[rnd()*LN.length|0];return[
 const MY_STK=['😎','🔥','👏','😂','🤔','😱','👋','🙏','💪'],OPP_STK=['🐯','😤','🙃','😴','🫡','🎯','🥲','🤝','⚡'];
 const league=r=>t('leagues')[r<1300?0:r<1500?1:r<1700?2:3];
 
+// ===== 03-sound.js
 // ---------- sound (WebAudio)
 let AC,MST;function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MST=AC.createDynamicsCompressor();MST.connect(AC.destination)}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{try{ac()}catch(e){}},{capture:true,passive:true}));
@@ -498,6 +511,7 @@ const sfx={move:side=>hit(matOf(side??1)),cap:side=>{const m=matOf(side??1);hit(
  combo:n=>melody(n>2?[523,659,784,1046,1319,1568]:[587,740,880,1175],.09)};
 const vib=(k,s)=>{try{k==='n'?tg?.HapticFeedback?.notificationOccurred(s):k==='i'?tg?.HapticFeedback?.impactOccurred(s):tg?.HapticFeedback?.selectionChanged()}catch(e){}};
 
+// ===== 04-navigation-render.js
 // ---------- navigation & render
 const NAVI=[['menu','🏠','home'],['shop','🎨','shop'],['tour','🏟','tourS'],['rating','🏆','top'],['profile','👤','profile']];
 function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.textContent='⚔️ '+(t('retG')||'');if(hide)return;
@@ -632,6 +646,7 @@ function showAd(done){let s=5;dialog('📺',t('adPlay'),`<p class="delta" id="ad
  const iv=setInterval(()=>{s--;const e=$('adS');if(e)e.textContent=s;if(s<=0){clearInterval(iv);$('dlg').classList.remove('on');done()}},1000)}
 $('adB').onclick=()=>showAd(()=>addCoins(50));
 
+// ===== 05-search-offline.js
 // ---------- matchmaking
 let sT=[],opp,sIv,accIv;
 function mkOpp(bot){const n=NAMES[Math.random()*NAMES.length|0];return{name:n[0]+'#'+(1000+Math.random()*9000|0),flag:n[1],rating:bot?S.rating:S.rating+Math.round((Math.random()-.5)*160),bot,ps:bot?0:[0,0,1,2,3,4,5][Math.random()*7|0],cr:bot?0:[0,0,1,2,3,4,5][Math.random()*7|0]}}
@@ -647,6 +662,7 @@ $('cancelS').onclick=()=>{stopSearch();show('menu')};
 $('decl').onclick=()=>startSearch();
 $('acc').onclick=()=>{stopSearch();show('game');newGame()};
 
+// ===== 06-engine.js
 // ---------- engine (rus shashkasi). 1 w,2 W,-1 b,-2 B
 const DIRS=[[-1,-1],[-1,1],[1,-1],[1,1]],inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8,side=v=>v>0?1:v<0?-1:0;
 function caps(b,r,c,col,king,cap,path,out){let f=false;
@@ -672,6 +688,7 @@ function mm(b,d,col,a,be){const ms=moves(b,col);if(!ms.length)return col===1?-99
 function aiMove(b){const ms=moves(b,-1),L_=opp?.bot?BOTLV[opp.lvl??1]:null,depth=L_?L_.d:S.rating>1500?5:S.rating>1300?4:3,noise=L_?L_.r:(S.rating<1250?1.2:.3);let best=1e9,pick=ms[0];
  for(const m of ms){const v=mm(apply(b,m),depth,1,-1e9,1e9)+Math.random()*noise;if(v<best){best=v;pick=m}}return pick}
 
+// ===== 07-game.js
 // ---------- game
 let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newSq,capW,capB;
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
@@ -727,10 +744,12 @@ function finishMove(before,m){const s=m.path[0],v=before[s[0]][s[1]];kmv=(Math.a
  if(kmv>=30){draw();return finish('d','stall')}
  turn=-turn;startTurn()}
 
+// ===== 08-chat.js
 // ---------- chat
 function say(s,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=s;const sm=document.createElement('small');sm.textContent=me?S.name:opp.name.split('#')[0];d.append(sm);$('msgs').append(d);$('msgs').scrollTop=1e5;snd(me?700:500,.05)}
 $('stk').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);task(3);if(!opp.bot&&Math.random()<.5)setTimeout(()=>say(OPP_STK[Math.random()*9|0],false),900)};
 
+// ===== 09-quick-phrases.js
 // ------------------------------------------------------------ quick phrases (no free text: nothing to moderate)
 const PHR_CATS=[['👋',['hi','salam','luck','gl']],['♟',['think','nice','oops','close']],['👏',['wow','strong','well','respect']],['😅',['haha','sad','phew','thx']],['🏁',['gg','again','bye']]];
 const PHR={uz:{c:['Salom','O\'yin','Maqtov','Hissiyot','Xayr'],hi:'👋 Salom!',salam:'🤝 Assalomu alaykum!',luck:'🍀 Omad!',gl:'😊 Yaxshi o\'yin tilayman!',think:'🤔 O\'ylayapman…',nice:'👍 Zo\'r yurish!',oops:'🙈 Xato qildim',close:'😬 Yaqin keldi!',wow:'🤩 Voy-bo\'!',strong:'💪 Kuchli o\'ynaysiz',well:'👏 Barakalla!',respect:'🫡 Hurmat!',haha:'😂 Ha-ha',sad:'😢 Afsus',phew:'😮‍💨 Uf, qutuldim',thx:'🙏 Rahmat!',gg:'🤝 Yaxshi o\'yin bo\'ldi!',again:'🔁 Yana bittami?',bye:'👋 Xayr!'},
@@ -749,6 +768,7 @@ $('phr').onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;const co
  if(typeof NET!=='undefined'&&NET.game){wsSend({type:'chat.sticker',code});return}
  task(3);if(!opp.bot&&!S.chatMute&&Math.random()<.5){const r=['p:thx','p:gl','p:nice','p:gg'];setTimeout(()=>say(phrText(r[Math.random()*4|0]),false),1100)}};
 
+// ===== 10-emotes.js
 // ------------------------------------------------------------ big emotes over the board (free for everyone)
 const EMOTES=['😆','😭','😜','😡','👍','🤝'];
 let emoLast=0;
@@ -784,6 +804,7 @@ $('fbF').onsubmit=e=>{e.preventDefault();const tx=$('fbTx').value.trim();if(tx.l
  (S.fb??=[]).push({type:fbType,text:tx,at:Date.now(),st:'new'});save();$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));sfx.coin();render('fb')};
 $('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').textContent=S.snd?'🔊':'🔇'};
 
+// ===== 11-game-end-ads.js
 // ---------- end, rating, ads
 const BOT_SVG='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg>';
 function dialog(i,ti,body,btns,col){$('dBtns').style.flexDirection='';$('dBtns').classList.toggle('col',!!col);if(i==='BOT')$('dI').innerHTML=BOT_SVG.replace('class="bi"','class="bi big"');else $('dI').textContent=i;$('dT').textContent=ti;$('dB').innerHTML=body;$('dBtns').innerHTML='';
@@ -807,6 +828,7 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
  const again=()=>{const go=()=>show(opp.bot?'bot':'search');(typeof NET==='undefined'||!NET.on)&&S.games%3===0&&res!=='c'?showAd(go):go()};
  setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):wsSend({type:'rematch.offer'})}else{show('game');newGame()}}]]:[]),[t('again'),again,1]]),500)}
 
+// ===== 12-offline-demo-invite.js
 // ---------- incoming invite (namuna: real versiyada WebSocket orqali keladi)
 function incoming(){if(NET.on||NET.booting)return;if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
  const o=mkOpp();let s=15;vib('n','warning');sfx.ring();
@@ -816,6 +838,7 @@ function incoming(){if(NET.on||NET.booting)return;if($('s-game').classList.conta
 setTimeout(incoming,8000);setInterval(()=>Math.random()<.7&&incoming(),25000);
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor?.('#1c202b');tg.setBackgroundColor?.('#1c202b')}catch(e){}}
 
+// ===== 13-online-core.js
 // ============================================================ ONLINE MODE (backend)
 // Active only when window.SHASHKIST_API is set and the page runs inside Telegram. Otherwise the offline prototype stays as is.
 const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
@@ -860,11 +883,25 @@ function onNet(m){switch(m.type){
  case 'game.end':netEnd(m);break;
  case 'draw.offered':dialog('🤝',t('offered'),'',[[t('no'),()=>wsSend({type:'game.draw.answer',accept:false})],[t('yes'),()=>wsSend({type:'game.draw.answer',accept:true}),1]]);break;
  case 'draw.declined':say('😅',false);toast(t('refused'));break;
- case 'opponent.away':{$('oppBar')?.remove();let left=m.data||30;const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
-  clearInterval(oppIv);const tk=()=>{bar.textContent='📡 '+t('oppGone')+' '+Math.max(0,left--)};tk();oppIv=setInterval(tk,1000);break}
- case 'opponent.back':clearInterval(oppIv);oppIv=null;$('oppBar')?.remove();break;
+ // opponent.away / opponent.back: see 26-heartbeat-away.js
  case 'chat.sticker':{if(S.chatMute)break;if(EMOTES.includes(String(m.data))){emotePop(String(m.data),false);break}const tx=phrText(String(m.data));if(tx)say(tx.slice(0,60),false);break}
  case 'error':if(m.code!=='ILLEGAL_MOVE')console.warn('server:',m.code);break}}
+
+// ---- message bus
+// Features subscribe to server messages here instead of wrapping onNet:
+//   handle('type', m => { ...; return true })  -> fully handled, nothing else runs
+//   handle('type', m => { ... })               -> side effect only, the next handler and the core switch still run
+//   after('type',  m => { ... })               -> runs after everything else (e.g. refresh the profile after game.end)
+// Handlers registered later run first, so a feature can override older behaviour.
+const NET_BEFORE={},NET_AFTER={};
+function handle(type,fn){(NET_BEFORE[type]||=[]).unshift(fn)}
+function after(type,fn){(NET_AFTER[type]||=[]).push(fn)}
+const coreNet=onNet;
+onNet=function(m){
+ for(const fn of NET_BEFORE[m.type]||[])if(fn(m)===true)return;
+ coreNet(m);
+ for(const fn of NET_AFTER[m.type]||[])fn(m)};
+
 function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
  NET.deadline=Date.now()+(m.deadline?m.deadline-m.serverNow:0);
  if(first){NET.game={id:m.gameId,you:m.you};opp=netOpp(m);stopSearch();show('game');newGame();
@@ -920,6 +957,7 @@ async function netInit(){if(!NET.booting)return;
  finally{NET.booting=false;netBadge()}}
 netInit();
 
+// ===== 14-spectate.js
 // ------------------------------------------------------------ spectator mode (online only)
 const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
  ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
@@ -942,14 +980,13 @@ function watchState(m){if(!W.id||m.gameId!==W.id)return false;
 $('wList').addEventListener('click',e=>{const el=e.target.closest('[data-w]');if(!el)return;W.id=el.dataset.w;wsSend({type:'watch.join',gameId:W.id})});
 $('wBack').onclick=()=>{if(W.id){wsSend({type:'watch.leave'});watchOpen()}else show('menu')};
 const _show2=show;show=function(id){if(id!=='watch'&&W.id){wsSend({type:'watch.leave'});W.id=null}_show2(id);if(id==='watch')watchOpen();if(id==='menu'&&$('watchBtnT'))$('watchBtnT').textContent=wt(0)};
-const _onNet2=onNet;onNet=function(m){
- if(m.type==='watch.list')return watchList(m.games||[]);
- if(m.type==='watch.end'){if(W.id===m.gameId){toastG('🏁 '+wt(3));W.id=null;setTimeout(watchOpen,1500)}return}
- if(m.type==='game.state'&&m.you===null&&watchState(m))return;
- if(m.type==='error'&&(m.code==='GAME_NOT_FOUND'||m.code==='WATCHERS_FULL')&&W.id){W.id=null;watchOpen();return}
- return _onNet2(m)};
+handle('watch.list',m=>{watchList(m.games||[]);return true});
+handle('watch.end',m=>{if(W.id===m.gameId){toastG('🏁 '+wt(3));W.id=null;setTimeout(watchOpen,1500)}return true});
+handle('game.state',m=>m.you===null&&watchState(m)===true);
+handle('error',m=>{if((m.code==='GAME_NOT_FOUND'||m.code==='WATCHERS_FULL')&&W.id){W.id=null;watchOpen();return true}});
 $('watchBtnT').textContent=wt(0);
 
+// ===== 15-friend-link.js
 // ------------------------------------------------------------ play with a friend by link (online only)
 const FT={uz:['Do\'st bilan o\'ynash','Havolani do\'stingizga yuboring. U ochishi bilan o\'yin boshlanadi.','Havola 15 daqiqa amal qiladi','Yuborish','Bekor qilish','Do\'stona o\'yin — reyting va tangalar o\'zgarmaydi','Havola eskirgan yoki ishlatilgan','Bu sizning havolangiz — do\'stingizga yuboring','Do\'stingiz hozir band yoki onlayn emas','Kel, shashka o\'ynaymiz! ♟'],
  ru:['Играть с другом','Отправьте ссылку другу — игра начнётся, как только он её откроет.','Ссылка действует 15 минут','Отправить','Отмена','Дружеская партия — рейтинг и монеты не меняются','Ссылка устарела или уже использована','Это ваша ссылка — отправьте её другу','Друг сейчас занят или не в сети','Давай сыграем в шашки! ♟'],
@@ -963,16 +1000,16 @@ function friendCreated(code){const link=friendLink(code);
   [[ft(4),()=>wsSend({type:'friend.cancel'})],[ft(3),()=>{const url='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(ft(9));
     try{tg?.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}catch(e){try{navigator.clipboard.writeText(link)}catch(_){}}},1]])}
 const FAIL={EXPIRED:6,OWN_LINK:7,HOST_BUSY:8};
-const _onNet3=onNet;onNet=function(m){
- if(m.type==='friend.created')return friendCreated(m.code);
- if(m.type==='friend.failed')return toastG('⚠️ '+ft(FAIL[m.code]??6));
- if(m.type==='game.state'&&m.friendly&&(!NET.game||NET.game.id!==m.gameId))setTimeout(()=>toastG('🤝 '+ft(5)),1800);
- if(m.type==='game.state'&&m.you&&(!NET.game||NET.game.id!==m.gameId))$('dlg').classList.remove('on'); // close the invite dialog when the friend arrives
- return _onNet3(m)};
+handle('friend.created',m=>{friendCreated(m.code);return true});
+handle('friend.failed',m=>{toastG('⚠️ '+ft(FAIL[m.code]??6));return true});
+handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId;
+ if(isNew&&m.friendly)setTimeout(()=>toastG('🤝 '+ft(5)),1800);
+ if(isNew&&m.you)$('dlg').classList.remove('on')}); // close the invite dialog when the friend arrives
 // opened from a friend's link: t.me/ShashkistGameBot/play?startapp=game_CODE
 const _sp=(tg?.initDataUnsafe?.start_param||'');
 if(_sp.startsWith('game_'))NET.pendingJoin=_sp.slice(5);
 
+// ===== 16-online-players.js
 // ------------------------------------------------------------ online players & direct challenge (online only)
 const PT={uz:['Onlayn o\'yinchilar','Hozir onlayn: ','Hozircha boshqa hech kim onlayn emas','Chaqirish','o\'ynayapti','Sizni o\'yinga chaqiryapti','Qabul','Rad etish','Taklif yuborildi — javob kutilmoqda','Taklif rad etildi','Javob bo\'lmadi','O\'yinchi hozir band','Reytingingizga yaqin o\'yinchilar birinchi turadi'],
  ru:['Игроки онлайн','Сейчас онлайн: ','Пока больше никого нет онлайн','Вызвать','играет','Вызывает вас на партию','Принять','Отклонить','Вызов отправлен — ждём ответа','Вызов отклонён','Нет ответа','Игрок сейчас занят','Сначала игроки близкие по рейтингу'],
@@ -989,15 +1026,15 @@ function challengeIncoming(m){vib('n','success');try{sfx.found()}catch(_){}
  dialog('⚔️',(m.from.flag||'')+' '+m.from.name,`<p class="mut">${pt(5)} · ⭐ ${m.from.rating}</p>`,
   [[pt(7),()=>wsSend({type:'challenge.answer',id:m.id,accept:false})],[pt(6),()=>wsSend({type:'challenge.answer',id:m.id,accept:true}),1]])}
 const _show3=show;show=function(id){_show3(id);if(id==='players')playersOpen();if(id==='menu'&&$('playersBtnT'))$('playersBtnT').textContent=pt(0)};
-const _onNet4=onNet;onNet=function(m){
- if(m.type==='players.online')return playersList(m);
- if(m.type==='challenge.incoming')return challengeIncoming(m);
- if(m.type==='challenge.sent')return toastG('⚔️ '+pt(8));
- if(m.type==='challenge.declined'){toastG('😅 '+pt(9));if($('s-players').classList.contains('on'))wsSend({type:'players.online'});return}
- if(m.type==='challenge.expired'){toastG('⌛ '+pt(10));if($('s-players').classList.contains('on'))wsSend({type:'players.online'});return}
- if(m.type==='challenge.failed'){toastG('⚠️ '+(m.code==='BUSY'?pt(11):pt(10)));$('dlg').classList.remove('on');return}
- return _onNet4(m)};
+const refreshPlayers=()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'})};
+handle('players.online',m=>{playersList(m);return true});
+handle('challenge.incoming',m=>{challengeIncoming(m);return true});
+handle('challenge.sent',()=>{toastG('⚔️ '+pt(8));return true});
+handle('challenge.declined',()=>{toastG('😅 '+pt(9));refreshPlayers();return true});
+handle('challenge.expired',()=>{toastG('⌛ '+pt(10));refreshPlayers();return true});
+handle('challenge.failed',m=>{toastG('⚠️ '+(m.code==='BUSY'?pt(11):pt(10)));$('dlg').classList.remove('on');return true});
 
+// ===== 17-referral.js
 // ------------------------------------------------------------ referral progress from the server (online only)
 const RT={uz:['Faol do\'stlar','Do\'stingiz havolangiz orqali kirib, kamida {g} ta o\'yinni yakunlasin (har birida kamida {m} ta yurish). Shunda ikkalangizga {c} 🪙.','{n} ta faol do\'st — {d} kunlik Premium','Premium berildi ✅','Kirganlar'],
  ru:['Активные друзья','Друг заходит по вашей ссылке и завершает минимум {g} партии (в каждой от {m} ходов). Тогда вам обоим {c} 🪙.','{n} активных друзей — Premium на {d} дней','Premium получен ✅','Пришли'],
@@ -1010,28 +1047,27 @@ function renderReferral(){const r=S.refRule;if(!r)return;const n=S.invActive||0,
   <p class="mut" style="font-size:12px;margin-top:8px">${rt(0)}: ${n} · ${rt(4)}: ${S.invN||0}</p>`}
 const _render2=render;render=function(id){_render2(id);if(NET.on&&id==='invite')renderReferral()};
 
+// ===== 18-stakes.js
 // ------------------------------------------------------------ rating at stake & spectators (online ranked games)
 function stakeHtml(a){return a?`<i class="w">+${a[0]}</i><i>${a[1]>=0?'+':''}${a[1]}</i><i class="l">${a[2]}</i>`:''}
-const _onNet5=onNet;onNet=function(m){
- if(m.type==='game.state'&&m.you){const me=m.you==='WHITE'?'white':'black',op=me==='white'?'black':'white';
-  setTimeout(()=>{$('gMst').innerHTML=stakeHtml(m.stakes&&m.stakes[me]);$('gOst').innerHTML=stakeHtml(m.stakes&&m.stakes[op]);
-   const w=$('wCnt');w.hidden=!m.watchers;w.textContent='👁 '+(m.watchers||0)},0)}
- if(m.type==='game.end'){setTimeout(()=>{$('gMst').innerHTML=$('gOst').innerHTML='';$('wCnt').hidden=true},0)}
- return _onNet5(m)};
+after('game.state',m=>{if(!m.you)return;const me=m.you==='WHITE'?'white':'black',op=me==='white'?'black':'white';
+ $('gMst').innerHTML=stakeHtml(m.stakes&&m.stakes[me]);$('gOst').innerHTML=stakeHtml(m.stakes&&m.stakes[op]);
+ const w=$('wCnt');w.hidden=!m.watchers;w.textContent='👁 '+(m.watchers||0)});
+after('game.end',()=>{$('gMst').innerHTML=$('gOst').innerHTML='';$('wCnt').hidden=true});
 
+// ===== 19-rematch.js
 // ------------------------------------------------------------ rematch with the same opponent (online)
 const RM={uz:['Revansh taklifi','yana o\'ynashni taklif qilyapti','Qabul','Rad etish','Revansh taklifi yuborildi','Raqib revanshni rad etdi','Raqib javob bermadi','Raqib band yoki chiqib ketgan'],
  ru:['Реванш','предлагает сыграть ещё','Принять','Отклонить','Предложение реванша отправлено','Соперник отказался от реванша','Соперник не ответил','Соперник занят или вышел'],
  en:['Rematch','wants to play again','Accept','Decline','Rematch offer sent','Opponent declined the rematch','No answer from opponent','Opponent is busy or left']};
 const rm=i=>(RM[S.lang]||(['uzc','kaa'].includes(S.lang)?RM.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RM.ru:RM.en))[i];
-const _onNet6=onNet;onNet=function(m){
- if(m.type==='rematch.incoming'){vib('n','success');return dialog('🔁',rm(0),`<p class="mut">${esc(m.from.name)} · ⭐ ${m.from.rating} — ${rm(1)}</p>`,[[rm(3),()=>wsSend({type:'rematch.answer',id:m.id,accept:false})],[rm(2),()=>wsSend({type:'rematch.answer',id:m.id,accept:true}),1]])}
- if(m.type==='rematch.sent')return toastG('🔁 '+rm(4));
- if(m.type==='rematch.declined')return toastG('😅 '+rm(5));
- if(m.type==='rematch.expired')return toastG('⌛ '+rm(6));
- if(m.type==='rematch.failed'){$('dlg').classList.remove('on');return toastG('⚠️ '+(m.code==='BUSY'?rm(7):rm(6)))}
- return _onNet6(m)};
+handle('rematch.incoming',m=>{vib('n','success');dialog('🔁',rm(0),`<p class="mut">${esc(m.from.name)} · ⭐ ${m.from.rating} — ${rm(1)}</p>`,[[rm(3),()=>wsSend({type:'rematch.answer',id:m.id,accept:false})],[rm(2),()=>wsSend({type:'rematch.answer',id:m.id,accept:true}),1]]);return true});
+handle('rematch.sent',()=>{toastG('🔁 '+rm(4));return true});
+handle('rematch.declined',()=>{toastG('😅 '+rm(5));return true});
+handle('rematch.expired',()=>{toastG('⌛ '+rm(6));return true});
+handle('rematch.failed',m=>{$('dlg').classList.remove('on');toastG('⚠️ '+(m.code==='BUSY'?rm(7):rm(6)));return true});
 
+// ===== 20-player-cards.js
 // ------------------------------------------------------------ player cards with Telegram photos (online)
 const PCT={uz:['Reyting','O\'yinlar','G\'alaba','Eng uzun seriya','Oxirgi o\'yinlar','O\'rin','Chaqirish','Yopish','Rasmimni boshqalarga ko\'rsatma','Telegram rasmingiz o\'rniga ismingiz harfi chiqadi','Hali o\'ynamagan','Daraja'],
  ru:['Рейтинг','Игры','Побед','Лучшая серия','Последние игры','Место','Вызвать','Закрыть','Не показывать моё фото','Вместо фото из Telegram будет буква имени','Ещё не играл','Уровень'],
@@ -1070,6 +1106,7 @@ function paintMe(){if(!NET.on)return;const ph=window.Telegram?.WebApp?.initDataU
 const _sh4=show;show=function(id){const r=_sh4(id);if(id==='menu'||id==='profile')setTimeout(paintMe,0);return r};
 $('hidePh')&&($('hidePh').onchange=e=>{S.hidePhoto=e.target.checked;api('/me/settings',{hidePhoto:S.hidePhoto}).catch(netErr)});
 
+// ===== 21-chat-sheets.js
 // ------------------------------------------------------------ bottom sheets for emotes/stickers and phrases
 const sheets=['emoBar','phrBox'],closeSheets=()=>sheets.forEach(k=>$(k).hidden=true);
 const toggleSheet=k=>{const open=$(k).hidden;closeSheets();$(k).hidden=!open};
@@ -1083,18 +1120,21 @@ document.addEventListener('click',e=>{if(e.target.closest('#phrCat'))return;
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('m')){const tx=n.firstChild?.textContent||'';if(!/[\p{L}\p{N}]/u.test(tx))n.classList.add('emo')}}))).observe($('msgs'),{childList:true});
 const _sh5=show;show=function(id){closeSheets();return _sh5(id)};
 
+// ===== 22-chat-bubbles.js
 // ------------------------------------------------------------ chat bubble next to the sender's name (always visible)
 const _say=say;say=function(s,me){_say(s,me);const pl=$(me?'pMe':'pOpp');if(!pl)return;
  pl.querySelector('.bub')?.remove();const b=document.createElement('div');b.className='bub';b.textContent=String(s);
  if(!/[\p{L}\p{N}]/u.test(String(s)))b.classList.add('emo');pl.append(b);
  setTimeout(()=>b.classList.add('out'),3600);setTimeout(()=>b.remove(),4100)};
 
+// ===== 23-board-animation.js
 // ------------------------------------------------------------ play the slide once per move, not on every redraw
 let slidSig='';
 const _draw=draw;draw=function(){_draw();const el=$('board').querySelector('.p.new');if(!el)return;
  const sig=newSq+'|'+fromSq+'|'+B.map(r=>r.join('')).join('');
  if(sig===slidSig)el.classList.remove('new');else slidSig=sig};
 
+// ===== 24-sound-soft.js
 // ------------------------------------------------------------ soft sound set: muted wooden taps, low warm tones
 function softTap(at=0,v=.32,f=700){if(!S.snd)return;try{const a=ac(),len=.05,n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,9);
@@ -1115,20 +1155,20 @@ Object.assign(sfx,{
  ping:()=>snd(587,.35,'sine',.035),
  combo:n=>warm(n>2?[440,554,659,880]:[440,554,659],.1,.04)});
 
+// ===== 25-open-calls.js
 // ------------------------------------------------------------ "X is looking for a game" for idle players
 const CL={uz:['o\'yin qidiryapti','Hozir o\'ynaysizmi?','Qo\'shilish','Keyinroq','Kimdir sizdan oldin qo\'shildi'],
  ru:['ищет соперника','Сыграете сейчас?','Играть','Позже','Кто-то успел раньше'],
  en:['is looking for a game','Play now?','Join','Later','Someone joined first']};
 const cl=i=>(CL[S.lang]||(['uzc','kaa'].includes(S.lang)?CL.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CL.ru:CL.en))[i];
 let callOpen=0;
-const _onNet7=onNet;onNet=function(m){
- if(m.type==='mm.call'){if(NET.game&&!over)return;const f=m.from,id=++callOpen;try{sfx.ping()}catch(_){}vib('n','success');
+handle('mm.call',m=>{if(NET.game&&!over)return true;const f=m.from,id=++callOpen;try{sfx.ping()}catch(_){}vib('n','success');
   dialog('🎮',(f.flag||'')+' '+f.name+' · ⭐ '+f.rating,`<p class="mut">${cl(0)}. ${cl(1)}</p>`,
    [[cl(3),()=>{}],[cl(2),()=>wsSend({type:'mm.call.accept',from:f.id}),1]]);
-  setTimeout(()=>{if(callOpen===id&&$('dlg').classList.contains('on')&&$('dT').textContent.includes(f.name))$('dlg').classList.remove('on')},(m.ttlSeconds||25)*1000);return}
- if(m.type==='mm.call.gone')return toastG('⌛ '+cl(4));
- return _onNet7(m)};
+  setTimeout(()=>{if(callOpen===id&&$('dlg').classList.contains('on')&&$('dT').textContent.includes(f.name))$('dlg').classList.remove('on')},(m.ttlSeconds||25)*1000);return true});
+handle('mm.call.gone',()=>{toastG('⌛ '+cl(4));return true});
 
+// ===== 26-heartbeat-away.js
 // ------------------------------------------------------------ heartbeat + "opponent offline" countdown on their panel
 setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},5000);
 addEventListener('pagehide',()=>{try{NET.ws&&NET.ws.close()}catch(_){}});
@@ -1136,25 +1176,23 @@ const AW={uz:['Raqib oflayn','qaytmasa, siz yutasiz'],ru:['Соперник оф
 const aw=i=>(AW[S.lang]||(['uzc','kaa'].includes(S.lang)?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en))[i];
 let awayIv=null;
 const clearAway=()=>{clearInterval(awayIv);awayIv=null;$('pOpp')?.querySelector('.away')?.remove()};
-const _onNet8=onNet;onNet=function(m){
- if(m.type==='opponent.away'){clearAway();clearInterval(oppIv);$('oppBar')?.remove();
+handle('opponent.away',m=>{clearAway();clearInterval(oppIv);$('oppBar')?.remove();
   let left=+m.data||30;const el=document.createElement('div');el.className='away';
   const tk=()=>{el.innerHTML=`<span>📴 ${aw(0)}</span><b>${Math.max(0,left)}</b><span class="mut" style="font-size:12px">${aw(1)}</span>`;if(--left<0)clearInterval(awayIv)};
-  tk();$('pOpp').append(el);awayIv=setInterval(tk,1000);try{vib('n','warning')}catch(_){}return}
- if(m.type==='opponent.back'){clearAway();return _onNet8(m)}
- if(m.type==='game.end'||m.type==='game.over')clearAway();
- return _onNet8(m)};
+  tk();$('pOpp').append(el);awayIv=setInterval(tk,1000);try{vib('n','warning')}catch(_){}return true});
+handle('opponent.back',()=>{clearAway()});
+handle('game.end',()=>{clearAway()});
 const _sh6=show;show=function(id){if(id!=='game')clearAway();return _sh6(id)};
 
+// ===== 27-feedback-live.js
 // ------------------------------------------------------------ feedback decision arrives live
 const FBS={uz:{ACCEPTED:'✅ Taklifingiz qabul qilindi',REJECTED:'Taklifingiz ko\'rib chiqildi',DONE:'🎉 Taklifingiz bajarildi'},
  ru:{ACCEPTED:'✅ Ваше предложение принято',REJECTED:'Ваше предложение рассмотрено',DONE:'🎉 Ваше предложение выполнено'},
  en:{ACCEPTED:'✅ Your suggestion was accepted',REJECTED:'Your suggestion was reviewed',DONE:'🎉 Your suggestion is done'}};
-const _onNet9=onNet;onNet=function(m){
- if(m.type==='feedback.status'){const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lang)?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
-  if(L_[m.status])toastG(L_[m.status]+' · #'+m.id);netFeedback();return}
- return _onNet9(m)};
+handle('feedback.status',m=>{const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lang)?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
+ if(L_[m.status])toastG(L_[m.status]+' · #'+m.id);netFeedback();return true});
 
+// ===== 28-first-game.js
 // ------------------------------------------------------------ newcomers: one finished game puts you on the leaderboard
 const FG={uz:['Birinchi o\'yiningizni o\'ynang','Bitta o\'yinni tugatsangiz, reytingga chiqasiz','O\'ynash'],
  ru:['Сыграйте первую партию','Закончите одну игру — и вы в рейтинге','Играть'],
@@ -1164,9 +1202,10 @@ const _ap2=applyProfile;applyProfile=function(p){_ap2(p);S.srvGames=p.games;pain
 function paintFirst(){const n=NET.on?S.srvGames:(S.games||0);const show_=n===0;
  ['firstM','firstR'].forEach(k=>{const el=$(k);if(!el)return;el.hidden=!show_;
   if(show_)el.innerHTML=`<span class="e">🏁</span><p>${fg(0)}<small>${fg(1)}</small></p><button data-go="search">▶ ${fg(2)}</button>`})}
-const _onNet10=onNet;onNet=function(m){const r=_onNet10(m);if(m.type==='game.end')api('/me').then(p=>applyProfile(p.profile||p)).catch(()=>{});return r};
+after('game.end',()=>api('/me').then(p=>applyProfile(p.profile||p)).catch(()=>{}));
 const _sh7=show;show=function(id){const r=_sh7(id);if(id==='menu'||id==='rating')paintFirst();return r};paintFirst();
 
+// ===== 29-merciless.js
 // ------------------------------------------------------------ Merciless level + the "wow" when someone beats it
 const MER={uz:['💀 Shavqatsiz — yutib bo\'lmaydi','SHAVQATSIZNI YENGDINGIZ!','Siz buni uddaladingiz. Bunga juda kam odam erishadi.','Durang — Shavqatsizga qarshi!','Uni to\'xtatish ham katta yutuq.','Ajoyib!','Birinchi g\'alaba bonusi'],
  ru:['💀 Беспощадный — победить невозможно','ВЫ ПОБЕДИЛИ БЕСПОЩАДНОГО!','У вас получилось. Это удаётся единицам.','Ничья против Беспощадного!','Остановить его — уже подвиг.','Супер!','Бонус за первую победу'],
@@ -1179,8 +1218,9 @@ function wow(sp,s){const win=sp!=='MERCILESS_DRAW',el=document.createElement('di
  document.body.append(el);el.querySelector('button').onclick=()=>el.remove();
  try{warm([392,494,587,784,988],.16,.06);vib('n','success')}catch(_){}
  if(win){confetti();setTimeout(confetti,700);setTimeout(confetti,1500)}}
-const _onNet11=onNet;onNet=function(m){const sp=m.type==='game.end'&&m.summary?.special;const r=_onNet11(m);if(sp)setTimeout(()=>wow(sp,m.summary),900);return r};
+after('game.end',m=>{const sp=m.summary?.special;if(sp)setTimeout(()=>wow(sp,m.summary),900)});
 
+// ===== 30-legend-rewards.js
 // ------------------------------------------------------------ Legend level, rewards shown before the game
 const LEG={uz:['🐉 Afsona — eng kuchlisi','AFSONANI YENGDINGIZ!','Siz tarixga kirdingiz. Bu deyarli imkonsiz edi.','Durang — Afsonaga qarshi!','Afsonani to\'xtatgan kam.'],
  ru:['🐉 Легенда — сильнейший','ВЫ ПОБЕДИЛИ ЛЕГЕНДУ!','Вы вошли в историю. Это было почти невозможно.','Ничья против Легенды!','Мало кто может остановить Легенду.'],
@@ -1204,6 +1244,7 @@ window.__shkTest={rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
 setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);
+
 }
 </script>
 </body></html>

@@ -1,0 +1,27 @@
+// ------------------------------------------------------------ spectator mode (online only)
+const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
+ ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
+ en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
+const wt=i=>(WT[S.lang]||(['uzc','kaa'].includes(S.lang)?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
+const W={on:false,id:null,timer:null};
+function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
+ clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
+function watchList(games){if(W.id)return;
+ $('wList').innerHTML=games.length?games.map(g=>`<div class="wl" data-w="${g.id}"><span>${g.botLevel?'🤖':'⚔️'}</span><div class="x"><div>⚪ ${esc(g.white)} <span class="mut">${g.whiteRating}</span> — ⚫ ${esc(g.black)} <span class="mut">${g.blackRating}</span></div><div class="mut">${g.moveNo} ${wt(4)}${g.watchers?' · 👀 '+g.watchers:''}</div></div><b>›</b></div>`).join(''):`<p class="mut" style="padding:12px">${wt(1)}</p>`;
+ $('wHint').textContent=games.length?wt(2):''}
+function watchState(m){if(!W.id||m.gameId!==W.id)return false;
+ $('wListBox').hidden=true;$('wGame').hidden=false;
+ $('wWhite').textContent='⚪ '+m.white.name+' · '+m.white.rating;$('wBlack').textContent='⚫ '+m.black.name+' · '+m.black.rating;
+ $('wInfo').textContent=m.moveNo+' '+wt(4);$('wTurn').textContent=m.turn==='WHITE'?wt(6):wt(7);
+ const lm=m.lastMove?m.lastMove.map(q=>q.join()):[];let h='';
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;
+  h+=`<div class="c ${(r+c)%2?'d':'l'} ${lm.includes(k)?'last':''}">${v?`<div class="p ${v>0?'w':'b'}">${Math.abs(v)===2?'<span class="cr">♛</span>':''}</div>`:''}</div>`}
+ $('wBoard').innerHTML=h;return true}
+$('wList').addEventListener('click',e=>{const el=e.target.closest('[data-w]');if(!el)return;W.id=el.dataset.w;wsSend({type:'watch.join',gameId:W.id})});
+$('wBack').onclick=()=>{if(W.id){wsSend({type:'watch.leave'});watchOpen()}else show('menu')};
+const _show2=show;show=function(id){if(id!=='watch'&&W.id){wsSend({type:'watch.leave'});W.id=null}_show2(id);if(id==='watch')watchOpen();if(id==='menu'&&$('watchBtnT'))$('watchBtnT').textContent=wt(0)};
+handle('watch.list',m=>{watchList(m.games||[]);return true});
+handle('watch.end',m=>{if(W.id===m.gameId){toastG('🏁 '+wt(3));W.id=null;setTimeout(watchOpen,1500)}return true});
+handle('game.state',m=>m.you===null&&watchState(m)===true);
+handle('error',m=>{if((m.code==='GAME_NOT_FOUND'||m.code==='WATCHERS_FULL')&&W.id){W.id=null;watchOpen();return true}});
+$('watchBtnT').textContent=wt(0);

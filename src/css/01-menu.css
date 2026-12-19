@@ -1,0 +1,14 @@
+.bar{display:flex;align-items:center;gap:8px}.bar .x{flex:1}
+.coin{background:var(--pan);border-radius:999px;padding:6px 12px;font-weight:800;display:flex;gap:6px;align-items:center}
+.lang{background:var(--pan);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.xp{height:12px;background:var(--bg);border-radius:9px;overflow:hidden;margin:6px 0 2px}.xp i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#ffb526);border-radius:9px;transition:width .6s}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0}
+.week div{background:var(--bg);border-radius:10px;padding:6px 0;text-align:center;font-size:11px;color:var(--mut)}.week b{display:block;font-size:13px;color:var(--ink)}
+.week .ok{background:#ffb52633;color:var(--acc)}.week .now{box-shadow:0 0 0 2px var(--acc);animation:pulse 1.2s infinite}
+.hero .ht{font-size:28px;margin:0 0 2px}.what{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:72%}.what span{background:#0003;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.hero{border-radius:22px;padding:14px 16px;margin-top:10px;background:linear-gradient(135deg,#46557a,#2f3d58 55%,#2e5753);background-size:200% 200%;animation:sky 12s ease-in-out infinite alternate;position:relative;overflow:hidden}
+.hero svg{animation:float 4s ease-in-out infinite;position:absolute;right:-12px;top:-6px;width:min(30%,112px);opacity:.9;pointer-events:none}.hero h1,.hero .mut{position:relative;max-width:64%}.hero .me{position:relative;z-index:1}.live{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#0003;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}.live i{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 #8fd19e;animation:blink 1.6s infinite}@keyframes blink{70%{box-shadow:0 0 0 7px #8fd19e00}}
+.me{display:flex;gap:10px;align-items:center;margin-top:12px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.menu button{padding:16px 10px;font-size:16px}
+.menu .pri{grid-column:1/-1;font-size:22px;padding:20px}
+.daily{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#f2b84b22,transparent);border:1px solid #f2b84b55}
