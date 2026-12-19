@@ -1,3 +1,4 @@
+[hidden]{display:none!important} /* hidden always wins over component display rules */
 :root{--bg:#1c202b;--pan:#272c3a;--pan2:#31374a;--ink:#ebe7de;--mut:#a9adb9;--acc:#e9b356;--red:#e07a5f;--grn:#8fd19e;--lt:#e9d3a6;--dk:#6b3f22;--frame:#4a2a14}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3e4a6a40,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2f5a5530,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;letter-spacing:.1px;overflow-x:clip;min-height:100vh;user-select:none}

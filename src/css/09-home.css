@@ -1,0 +1,5 @@
+/* home: one big Play, two rows of main actions, small chips for the rest */
+#s-menu>.chips{order:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 10px}
+.chips button{flex:1 1 calc(50% - 8px);min-height:40px;font-size:14px;padding:8px 10px;background:var(--pan);border-radius:12px}
+body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
+.menu .onlyOnline{grid-column:auto!important}

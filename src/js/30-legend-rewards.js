@@ -20,4 +20,3 @@ const _wow=wow;wow=function(sp,s_){if(!sp.startsWith('LEGEND'))return _wow(sp,s_
 window.__shkTest={rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
-setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);

@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* 00-base.css */
+[hidden]{display:none!important} /* hidden always wins over component display rules */
 :root{--bg:#1c202b;--pan:#272c3a;--pan2:#31374a;--ink:#ebe7de;--mut:#a9adb9;--acc:#e9b356;--red:#e07a5f;--grn:#8fd19e;--lt:#e9d3a6;--dk:#6b3f22;--frame:#4a2a14}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3e4a6a40,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2f5a5530,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;letter-spacing:.1px;overflow-x:clip;min-height:100vh;user-select:none}
@@ -208,6 +209,13 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 .dlg .row .pri{flex-basis:100%;order:-1;background:var(--acc);font-size:18px;font-weight:800}
 .dlg h2{font-weight:800;margin:6px 0}.dlg p{margin:6px 0}.lvup{font-size:20px;font-weight:800;color:var(--grn);margin:8px 0}
 .langs{display:grid;gap:8px}
+
+/* 09-home.css */
+/* home: one big Play, two rows of main actions, small chips for the rest */
+#s-menu>.chips{order:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 10px}
+.chips button{flex:1 1 calc(50% - 8px);min-height:40px;font-size:14px;padding:8px 10px;background:var(--pan);border-radius:12px}
+body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
+.menu .onlyOnline{grid-column:auto!important}
 </style>
 </head><body><div class="wrap">
 
@@ -227,18 +235,15 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
  <div class="firstG" id="firstM" hidden></div><div class="menu">
   <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
   <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
+  <button class="onlyOnline" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
+  <button data-go="players" class="onlyOnline" id="playersBtn">🟢 <span id="playersBtnT"></span></button>
+  <button data-go="watch" class="onlyOnline" id="watchBtn">👀 <span id="watchBtnT"></span></button>
+ </div>
+ <div class="chips">
   <button data-go="tasks">✅ <span data-t="tasks"></span></button>
-  
-  
-  
   <button data-go="invite">🔗 <span data-t="invite"></span></button>
   <button data-go="rules">📖 <span data-t="rules"></span></button>
-  <button data-go="players" class="onlyOnline" style="grid-column:1/-1" id="playersBtn">🟢 <span id="playersBtnT"></span></button>
-  <button class="onlyOnline" style="grid-column:1/-1" id="friendBtn">🤝 <span id="friendBtnT"></span></button>
-  <button data-go="watch" class="onlyOnline" style="grid-column:1/-1" id="watchBtn">👀 <span id="watchBtnT"></span></button>
-  <button data-go="fb" style="grid-column:1/-1">💬 <span data-t="fb"></span></button>
-  <button data-go="pay" style="grid-column:1/-1;border:1px solid #f3b24a88">⭐ <span data-t="payT"></span></button>
-  <button data-go="tour" style="grid-column:1/-1;background:linear-gradient(90deg,#46557a,#b9773a);font-weight:700">🏟 <span data-t="tourT"></span> · 5 000 ⭐</button>
+  <button data-go="fb">💬 <span data-t="fb"></span></button>
  </div>
  <p class="mut" data-t="proto" id="protoNote"></p>
 </section>
@@ -1243,7 +1248,35 @@ const _wow=wow;wow=function(sp,s_){if(!sp.startsWith('LEGEND'))return _wow(sp,s_
 window.__shkTest={rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
-setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);
+
+// ===== 31-honest-ui.js
+// ---------- honest UI: real numbers only, no accidental exits
+// Online: the "online" counter shows the real number of connected players (server: online.count).
+// Offline (server unreachable): demo-only parts are hidden instead of showing made-up numbers.
+const HU={uz:['Raqib topilmadi — kompyuter bilan o\'ynaysiz','Hozircha bo\'sh. Do\'stingizni taklif qiling!'],
+ ru:['Соперник не найден — играете с компьютером','Пока пусто. Пригласите друга!'],
+ en:['No opponent found — you play the computer','Quiet right now. Invite a friend!']};
+const hu=i=>(HU[S.lang]||(['uzc','kaa'].includes(S.lang)?HU.uz:['kk','ky','tg','tk','az'].includes(S.lang)?HU.ru:HU.en))[i];
+
+function paintOnline(n){const e=$('liveN');if(!e)return;const box=e.closest('.live');
+ if(!NET.on||typeof n!=='number'){if(box)box.hidden=true;return}
+ if(box)box.hidden=false;e.textContent=n.toLocaleString('ru-RU')}
+paintOnline();
+handle('hello',m=>{paintOnline(m.online)});
+handle('online.count',m=>{paintOnline(m.n);return true});
+setInterval(()=>{if(NET.on&&$('s-menu').classList.contains('on'))wsSend({type:'online.count'})},30000);
+
+// the tournament tab is a demo until real tournaments exist on the server
+const _apHonest=applyProfile;applyProfile=function(p){_apHonest(p);const i=NAVI.findIndex(x=>x[0]==='tour');if(i>=0){NAVI.splice(i,1);bnav(document.querySelector('.scr.on')?.id.slice(2)||'menu')}};
+
+// say it plainly when the server gave us the computer because nobody was searching
+handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId,o=m.you==='WHITE'?m.black:m.white;
+ if(isNew&&o?.bot&&$('s-search').classList.contains('on'))setTimeout(()=>toastG('🤖 '+hu(0)),600)});
+
+// Telegram asks "close anyway?" while a game is running, so a stray tap on ✕ does not lose it
+function guardExit(on){try{on?tg?.enableClosingConfirmation():tg?.disableClosingConfirmation()}catch(_){}}
+const _shHonest=show;show=function(id){const r=_shHonest(id);guardExit(id==='game'&&!over);return r};
+after('game.end',()=>guardExit(false));
 
 }
 </script>
