@@ -8,6 +8,7 @@ const CP={uz:{t:['kompyuter','Hozircha boshqa odam yo\'q — kompyuter o\'yinchi
 const cpL=()=>CP[S.lang]||(['uzc','kaa'].includes(S.lang)?CP.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CP.ru:CP.en);
 const cpT=i=>cpL().t[i];
 const cpStyle=k=>cpL().s[k]||'';
+const cpIdle=()=>({uz:'nofaol',ru:'неактивен',en:'away'})[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?'неактивен':'nofaol');
 
 // ⚡ button on the home screen: the same search, in the blitz queue
 $('blitzBtn').onclick=()=>{NET.blitz=true;NET._bz=1;show('search');toastG(cpT(3))};
