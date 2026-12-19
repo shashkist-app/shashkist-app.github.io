@@ -4,7 +4,7 @@ function bnav(id){const hide=['game','search'].includes(id);document.body.classL
  n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${ic}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}
 try{window.Telegram?.WebApp?.BackButton?.onClick(()=>{if($('dlg').classList.contains('on'))return;if(!$('s-game').classList.contains('on'))show('menu')})}catch(e){}
-function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{opp=mkOpp(true);opp.lvl=i;show('game');newGame()},i===(S.botLv??0)]).map((b,i)=>[b[0],()=>{S.botLv=i;save();b[1]()},b[2]]),1);return}
+function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{opp=mkOpp(true);opp.lvl=i;show('game');newGame()},i===(S.botLv??0)]).map((b,i)=>[b[0],()=>{S.botLv=i;save();b[1]()},b[2]]).concat([[t('back'),()=>{}]]),1);return}
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));render(id);vib('s');scrollTo(0,0)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 const full=()=>S.name+'#'+S.tag;

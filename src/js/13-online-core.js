@@ -28,7 +28,7 @@ const flipped=()=>NET.game&&NET.game.you==='BLACK';
 const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>-v)):b.map(r=>r.slice());
 const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
 function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
- return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
+ return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,persona:!!o.persona,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
 function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
 function onNet(m){switch(m.type){
  case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
@@ -103,7 +103,7 @@ const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();
 const _shPay=$('shPay').onclick;$('shPay').onclick=()=>{if(!NET.on)return _shPay();if(!shBuy)return;const product=shBuy.prem?'premium':['coins_500','coins_1200','coins_3000','coins_7000'][PACKS.indexOf(shBuy.pk)];
  $('shPay').disabled=true;api('/pay/invoice',{product}).then(r=>{$('sheet').classList.remove('on');$('shPay').disabled=false;
   tg.openInvoice(r.link,st=>{if(st==='paid'){sfx.win();confetti();toastG('✅ '+t('payOk'));setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(e=>{$('shPay').disabled=false;netErr(e)})};
-const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{S.botLv=i;save();netBot(i)},i===(S.botLv??0)]),1);return}if(NET.on&&id==='fb')netFeedback();return _show(id)};
+const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{S.botLv=i;save();netBot(i)},i===(S.botLv??0)]).concat([[t('back'),()=>{}]]),1);return}if(NET.on&&id==='fb')netFeedback();return _show(id)};
 function netBadge(){const n=$('protoNote');if(n)n.textContent=NET.on?'🟢 Server: ulangan':'⚪ Oflayn rejim — natijalar saqlanmaydi'}
 const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBadge();if(NET.on&&id==='profile'&&!NET.histBusy)netHistory()};
 // server history mapped to the prototype's {o: opponent, d: rating change, r: w|l|d}

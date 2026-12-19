@@ -550,7 +550,7 @@ function bnav(id){const hide=['game','search'].includes(id);document.body.classL
  n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${ic}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}
 try{window.Telegram?.WebApp?.BackButton?.onClick(()=>{if($('dlg').classList.contains('on'))return;if(!$('s-game').classList.contains('on'))show('menu')})}catch(e){}
-function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{opp=mkOpp(true);opp.lvl=i;show('game');newGame()},i===(S.botLv??0)]).map((b,i)=>[b[0],()=>{S.botLv=i;save();b[1]()},b[2]]),1);return}
+function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{opp=mkOpp(true);opp.lvl=i;show('game');newGame()},i===(S.botLv??0)]).map((b,i)=>[b[0],()=>{S.botLv=i;save();b[1]()},b[2]]).concat([[t('back'),()=>{}]]),1);return}
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));render(id);vib('s');scrollTo(0,0)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 const full=()=>S.name+'#'+S.tag;
@@ -725,7 +725,7 @@ function aiMove(b){const ms=moves(b,-1),L_=opp?.bot?BOTLV[opp.lvl??1]:null,depth
 let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newSq,capW,capB;
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
  turn=1;kmv=0;lastMv=null;animating=false;goneSq=null;sel=partial=null;moveNo=0;last=[];over=false;newSq='';capW=capB=0;$('msgs').innerHTML='';applySkin();
- if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0]:opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
+ if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?(opp.persona?opp.name+' · '+cpT(0):t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0].split(' · ')[0]):opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
  $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').textContent=S.snd?'🔊':'🔇';renderPhrases();
  toast(t('yourMove'));startTurn()}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
@@ -901,7 +901,7 @@ const flipped=()=>NET.game&&NET.game.you==='BLACK';
 const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>-v)):b.map(r=>r.slice());
 const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
 function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
- return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
+ return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,persona:!!o.persona,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
 function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
 function onNet(m){switch(m.type){
  case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
@@ -976,7 +976,7 @@ const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();
 const _shPay=$('shPay').onclick;$('shPay').onclick=()=>{if(!NET.on)return _shPay();if(!shBuy)return;const product=shBuy.prem?'premium':['coins_500','coins_1200','coins_3000','coins_7000'][PACKS.indexOf(shBuy.pk)];
  $('shPay').disabled=true;api('/pay/invoice',{product}).then(r=>{$('sheet').classList.remove('on');$('shPay').disabled=false;
   tg.openInvoice(r.link,st=>{if(st==='paid'){sfx.win();confetti();toastG('✅ '+t('payOk'));setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(e=>{$('shPay').disabled=false;netErr(e)})};
-const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{S.botLv=i;save();netBot(i)},i===(S.botLv??0)]),1);return}if(NET.on&&id==='fb')netFeedback();return _show(id)};
+const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{S.botLv=i;save();netBot(i)},i===(S.botLv??0)]).concat([[t('back'),()=>{}]]),1);return}if(NET.on&&id==='fb')netFeedback();return _show(id)};
 function netBadge(){const n=$('protoNote');if(n)n.textContent=NET.on?'🟢 Server: ulangan':'⚪ Oflayn rejim — natijalar saqlanmaydi'}
 const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBadge();if(NET.on&&id==='profile'&&!NET.histBusy)netHistory()};
 // server history mapped to the prototype's {o: opponent, d: rating change, r: w|l|d}
@@ -1389,6 +1389,26 @@ const _shCp=show;show=function(id){if(id==='search'){if(!NET._bz)NET.blitz=false
  const r=_shCp(id);if(id==='menu')$('blitzBtnT').textContent=cpT(2);return r};
 $('blitzBtnT').textContent=cpT(2);
 after('game.end',()=>{NET.blitz=false});
+
+// ===== 35-lost-game.js
+// ---------- a game that no longer exists on the server is closed with an explanation (never a frozen board)
+// Causes: the server restarted (deploy), or the connection was lost long enough for the game to end without us.
+const LG={uz:['O\'yin uzildi','Server qayta ishga tushdi yoki aloqa uzildi. Bu o\'yin hisobga olinmaydi — reyting va tangalar o\'zgarmadi.','Menyu'],
+ ru:['Игра прервана','Сервер перезапустился или пропала связь. Эта партия не засчитывается — рейтинг и монеты не изменились.','Меню'],
+ en:['Game interrupted','The server restarted or the connection dropped. This game does not count — rating and coins are unchanged.','Menu']};
+const lg=i=>(LG[S.lang]||(['uzc','kaa'].includes(S.lang)?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
+
+function gameLost(){if(!NET.game||over)return;
+ NET.game=null;over=true;S.active=false;clearInterval(timer);guardExit(false);
+ dialog('📡',lg(0),`<p class="mut">${lg(1)}</p>`,[[lg(2),()=>show('menu'),1]])}
+
+handle('hello',m=>{if(!m.activeGame)gameLost()});   // reconnected and the server has no game for us
+handle('game.none',()=>{gameLost();return true});   // asked for our game, it is gone
+handle('server.restart',()=>{gameLost();return true});
+
+// watchdog: the clock ran out a while ago and nothing came from the server -> ask; "game.none" closes it
+setInterval(()=>{if(!NET.on||!NET.game||over||!NET.deadline)return;
+ if(Date.now()>NET.deadline+8000)wsSend({type:'game.sync'})},4000);
 
 }
 </script>
