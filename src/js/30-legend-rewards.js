@@ -17,6 +17,6 @@ const _ns2=netState;netState=function(m){_ns2(m);const o=m.you==='WHITE'?m.black
 const _wow=wow;wow=function(sp,s_){if(!sp.startsWith('LEGEND'))return _wow(sp,s_);const save=MER[S.lang]?MER:null,lg=lgOf(S.lang);
  const bak=mer;const tmp=(i)=>i===1?lg[1]:i===2?lg[2]:i===3?lg[3]:i===4?lg[4]:bak(i);
  mer=tmp;try{_wow(sp.replace('LEGEND','MERCILESS'),s_)}finally{mer=bak}document.querySelector('.wow:last-of-type .tr').textContent=sp.endsWith('DRAW')?'🛡️':'🐉'};
-window.__shkTest={rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
+window.__shkTest={i18n:()=>L,rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);

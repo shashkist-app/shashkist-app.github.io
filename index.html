@@ -424,6 +424,18 @@ const deep=(o,f)=>typeof o==='string'?f(o):Array.isArray(o)?o.map(x=>deep(x,f)):
 L.uzc=deep(L.uz,cyr);
 L.kaa=Object.assign(deep(L.uz,x=>x),{tagline:"Onlayn shashka — reyting ushın oyna",play:"Oynaw",tasks:"Tapsırmalar",shop:"Dúkan",invite:"Mirát etiw",rules:"Qaǵıydalar",back:"Artqa",cancel:"Biykarlaw",searching:"Qarsılas izlenbekte…",found:"Qarsılas tabıldı",accept:"Qabıllaw",decline:"Bas tartıw",draw:"Teń",resign:"Taslim bolıw",win:"Jeńis",loss:"Jeńilis",drawN:"Teń",again:"Jáne",share:"Bólisiw",yourMove:"Siziń júrisińiz",oppMove:"Qarsılas júrip atır",mustCap:"Urıw májbúriy!",dailyT:"Kúnlik sawǵa",dailyS:"Hár kúni kiriń — sawǵa úlkeyedi. Bir kún ótkerip jiberseńiz, qaytadan baslanadı.",take:"Alıw",taken:"Alındı",yes:"Awa",no:"Yaq",lvl:"Dáreje",history:"Aqırǵı oyınlar",noGames:"Házirshe oyın joq",newR:"Jańa reyting",streak:"Seriya",profile:"Profil",top:"Reyting",vsBot:"Kompyuter",lvlQ:"Kompyuter dárejesin tańlań",lv:["🐣 Ańsat — jańa baslawshılar ushın","🙂 Orta","😤 Qıyın","🧠 Sheber"],goodGame:"Jaqsı oyın! Keyingisinde álbette jeńesiz",levelUp:"Jańa dáreje!",payT:"Teńge satıp alıw",pay:"Tólew",tourT:"Úlken turnir",sendFriend:"Doska jiberiw",copy:"Kóshirip alıw",copied:"Kóshirildi",rematch:"Revansh",king:"Damka!"});
 const EN={tagline:"Online checkers — play for rating",rating:"Rating",play:"Play",vsBot:"Computer",tasks:"Tasks",shop:"Shop",top:"Rating",profile:"Profile",invite:"Invite",rules:"Rules",back:"Back",cancel:"Cancel",searching:"Finding an opponent…",online:"Online",found:"Opponent found",accept:"Accept",decline:"Decline",draw:"Draw",resign:"Resign",history:"Recent games",noGames:"No games yet",win:"Victory!",loss:"Defeat",drawN:"Draw",cancelled:"Game cancelled",again:"Again",menu:"Menu",share:"Share",newR:"New rating",noChange:"Rating unchanged",streak:"Streak",chance:"Win chance",yourMove:"Your move",oppMove:"Opponent's move",mustCap:"Capture is mandatory!",king:"King!",dailyT:"Daily gift",dailyS:"Come back every day — the gift grows. Miss a day and it starts over.",take:"Claim",taken:"Claimed",yes:"Yes",no:"No",lvl:"Level",toLeague:"to next league",dayN:"Day",rematch:"Rematch",achT:"Achievements",goodGame:"Good game! You'll get it next time",levelUp:"Level up!",lvlQ:"Choose computer level",lv:["🐣 Easy — for beginners","🙂 Medium","😤 Hard","🧠 Master"],payT:"Buy coins",pay:"Pay",tourT:"Big tournament",sendFriend:"Send to a friend",sendGroup:"Challenge a group",copy:"Copy",copied:"Copied",incT:"You're challenged!",incS:"invites you to play",leagues:["Bronze","Silver","Gold","Diamond"],skins:["Classic wood","Emerald","Ice","Night","Gold (Premium)"],combo:["","","DOUBLE!","TRIPLE!","SUPER COMBO!"],resignQ:"Resign?",resignS:"Your rating will drop.",shareTxt:"Beat me if you can! Play Shashkist 👇",cardT:"Shashkist"};
+// English for keys that otherwise fell back to Russian
+Object.assign(EN,{sample:"Sample data",week:"Week",all:"All",country:"Country",adT:"Watch an ad",adS:"30-second video — 50 coins",adPlay:"Ad is playing…",
+ invT:"Invite a friend — you both get 200 🪙",invS:"The bonus arrives once your friend plays their first games",invited:"Invited",buy:"Buy",use:"Use",using:"In use",
+ noCoins:"Not enough coins",premS:"No ads, golden board, special stickers",offered:"Draw offered",refused:"Opponent declined",
+ proto:"Prototype: opponents and leaderboard are sample data, the computer plays for them.",
+ tasksL:["Win 1 game","Play 3 games","Capture 5 pieces","Send a sticker"],
+ rulesL:["Pieces move one square diagonally forward.","Capturing is mandatory. Men capture backwards too. Several pieces can be taken in one move.","A piece reaching the last row becomes a king and moves any distance diagonally.","60 seconds per move. If time runs out on the first move the game is cancelled; later, the player who ran out of time loses.","You win when the opponent has no pieces or no moves. One king each is a draw.","Everyone starts at 1200. A win streak adds a bonus of +2 to +10."],
+ ach:["First win","10 wins","3 wins in a row","Rating 1400","50 games","Shop purchase"],
+ tiers:"Invite rewards",tourW:"Weekly tournament",ends:"Ends in",players:"players",prizes:"Prizes",join:"Join (free)",joined:"You're in ✓ — play to earn points",
+ friendJoined:"friend joined! +200 🪙",tierR:["200 🪙","Emerald board","Ice board","Premium for a month"],
+ payS:"Secure payment with Telegram Stars",payNote:"Payment happens inside Telegram with Stars. Your card details never reach us.",
+ payOk:"Payment complete!",payQ:"Confirm payment?",best:"Best value",popular:"Popular"});
 L.en=Object.assign(deep(L.ru,x=>x),EN,{why:Object.assign({},L.ru.why,{noMoves:"No moves left",oppNoMoves:"Opponent has no moves",time:"Time is up",oppTime:"Opponent ran out of time",oppNone:"Opponent has no pieces left",meNone:"You have no pieces left",resigned:"You resigned",agreed:"Draw agreed",first:"First move not made",kings:"One king each",stall:"15 king moves without captures"})});
 L.kk=Object.assign(deep(L.ru,x=>x),{tagline:"Онлайн дойбы — рейтинг үшін ойна",rating:"Рейтинг",play:"Ойнау",vsBot:"Компьютер",tasks:"Тапсырмалар",shop:"Дүкен",top:"Рейтинг",profile:"Профиль",invite:"Шақыру",rules:"Ережелер",back:"Артқа",cancel:"Болдырмау",searching:"Қарсылас ізделуде…",online:"Онлайн",found:"Қарсылас табылды",accept:"Қабылдау",decline:"Бас тарту",draw:"Тең",resign:"Берілу",win:"Жеңіс!",loss:"Жеңіліс",drawN:"Тең",again:"Тағы",menu:"Мәзір",share:"Бөлісу",yourMove:"Сіздің жүрісіңіз",mustCap:"Ұру міндетті!",king:"Дамка!",dailyT:"Күнделікті сыйлық",take:"Алу",taken:"Алынды",yes:"Иә",no:"Жоқ",lvl:"Деңгей",rematch:"Реванш",lvlQ:"Компьютер деңгейін таңдаңыз",lv:["🐣 Оңай — жаңадан бастаушыларға","🙂 Орташа","😤 Қиын","🧠 Шебер"],payT:"Тиын сатып алу",pay:"Төлеу",tourT:"Үлкен турнир",incT:"Сізді ойынға шақырады!",incS:"ойнауға шақырады"});
 L.fa=Object.assign(deep(L.en,x=>x),{tagline:"دامه آنلاین — برای رتبه بازی کن",rating:"رتبه",play:"بازی",vsBot:"کمپیوتر",tasks:"وظایف",shop:"فروشگاه",top:"رتبه‌بندی",profile:"پروفایل",invite:"دعوت",rules:"قوانین",back:"بازگشت",cancel:"لغو",searching:"در جستجوی حریف…",online:"آنلاین",found:"حریف پیدا شد",accept:"قبول",decline:"رد",draw:"مساوی",resign:"تسلیم",win:"پیروزی!",loss:"شکست",drawN:"مساوی",again:"دوباره",menu:"منو",share:"اشتراک",yourMove:"نوبت شما",mustCap:"زدن اجباری است!",king:"شاه!",dailyT:"هدیه روزانه",take:"دریافت",taken:"دریافت شد",yes:"بله",no:"نه",lvl:"سطح",rematch:"بازی دوباره",lvlQ:"سطح کمپیوتر را انتخاب کنید",lv:["🐣 آسان — برای تازه‌کاران","🙂 متوسط","😤 سخت","🧠 استاد"],payT:"خرید سکه",pay:"پرداخت",tourT:"تورنمنت بزرگ",incT:"شما به بازی دعوت شده‌اید!",incS:"شما را به بازی دعوت می‌کند"});
@@ -1245,7 +1257,7 @@ const _ns2=netState;netState=function(m){_ns2(m);const o=m.you==='WHITE'?m.black
 const _wow=wow;wow=function(sp,s_){if(!sp.startsWith('LEGEND'))return _wow(sp,s_);const save=MER[S.lang]?MER:null,lg=lgOf(S.lang);
  const bak=mer;const tmp=(i)=>i===1?lg[1]:i===2?lg[2]:i===3?lg[3]:i===4?lg[4]:bak(i);
  mer=tmp;try{_wow(sp.replace('LEGEND','MERCILESS'),s_)}finally{mer=bak}document.querySelector('.wow:last-of-type .tr').textContent=sp.endsWith('DRAW')?'🛡️':'🐉'};
-window.__shkTest={rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
+window.__shkTest={i18n:()=>L,rw:x=>{NET.botRw=x;paintRewards()},net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
 
@@ -1277,6 +1289,59 @@ handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId,o=m.you===
 function guardExit(on){try{on?tg?.enableClosingConfirmation():tg?.disableClosingConfirmation()}catch(_){}}
 const _shHonest=show;show=function(id){const r=_shHonest(id);guardExit(id==='game'&&!over);return r};
 after('game.end',()=>guardExit(false));
+
+// ===== 32-tutorial.js
+// ---------- rules tutorial: four short steps with small board pictures
+// Shown once before the very first game (Play or Computer), and any time from the Rules screen.
+const TUT={uz:{title:'Qoidalar 30 soniyada',next:'Keyingisi',go:'Tushunarli, o\'ynaymiz!',skip:'O\'tkazib yuborish',again:'▶ Qoidalarni ko\'rsatish',
+  s:[['Yurish','Oddiy dona diagonal bo\'yicha bitta katak oldinga yuradi.'],
+     ['Urish majburiy','Raqib donasidan sakrab o\'tib uni urasiz. Urish imkoni bo\'lsa — urish shart. Oddiy dona orqaga ham uradi.'],
+     ['Ketma-ket urish','Urgandan keyin yana urish mumkin bo\'lsa, o\'sha donani yana yurgizasiz — bir yurishda bir nechta dona.'],
+     ['Damka','Oxirgi qatorga yetgan dona damka bo\'ladi va diagonal bo\'ylab istalgancha uzoq yuradi.']]},
+ ru:{title:'Правила за 30 секунд',next:'Дальше',go:'Понятно, играем!',skip:'Пропустить',again:'▶ Показать правила',
+  s:[['Ход','Простая шашка ходит по диагонали на одну клетку вперёд.'],
+     ['Бить обязательно','Перепрыгните через шашку соперника — она побита. Если можно бить, бить нужно. Простая шашка бьёт и назад.'],
+     ['Несколько за ход','Если после взятия можно бить ещё — продолжайте той же шашкой.'],
+     ['Дамка','Шашка на последнем ряду становится дамкой и ходит по диагонали на любое расстояние.']]},
+ en:{title:'Rules in 30 seconds',next:'Next',go:'Got it, let\'s play!',skip:'Skip',again:'▶ Show the rules',
+  s:[['Moving','A piece moves one square diagonally forward.'],
+     ['Capturing is a must','Jump over an enemy piece to take it. If you can capture, you must. Pieces capture backwards too.'],
+     ['Chain captures','If another capture is possible after one, keep going with the same piece.'],
+     ['King','A piece reaching the last row becomes a king and moves any distance along a diagonal.']]}};
+const tut=()=>TUT[S.lang]||(['uzc','kaa'].includes(S.lang)?TUT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?TUT.ru:TUT.en);
+
+// a 5x5 corner of the board; pieces: w = white, b = black, K = white king; path = squares the move visits
+const TUT_PICS=[
+ {w:[[3,1]],b:[],path:[[3,1],[2,2]]},
+ {w:[[3,1]],b:[[2,2]],path:[[3,1],[1,3]],x:[[2,2]]},
+ {w:[[4,0]],b:[[3,1],[1,1]],path:[[4,0],[2,2],[0,0]],x:[[3,1],[1,1]]},
+ {K:[[4,0]],b:[],path:[[4,0],[0,4]]}];
+function tutBoard(p){const c=38,n=5,sq=(r,q)=>`<rect x="${q*c}" y="${r*c}" width="${c}" height="${c}" fill="${(r+q)%2?'#ecdcbd':'#8a5b3b'}"/>`;
+ let g='';for(let r=0;r<n;r++)for(let q=0;q<n;q++)g+=sq(r,q);
+ const ctr=([r,q])=>[q*c+c/2,r*c+c/2];
+ const dot=(rq,fill,ring,king)=>{const[x,y]=ctr(rq);return`<circle cx="${x}" cy="${y}" r="14" fill="${fill}" stroke="${ring}" stroke-width="2"/>${king?`<text x="${x}" y="${y+5}" font-size="14" text-anchor="middle" fill="#c9862a">♛</text>`:''}`};
+ (p.x||[]).forEach(rq=>{const[x,y]=ctr(rq);g+=`<circle cx="${x}" cy="${y}" r="15" fill="#e07a5f55"/>`});
+ (p.b||[]).forEach(rq=>g+=dot(rq,'#2b2b2e','#555'));
+ const pts=p.path.map(ctr).map(([x,y])=>x+','+y).join(' ');
+ g+=`<polyline points="${pts}" fill="none" stroke="#f3b24a" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+ const end=ctr(p.path.at(-1));g+=`<circle cx="${end[0]}" cy="${end[1]}" r="6" fill="#f3b24a"/>`;
+ (p.w||[]).forEach(rq=>g+=dot(rq,'#f6efe0','#c9bfa8'));(p.K||[]).forEach(rq=>g+=dot(rq,'#f6efe0','#c9bfa8',true));
+ return`<svg viewBox="0 0 ${n*c} ${n*c}" width="190" height="190" style="border-radius:10px;border:4px solid #4b2f1f">${g}</svg>`}
+
+function showTutorial(then){const T=tut();let i=0;
+ const step=()=>{const[h,txt]=T.s[i],last=i===T.s.length-1;
+  dialog('',`${i+1}/${T.s.length} · ${h}`,`<div style="display:grid;place-items:center;gap:10px">${tutBoard(TUT_PICS[i])}<p>${txt}</p></div>`,
+   last?[[T.go,()=>{S.tutDone=true;save();then&&then()},1]]:[[T.skip,()=>{S.tutDone=true;save();then&&then()}],[T.next,()=>{i++;setTimeout(step,0)},1]])};
+ step()}
+
+// first real game: show it once, then continue to where the player was going
+const _shTut=show;show=function(id){
+ const fresh=!window.__skipTutorial&&!S.tutDone&&!(S.games>0)&&!(NET.on&&S.srvGames>0);
+ if((id==='search'||id==='bot')&&fresh)return showTutorial(()=>_shTut(id));
+ const r=_shTut(id);
+ if(id==='rules'&&$('rulesT')&&!$('tutAgain')){const b=document.createElement('button');b.id='tutAgain';b.className='pri';b.style.margin='8px 0';
+  b.textContent=tut().again;b.onclick=()=>showTutorial();$('rulesT').before(b)}
+ return r};
 
 }
 </script>
