@@ -83,7 +83,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
   <div class="mut" id="lgT"></div><div class="xp" style="height:6px"><i id="lgB"></i></div></div>
  <div class="card daily" id="dailyC" style="display:block"><div class="bar"><div style="font-size:30px">🎁</div><div class="x"><b data-t="dailyT"></b> · 🔥 <b id="lsN"></b></div><button class="pri" id="dailyB" data-t="take"></button></div>
   <div class="week" id="week"></div><div class="mut" data-t="dailyS"></div></div>
- <div class="menu">
+ <div class="firstG" id="firstM" hidden></div><div class="menu">
   <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
   <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
   <button data-go="tasks">✅ <span data-t="tasks"></span></button>
@@ -124,7 +124,7 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
  <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
  <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
 </section>
-<section class="scr" id="s-rating">
+<section class="scr" id="s-rating"><div class="firstG" id="firstR" hidden></div>
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="top"></h2>
  <div class="tabs" id="ltabs"></div>
@@ -307,13 +307,17 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 /* captured piece: quiet fade, no red flash */
 .p.gone{animation:gone .28s ease-in forwards!important;box-shadow:none!important}
 @keyframes gone{to{transform:scale(.6);opacity:0}}
-.ctl #phrB,.ctl #emoB{flex:0 0 52px}
+.ctl #phrB,.ctl #emoB,.ctl #gHome{flex:0 0 48px}
+.retG{animation:none!important;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.firstG{display:flex;align-items:center;gap:12px;border:1px solid #f3b24a66;background:#f3b24a14;border-radius:16px;padding:12px 14px;margin:8px 0}
+.firstG .e{font-size:28px}.firstG p{margin:0;flex:1;font-weight:700;line-height:1.3}.firstG small{display:block;font-weight:500;color:var(--mut)}
+.firstG button{flex:0 0 auto;background:var(--acc);color:#2a1a05;font-weight:800;border-radius:12px;padding:8px 14px;min-height:40px}
 </style>
 <section class="scr" id="s-game">
  <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
  <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home">🏠</button><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
 </section>
 
@@ -1140,6 +1144,17 @@ const _onNet9=onNet;onNet=function(m){
  if(m.type==='feedback.status'){const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lang)?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
   if(L_[m.status])toastG(L_[m.status]+' · #'+m.id);netFeedback();return}
  return _onNet9(m)};
+
+// ------------------------------------------------------------ newcomers: one finished game puts you on the leaderboard
+const FG={uz:['Birinchi o\'yiningizni o\'ynang','Bitta o\'yinni tugatsangiz, reytingga chiqasiz','O\'ynash'],
+ ru:['Сыграйте первую партию','Закончите одну игру — и вы в рейтинге','Играть'],
+ en:['Play your first game','Finish one game to appear on the leaderboard','Play']};
+const fg=i=>(FG[S.lang]||(['uzc','kaa'].includes(S.lang)?FG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FG.ru:FG.en))[i];
+const _ap2=applyProfile;applyProfile=function(p){_ap2(p);S.srvGames=p.games;paintFirst()};
+function paintFirst(){const n=NET.on?S.srvGames:(S.games||0);const show_=n===0;
+ ['firstM','firstR'].forEach(k=>{const el=$(k);if(!el)return;el.hidden=!show_;
+  if(show_)el.innerHTML=`<span class="e">🏁</span><p>${fg(0)}<small>${fg(1)}</small></p><button data-go="search">▶ ${fg(2)}</button>`})}
+const _sh7=show;show=function(id){const r=_sh7(id);if(id==='menu'||id==='rating')paintFirst();return r};paintFirst();
 window.__shkTest={net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
