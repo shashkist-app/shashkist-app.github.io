@@ -232,13 +232,13 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .bw{position:relative}
 #board,#wBoard{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:10px;overflow:hidden;border:7px solid var(--frame);box-shadow:0 12px 30px #0009;touch-action:manipulation}
 .c{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0}.c.l{background:var(--lt)}.c.d{background:var(--dk)}
-.c.sel{box-shadow:inset 0 0 0 3px #f3b24acc}.c.hint::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#f2b84bd0}
-.c.last::before{content:"";position:absolute;inset:0;background:#f3b24a;opacity:.22;pointer-events:none}.c.d.last::before{opacity:.28}
+.c.sel{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #0000004d}.c.hint::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#ffffffd9;box-shadow:0 0 0 2px #0000004d,0 1px 3px #0006}
+.c.last::before{content:"";position:absolute;inset:0;background:#fff;opacity:.16;pointer-events:none}
 .p{width:80%;aspect-ratio:1;height:auto;line-height:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(12px,4.5vw,24px);transition:transform .18s;z-index:1}
 .p{position:relative}.p::before{content:"";position:absolute;inset:17%;border-radius:50%;border:2px solid var(--ring);opacity:.6}.p::after{content:"";position:absolute;left:22%;top:14%;width:34%;height:20%;border-radius:50%;background:#ffffff55;filter:blur(1px);transform:rotate(-20deg)}
 .p .cr{position:relative;z-index:1;font-size:clamp(13px,4.6vw,24px);filter:drop-shadow(0 1px 1px #0007)}.p.new .cr{animation:crown .4s ease-out}@keyframes crown{from{transform:translateY(-60%) scale(1.6);opacity:0}}
 .p.w{--ring:var(--wE);background:radial-gradient(circle at 32% 28%,var(--wA),var(--wB) 72%);box-shadow:inset 0 -5px 0 var(--wE),inset 0 2px 3px #fff9,0 3px 6px #0008;color:var(--wk)}
-.p.b{--ring:var(--bE);background:radial-gradient(circle at 32% 28%,var(--bA),var(--bB) 72%);box-shadow:inset 0 -5px 0 var(--bE),inset 0 2px 3px #fff3,0 3px 6px #0008;color:var(--bk)}
+.p.b{--ring:var(--bE);background:radial-gradient(circle at 32% 28%,var(--bA),var(--bB) 72%);box-shadow:inset 0 -5px 0 var(--bE),inset 0 2px 3px #fff3,0 0 0 1.5px #ffffff2e,0 3px 6px #0008;color:var(--bk)}
 .shopGo{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px max(12px,calc(50% - 248px)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}.shopGo button{flex:1;min-height:52px;font-size:17px}.shopGo .pri{flex:1.6}
 /* compact play bar in the shop: never hides the cards under it */
 .shopGo{padding-top:6px;padding-bottom:6px;background:linear-gradient(transparent,var(--bg) 45%)}
@@ -450,7 +450,7 @@ const EFX=[{n:{uz:'Konfetti',ru:'Конфетти'},p:0,e:null,i:'🎊'},{n:{uz:
 const STABS={uz:['Taxtalar','Toshlar','Tojlar','Stikerlar','Effektlar'],ru:['Доски','Шашки','Короны','Стикеры','Эффекты'],tg:['Тахтаҳо','Сангҳо','Тоҷҳо','Стикерҳо','Эффектҳо'],ky:['Тактайлар','Таштар','Таажылар','Стикерлер','Эффекттер'],en:['Boards','Pieces','Crowns','Stickers','Effects']};
 const nm=o=>o[S.lang]||(S.lang==='uzc'?cyr(o.uz):S.lang==='kaa'?o.uz:o.ru);let stab=0;
 const pieceHtml=(w,king)=>`<div class="p ${w?'w':'b'}">${king?`<span class="cr">${CROWNS[S.crown].c}</span>`:''}</div>`;
-const SKINS=[{lt:'#ecdcbd',dk:'#8a5b3b',fr:'#4b2f1f',p:0},{lt:'#d7eadf',dk:'#1f6b4f',fr:'#0e3a2b',p:300},{lt:'#eaf4fb',dk:'#5b8db0',fr:'#2b4d66',p:500},{lt:'#3a3f52',dk:'#191c27',fr:'#0b0d14',p:800},{lt:'#f7e7b0',dk:'#a8791b',fr:'#6e4c0c',p:-1},{lt:'#eceae6',dk:'#7d8794',fr:'#3e4652',p:450},{lt:'#f3e3c3',dk:'#c58b4f',fr:'#7a4d23',p:550},{lt:'#d8ecf2',dk:'#2f7f96',fr:'#174552',p:650},{lt:'#f6dfe6',dk:'#b56b84',fr:'#6b3346',p:700},{lt:'#2f2b45',dk:'#141225',fr:'#07060f',p:1000}];
+const SKINS=[{lt:'#ecdcbd',dk:'#8a5b3b',fr:'#4b2f1f',p:0},{lt:'#d7eadf',dk:'#1f6b4f',fr:'#0e3a2b',p:300},{lt:'#eaf4fb',dk:'#5b8db0',fr:'#2b4d66',p:500},{lt:'#6b7390',dk:'#353b52',fr:'#151926',p:800},{lt:'#f3e7c8',dk:'#b08a45',fr:'#6e4c0c',p:-1},{lt:'#eceae6',dk:'#7d8794',fr:'#3e4652',p:450},{lt:'#f3e3c3',dk:'#c58b4f',fr:'#7a4d23',p:550},{lt:'#d8ecf2',dk:'#2f7f96',fr:'#174552',p:650},{lt:'#f6e3e9',dk:'#a8687e',fr:'#6b3346',p:700},{lt:'#6a6194',dk:'#352f57',fr:'#120f24',p:1000}];
 const BNAMES={uz:['Marmar','Sahro','Okean','Sakura','Kosmos'],ru:['Мрамор','Пустыня','Океан','Сакура','Космос'],en:['Marble','Desert','Ocean','Sakura','Space']};
 const NAMES=[['Jasur','🇺🇿'],['Dilnoza','🇺🇿'],['Алексей','🇷🇺'],['Madina','🇺🇿'],['Фирӯз','🇹🇯'],['Нурлан','🇰🇿'],['Айбек','🇰🇬'],['Kamola','🇺🇿'],['Дмитрий','🇷🇺'],['Сомон','🇹🇯']];
 const LN=[['Bekzod','🇺🇿'],['Jasur','🇺🇿'],['Dilnoza','🇺🇿'],['Otabek','🇺🇿'],['Madina','🇺🇿'],['Sardor','🇺🇿'],['Kamola','🇺🇿'],['Aziz','🇺🇿'],['Shahzod','🇺🇿'],['Nodira','🇺🇿'],['Алексей','🇷🇺'],['Дмитрий','🇷🇺'],['Иван','🇷🇺'],['Мария','🇷🇺'],['Фирӯз','🇹🇯'],['Сомон','🇹🇯'],['Меҳрона','🇹🇯'],['Айбек','🇰🇬'],['Нурлан','🇰🇿'],['Асель','🇰🇬']];
@@ -1140,7 +1140,7 @@ const _onNet9=onNet;onNet=function(m){
  if(m.type==='feedback.status'){const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lang)?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
   if(L_[m.status])toastG(L_[m.status]+' · #'+m.id);netFeedback();return}
  return _onNet9(m)};
-window.__shkTest={net:m=>onNet(m)}; // test hook (no data, no secrets)
+window.__shkTest={net:m=>onNet(m),skin:(i,ps)=>{S.skin=i;if(ps!=null){S.pskin=ps;S.showOpp=false}applySkin();draw();return SKINS.length}}; // test hook (no data, no secrets)
 render('menu');
 setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))checkResume()},300);
 setInterval(()=>{const e=$('liveN');if(e)e.textContent=(12000+Math.round(Math.sin(Date.now()/9e5)*900+Math.random()*120)).toLocaleString('ru-RU')},5000);
