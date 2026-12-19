@@ -2,7 +2,10 @@
 // Active only when window.SHASHKIST_API is set and the page runs inside Telegram. Otherwise the offline prototype stays as is.
 const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
 const ADS_BLOCK='66317'; // AdsGram Reward block (public id)
-const NET={booting:!!(API_URL&&window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData),on:false,token:null,ws:null,game:null,pending:[],retry:500};
+// Inside Telegram we sign in with initData; on the website with a saved Telegram Login Widget payload (36-web-login.js).
+const IN_TG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
+function webLoginSaved(){try{const w=JSON.parse(localStorage.getItem('shk_web')||'null');return w&&Date.now()/1000-w.auth_date<23*3600?w:null}catch(e){return null}}
+const NET={booting:!!(API_URL&&(IN_TG||webLoginSaved())),on:false,token:null,ws:null,game:null,pending:[],retry:500};
 const LVL=['EASY','MEDIUM','HARD','MASTER','MERCILESS','LEGEND'];
 const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'';
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
@@ -109,10 +112,10 @@ const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBa
 // server history mapped to the prototype's {o: opponent, d: rating change, r: w|l|d}
 function netHistory(){NET.histBusy=1;api('/me/games').then(list=>{NET.hist=list.map(g=>({o:g.vsBot?'◉ '+t('vsBot')+' · '+g.opponent:g.opponent,d:g.delta,r:g.outcome==='WIN'?'w':g.outcome==='LOSS'?'l':'d'}));NET.histBusy=0;if($('s-profile').classList.contains('on'))_render('profile')}).catch(()=>NET.histBusy=0)}
 async function netInit(){if(!NET.booting)return;
- try{const r=await api('/auth',{initData:Telegram.WebApp.initData});NET.token=r.token;NET.on=true;delete S.active;
+ try{const r=IN_TG?await api('/auth',{initData:Telegram.WebApp.initData}):await api('/auth/widget',webLoginSaved());NET.token=r.token;NET.on=true;delete S.active;
   ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
   document.body.classList.add('online');applyProfile(r.profile);connectWs();if(NET.pendingJoin){wsSend({type:'friend.join',code:NET.pendingJoin});NET.pendingJoin=null}}
- catch(e){NET.failed=true;console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
+ catch(e){NET.failed=true;if(!IN_TG)try{localStorage.removeItem('shk_web')}catch(_){}console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
  finally{NET.booting=false;netBadge()}}
 // the splash (#boot) stays until we know whether we are online, at most 8 s
 function bootDone(){const b=$('boot');if(!b||b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),450)}

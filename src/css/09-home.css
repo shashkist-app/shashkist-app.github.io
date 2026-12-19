@@ -17,3 +17,7 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 .pr .two{display:flex;flex-direction:column;gap:6px}
 .pr .go{background:var(--acc);color:#2a1a05;font-weight:800;border-radius:10px;padding:6px 10px;min-height:34px;font-size:13px;white-space:nowrap}
 .pr .go.bz{background:#ffffff14;color:var(--txt,#ebe7de);border:1px solid #f3b24a66}
+
+/* website sign-in box (36-web-login.js) */
+.web-login{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0}
+.web-login p{margin:0;text-align:center}
