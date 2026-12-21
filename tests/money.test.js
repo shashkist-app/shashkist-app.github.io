@@ -22,6 +22,11 @@ setTimeout(()=>{try{
  assert($('p3X')&&$('p3X').dataset.cancel==='1','cancel button');
  // x2 offer after a won online game
  w.Adsgram={init:()=>({show:()=>Promise.resolve({done:true})})};
+ // no Reward block configured: no x2 offer at all
+ w.dialog('','','<p>x</p>',[[M.t('again'),()=>{},1]]);
+ M.end('w','00000000-0000-0000-0000-000000000009',{outcome:'WIN',coins:20});
+ assert(!$('x2'),'no x2 offer without a Reward block id');
+ M.ads.reward='test-reward';
  let again=0;w.dialog('','','<p>+30 XP</p>',[[M.t('menu'),()=>{}],[M.t('again'),()=>{again++},1]]);
  M.end('w','00000000-0000-0000-0000-000000000001',{outcome:'WIN',coins:20});
  assert($('x2')&&/20/.test($('x2b').textContent),'x2 offer shows the coins to win');
@@ -32,4 +37,13 @@ setTimeout(()=>{try{
  $('x2').remove();w.dialog('','','<p>x</p>',[[M.t('again'),()=>{},1]]);
  M.end('l','g2',{outcome:'LOSS',coins:0});assert(!$('x2'),'no x2 after a loss');
  M.setAdsLeft(0);M.end('w','g3',{outcome:'WIN',coins:20});assert(!$('x2'),'no x2 with no videos left today');
-}catch(e){errs.push(e.stack)}console.log('errs',errs);process.exit(0)},1500);
+ // a setup error from AdsGram: no raw error, ads switch off for this session
+ w.Adsgram={init:()=>({show:()=>Promise.reject({error:true,description:'Platform App url for blockId = 1 not equal to https://shashkist.games'})})};
+ M.adsShow('test-reward').then(ok=>{
+  assert(ok===false,'a failed ad resolves false');
+  assert(M.adsState.off===true,'a setup error switches ads off');
+  M.setAdsLeft(5);w.dialog('','','<p>x</p>',[[M.t('again'),()=>{},1]]);
+  M.end('w','00000000-0000-0000-0000-000000000010',{outcome:'WIN',coins:20});
+  assert(!$('x2'),'no x2 offer once ads are off');
+  console.log('errs',errs);process.exit(0)});
+}catch(e){errs.push(e.stack);console.log('errs',errs);process.exit(0)}},1500);
