@@ -14,6 +14,8 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
   S.maxStreak=Math.max(S.maxStreak,S.streak);
   var xpG=res==='w'?30:res==='d'?15:10,lv0=lvlOf(S.xp);S.xp+=xpG;var lvUp=lvlOf(S.xp)>lv0;if(lvUp)coins+=50;
   if(S.tour&&!opp.bot)S.tp=(S.tp||0)+(res==='w'?3:res==='d'?1:0)*10;
+  // online: show what the server really paid (the balance itself is refreshed from the server afterwards)
+  const ns=typeof NET!=='undefined'&&NET.sum&&NET.sum.outcome?NET.sum:null;if(ns){d=ns.ratingDelta|0;coins=ns.coins|0;xpG=ns.xp|0;lvUp=!!ns.levelUp}
   S.rating+=d;S.coins+=coins;S.hist.push({o:opp.bot?'◉ '+t('vsBot'):opp.name,d,r:res});save()}
  res==='w'?(sfx.win(),confetti()):res==='l'&&sfx.lose();vib('n',res==='w'?'success':'warning');
  const ti={w:['🏆',t('win')],l:['😔',t('loss')],d:['🤝',t('drawN')],c:['⏱',t('cancelled')]}[res];

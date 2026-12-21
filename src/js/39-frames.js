@@ -1,15 +1,15 @@
 // ---------- profile frames: a decorative frame around the Telegram photo (cosmetic only; the server sells and checks them)
 const FRT={uz:{t:"Ramkalar",go:"Profil ramkalari",goS:"Rasmingiz atrofidagi bezak",all:"Hammasi",mine:"Meniki",coins:"Tangaga",stars:"Stars",own:"Bor",buy:"Sotib olish",use:"Tanlash",using:"Tanlangan",league:"Oltin liga",leagueL:"Oltin ligaga chiqing",note:"Ramka faqat bezak, o'yinda ustunlik bermaydi",tg:"Telegram rasmingiz",elite:"Elita",legend:"Afsona",lg:"Liga",sub:"Profilda, o'yinda va reytingda ko'rinadi",starsT:"Telegram Stars",starsS:"Bir marta, abadiy sizniki",payB:"Stars bilan sotib olish",where:["Profilda","O'yin doskasida","Reytingda"],
-  n:["Klassik","Bronza","Kumush","Oltin","Zumrad","Safir","Yoqut","Imperator","Chempion"]},
+  n:["Klassik","Bronza","Kumush","Oltin","Zumrad","Safir","Yoqut","Imperator","Chempion","Premium"]},
  ru:{t:"Рамки",go:"Рамки профиля",goS:"Украшение вокруг вашего фото",all:"Все",mine:"Мои",coins:"За монеты",stars:"Stars",own:"Есть",buy:"Купить",use:"Выбрать",using:"Выбрано",league:"Золотая лига",leagueL:"Дойдите до Золотой лиги",note:"Рамка — только украшение, в игре не помогает",tg:"Ваше фото из Telegram",elite:"Элита",legend:"Легенда",lg:"Лига",sub:"Видна в профиле, в игре и в рейтинге",starsT:"Telegram Stars",starsS:"Один раз, навсегда ваша",payB:"Купить за Stars",where:["В профиле","В игре","В рейтинге"],
-  n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион"]},
+  n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион","Premium"]},
  en:{t:"Frames",go:"Profile frames",goS:"A border around your photo",all:"All",mine:"Mine",coins:"Coins",stars:"Stars",own:"Owned",buy:"Buy",use:"Use",using:"In use",league:"Gold league",leagueL:"Reach the Gold league",note:"Frames are decoration only and give no advantage",tg:"Your Telegram photo",elite:"Elite",legend:"Legend",lg:"League",sub:"Shown on your profile, in games and in the rating",starsT:"Telegram Stars",starsS:"One time, yours forever",payB:"Buy with Stars",where:["Profile","Game board","Rating"],
-  n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion"]}};
+  n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion","Premium"]}};
 const frt=k=>(FRT[S.lang]||(['uzc','kaa'].includes(S.lang)?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
-// rarity shown on the card: 4-6 elite, 7 legend, 8 league reward
-const FR_RAR=[0,0,0,0,1,1,1,2,3];
+// rarity shown on the card: 4-6 elite, 7 and 9 (Premium) legend, 8 league reward
+const FR_RAR=[0,0,0,0,1,1,1,2,3,2];
 // same prices as the server catalog until /catalog answers; the server always decides
-let FR_ITEMS=[[0,0,null],[800,0,null],[1500,0,null],[3000,0,null],[0,50,null],[0,75,null],[0,100,null],[0,250,null],[0,0,'GOLD']].map(([coins,stars,league],i)=>({code:'frame:'+i,index:i,coins,stars,league}));
+let FR_ITEMS=[[0,0,null],[800,0,null],[1500,0,null],[3000,0,null],[0,50,null],[0,75,null],[0,100,null],[0,250,null],[0,0,'GOLD'],[0,0,null,1]].map(([coins,stars,league,premium],i)=>({code:'frame:'+i,index:i,coins,stars,league,premium:!!premium}));
 
 // ---- drawing: each frame is one self-contained SVG (photo circle r=39 in a 120 box), used as a CSS background
 const FR_G={gold:['#fff6d0','#f2cc6a','#9a6516','#f7d885','#7a4d0e'],silver:['#ffffff','#cdd3de','#6b7280','#eef1f6','#555b67'],
@@ -35,7 +35,8 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
   ()=>ring(44,8,'plat')+'<circle cx="60" cy="60" r="38.6" fill="none" stroke="#5b8cff"/>'+laurel(51,200,250,6,'plat',-1)+laurel(51,160,110,6,'plat',1)+[0,120,240].map(a=>gem(a,44,4.6,'sapph','plat')).join('')+[60,180,300].map(a=>gem(a,44,2.2,'diam','plat')).join(''),
   ()=>ring(44,8,'rose')+dots(51,40,1,'rose')+laurel(52,205,320,9,'gold',-1)+laurel(52,155,40,9,'gold',1)+gem(180,44,5.2,'ruby','gold',1)+[30,330,90,270].map(a=>gem(a,44,2.4,'ruby','rose')).join(''),
   ()=>laurel(52,195,325,10,'gold',-1)+laurel(52,165,35,10,'gold',1)+ring(44,9,'gold')+'<circle cx="60" cy="60" r="38.2" fill="none" stroke="#e5193f"/>'+[45,90,135,225,270,315].map(a=>gem(a,44,2.3,'diam')).join('')+gem(180,46,6,'ruby','gold',1)+crown('gold','ruby'),
-  ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph')];
+  ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph'),
+  ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam')];
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>${defs}</defs>${(art[i]||art[0])()}</svg>`}
 // one CSS rule per frame: .av[data-frame="frame:N"]::after shows it, so it survives the avatar's photo/letter being redrawn
 (function(){const st=document.createElement('style');st.id='frameCss';
@@ -48,7 +49,7 @@ function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?
 function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),S.frame))}
 
 const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.ownedCodes=p.owned||[];S.leagueName=p.league;
- if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
+ if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null,premium:!!x.premiumOnly}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
  paintMyFrames();if($('s-frames')?.classList.contains('on'))paintFrames()};
 // opponent's frame comes with the game state; the player card shows it too
 const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?o.frame:null);setFrame($('gMav'),S.frame)};
@@ -60,6 +61,7 @@ const frOwned=f=>(S.ownedCodes||[]).includes(f.code)||f.index===0;
 function frPrice(f){const sp=document.createElement('span');sp.className='frP';
  if(frOwned(f)){sp.classList.add('own');sp.textContent=frt('own')}
  else if(f.league){sp.classList.add('lock');sp.textContent='🔒 '+frt('league')}
+ else if(f.premium){sp.classList.add('lock');sp.textContent='Premium'}
  else if(f.stars){sp.textContent='⭐ '+f.stars}
  else sp.textContent='🪙 '+f.coins.toLocaleString();return sp}
 function frAv(code,size){const a=document.createElement('div');a.className='av';a.style.cssText=`width:${size}px;height:${size}px;font-size:${size*.42}px`;
@@ -79,6 +81,7 @@ function paintFrames(){const sec=$('s-frames');if(!sec)return;frSel??=S.frame||'
  if(f.code===(S.frame||'frame:0')){cta.textContent=frt('using');cta.disabled=true}
  else if(frOwned(f))cta.textContent=frt('use');
  else if(f.league){cta.textContent='🔒 '+frt('leagueL');cta.disabled=true}
+ else if(f.premium)cta.textContent='Shashkist Premium';
  else if(f.stars)cta.textContent=frt('buy')+' · ⭐ '+f.stars;
  else cta.textContent=frt('buy')+' · 🪙 '+f.coins.toLocaleString()}
 function frSheet(f){const sh=$('frSheet');$('frShAv').textContent='';$('frShAv').appendChild(frAv(f.code,124));
@@ -92,6 +95,7 @@ document.addEventListener('click',e=>{
  const tb=e.target.closest('[data-frt]');if(tb){frTab=+tb.dataset.frt;paintFrames();return}
  const it=e.target.closest('[data-frc]');if(it){frSel=it.dataset.frc;paintFrames();return}
  if(e.target.closest('#frCta')){const f=FR_ITEMS.find(x=>x.code===frSel);if(!f||!NET.on)return;
+  if(!frOwned(f)&&f.premium){show('pay');return}
   if(!frOwned(f)&&f.stars){frSheet(f);return}
   if(!frOwned(f)&&f.coins>S.coins){dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);return}
   netBuy(f.code,frOwned(f)?0:f.coins);return}
