@@ -1,7 +1,6 @@
 // ============================================================ ONLINE MODE (backend)
 // Active only when window.SHASHKIST_API is set and the page runs inside Telegram. Otherwise the offline prototype stays as is.
 const API_URL=(window.SHASHKIST_API||'').replace(/\/$/,'');
-const ADS_BLOCK='66317'; // AdsGram Reward block (public id)
 // Inside Telegram we sign in with initData; on the website with a saved Telegram Login Widget payload (36-web-login.js).
 const IN_TG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
 function webLoginSaved(){try{const w=JSON.parse(localStorage.getItem('shk_web')||'null');return w&&Date.now()/1000-w.auth_date<23*3600?w:null}catch(e){return null}}
@@ -120,10 +119,8 @@ const _drawB=$('drawB').onclick;$('drawB').onclick=()=>{if(!NET.game)return _dra
 const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();
  // AdsGram rewarded video. The coins are granted by the server when AdsGram calls our reward URL,
  // so the client only shows the ad and then refreshes the balance.
- if(!window.Adsgram){toastG('📺 '+(t('adPlay')||'…'));return}
- const ctl=window.Adsgram.init({blockId:ADS_BLOCK});
- ctl.show().then(r=>{if(r&&r.done){sfx.coin();toastG('+50 🪙');setTimeout(netRefresh,2000);setTimeout(netRefresh,6000)}})
-  .catch(()=>toastG('📺 —'))};
+ if(!adsReady(ADS_CFG.reward)){toastG(mt('adsNo'));return}
+ adsShow(ADS_CFG.reward).then(ok=>{if(ok){sfx.coin();toastG('+50 🪙');setTimeout(netRefresh,2000);setTimeout(netRefresh,6000)}else if(ADS_STATE.off)toastG(mt('adsNo'))})};
 const _shPay=$('shPay').onclick;$('shPay').onclick=()=>{if(!NET.on)return _shPay();if(!shBuy)return;const product=shBuy.prem?'premium':['coins_500','coins_1200','coins_3000','coins_7000'][PACKS.indexOf(shBuy.pk)];
  $('shPay').disabled=true;api('/pay/invoice',{product}).then(r=>{$('sheet').classList.remove('on');$('shPay').disabled=false;
   tg.openInvoice(r.link,st=>{if(st==='paid'){sfx.win();confetti();toastG('✅ '+t('payOk'));setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(e=>{$('shPay').disabled=false;netErr(e)})};
