@@ -110,7 +110,7 @@ const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!=
  clearTimeout(NET.ackT);NET.ackT=setTimeout(()=>{if(NET.game&&!over)wsSend({type:'game.sync'})},4000)};
 const _finish=finish;finish=function(res,why){if(NET.game&&!NET.ending)return;if(NET.sum){S.rating-=0}return _finish(res,why)};
 const _startSearch=startSearch;startSearch=function(){if(!NET.on)return _startSearch();stopSearch();$('searching').hidden=false;$('found').hidden=true;$('rng').textContent='±100';
- $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend(NET.blitz?{type:'mm.join',blitz:true}:{type:'mm.join'})};
+ $('onl').textContent='—';let s=0;$('secs').textContent=fmtS(0);sIv=setInterval(()=>{$('secs').textContent=fmtS(++s);if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend(NET.blitz?{type:'mm.join',blitz:true}:{type:'mm.join'})};
 $('cancelS').onclick=()=>{if(NET.on)wsSend({type:'mm.leave'});stopSearch();show('menu')};
 $('acc').onclick=()=>{if(!NET.on){stopSearch();show('game');newGame();return}clearInterval(accIv);wsSend({type:'mm.answer',id:NET.prop,accept:true});$('accT').textContent='…'};
 $('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',id:NET.prop,accept:false});startSearch()};
