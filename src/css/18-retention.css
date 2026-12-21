@@ -1,0 +1,7 @@
+/* share row under the win picture, and the reminders switch (43-retention.js) */
+.shr{display:flex;gap:10px;margin:2px 0 10px}
+.shr button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:16px;font-weight:700;font-size:16px;
+ background:#ffffff08;border:1px solid #e8c27a66;color:var(--ink)}
+.shr button.pri{flex:1.6 1 0;border:0;background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05}
+.shr button.pri svg.gi{stroke:#2a1a05}
+.shr svg.gi{width:20px;height:20px}
