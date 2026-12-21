@@ -132,10 +132,21 @@
 </section>
 
 <section class="scr" id="s-search">
- <div class="top"><button class="back" id="cancelS"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="cancel"></span></button></div>
- <div id="searching"><div class="radar"><b id="rng">±100</b></div><h2 class="ctr" data-t="searching"></h2><p class="mut ctr"><span data-t="online"></span>: <b id="onl"></b> · <span id="secs">0</span>s</p></div>
+ <div id="searching">
+  <div class="sMode"><span class="dot"></span><span id="sModeT"></span></div>
+  <div class="radar"><i class="blip"></i><i class="blip b2"></i><div class="av" id="sAv">A</div></div>
+  <h2 class="ctr" data-t="searching"></h2>
+  <p class="sWait"><span id="sWaitT"></span> <b id="secs">0:00</b></p>
+  <div class="sStats">
+   <div class="st"><span class="bd y"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b id="sRt"></b><span id="sRtT"></span></div>
+   <div class="st"><span class="bd b"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><b id="rng">±100</b><span id="sRngT"></span></div>
+   <div class="st" id="sOnl"><span class="bd g"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></span><b id="onl"></b><span data-t="online"></span></div>
+  </div>
+  <div class="sTip"><span class="bd y"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></span><div><b id="sTipT"></b><span id="sTip"></span></div></div>
+ </div>
  <div id="found" hidden class="card opp"><div class="mut" data-t="found"></div><div class="av" id="oav">?</div><h2 id="onm"></h2><div class="mut"><span data-t="rating"></span>: <b id="ort"></b> · <span id="oflag"></span></div><p class="mut" id="ochance"></p>
  <div class="row"><button id="decl" data-t="decline"></button><button class="pri" id="acc"><span data-t="accept"></span> (<span id="accT">10</span>)</button></div></div>
+ <div class="sBot"><button class="sCancel" id="cancelS"><span class="x"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span data-t="cancel"></span></button><p class="sHint" id="sHint"></p></div>
 </section>
 
 <section class="scr" id="s-game">
