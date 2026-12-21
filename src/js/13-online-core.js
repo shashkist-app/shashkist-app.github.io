@@ -103,7 +103,7 @@ function netEnd(m){if(!NET.game)return;const s=m.summary||{};NET.ending=true;cle
  NET.sum=s;finish(res,why);NET.ending=false;NET.sum=null;NET.game=null;netRefresh()}
 // --- overrides of the offline flow
 const _startTurn=startTurn;startTurn=function(){if(!NET.game)return _startTurn();legal=over?[]:moves(B,turn);draw();if(turn===1&&legal[0]&&legal[0].cap.length)toast(t('mustCap'));clearInterval(timer);tick();timer=setInterval(tick,1000)};
-const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Math.round((NET.deadline-Date.now())/1000));$('tMe').textContent=turn===1?'⏱ '+left:'';$('tOpp').textContent=turn===-1?'⏱ '+left:'';
+const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Math.round((NET.deadline-Date.now())/1000));$('tMe').innerHTML=turn===1?gi('clock')+left:'';$('tOpp').innerHTML=turn===-1?gi('clock')+left:'';
  [$('tMe'),$('tOpp')].forEach(e=>e.classList.toggle('low',left<=10));$('pMe').classList.toggle('turn',turn===1);$('pOpp').classList.toggle('turn',turn===-1);if(turn===1&&left<=5&&left>0)sfx.tick()};
 const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m);
  // the board already shows our move; if the server does not confirm it soon, ask for the real position
