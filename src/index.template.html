@@ -46,6 +46,7 @@
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="profile"></h2>
  <div class="card"><div class="me" style="margin:0"><div class="av" id="av2">A</div><div><b id="nm2"></b><div class="mut" id="uid"></div></div></div></div>
+ <button class="card frGo onlyOnline" id="frGo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT"></b><br><span class="mut" id="frGoS"></span></span></button>
  <div class="card st" id="stats"></div>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
  <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
@@ -77,11 +78,21 @@
 </section>
 <section class="scr" id="s-shop">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins2">0</span></div></div>
- <h2 data-t="shop"></h2><div class="skins" id="skinL"></div>
+ <h2 data-t="shop"></h2><button class="card frGo onlyOnline" id="frGo2"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT2"></b><br><span class="mut" id="frGoS2"></span></span></button><div class="skins" id="skinL"></div>
  <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="showOpp" style="width:22px;height:22px"><span><b data-t="soT"></b><br><span class="mut" data-t="soS"></span></span></label>
  <div class="shopGo"><button class="pri" data-go="search">▶ <span data-t="play"></span></button><button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button></div>
  <div style="height:76px"></div>
  <div class="card"><b>⭐ Premium</b><div class="mut" data-t="premS"></div><button style="margin-top:8px;width:100%" id="premB">⭐ 150 Stars</button></div>
+</section>
+<section class="scr" id="s-frames">
+ <div class="top"><button class="back" data-go="profile"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="frTitle"></h3><div class="coin">🪙 <span id="fr2c">0</span></div></div>
+ <div class="frHero"><div id="frHero"></div><div class="x"><b id="frNm"></b><div class="mut" id="frSb"></div><span class="tg" id="frTg"></span></div></div>
+ <div id="frTabs"></div>
+ <div id="frGrid"></div>
+ <div class="frBot"><button class="frGold" id="frCta"></button><div class="note" id="frNote"></div></div>
+ <div id="frSheet"><div class="in"><div id="frShAv"></div><h2 id="frShN"></h2><div class="mut" id="frShS"></div><div id="frShW"></div>
+  <div class="frOpt"><span style="font-size:24px">⭐</span><div><span id="frShT"></span><div class="mut" id="frShTs"></div></div><span class="p" id="frShP"></span></div>
+  <button class="frGold" id="frShB"></button><button id="frShC"></button></div></div>
 </section>
 <section class="scr" id="s-fb">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
