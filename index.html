@@ -659,6 +659,15 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 #board .c:has(.p) .co{opacity:0}
 /* the message list takes no room until there is a message (bubbles show next to the player cards anyway) */
 #s-game #msgs{min-height:0}#s-game #chat:has(#msgs:empty) #msgs{display:none}
+
+/* 17-retention.css */
+/* share row under the win picture, and the reminders switch (42-retention.js) */
+.shr{display:flex;gap:10px;margin:2px 0 10px}
+.shr button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:16px;font-weight:700;font-size:16px;
+ background:#ffffff08;border:1px solid #e8c27a66;color:var(--ink)}
+.shr button.pri{flex:1.6 1 0;border:0;background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05}
+.shr button.pri svg.gi{stroke:#2a1a05}
+.shr svg.gi{width:20px;height:20px}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -703,6 +712,7 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
  <button class="card frGo onlyOnline" id="frGo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT"></b><br><span class="mut" id="frGoS"></span></span></button>
  <div class="card st" id="stats"></div>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
+ <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="remOn" style="width:22px;height:22px"><span><b id="remT"></b><br><span class="mut" id="remS"></span></span></label>
  <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="txtChat" style="width:22px;height:22px"><span><b data-ct="tcT"></b><br><span class="mut" data-ct="tcS"></span></span></label>
  <button class="card onlyOnline" id="blkB" style="width:100%"><span style="flex:1;text-align:start"><b data-ct="blkT"></b><br><span class="mut" data-ct="blkS"></span></span></button>
  <button style="width:100%" data-go="admin" id="protoAdminBtn" class="gbtn" data-gi="chart">Daromad paneli (egasi uchun)</button>
@@ -2448,6 +2458,68 @@ document.addEventListener('click',e=>{
 // the shop's "+50 coins for a video" card shows only when ads can really play
 const _rMon=render;render=function(id){const r=_rMon(id);if(id==='shop'){const c=$('adB')?.closest('.adbox');if(c)c.hidden=!!(NET.on&&!adsReady(ADS_CFG.reward))}return r};
 Object.assign(window.__shkTest||{},{money:{end:endExtras,inter:()=>MON,prem:()=>prem3(),setAdsLeft:n=>S.adsLeft=n,t,ads:ADS_CFG,adsState:ADS_STATE,adsShow}}); // test hook
+
+// ===== 42-retention.js
+// ---------- bringing players back: share a won or drawn game as a picture (drawn by the server from its own
+// record), post it to a Story, and the "bot reminders" switch in the profile. Texts are in uz/ru/en here.
+const RTT={
+ uz:{share:"Ulashish",story:"Storiga",sent:"Yuborildi",noShare:"Rasm tayyor bo'lmadi, havola yuborildi",remT:"Bot eslatmalari",remS:"Kunlik sovg'a va qaytish eslatmalari"},
+ ru:{share:"Поделиться",story:"В историю",sent:"Отправлено",noShare:"Картинка не готова, отправили ссылку",remT:"Напоминания бота",remS:"Ежедневный подарок и напоминания вернуться"},
+ en:{share:"Share",story:"To Story",sent:"Sent",noShare:"The picture was not ready, the link was shared",remT:"Bot reminders",remS:"Daily gift and come-back reminders"}};
+function rtt(k){return (RTT[S.lang]||(['uzc','kaa'].includes(S.lang)?RTT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RTT.ru:RTT.en))[k]||RTT.en[k]}
+if(typeof GI!=='undefined'){
+ GI.bell=GI.bell||'<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/>';
+ GI.story=GI.story||'<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/>'}
+const SHR={card:null,gid:null,prep:null,busy:false};
+const twa=()=>window.Telegram?.WebApp;
+const twaAt=v=>{const w=twa();return !!(w&&typeof w.isVersionAtLeast==='function'&&w.isVersionAtLeast(v))};
+// the server sends the picture's address with the end of a won or drawn game
+handle('game.end',m=>{SHR.card=m.card||null;SHR.gid=m.card?m.gameId:null;SHR.prep=null});
+
+const _finRet=finish;finish=function(res,why){
+ const online=typeof NET!=='undefined'&&NET.on&&NET.ending&&NET.game&&SHR.card&&SHR.gid===NET.game.id;
+ const r=_finRet.apply(this,arguments);
+ if(online&&(res==='w'||res==='d'))setTimeout(()=>shareRow(SHR.card),540);
+ return r};
+
+// win/draw dialog: the server's picture, then [Share][To Story] in place of the old link-only Share button
+function shareRow(card){if(!$('dlg').classList.contains('on')||$('shr'))return;
+ const img=$('card');if(img&&card)img.src=card;
+ const canStory=twaAt('7.8')&&typeof twa().shareToStory==='function';
+ const row=`<div class="shr" id="shr"><button type="button" class="pri" id="shrM">${gi('send')}<span>${esc(rtt('share'))}</span></button>`
+  +(canStory?`<button type="button" id="shrS">${gi('story')}<span>${esc(rtt('story'))}</span></button>`:'')+'</div>';
+ if(img)img.insertAdjacentHTML('afterend',row);else $('dB').insertAdjacentHTML('afterbegin',row);
+ const bs=[...$('dBtns').children];
+ bs.find(b=>b.textContent===t('share'))?.remove();
+ // one gold button per dialog: Share leads, "Again" sits with Menu and Rematch
+ bs.find(b=>b.textContent===t('again'))?.classList.remove('pri')}
+
+function prepShare(){if(SHR.prep)return SHR.prep;
+ SHR.prep=api('/share/prepare',{gameId:SHR.gid}).catch(e=>{SHR.prep=null;throw e});return SHR.prep}
+// the link as text, the old way: used when Telegram is too old or refused the prepared message
+function shareLink(text,link){const url='https://t.me/share/url?url='+encodeURIComponent(link||refLink())+'&text='+encodeURIComponent(text||t('shareTxt'));
+ try{const w=twa();if(w?.openTelegramLink)w.openTelegramLink(url);else window.open(url,'_blank')}catch(_){}}
+function shareMsg(){if(SHR.busy||!SHR.gid)return;SHR.busy=true;
+ prepShare().then(p=>{const w=twa();
+  if(p.id&&twaAt('8.0')&&typeof w.shareMessage==='function'){w.shareMessage(p.id,ok=>{if(ok)toastG(rtt('sent'))});return}
+  shareLink(p.text,p.link)})
+ .catch(()=>{toastG(rtt('noShare'));shareLink()})
+ .finally(()=>{SHR.busy=false})}
+function shareStory(){if(SHR.busy||!SHR.gid)return;SHR.busy=true;
+ prepShare().then(p=>{const w=twa();if(p.story&&w?.shareToStory)w.shareToStory(p.story,{text:String(p.text||'').slice(0,200)})})
+ .catch(()=>toastG(rtt('noShare'))).finally(()=>{SHR.busy=false})}
+document.addEventListener('click',e=>{if(e.target.closest('#shrM'))shareMsg();else if(e.target.closest('#shrS'))shareStory()});
+
+// ---- profile: the reminders switch, and the player's time zone so the bot never writes at night
+const _apRet=applyProfile;applyProfile=function(p){_apRet(p);S.reminders=p.reminders!==false;paintRem();sendTz()};
+function paintRem(){const c=$('remOn');if(!c)return;c.checked=S.reminders!==false;$('remT').textContent=rtt('remT');$('remS').textContent=rtt('remS')}
+function sendTz(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+ if(!tz||!NET.on)return;let was='';try{was=localStorage.getItem('shk_tz')||''}catch(_){}
+ if(was===tz)return;try{localStorage.setItem('shk_tz',tz)}catch(_){}
+ api('/me/settings',{tz}).catch(()=>{try{localStorage.removeItem('shk_tz')}catch(_){}})}
+$('remOn')&&($('remOn').onchange=e=>{S.reminders=e.target.checked;api('/me/settings',{reminders:S.reminders}).catch(netErr)});
+const _shRet=show;show=function(id){const r=_shRet(id);if(id==='profile')setTimeout(paintRem,0);return r};
+Object.assign(window.__shkTest||{},{retention:{row:shareRow,shr:SHR,msg:shareMsg,story:shareStory,rtt,profile:p=>applyProfile(p)}}); // test hook
 
 }
 </script>
