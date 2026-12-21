@@ -57,6 +57,7 @@
     <button data-tab="users">O'yinchilar</button>
     <button data-tab="feedback">Takliflar</button>
     <button data-tab="payments">To'lovlar</button>
+    <button data-tab="reminders">Eslatmalar</button>
   </nav>
 </header>
 <main id="view"><div class="gate">Yuklanmoqda…</div></main>
@@ -227,7 +228,36 @@ async function renderDaily() {
     <div class="sub" style="margin-top:8px">D1: shu kuni kelganlarning necha foizi ertasi kuni qaytgan. Reklama: tasdiqlangan video ko'rishlar (x2 bilan).</div>`;
 }
 
-const VIEWS = { dash: renderDash, daily: renderDaily, users: renderUsers, feedback: renderFeedback, payments: renderPayments };
+// bot reminders: on or off (REMINDERS_ENABLED on the server), today's messages, and a test that writes only to you
+const KIND = { DAILY: "Kunlik sovg'a", AWAY3: "3 kun kelmadi", AWAY7: "7 kun kelmadi", FRIEND_JOINED: "Do'st kirdi", FRIEND_ACTIVE: "Do'st faol bo'ldi" };
+async function renderReminders() {
+  const r = await api("/admin/reminders");
+  const rows = Object.entries(r.today || {}).map(([k, n]) => { const [kind, st] = k.split(":"); return `
+      <div class="row"><div class="main"><div>${esc(KIND[kind] || kind)}</div><div class="sub">${esc(st)}</div></div><b class="num">${fmt(n)}</b></div>`; }).join("");
+  $("#view").innerHTML = `
+    <div class="grid">
+      <div class="kpi"><b>${r.enabled ? "Yoqilgan" : "O'chiq"}</b><span>Eslatmalar (REMINDERS_ENABLED)</span></div>
+      <div class="kpi"><b>${fmt(r.queued)}</b><span>Navbatda (kunduzni kutmoqda)</span></div>
+      <div class="kpi"><b>${fmt(r.optedOut)}</b><span>O'chirib qo'yganlar</span></div>
+      <div class="kpi"><b>${fmt(r.blocked)}</b><span>Botni bloklaganlar</span></div>
+    </div>
+    <div class="bar"><button class="act" id="remTest">Hammasini o'zimga yuborish</button><span class="sub" id="remR"></span></div>
+    <div class="sub" style="margin:0 0 10px">Faqat sizga 5 ta namunaviy xabar keladi. O'yinchilarga hech narsa yuborilmaydi.</div>
+    <div class="list">${rows || `<div class="empty">Bugun xabar yuborilmagan</div>`}</div>`;
+}
+
+document.addEventListener("click", async (e) => {
+  if (e.target.id !== "remTest") return;
+  e.target.disabled = true;
+  try {
+    const r = await api("/admin/reminders/test", {});
+    const ok = Object.values(r).filter((v) => v === "OK").length;
+    $("#remR").textContent = ok === 5 ? "5 ta xabar yuborildi, Telegram'ni tekshiring" : "Yuborildi: " + ok + " / 5 (" + Object.values(r).join(", ") + ")";
+  } catch (err) { $("#remR").textContent = "Xato"; }
+  e.target.disabled = false;
+});
+
+const VIEWS = { dash: renderDash, daily: renderDaily, users: renderUsers, feedback: renderFeedback, payments: renderPayments, reminders: renderReminders };
 
 async function show() {
   try {
