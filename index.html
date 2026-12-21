@@ -345,6 +345,53 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 .sCancel .x svg.i{width:16px;height:16px;stroke-width:2.6}
 .sHint{text-align:center;font-size:12px;color:#7d8292;margin:8px 0 0}
 #s-search #found{margin-top:24px}
+
+/* 12-frames.css */
+/* profile frames: the frame is an ::after on the avatar so it survives the photo/letter being redrawn */
+.av[data-frame]{position:relative;overflow:visible!important;box-shadow:none!important}
+.av[data-frame]::after{content:"";position:absolute;inset:-27%;background:center/contain no-repeat;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 4px #0009)}
+.av[data-frame] img{border-radius:50%}
+#s-frames{background:radial-gradient(420px 300px at 50% 0%,#3a2f1a55,transparent 70%);padding-bottom:190px}
+#s-frames .top h3{flex:1;text-align:center;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:1px;background:linear-gradient(180deg,#fff3cf,#d9a948);-webkit-background-clip:text;background-clip:text;color:transparent}
+.frHero{margin-top:12px;border-radius:22px;padding:26px 16px 26px 34px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;
+ background:radial-gradient(160px 120px at 22% 50%,#e8c27a2e,transparent 70%),linear-gradient(180deg,#221c12,#15151c);border:1px solid #e8c27a40}
+.frHero .x{min-width:0}.frHero b{display:block;font-size:17px}.frHero .mut{font-size:12.5px}
+.frHero .tg{display:inline-block;margin-top:7px;background:#0006;border:1px solid #ffffff12;border-radius:999px;padding:3px 10px;font-size:11.5px;color:#cfe0ff;font-weight:700}
+#frTabs{display:flex;gap:7px;margin:14px 0 10px;overflow-x:auto}
+#frTabs button{flex:none;min-height:34px;padding:6px 12px;border-radius:999px;font-size:13px;background:#ffffff06;border:1px solid #ffffff10;color:var(--mut)}
+#frTabs button.on{background:#e8c27a26;border-color:#e8c27a80;color:#f3d79b}
+#frGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.frIt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:32px 4px 10px;border-radius:16px;background:linear-gradient(180deg,#1f212b,#17181f);border:1px solid #ffffff0c;min-height:0}
+.frIt .av{margin:4px 0 2px}
+.frIt.elite{background:radial-gradient(90px 70px at 50% 35%,#5b7bd622,transparent 70%),linear-gradient(180deg,#1d2130,#16171f);border-color:#7d9ae033}
+.frIt.legend{background:radial-gradient(90px 70px at 50% 35%,#e8c27a2a,transparent 70%),linear-gradient(180deg,#2a2316,#18161a);border-color:#e8c27a55}
+.frIt.sel{border:1.5px solid #f0cf86;box-shadow:0 0 0 3px #e8c27a22}
+.frIt b{font-size:12.5px}
+.frR{position:absolute;top:6px;left:7px;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;border-radius:5px;padding:2px 5px}
+.frR.r1{background:#7d9ae024;color:#a9bff2}.frR.r2{background:#e8c27a30;color:#f3d79b}
+.frK{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#fff1c2,#d9a948);color:#2a1a05;font-size:11px;font-weight:900;display:grid;place-items:center}
+.frP{font-weight:800;font-size:12px;background:#00000040;border-radius:8px;padding:3px 8px}
+.frP.own{color:#9fd7ae}.frP.lock{color:var(--mut)}
+.frBot{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));padding:14px 14px 8px;background:linear-gradient(180deg,transparent,var(--bg) 30%);z-index:5}
+.frBot .note{text-align:center;color:var(--mut);font-size:11.5px;margin-top:6px}
+.frGold{width:100%;min-height:52px;border-radius:16px;font-weight:900;font-size:16px;color:#2a1a05;border:0;background:linear-gradient(180deg,#fff0c4,#efc76f 45%,#c8912f);box-shadow:0 10px 26px -10px #e8c27aaa,inset 0 1px 0 #fff8}
+.frGold:disabled{background:#ffffff10;color:var(--mut);box-shadow:none}
+#frSheet{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:flex-end}
+#frSheet.on{display:flex}
+#frSheet .in{width:100%;border-radius:24px 24px 0 0;padding:12px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid #e8c27a55;
+ background:radial-gradient(260px 200px at 50% 20%,#e8c27a30,transparent 70%),linear-gradient(180deg,#221d14,#14141a 55%)}
+#frShAv{display:flex;justify-content:center;padding:30px 0 22px}
+#frShN{font-family:Georgia,serif;font-size:28px;margin:0;background:linear-gradient(180deg,#fff3cf,#d9a948);-webkit-background-clip:text;background-clip:text;color:transparent}
+#frShW{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#frShW div{background:#ffffff06;border:1px solid #ffffff0d;border-radius:12px;padding:9px 4px;font-size:12px;font-weight:700}
+.frOpt{display:flex;align-items:center;gap:12px;text-align:start;border:1.5px solid #e8c27a99;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:800}
+.frOpt .mut{font-size:12px;font-weight:700}.frOpt .p{margin-inline-start:auto;font-size:16px}
+#frShC{width:100%;margin-top:8px}
+.frGo{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid #e8c27a40;background:linear-gradient(90deg,#e8c27a18,#ffffff06)}
+.frGo .mut{font-size:12px}
+/* room for the frame so it does not touch the name next to the avatar */
+.hdr .av[data-frame],.pl .av[data-frame],.me .av[data-frame]{margin-inline:9px}
+#frHero{padding:0 12px 0 0}
 </style>
 </head><body><div id="boot" aria-label="loading"><div class="bootLogo"><i></i><i></i><i></i><i></i></div><b>Shashkist</b><span class="bootBar"><span></span></span></div><div class="wrap">
 
@@ -384,6 +431,7 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="profile"></h2>
  <div class="card"><div class="me" style="margin:0"><div class="av" id="av2">A</div><div><b id="nm2"></b><div class="mut" id="uid"></div></div></div></div>
+ <button class="card frGo onlyOnline" id="frGo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT"></b><br><span class="mut" id="frGoS"></span></span></button>
  <div class="card st" id="stats"></div>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
  <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
@@ -415,11 +463,21 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 </section>
 <section class="scr" id="s-shop">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins2">0</span></div></div>
- <h2 data-t="shop"></h2><div class="skins" id="skinL"></div>
+ <h2 data-t="shop"></h2><button class="card frGo onlyOnline" id="frGo2"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT2"></b><br><span class="mut" id="frGoS2"></span></span></button><div class="skins" id="skinL"></div>
  <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="showOpp" style="width:22px;height:22px"><span><b data-t="soT"></b><br><span class="mut" data-t="soS"></span></span></label>
  <div class="shopGo"><button class="pri" data-go="search">▶ <span data-t="play"></span></button><button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button></div>
  <div style="height:76px"></div>
  <div class="card"><b>⭐ Premium</b><div class="mut" data-t="premS"></div><button style="margin-top:8px;width:100%" id="premB">⭐ 150 Stars</button></div>
+</section>
+<section class="scr" id="s-frames">
+ <div class="top"><button class="back" data-go="profile"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="frTitle"></h3><div class="coin">🪙 <span id="fr2c">0</span></div></div>
+ <div class="frHero"><div id="frHero"></div><div class="x"><b id="frNm"></b><div class="mut" id="frSb"></div><span class="tg" id="frTg"></span></div></div>
+ <div id="frTabs"></div>
+ <div id="frGrid"></div>
+ <div class="frBot"><button class="frGold" id="frCta"></button><div class="note" id="frNote"></div></div>
+ <div id="frSheet"><div class="in"><div id="frShAv"></div><h2 id="frShN"></h2><div class="mut" id="frShS"></div><div id="frShW"></div>
+  <div class="frOpt"><span style="font-size:24px">⭐</span><div><span id="frShT"></span><div class="mut" id="frShTs"></div></div><span class="p" id="frShP"></span></div>
+  <button class="frGold" id="frShB"></button><button id="frShC"></button></div></div>
 </section>
 <section class="scr" id="s-fb">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
@@ -1632,6 +1690,113 @@ function searchV2(){
 const _shSV2=show;show=function(id){const r=_shSV2(id);if(id==='search')searchV2();return r};
 const _ssSV2=startSearch;startSearch=function(){const r=_ssSV2();if($('s-search').classList.contains('on'))searchV2();return r};
 Object.assign(window.__shkTest||{},{searchV2,rating:()=>S.rating}); // test hook
+
+// ===== 39-frames.js
+// ---------- profile frames: a decorative frame around the Telegram photo (cosmetic only; the server sells and checks them)
+const FRT={uz:{t:"Ramkalar",go:"Profil ramkalari",goS:"Rasmingiz atrofidagi bezak",all:"Hammasi",mine:"Meniki",coins:"Tangaga",stars:"Stars",own:"Bor",buy:"Sotib olish",use:"Tanlash",using:"Tanlangan",league:"Oltin liga",leagueL:"Oltin ligaga chiqing",note:"Ramka faqat bezak, o'yinda ustunlik bermaydi",tg:"Telegram rasmingiz",elite:"Elita",legend:"Afsona",lg:"Liga",sub:"Profilda, o'yinda va reytingda ko'rinadi",starsT:"Telegram Stars",starsS:"Bir marta, abadiy sizniki",payB:"Stars bilan sotib olish",where:["Profilda","O'yin doskasida","Reytingda"],
+  n:["Klassik","Bronza","Kumush","Oltin","Zumrad","Safir","Yoqut","Imperator","Chempion"]},
+ ru:{t:"Рамки",go:"Рамки профиля",goS:"Украшение вокруг вашего фото",all:"Все",mine:"Мои",coins:"За монеты",stars:"Stars",own:"Есть",buy:"Купить",use:"Выбрать",using:"Выбрано",league:"Золотая лига",leagueL:"Дойдите до Золотой лиги",note:"Рамка — только украшение, в игре не помогает",tg:"Ваше фото из Telegram",elite:"Элита",legend:"Легенда",lg:"Лига",sub:"Видна в профиле, в игре и в рейтинге",starsT:"Telegram Stars",starsS:"Один раз, навсегда ваша",payB:"Купить за Stars",where:["В профиле","В игре","В рейтинге"],
+  n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион"]},
+ en:{t:"Frames",go:"Profile frames",goS:"A border around your photo",all:"All",mine:"Mine",coins:"Coins",stars:"Stars",own:"Owned",buy:"Buy",use:"Use",using:"In use",league:"Gold league",leagueL:"Reach the Gold league",note:"Frames are decoration only and give no advantage",tg:"Your Telegram photo",elite:"Elite",legend:"Legend",lg:"League",sub:"Shown on your profile, in games and in the rating",starsT:"Telegram Stars",starsS:"One time, yours forever",payB:"Buy with Stars",where:["Profile","Game board","Rating"],
+  n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion"]}};
+const frt=k=>(FRT[S.lang]||(['uzc','kaa'].includes(S.lang)?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
+// rarity shown on the card: 4-6 elite, 7 legend, 8 league reward
+const FR_RAR=[0,0,0,0,1,1,1,2,3];
+// same prices as the server catalog until /catalog answers; the server always decides
+let FR_ITEMS=[[0,0,null],[800,0,null],[1500,0,null],[3000,0,null],[0,50,null],[0,75,null],[0,100,null],[0,250,null],[0,0,'GOLD']].map(([coins,stars,league],i)=>({code:'frame:'+i,index:i,coins,stars,league}));
+
+// ---- drawing: each frame is one self-contained SVG (photo circle r=39 in a 120 box), used as a CSS background
+const FR_G={gold:['#fff6d0','#f2cc6a','#9a6516','#f7d885','#7a4d0e'],silver:['#ffffff','#cdd3de','#6b7280','#eef1f6','#555b67'],
+ bronze:['#ffd9b0','#cf8a4e','#6a3713','#e6a771','#53290c'],rose:['#ffe6dc','#eba58d','#8a4434','#f6c1ad','#6a3026'],
+ plat:['#ffffff','#e2e9f5','#7d89a3','#f6f8fc','#606a80'],obs:['#5b6070','#1a1c24','#000000','#2e323e','#2e323e']};
+const FR_GEM={emerald:['#d6ffe8','#2fc47a','#053d22'],ruby:['#ffd6dc','#e5193f','#4f0412'],sapph:['#dce9ff','#2f6ff0','#081d57'],diam:['#ffffff','#d8ecff','#6d93bb']};
+function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2),+(C-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+ const defs=Object.entries(FR_G).map(([k,s])=>`<linearGradient id="${k}" x1="0" y1="0" x2=".3" y2="1">${s.map((c,j)=>`<stop offset="${[0,.22,.48,.7,1][j]}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')
+  +Object.entries(FR_GEM).map(([k,s])=>`<radialGradient id="${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${s[0]}"/><stop offset=".38" stop-color="${s[1]}"/><stop offset="1" stop-color="${s[2]}"/></radialGradient>`).join('');
+ const ring=(r,w,g)=>`<circle cx="60" cy="60" r="${r}" fill="none" stroke="#0009" stroke-width="${w+2}"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#${g})" stroke-width="${w}"/><circle cx="60" cy="60" r="${r-w/2+.4}" fill="none" stroke="#0007" stroke-width=".8"/><circle cx="60" cy="60" r="${r+w/2-.4}" fill="none" stroke="#fff6" stroke-width=".6"/>`;
+ const gem=(a,r,s,g,f='gold',dia)=>{const [x,y]=pt(r,a);return dia?`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 ${-s*1.3}L${s} 0 0 ${s*1.3} ${-s} 0z" fill="url(#${g})" stroke="url(#${f})" stroke-width="1.4"/><path d="M0 ${-s*1.3}L${s*.35} 0 0 ${s*1.3}" fill="#fff3"/></g>`
+  :`<circle cx="${x}" cy="${y}" r="${s+1.4}" fill="url(#${f})"/><circle cx="${x}" cy="${y}" r="${s}" fill="url(#${g})"/><circle cx="${x-s*.35}" cy="${y-s*.4}" r="${s*.3}" fill="#fff" opacity=".85"/>`};
+ const dots=(r,n,s,g,o=0)=>Array.from({length:n},(_,k)=>{const [x,y]=pt(r,o+k*360/n);return `<circle cx="${x}" cy="${y}" r="${s}" fill="url(#${g})"/>`}).join('');
+ const laurel=(r,a0,a1,n,g,side)=>Array.from({length:n},(_,k)=>{const a=a0+(a1-a0)*k/(n-1),[x,y]=pt(r,a),rot=a+(side>0?-55:235);
+  return `<ellipse cx="${x}" cy="${y}" rx="6" ry="2.6" transform="rotate(${rot} ${x} ${y})" fill="url(#${g})" stroke="#3a2406" stroke-width=".5"/>`}).join('');
+ const crown=(g,gm)=>`<g transform="translate(60 11) scale(1.05)"><path d="M-16 8L-18 -8 -9 0 0 -12 9 0 18 -8 16 8z" fill="url(#${g})" stroke="#3a2406" stroke-linejoin="round"/><rect x="-16.5" y="6" width="33" height="5" rx="1.5" fill="url(#${g})" stroke="#3a2406" stroke-width=".8"/><circle cx="0" cy="-12" r="2.4" fill="url(#${gm})"/><circle cx="-18" cy="-8" r="1.8" fill="url(#${g})"/><circle cx="18" cy="-8" r="1.8" fill="url(#${g})"/><circle cx="0" cy="3" r="3" fill="url(#${gm})" stroke="url(#gold)" stroke-width=".8"/></g>`;
+ const wing=(side,g)=>`<g transform="translate(${side>0?110:10} 0) scale(${side>0?-1:1} 1)">${Array.from({length:5},(_,k)=>{const L=26-k*3.5,y=50+k*6;return `<path d="M0 ${y}Q${-L*.6} ${y-6} ${-L} ${y-10+k*2}Q${-L*.7} ${y+2} 0 ${y+5}z" fill="url(#${g})" stroke="#0008" stroke-width=".6"/>`}).join('')}</g>`;
+ const art=[()=>ring(42,3,'silver'),
+  ()=>ring(43,5,'bronze')+dots(43,4,2,'bronze',45),
+  ()=>ring(43,6,'silver')+dots(49.5,24,1.1,'silver')+gem(180,43,3.4,'sapph','silver'),
+  ()=>ring(43,7,'gold')+dots(50,32,1.2,'gold')+dots(43,4,2.6,'gold'),
+  ()=>ring(43,7,'gold')+'<circle cx="60" cy="60" r="38.6" fill="none" stroke="#2fc47a"/>'+dots(50,36,1,'gold')+[0,90,180,270].map(a=>gem(a,43,4.2,'emerald','gold',1)).join('')+[45,135,225,315].map(a=>gem(a,43,1.8,'diam')).join(''),
+  ()=>ring(44,8,'plat')+'<circle cx="60" cy="60" r="38.6" fill="none" stroke="#5b8cff"/>'+laurel(51,200,250,6,'plat',-1)+laurel(51,160,110,6,'plat',1)+[0,120,240].map(a=>gem(a,44,4.6,'sapph','plat')).join('')+[60,180,300].map(a=>gem(a,44,2.2,'diam','plat')).join(''),
+  ()=>ring(44,8,'rose')+dots(51,40,1,'rose')+laurel(52,205,320,9,'gold',-1)+laurel(52,155,40,9,'gold',1)+gem(180,44,5.2,'ruby','gold',1)+[30,330,90,270].map(a=>gem(a,44,2.4,'ruby','rose')).join(''),
+  ()=>laurel(52,195,325,10,'gold',-1)+laurel(52,165,35,10,'gold',1)+ring(44,9,'gold')+'<circle cx="60" cy="60" r="38.2" fill="none" stroke="#e5193f"/>'+[45,90,135,225,270,315].map(a=>gem(a,44,2.3,'diam')).join('')+gem(180,46,6,'ruby','gold',1)+crown('gold','ruby'),
+  ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph')];
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>${defs}</defs>${(art[i]||art[0])()}</svg>`}
+// one CSS rule per frame: .av[data-frame="frame:N"]::after shows it, so it survives the avatar's photo/letter being redrawn
+(function(){const st=document.createElement('style');st.id='frameCss';
+ st.textContent=FR_ITEMS.map(f=>`.av[data-frame="${f.code}"]::after{background-image:url("data:image/svg+xml,${encodeURIComponent(frSvg(f.index))}")}`).join('\n');
+ document.head.appendChild(st)})();
+const frIdx=c=>{const m=/^frame:(\d)$/.exec(c||'');return m&&+m[1]<FR_ITEMS.length?+m[1]:0};
+// frame:0 keeps the avatar's normal look
+function setFrame(el,code){if(!el)return;const i=frIdx(code);if(i)el.dataset.frame='frame:'+i;else delete el.dataset.frame}
+function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url||S.photo):null}
+function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),S.frame))}
+
+const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.ownedCodes=p.owned||[];S.leagueName=p.league;
+ if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
+ paintMyFrames();if($('s-frames')?.classList.contains('on'))paintFrames()};
+// opponent's frame comes with the game state; the player card shows it too
+const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?o.frame:null);setFrame($('gMav'),S.frame)};
+const _pcFr=playerCard;playerCard=function(id){_pcFr(id);if(NET.on&&id&&id!==S.netId)api('/players/'+id).then(p=>setFrame($('pcAv'),p.frame)).catch(()=>{})};
+
+// ---- the Frames screen
+let frSel=null,frTab=0;
+const frOwned=f=>(S.ownedCodes||[]).includes(f.code)||f.index===0;
+function frPrice(f){const sp=document.createElement('span');sp.className='frP';
+ if(frOwned(f)){sp.classList.add('own');sp.textContent=frt('own')}
+ else if(f.league){sp.classList.add('lock');sp.textContent='🔒 '+frt('league')}
+ else if(f.stars){sp.textContent='⭐ '+f.stars}
+ else sp.textContent='🪙 '+f.coins.toLocaleString();return sp}
+function frAv(code,size){const a=document.createElement('div');a.className='av';a.style.cssText=`width:${size}px;height:${size}px;font-size:${size*.42}px`;
+ avatarInto(a,myPhoto(),S.name);setFrame(a,code);return a}
+function paintFrames(){const sec=$('s-frames');if(!sec)return;frSel??=S.frame||'frame:0';
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+ set('frTitle',frt('t'));set('frNm',S.name||'');set('frSb',(S.rating||'')+(S.leagueName?' · '+league(S.rating):''));set('frTg',frt('tg'));set('frNote',frt('note'));set('fr2c',S.coins);
+ const hv=$('frHero');hv.textContent='';hv.appendChild(frAv(frSel,92));
+ const tabs=$('frTabs');tabs.textContent='';[frt('all'),frt('mine'),frt('coins'),frt('stars')].forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.dataset.frt=i;if(i===frTab)b.className='on';tabs.appendChild(b)});
+ const g=$('frGrid');g.textContent='';
+ FR_ITEMS.filter(f=>frTab===0||(frTab===1&&frOwned(f))||(frTab===2&&f.coins>0&&!frOwned(f))||(frTab===3&&f.stars>0&&!frOwned(f))).forEach(f=>{
+  const c=document.createElement('button');c.className='frIt'+['','',' elite',' legend'][FR_RAR[f.index]==3?3:FR_RAR[f.index]]+(f.code===frSel?' sel':'');c.dataset.frc=f.code;
+  if(FR_RAR[f.index]){const r=document.createElement('span');r.className='frR r'+(FR_RAR[f.index]>1?2:1);r.textContent=[0,frt('elite'),frt('legend'),frt('lg')][FR_RAR[f.index]];c.appendChild(r)}
+  if(f.code===S.frame||(f.index===0&&!S.frame)){const k=document.createElement('span');k.className='frK';k.textContent='✓';c.appendChild(k)}
+  c.appendChild(frAv(f.code,54));const b=document.createElement('b');b.textContent=frt('n')[f.index]||f.code;c.appendChild(b);c.appendChild(frPrice(f));g.appendChild(c)});
+ const f=FR_ITEMS.find(x=>x.code===frSel)||FR_ITEMS[0],cta=$('frCta');cta.disabled=false;
+ if(f.code===(S.frame||'frame:0')){cta.textContent=frt('using');cta.disabled=true}
+ else if(frOwned(f))cta.textContent=frt('use');
+ else if(f.league){cta.textContent='🔒 '+frt('leagueL');cta.disabled=true}
+ else if(f.stars)cta.textContent=frt('buy')+' · ⭐ '+f.stars;
+ else cta.textContent=frt('buy')+' · 🪙 '+f.coins.toLocaleString()}
+function frSheet(f){const sh=$('frSheet');$('frShAv').textContent='';$('frShAv').appendChild(frAv(f.code,124));
+ $('frShN').textContent=frt('n')[f.index];$('frShS').textContent=frt('sub');$('frShT').textContent=frt('starsT');$('frShTs').textContent=frt('starsS');
+ $('frShP').textContent='⭐ '+f.stars;$('frShB').textContent=f.stars+' '+frt('payB');$('frShC').textContent=t('cancel');
+ $('frShW').textContent='';frt('where').forEach(x=>{const d=document.createElement('div');d.textContent=x;$('frShW').appendChild(d)});
+ sh.dataset.code=f.code;sh.classList.add('on')}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#frGo,#frGo2')){frSel=null;show('frames');return}
+ if(!e.target.closest('#s-frames'))return;
+ const tb=e.target.closest('[data-frt]');if(tb){frTab=+tb.dataset.frt;paintFrames();return}
+ const it=e.target.closest('[data-frc]');if(it){frSel=it.dataset.frc;paintFrames();return}
+ if(e.target.closest('#frCta')){const f=FR_ITEMS.find(x=>x.code===frSel);if(!f||!NET.on)return;
+  if(!frOwned(f)&&f.stars){frSheet(f);return}
+  if(!frOwned(f)&&f.coins>S.coins){dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);return}
+  netBuy(f.code,frOwned(f)?0:f.coins);return}
+ if(e.target.closest('#frShC')||e.target.id==='frSheet'){$('frSheet').classList.remove('on');return}
+ if(e.target.closest('#frShB')){const code=$('frSheet').dataset.code,b=$('frShB');b.disabled=true;
+  api('/pay/invoice',{product:code.replace(':','.')}).then(r=>{b.disabled=false;$('frSheet').classList.remove('on');
+   tg?.openInvoice?.(r.link,st=>{if(st==='paid'){sfx.win();confetti();setTimeout(netRefresh,1500);setTimeout(netRefresh,5000)}})}).catch(er=>{b.disabled=false;netErr(er)})}});
+const _shFr=show;show=function(id){const r=_shFr(id);if(id==='frames')paintFrames();else $('frSheet')?.classList.remove('on');
+ if(id==='profile'||id==='shop')['frGoT','frGoT2'].forEach(k=>{const e=$(k);if(e)e.textContent=frt('go')}),['frGoS','frGoS2'].forEach(k=>{const e=$(k);if(e)e.textContent=frt('goS')});
+ if(id==='search'||id==='menu'||id==='profile')paintMyFrames();return r};
+Object.assign(window.__shkTest||{},{frames:{svg:frSvg,paint:paintFrames,profile:p=>applyProfile(p),items:()=>FR_ITEMS}}); // test hook
 
 }
 </script>
