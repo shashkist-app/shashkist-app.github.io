@@ -22,7 +22,7 @@ const COIN_SVG='<svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><circle 
 const STAR_SVG='<svg class="eis" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
 const EMO_MAP={'🪙':'COIN','⭐':'STAR','🌟':'STAR','🏆':'trophy','✅':'check','🔒':'lock','🎨':'brush','🔥':'flame','⚔':'swords','🎁':'gift','💎':'gem','📺':'tv','🎮':'pad',
  '🔁':'replay','🤝':'hand','🏳':'flag','📊':'chart','🌐':'globe','⚡':'bolt','❌':'xmark','⚠':'warn','🤖':'bot','🎉':'spark','👀':'eye','📡':'signal','⏳':'hourglass','⏱':'clock',
- '😔':'sad','👑':'crown','▶':'play','🐣':'','🙂':'','😤':'','🧠':'','💡':'','😠':'','🐞':'','👇':'','🟢':''};
+ '😔':'sad','👑':'crown','▶':'play','🐣':'','🙂':'','😤':'','🧠':'','💡':'','😠':'','🐞':'','💀':'','🐉':'','👇':'','🟢':''};
 const EMO_RX=new RegExp('('+Object.keys(EMO_MAP).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','gu');
 const EMO_SKIP='#chat,.bub,.emoPop,#emoBar,#phrBox,#stk,.pv,.cr,#board,#wBoard,canvas,script,style,textarea,title,.langs,[data-keep-emoji]';
 function emoIcon(k){const v=EMO_MAP[k];if(v==='COIN')return COIN_SVG;if(v==='STAR')return STAR_SVG;return gi(v)}

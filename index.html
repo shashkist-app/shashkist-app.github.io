@@ -645,6 +645,20 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 .p3S svg.gi{width:24px;height:24px;stroke:var(--gold);flex:none}.p3S span{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .p3S small{color:#cfc8b8;font-size:12.5px;font-weight:700}
 .p3X{background:none;border:0;color:#cfc8b8;font-weight:700;font-size:13px;text-decoration:underline;padding:8px 4px;min-height:44px}
+
+/* 16-board-fit.css */
+/* game screen: the board takes the full width first; the chat gets what is left (never less than its input row).
+   Before, the board was capped at "screen height minus 370px", so on shorter phones it shrank and left empty space on both sides. */
+#s-game .bw{flex:0 1 calc(min(100vw,520px) - 28px);min-height:220px;display:flex;align-items:center;justify-content:center;container-type:size}
+#s-game #board{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:none;max-height:none;margin:0;flex:none}
+#s-game #chat{flex:1 1 60px;min-height:60px;margin-top:6px}
+/* slimmer player cards: more room for the board on short phones */
+#s-game .pl{padding:6px 10px;margin:4px 0;min-height:0}#s-game .pl .x{line-height:1.2}#s-game .pl .av{width:36px;height:36px}
+#s-game .ctl{margin-top:6px}
+/* coordinates sit in the square's corner: show them only on squares without a piece, so they never cover one */
+#board .c:has(.p) .co{opacity:0}
+/* the message list takes no room until there is a message (bubbles show next to the player cards anyway) */
+#s-game #msgs{min-height:0}#s-game #chat:has(#msgs:empty) #msgs{display:none}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -2196,7 +2210,7 @@ const COIN_SVG='<svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><circle 
 const STAR_SVG='<svg class="eis" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
 const EMO_MAP={'🪙':'COIN','⭐':'STAR','🌟':'STAR','🏆':'trophy','✅':'check','🔒':'lock','🎨':'brush','🔥':'flame','⚔':'swords','🎁':'gift','💎':'gem','📺':'tv','🎮':'pad',
  '🔁':'replay','🤝':'hand','🏳':'flag','📊':'chart','🌐':'globe','⚡':'bolt','❌':'xmark','⚠':'warn','🤖':'bot','🎉':'spark','👀':'eye','📡':'signal','⏳':'hourglass','⏱':'clock',
- '😔':'sad','👑':'crown','▶':'play','🐣':'','🙂':'','😤':'','🧠':'','💡':'','😠':'','🐞':'','👇':'','🟢':''};
+ '😔':'sad','👑':'crown','▶':'play','🐣':'','🙂':'','😤':'','🧠':'','💡':'','😠':'','🐞':'','💀':'','🐉':'','👇':'','🟢':''};
 const EMO_RX=new RegExp('('+Object.keys(EMO_MAP).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','gu');
 const EMO_SKIP='#chat,.bub,.emoPop,#emoBar,#phrBox,#stk,.pv,.cr,#board,#wBoard,canvas,script,style,textarea,title,.langs,[data-keep-emoji]';
 function emoIcon(k){const v=EMO_MAP[k];if(v==='COIN')return COIN_SVG;if(v==='STAR')return STAR_SVG;return gi(v)}
