@@ -651,7 +651,10 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
    Before, the board was capped at "screen height minus 370px", so on shorter phones it shrank and left empty space on both sides. */
 #s-game .bw{flex:0 1 calc(min(100vw,520px) - 28px);min-height:220px;display:flex;align-items:center;justify-content:center;container-type:size}
 #s-game #board{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:none;max-height:none;margin:0;flex:none}
-#s-game #chat{flex:1 1 118px;min-height:118px}
+#s-game #chat{flex:1 1 60px;min-height:60px;margin-top:6px}
+/* slimmer player cards: more room for the board on short phones */
+#s-game .pl{padding:6px 10px;margin:4px 0;min-height:0}#s-game .pl .x{line-height:1.2}#s-game .pl .av{width:36px;height:36px}
+#s-game .ctl{margin-top:6px}
 /* coordinates sit in the square's corner: show them only on squares without a piece, so they never cover one */
 #board .c:has(.p) .co{opacity:0}
 </style>
@@ -2205,7 +2208,7 @@ const COIN_SVG='<svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><circle 
 const STAR_SVG='<svg class="eis" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
 const EMO_MAP={'🪙':'COIN','⭐':'STAR','🌟':'STAR','🏆':'trophy','✅':'check','🔒':'lock','🎨':'brush','🔥':'flame','⚔':'swords','🎁':'gift','💎':'gem','📺':'tv','🎮':'pad',
  '🔁':'replay','🤝':'hand','🏳':'flag','📊':'chart','🌐':'globe','⚡':'bolt','❌':'xmark','⚠':'warn','🤖':'bot','🎉':'spark','👀':'eye','📡':'signal','⏳':'hourglass','⏱':'clock',
- '😔':'sad','👑':'crown','▶':'play','🐣':'','🙂':'','😤':'','🧠':'','💡':'','😠':'','🐞':'','👇':'','🟢':''};
+ '😔':'sad','👑':'crown','▶':'play','🐣':'','🙂':'','😤':'','🧠':'','💡':'','😠':'','🐞':'','💀':'','🐉':'','👇':'','🟢':''};
 const EMO_RX=new RegExp('('+Object.keys(EMO_MAP).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','gu');
 const EMO_SKIP='#chat,.bub,.emoPop,#emoBar,#phrBox,#stk,.pv,.cr,#board,#wBoard,canvas,script,style,textarea,title,.langs,[data-keep-emoji]';
 function emoIcon(k){const v=EMO_MAP[k];if(v==='COIN')return COIN_SVG;if(v==='STAR')return STAR_SVG;return gi(v)}
