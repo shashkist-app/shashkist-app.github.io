@@ -1,9 +1,9 @@
 // ------------------------------------------------------------ big emotes over the board (free for everyone)
 const EMOTES=['😆','😭','😜','😡','👍','🤝'];
 let emoLast=0;
-function emotePop(e,me){if(!me&&S.chatMute)return;const d=document.createElement('div');d.className='emoPop '+(me?'me':'op');d.textContent=e;
+function emotePop(e,me){if(!me&&(S.chatMute||chatHidden()))return;const d=document.createElement('div');d.className='emoPop '+(me?'me':'op');d.textContent=e;
  document.querySelector('.bw').append(d);setTimeout(()=>d.remove(),2000);try{vib('l')}catch(_){}}
-$('emoBar').insertAdjacentHTML('afterbegin',EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join(''));
+$('emoRow').innerHTML=EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join('');
 $('emoB').onclick=()=>{$('emoBar').hidden=!$('emoBar').hidden};
 $('emoBar').onclick=ev=>{const b=ev.target.closest('[data-emo]');if(!b)return;$('emoBar').hidden=true;
  if(Date.now()-emoLast<2500)return; // gentle spam guard

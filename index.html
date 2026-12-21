@@ -544,6 +544,90 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 .xp i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
 #board .c.l .co{color:#7a5634}#board .c.d .co{color:#f3e3c3}
 
+/* 15-chat.css */
+/* ---------- game chat v2: text field, quick chips, sheets with Phrases | Stickers, live stickers */
+#s-game #chat{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pan);border-radius:16px}
+#s-game #chat:has(#msgs:empty){background:var(--pan)}
+#msgs{gap:4px!important}
+#msgs .m{background:#ffffff0f;border-radius:4px 14px 14px 14px;max-width:80%;align-self:flex-start;word-break:break-word}
+#msgs .m.me{align-self:flex-end;background:#e8c27a29;border:1px solid #e8c27a4d;border-radius:14px 4px 14px 14px}
+#msgs .m.emo{background:none!important;border:0!important}
+#chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none}#chips::-webkit-scrollbar{display:none}#chips[hidden]{display:none}
+#chips button{flex:none;height:32px;padding:0 12px;border-radius:99px;border:1px solid #e8c27a59;background:#1c1a14;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+#chatBar{display:flex;gap:6px;align-items:center;flex:none}
+#chatBar>button{flex:none;width:44px;height:44px;border-radius:14px;padding:0;display:grid;place-items:center;background:#1c202b;border:1px solid #ffffff0f;color:#c9b27f}
+#chatBar .gold,#stkPB.gold{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#c9973f);color:#1a1408;border:0}
+#chatSend svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#chatSend:disabled{opacity:.45}
+.cin{flex:1;min-width:0;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:14px;background:#1c202b;border:1px solid #e8c27a59}
+.cin.dim{border-color:#ffffff14}
+.cin input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;padding:0}
+.cin input::placeholder{color:var(--mut)}.cin span#chatN{font-size:11px;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* the computer does not read chat: keep phrases and stickers, drop the text field */
+#chatBar.bot .cin,#chatBar.bot #chatSend{display:none}
+/* bottom sheets over the lower half of the screen */
+#chat .sheet{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;transform:none!important;max-width:520px;margin:0 auto;max-height:72dvh;overflow-y:auto;
+ background:#1a1c24!important;border:0;border-top:1px solid #e8c27a59;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0009;padding:12px 16px calc(16px + env(safe-area-inset-bottom));z-index:30;
+ display:flex!important;flex-direction:column;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:10px}
+#chat .sheet[hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#12141b;flex:none}
+#chat .seg button{height:36px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:800;font-size:14px;padding:0;line-height:1}
+#chat .seg button.on{background:#e8c27a;color:#1a1408}
+.sheet .cap{font-size:12px;font-weight:700;color:var(--mut)}
+#phrRecW{display:flex;flex-direction:column;gap:6px}#phrRecW[hidden]{display:none}
+#phrRec{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#phrRec button{flex:none;height:32px;padding:0 12px;border-radius:99px;border:1px solid #e8c27a59;background:#1c1a14;font-size:13px;font-weight:700;white-space:nowrap}
+#phrCat{display:flex;gap:6px;overflow-x:auto;padding:0!important}
+#phrCat button{flex:none;height:34px;padding:0 12px!important;border-radius:99px;font-size:13px!important;font-weight:800;opacity:1!important;background:#232633;color:#c9ccd6;outline:0!important;border:1px solid #ffffff0f}
+#phrCat button.on{background:#e8c27a;color:#1a1408;border-color:#e8c27a}
+#phr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;padding:0!important}
+#phr button{min-height:52px;padding:8px 10px!important;border-radius:14px!important;background:#232633;border:1px solid #ffffff0f;font-size:14px!important;font-weight:700;text-align:start;line-height:1.25}
+#emoRow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#emoRow button{height:44px;border-radius:12px;background:#232633;border:1px solid #ffffff0f;font-size:24px;padding:0}
+#stkTabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#stkTabs button{flex:none;position:relative;width:40px;height:40px;padding:0;border-radius:11px;font-size:20px;background:#232633;border:1px solid #ffffff0f}
+#stkTabs button.on{background:#3a2f17;border-color:#e8c27a}#stkTabs button.lock{opacity:.55}#stkTabs button.lock.on{opacity:1}
+#stkTabs button i{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#e8c27a;border:2px solid #1a1c24}
+.stkH{display:flex;justify-content:space-between;align-items:baseline}.stkH b{font-size:15px}.stkH span{font-size:12px;color:var(--mut)}
+#emoBar #stk{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;order:0!important;border:0!important;padding:0!important;margin:0!important;min-height:0}
+#emoBar #stk:empty{display:none!important}
+#emoBar #stk button{height:64px;border-radius:14px;background:#232633;border:1px solid #ffffff0f;font-size:38px!important;padding:0}
+#stkPromo{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid #e8c27a80;background:linear-gradient(150deg,#3a2f17,#1d1a14 60%,#17181e)}
+#stkPromo[hidden]{display:none}
+#stkPv{flex:none;width:72px;font-size:28px;line-height:1.1;display:flex;flex-wrap:wrap}
+#stkPromo .x{flex:1;min-width:0;display:flex;flex-direction:column}#stkPromo .x b{color:#f6d58e;font-size:14px}#stkPromo .x small{color:#c9ccd6;font-size:12px;line-height:1.35}
+#stkPB{flex:none;height:40px;padding:0 12px;border-radius:12px;font-weight:800;font-size:13px}
+/* live stickers on the board */
+.stkPop{position:absolute;left:50%;font-size:76px;line-height:1;pointer-events:none;z-index:6;filter:drop-shadow(0 8px 14px #000a)}
+.stkPop.me{bottom:8%}.stkPop.op{top:8%}
+.stkPop.fx-pop{animation:sPop 2s ease-out forwards}
+.stkPop.fx-shake{animation:sShake 2s ease-out forwards}
+.stkPop.fx-slam{animation:sSlam 2s cubic-bezier(.2,1.4,.4,1) forwards}
+.stkPop.fx-fly{animation:sFly 2.1s ease-out forwards;filter:drop-shadow(0 0 18px #f3b24a)}
+.stkPop.fx-snow{animation:sSnow 2.1s ease-in forwards}
+@keyframes sPop{0%{transform:translateX(-50%) scale(.2) rotate(-20deg);opacity:0}15%{transform:translateX(-50%) scale(1.25) rotate(8deg);opacity:1}30%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{transform:translateX(-50%) translateY(-18px);opacity:0}}
+@keyframes sShake{0%{transform:translateX(-50%) scale(.3);opacity:0}12%{transform:translateX(-50%) scale(1.15);opacity:1}20%,40%,60%{transform:translateX(-56%) rotate(-10deg)}30%,50%,70%{transform:translateX(-44%) rotate(10deg)}85%{transform:translateX(-50%);opacity:1}100%{transform:translateX(-50%);opacity:0}}
+@keyframes sSlam{0%{transform:translateX(-50%) scale(2.6);opacity:0}25%{transform:translateX(-50%) scale(1);opacity:1}32%{transform:translateX(-50%) scale(1.1)}40%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{transform:translateX(-50%);opacity:0}}
+@keyframes sFly{0%{transform:translate(-250%,60%) rotate(-30deg) scale(.4);opacity:0}30%{transform:translate(-50%,0) rotate(0) scale(1.15);opacity:1}40%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{transform:translateX(-50%) translateY(-24px);opacity:0}}
+@keyframes sSnow{0%{transform:translate(-50%,-80px) rotate(0);opacity:0}20%{opacity:1}70%{transform:translate(-50%,0) rotate(200deg);opacity:1}100%{transform:translate(-50%,10px) rotate(240deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.stkPop{animation:none!important;transform:translateX(-50%)}}
+/* opponent card: hide, report, block */
+.mod{display:flex;flex-direction:column;margin-top:12px;border-radius:16px;background:#232633;overflow:hidden}
+.mod .mb{min-height:48px;border:0;border-bottom:1px solid #ffffff0d;background:transparent;text-align:start;padding:0 14px;font-weight:700;border-radius:0}
+.mod .mb:last-child{border-bottom:0}.mod .report{color:#f6d58e}.mod .block{color:#f0a3a3}
+.rep{display:flex;flex-direction:column;gap:8px;text-align:start}
+.rep label{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:14px;background:#232633;border:1px solid #ffffff0f;font-weight:700}
+.rep input{accent-color:#e8c27a;width:18px;height:18px;margin:0}.rep label:has(input:checked){border-color:#e8c27a}
+.blk{display:flex;flex-direction:column;gap:6px;text-align:start}.blk .br{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#232633}
+.blk .br button{min-height:36px;padding:0 12px;font-size:13px}
+/* game controls: two icon buttons + Draw + Resign in one row, so the chat keeps its room */
+#s-game .ctl{grid-template-columns:50px 50px minmax(0,1fr) minmax(0,1fr);margin-top:8px}
+#s-game .ctl button{min-height:46px}#s-game .ctl .gb{grid-column:auto;min-height:46px;font-size:15px}#s-game .ctl .gm{width:30px;height:30px}
+#chatBar .gm{width:28px;height:28px}
+#board{max-height:calc(100svh - 370px);max-width:calc(100svh - 370px)}
+#s-game #chat{min-height:150px;margin-top:8px}
+
 /* 15-money.css */
 /* money, part 1 (41-monetization.js): the x2 offer after a win, the monthly Premium card */
 .x2{margin:12px 0 2px;padding:12px;border:1.5px solid var(--gold);border-radius:16px;text-align:start;
@@ -605,6 +689,8 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
  <button class="card frGo onlyOnline" id="frGo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT"></b><br><span class="mut" id="frGoS"></span></span></button>
  <div class="card st" id="stats"></div>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
+ <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="txtChat" style="width:22px;height:22px"><span><b data-ct="tcT"></b><br><span class="mut" data-ct="tcS"></span></span></label>
+ <button class="card onlyOnline" id="blkB" style="width:100%"><span style="flex:1;text-align:start"><b data-ct="blkT"></b><br><span class="mut" data-ct="blkS"></span></span></button>
  <button style="width:100%" data-go="admin" id="protoAdminBtn" class="gbtn" data-gi="chart">Daromad paneli (egasi uchun)</button>
  <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
  <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
@@ -720,8 +806,18 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
  <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
  <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="emoB" aria-label="emote" data-gi="smile"></button><button id="phrB" aria-label="phrases" data-gi="chat"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
- <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
+ <div id="chat"><div id="msgs" aria-live="polite"></div>
+  <div id="emoBar" class="sheet" hidden><div class="seg" role="tablist"><button data-seg="phr" role="tab" aria-selected="false" data-ct="segP"></button><button data-seg="stk" class="on" role="tab" aria-selected="true" data-ct="segS"></button></div>
+   <div class="cap" data-ct="freeE"></div><div id="emoRow"></div><div id="stkTabs"></div>
+   <div class="stkH"><b id="stkName"></b><span id="stkOwn"></span></div><div id="stk"></div>
+   <div id="stkPromo" hidden><span id="stkPv" aria-hidden="true"></span><span class="x"><b id="stkPT"></b><small id="stkPS"></small></span><button id="stkPB" class="gold"></button></div></div>
+  <div id="phrBox" class="sheet" hidden><div class="seg" role="tablist"><button data-seg="phr" class="on" role="tab" aria-selected="true" data-ct="segP"></button><button data-seg="stk" role="tab" aria-selected="false" data-ct="segS"></button></div>
+   <div id="phrRecW"><div class="cap" data-ct="recent"></div><div id="phrRec"></div></div><div id="phrCat"></div><div id="phr"></div></div>
+  <div id="chips"></div>
+  <div id="chatBar"><button id="emoB" aria-label="stickers" data-gi="smile"></button><button id="phrB" aria-label="phrases" data-gi="chat"></button>
+   <label class="cin" id="cinW"><span class="sr" data-ct="msg"></span><input id="chatIn" maxlength="80" autocomplete="off" enterkeyhint="send"><span id="chatN">0/80</span></label>
+   <button id="chatSend" class="gold" aria-label="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"/><path d="M11 14l9-10"/></svg></button></div></div>
 </section>
 
 <nav class="bnav" id="bnav" aria-label="Navigatsiya"></nav><button class="retG" id="retG" hidden></button>
@@ -908,7 +1004,7 @@ const PIECES=[
  {n:{uz:'Kosmos',ru:'Космос'},p:900,wA:'#e8e6ff',wB:'#a79cf0',wE:'#6a5cc4',wk:'#2b2170',bA:'#4a3f8f',bB:'#1b1640',bE:'#0b0920',bk:'#c9c2ff'},
  {n:{uz:'Paxta va choynak',ru:'Хлопок и чайник'},p:800,wA:'#ffffff',wB:'#e9eef5',wE:'#b7c2d1',wk:'#2f6db3',bA:'#3d84d6',bB:'#1d4f8f',bE:'#0f2d55',bk:'#ffffff'}];
 const CROWNS=[{c:'♛',p:0,n:{uz:'Klassik toj',ru:'Классическая корона'}},{c:'👑',p:150,n:{uz:'Oltin toj',ru:'Золотая корона'}},{c:'⭐',p:200,n:{uz:'Yulduz',ru:'Звезда'}},{c:'💎',p:400,n:{uz:'Olmos',ru:'Алмаз'}},{c:'🦁',p:500,n:{uz:'Sher',ru:'Лев'}},{c:'🔥',p:-1,n:{uz:'Olov (Premium)',ru:'Огонь (Premium)'}},{c:'🌙',p:250,n:{uz:'Oy',ru:'Луна'}},{c:'⚡',p:300,n:{uz:'Chaqmoq',ru:'Молния'}},{c:'🎩',p:350,n:{uz:'Shlyapa',ru:'Цилиндр'}},{c:'🐉',p:800,n:{uz:'Ajdar',ru:'Дракон'}},{c:'🏆',p:1000,n:{uz:'Kubok',ru:'Кубок'}}];
-const STKP=[{n:{uz:'Asosiy',ru:'Основной'},p:0,l:['😎','🔥','👏','😂','🤔','😱','👋','🙏','💪']},{n:{uz:'Hayvonlar',ru:'Звери'},p:200,l:['🐯','🦊','🐼','🐸','🦁','🐵','🐶','🐱']},{n:{uz:'Sport',ru:'Спорт'},p:250,l:['⚽','🏆','🥇','💯','🎯','🏁']},{n:{uz:'Choyxona',ru:'Чайхана'},p:300,l:['🍵','🫖','🍉','🥟','🍞','🍇']},{n:{uz:'Ishq va do\'stlik',ru:'Дружба'},p:200,l:['❤️','🤝','🥳','🙈','😘','🌹']},{n:{uz:'Premium',ru:'Premium'},p:-1,l:['👑','💎','🚀','🌟','🦄','🎉']}];
+const STKP=[{n:{uz:'Asosiy',ru:'Основной'},p:0,l:['😎','🔥','👏','😂','🤔','😱','👋','🙏','💪']},{n:{uz:'Hayvonlar',ru:'Звери'},p:200,l:['🐯','🦊','🐼','🐸','🦁','🐵','🐶','🐱']},{n:{uz:'Sport',ru:'Спорт'},p:250,l:['⚽','🏆','🥇','💯','🎯','🏁']},{n:{uz:'Choyxona',ru:'Чайхана'},p:300,l:['🍵','🫖','🍉','🥟','🍞','🍇']},{n:{uz:'Ishq va do\'stlik',ru:'Дружба'},p:200,l:['❤️','🤝','🥳','🙈','😘','🌹']},{n:{uz:'Premium',ru:'Premium'},p:-1,l:['👑','💎','🚀','🌟','🦄','🎉']},{n:{uz:'Qish',ru:'Зима',en:'Winter'},p:200,nw:1,l:['⛄','❄️','🎄','🎁','🧣','🎅']},{n:{uz:'Mazza',ru:'Угар',en:'Fun'},p:200,nw:1,l:['🤯','🥶','🤡','😈','🤣','🙀']},{n:{uz:'Jang',ru:'Битва',en:'Battle'},p:250,nw:1,l:['⚔️','🛡️','💥','🎖️','🏹','🐉']}]; // must match the server's chat/Stickers.java
 const EFX=[{n:{uz:'Konfetti',ru:'Конфетти'},p:0,e:null,i:'🎊'},{n:{uz:'Yulduzlar',ru:'Звёзды'},p:300,e:['⭐','✨','🌟'],i:'⭐'},{n:{uz:'Yuraklar',ru:'Сердца'},p:300,e:['❤️','💖','💕'],i:'💖'},{n:{uz:'Tangalar yomg\'iri',ru:'Дождь монет'},p:500,e:['🪙','💰'],i:'🪙'},{n:{uz:'Mushaklar',ru:'Фейерверк'},p:600,e:['🎆','🎇','✨'],i:'🎆'},{n:{uz:'Toj yomg\'iri (Premium)',ru:'Дождь корон (Premium)'},p:-1,e:['👑','💎'],i:'👑'}];
 const STABS={uz:['Taxtalar','Toshlar','Tojlar','Stikerlar','Effektlar'],ru:['Доски','Шашки','Короны','Стикеры','Эффекты'],tg:['Тахтаҳо','Сангҳо','Тоҷҳо','Стикерҳо','Эффектҳо'],ky:['Тактайлар','Таштар','Таажылар','Стикерлер','Эффекттер'],en:['Boards','Pieces','Crowns','Stickers','Effects']};
 const nm=o=>o[S.lang]||(S.lang==='uzc'?cyr(o.uz):S.lang==='kaa'?o.uz:o.ru);let stab=0;
@@ -1133,7 +1229,7 @@ let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newS
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
  turn=1;kmv=0;lastMv=null;animating=false;goneSq=null;sel=partial=null;moveNo=0;last=[];over=false;newSq='';capW=capB=0;$('msgs').innerHTML='';applySkin();
  if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?(opp.persona?opp.name+' · '+cpT(0):t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0].split(' · ')[0]):opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
- $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').innerHTML=gm(S.snd?'snd':'mute');renderPhrases();
+ renderStickers();chatReset();$('sndB').innerHTML=gm(S.snd?'snd':'mute');renderPhrases();
  toast(t('yourMove'));startTurn()}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
 function saveActive(){if(over)return;S.active={B,turn,moveNo,opp,capW,capB,kmv,ts:Date.now()};save()}
@@ -1186,34 +1282,83 @@ function finishMove(before,m){const s=m.path[0],v=before[s[0]][s[1]];kmv=(Math.a
 // ===== 08-chat.js
 // ---------- chat
 function say(s,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=s;const sm=document.createElement('small');sm.textContent=me?S.name:opp.name.split('#')[0];d.append(sm);$('msgs').append(d);$('msgs').scrollTop=1e5;snd(me?700:500,.05)}
-$('stk').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);task(3);if(!opp.bot&&Math.random()<.5)setTimeout(()=>say(OPP_STK[Math.random()*9|0],false),900)};
+// ---------- sticker packs: pack i is shop item "stickers:i" (the server checks the player owns it)
+// each pack lands on the board with its own move; Premium flies in and leaves gold sparks
+const STK_FX=['pop','pop','pop','pop','pop','fly','snow','shake','slam'];
+let stkPack=null;
+const packOwned=i=>S.ownS.includes(i)||(STKP[i]?.p<0&&!!S.prem);
+const packOf=s=>STKP.findIndex(q=>q.l.includes(s));
+function stickerPop(s,me){if(!me&&S.chatMute)return;const i=packOf(s),d=document.createElement('div');
+ d.className='stkPop '+(me?'me':'op')+' fx-'+(STK_FX[i]||'pop');d.textContent=s;d.setAttribute('aria-hidden','true');d.dataset.keepEmoji='';
+ document.querySelector('.bw')?.append(d);setTimeout(()=>d.remove(),2200);try{vib('l')}catch(_){}}
+function renderStickers(){if(stkPack==null||!STKP[stkPack])stkPack=Math.max(0,S.ownS.find(i=>STKP[i])??0);
+ $('stkTabs').innerHTML=STKP.map((q,i)=>`<button data-sp2="${i}" class="${i===stkPack?'on':''}${packOwned(i)?'':' lock'}" aria-label="${esc(nm(q.n))}">${q.l[0]}${q.nw?'<i></i>':''}</button>`).join('');
+ const q=STKP[stkPack];$('stkName').textContent=nm(q.n);$('stkOwn').textContent=packOwned(stkPack)?chT('owned'):'';
+ if(packOwned(stkPack)){$('stk').innerHTML=q.l.map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('stkPromo').hidden=true}
+ else{$('stk').innerHTML='';$('stkPromo').hidden=false;$('stkPv').textContent=q.l.slice(0,4).join('');$('stkPT').textContent=nm(q.n)+(q.nw?' · '+chT('newB'):'');
+  $('stkPS').textContent=chT('packS').replace('{n}',q.l.length);$('stkPB').textContent=q.p<0?'Premium':'🪙 '+q.p}}
+$('stkTabs').onclick=e=>{const b=e.target.closest('[data-sp2]');if(b){stkPack=+b.dataset.sp2;renderStickers()}};
+$('stkPB').onclick=()=>{const q=STKP[stkPack];closeSheets?.();if(q.p<0){show('pay');return}stab=3;show('shop')};
+function sendSticker(s){say(s,true);stickerPop(s,true);
+ if(typeof NET!=='undefined'&&NET.game){wsSend({type:'chat.sticker',code:s});return}
+ task(3);if(!opp.bot&&Math.random()<.5)setTimeout(()=>{const r=OPP_STK[Math.random()*9|0];say(r,false)},900)}
+$('stk').onclick=e=>{const b=e.target.closest('[data-s]');if(b)sendSticker(b.dataset.s)};
+// a sticker, phrase or emote from the opponent
+function stickerIn(code){if(S.chatMute||chatHidden())return;if(EMOTES.includes(code)){emotePop(code,false);return}
+ if(packOf(code)>=0){say(code,false);stickerPop(code,false);return}
+ const tx=phrText(code);if(tx)say(tx.slice(0,60),false)}
 
 // ===== 09-quick-phrases.js
-// ------------------------------------------------------------ quick phrases (no free text: nothing to moderate)
-const PHR_CATS=[['👋',['hi','salam','luck','gl']],['♟',['think','nice','oops','close']],['👏',['wow','strong','well','respect']],['😅',['haha','sad','phew','thx']],['🏁',['gg','again','bye']]];
-const PHR={uz:{c:['Salom','O\'yin','Maqtov','Hissiyot','Xayr'],hi:'👋 Salom!',salam:'🤝 Assalomu alaykum!',luck:'🍀 Omad!',gl:'😊 Yaxshi o\'yin tilayman!',think:'🤔 O\'ylayapman…',nice:'👍 Zo\'r yurish!',oops:'🙈 Xato qildim',close:'😬 Yaqin keldi!',wow:'🤩 Voy-bo\'!',strong:'💪 Kuchli o\'ynaysiz',well:'👏 Barakalla!',respect:'🫡 Hurmat!',haha:'😂 Ha-ha',sad:'😢 Afsus',phew:'😮‍💨 Uf, qutuldim',thx:'🙏 Rahmat!',gg:'🤝 Yaxshi o\'yin bo\'ldi!',again:'🔁 Yana bittami?',bye:'👋 Xayr!'},
- ru:{c:['Привет','Игра','Похвала','Эмоции','Пока'],hi:'👋 Привет!',salam:'🤝 Ассалому алейкум!',luck:'🍀 Удачи!',gl:'😊 Хорошей игры!',think:'🤔 Думаю…',nice:'👍 Отличный ход!',oops:'🙈 Ошибся',close:'😬 Было близко!',wow:'🤩 Ого!',strong:'💪 Сильно играете',well:'👏 Молодец!',respect:'🫡 Уважение!',haha:'😂 Ха-ха',sad:'😢 Жаль',phew:'😮‍💨 Фух, спасся',thx:'🙏 Спасибо!',gg:'🤝 Хорошая игра!',again:'🔁 Ещё одну?',bye:'👋 Пока!'},
- en:{c:['Hello','Game','Praise','Feelings','Bye'],hi:'👋 Hi!',salam:'🤝 Assalamu alaikum!',luck:'🍀 Good luck!',gl:'😊 Have a good game!',think:'🤔 Thinking…',nice:'👍 Nice move!',oops:'🙈 My mistake',close:'😬 That was close!',wow:'🤩 Wow!',strong:'💪 You play strong',well:'👏 Well done!',respect:'🫡 Respect!',haha:'😂 Haha',sad:'😢 Too bad',phew:'😮‍💨 Phew, escaped',thx:'🙏 Thanks!',gg:'🤝 Good game!',again:'🔁 One more?',bye:'👋 Bye!'}};
+// ------------------------------------------------------------ quick phrases: 48 in 6 groups
+// A phrase travels as a short code ("p:gg") and every player reads it in their own language.
+// The server accepts only the codes it knows (GameService.PHRASES), so add a phrase there too.
+const PHR_CATS=[['hi','salam','luck','gl','howru','evening','morning','letsgo'],['think','nice','oops','close','wait','myturn','king','hurry'],
+ ['wow','strong','well','respect','smart','champ','master','beauty'],['gotcha','surprise','trap','tea','sleep','turtle','missed','notover'],
+ ['haha','sad','phew','thx','argh','omg','unlucky','cool'],['gg','again','bye','youwon','revenge','friends','enjoyed','rest']];
+const PHR={uz:{c:['Salom','O\'yin','Maqtov','Hazil','Hissiyot','Xayr'],
+ hi:'👋 Salom!',salam:'🤝 Assalomu alaykum!',luck:'🍀 Omad!',gl:'😊 Yaxshi o\'yin tilayman!',howru:'🙌 Qalaysiz?',evening:'🌙 Xayrli kech!',morning:'☀️ Xayrli tong!',letsgo:'🔥 Qani, boshladik!',
+ think:'🤔 O\'ylayapman…',nice:'👍 Zo\'r yurish!',oops:'🙈 Xato qildim',close:'😬 Yaqin keldi!',wait:'⏳ Shoshiltirmang',myturn:'🎯 Endi navbat meniki',king:'👑 Damka bo\'ldim!',hurry:'⚡ Tezroq yuring',
+ wow:'🤩 Voy-bo\'!',strong:'💪 Kuchli o\'ynaysiz',well:'👏 Barakalla!',respect:'🫡 Hurmat!',smart:'🧠 Aqlli yurish!',champ:'🏆 Siz chempionsiz',master:'🎩 Usta ekansiz',beauty:'✨ Chiroyli!',
+ gotcha:'😏 Ana xolos!',surprise:'😜 Bu yurishni kutmagandingiz-a?',trap:'🪤 Ehtiyot bo\'ling, tuzoq!',tea:'🍵 Choy ichib kelaymi?',sleep:'😴 Uxlab qoldingizmi?',turtle:'🐢 Toshbaqa ham tezroq yuradi',missed:'🫣 Ko\'rmay qoldingiz-ku!',notover:'🙃 Hali hammasi oldinda',
+ haha:'😂 Ha-ha',sad:'😢 Afsus',phew:'😮‍💨 Uf, qutuldim',thx:'🙏 Rahmat!',argh:'😡 Eh, attang!',omg:'😱 Voy!',unlucky:'🥲 Omadim kelmadi',cool:'😎 Hammasi nazoratda',
+ gg:'🤝 Yaxshi o\'yin bo\'ldi!',again:'🔁 Yana bittami?',bye:'👋 Xayr!',youwon:'🏳️ Bu safar siz yutdingiz',revenge:'😤 Qasos olaman!',friends:'🤗 Do\'st bo\'lamizmi?',enjoyed:'⭐ Siz bilan o\'ynash yoqdi',rest:'🌙 Yaxshi dam oling'},
+ ru:{c:['Привет','Игра','Похвала','Шутки','Эмоции','Пока'],
+ hi:'👋 Привет!',salam:'🤝 Ассалому алейкум!',luck:'🍀 Удачи!',gl:'😊 Хорошей игры!',howru:'🙌 Как дела?',evening:'🌙 Добрый вечер!',morning:'☀️ Доброе утро!',letsgo:'🔥 Поехали!',
+ think:'🤔 Думаю…',nice:'👍 Отличный ход!',oops:'🙈 Ошибся',close:'😬 Было близко!',wait:'⏳ Не торопите',myturn:'🎯 Теперь мой ход',king:'👑 Я в дамках!',hurry:'⚡ Ходите быстрее',
+ wow:'🤩 Ого!',strong:'💪 Сильно играете',well:'👏 Молодец!',respect:'🫡 Уважение!',smart:'🧠 Умный ход!',champ:'🏆 Вы чемпион',master:'🎩 Да вы мастер',beauty:'✨ Красиво!',
+ gotcha:'😏 Вот так-то!',surprise:'😜 Не ожидали такого хода?',trap:'🪤 Осторожно, ловушка!',tea:'🍵 Сходить пока за чаем?',sleep:'😴 Вы уснули?',turtle:'🐢 Черепаха и то быстрее',missed:'🫣 Проглядели!',notover:'🙃 Ещё не вечер',
+ haha:'😂 Ха-ха',sad:'😢 Жаль',phew:'😮‍💨 Фух, спасся',thx:'🙏 Спасибо!',argh:'😡 Эх, досада!',omg:'😱 Ой!',unlucky:'🥲 Не повезло',cool:'😎 Всё под контролем',
+ gg:'🤝 Хорошая игра!',again:'🔁 Ещё одну?',bye:'👋 Пока!',youwon:'🏳️ В этот раз вы победили',revenge:'😤 Я отыграюсь!',friends:'🤗 Будем друзьями?',enjoyed:'⭐ Приятно было сыграть',rest:'🌙 Хорошего отдыха'},
+ en:{c:['Hello','Game','Praise','Banter','Feelings','Bye'],
+ hi:'👋 Hi!',salam:'🤝 Assalamu alaikum!',luck:'🍀 Good luck!',gl:'😊 Have a good game!',howru:'🙌 How are you?',evening:'🌙 Good evening!',morning:'☀️ Good morning!',letsgo:'🔥 Let\'s go!',
+ think:'🤔 Thinking…',nice:'👍 Nice move!',oops:'🙈 My mistake',close:'😬 That was close!',wait:'⏳ Don\'t rush me',myturn:'🎯 My turn now',king:'👑 I got a king!',hurry:'⚡ Move faster',
+ wow:'🤩 Wow!',strong:'💪 You play strong',well:'👏 Well done!',respect:'🫡 Respect!',smart:'🧠 Clever move!',champ:'🏆 You\'re a champion',master:'🎩 You\'re a master',beauty:'✨ Beautiful!',
+ gotcha:'😏 Gotcha!',surprise:'😜 Didn\'t see that coming?',trap:'🪤 Careful, it\'s a trap!',tea:'🍵 Should I go make tea?',sleep:'😴 Did you fall asleep?',turtle:'🐢 A turtle would be faster',missed:'🫣 You missed that!',notover:'🙃 It\'s not over yet',
+ haha:'😂 Haha',sad:'😢 Too bad',phew:'😮‍💨 Phew, escaped',thx:'🙏 Thanks!',argh:'😡 Argh!',omg:'😱 Oh no!',unlucky:'🥲 Bad luck',cool:'😎 All under control',
+ gg:'🤝 Good game!',again:'🔁 One more?',bye:'👋 Bye!',youwon:'🏳️ You won this time',revenge:'😤 I\'ll get my revenge!',friends:'🤗 Shall we be friends?',enjoyed:'⭐ Enjoyed playing with you',rest:'🌙 Have a good rest'}};
 const phrL=()=>PHR[S.lang]||(['uzc','kaa'].includes(S.lang)?PHR.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PHR.ru:PHR.en);
-// a phrase travels as a short code ("p:gg"); every player sees it in their own language
 const phrText=code=>code&&code.startsWith('p:')?(phrL()[code.slice(2)]||null):code;
 let phrCat=0;
 function renderPhrases(){const L=phrL();
- $('phrCat').innerHTML=PHR_CATS.map((c,i)=>`<button data-pc="${i}" class="${i===phrCat?'on':''}">${c[0]} ${L.c[i]}</button>`).join('')+`<button data-mute="1">${S.chatMute?'🔕':'🔔'}</button>`;
- $('phr').innerHTML=PHR_CATS[phrCat][1].map(k=>`<button data-ph="${k}">${L[k]}</button>`).join('')}
-$('phrCat').onclick=e=>{const c=e.target.closest('[data-pc]');if(c){phrCat=+c.dataset.pc;renderPhrases();return}
- if(e.target.closest('[data-mute]')){S.chatMute=!S.chatMute;save();renderPhrases();toast(S.chatMute?'🔕':'🔔')}};
-$('phr').onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;const code='p:'+b.dataset.ph;say(phrText(code),true);
+ $('phrCat').innerHTML=PHR_CATS.map((c,i)=>`<button data-pc="${i}" class="${i===phrCat?'on':''}">${L.c[i]}</button>`).join('');
+ $('phr').innerHTML=PHR_CATS[phrCat].map(k=>`<button data-ph="${k}">${L[k]}</button>`).join('');
+ const rec=(S.phrRec||[]).filter(k=>L[k]).slice(0,3);$('phrRec').innerHTML=rec.map(k=>`<button data-ph="${k}">${L[k]}</button>`).join('');
+ $('phrRecW').hidden=!rec.length}
+$('phrCat').onclick=e=>{const c=e.target.closest('[data-pc]');if(c){phrCat=+c.dataset.pc;renderPhrases()}};
+// one way to send a phrase: the sheet, the recent row and the quick chips under the chat all call this
+function sendPhrase(k){const code='p:'+k;if(!phrL()[k])return;say(phrText(code),true);
+ S.phrRec=[k,...(S.phrRec||[]).filter(x=>x!==k)].slice(0,6);save();
  if(typeof NET!=='undefined'&&NET.game){wsSend({type:'chat.sticker',code});return}
- task(3);if(!opp.bot&&!S.chatMute&&Math.random()<.5){const r=['p:thx','p:gl','p:nice','p:gg'];setTimeout(()=>say(phrText(r[Math.random()*4|0]),false),1100)}};
+ task(3);if(!opp.bot&&!S.chatMute&&Math.random()<.5){const r=['thx','gl','nice','gg','haha','notover'];setTimeout(()=>say(phrText('p:'+r[Math.random()*r.length|0]),false),1100)}}
+$('phrBox').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)sendPhrase(b.dataset.ph)});
 
 // ===== 10-emotes.js
 // ------------------------------------------------------------ big emotes over the board (free for everyone)
 const EMOTES=['😆','😭','😜','😡','👍','🤝'];
 let emoLast=0;
-function emotePop(e,me){if(!me&&S.chatMute)return;const d=document.createElement('div');d.className='emoPop '+(me?'me':'op');d.textContent=e;
+function emotePop(e,me){if(!me&&(S.chatMute||chatHidden()))return;const d=document.createElement('div');d.className='emoPop '+(me?'me':'op');d.textContent=e;
  document.querySelector('.bw').append(d);setTimeout(()=>d.remove(),2000);try{vib('l')}catch(_){}}
-$('emoBar').insertAdjacentHTML('afterbegin',EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join(''));
+$('emoRow').innerHTML=EMOTES.map(e=>`<button data-emo="${e}">${e}</button>`).join('');
 $('emoB').onclick=()=>{$('emoBar').hidden=!$('emoBar').hidden};
 $('emoBar').onclick=ev=>{const b=ev.target.closest('[data-emo]');if(!b)return;$('emoBar').hidden=true;
  if(Date.now()-emoLast<2500)return; // gentle spam guard
@@ -1341,7 +1486,7 @@ function onNet(m){switch(m.type){
  case 'draw.offered':dialog('🤝',t('offered'),'',[[t('no'),()=>wsSend({type:'game.draw.answer',accept:false})],[t('yes'),()=>wsSend({type:'game.draw.answer',accept:true}),1]]);break;
  case 'draw.declined':say('😅',false);toast(t('refused'));break;
  // opponent.away / opponent.back: see 26-heartbeat-away.js
- case 'chat.sticker':{if(S.chatMute)break;if(EMOTES.includes(String(m.data))){emotePop(String(m.data),false);break}const tx=phrText(String(m.data));if(tx)say(tx.slice(0,60),false);break}
+ case 'chat.sticker':stickerIn(String(m.data));break;
  case 'error':if(m.code!=='ILLEGAL_MOVE')console.warn('server:',m.code);break}}
 
 // ---- message bus
@@ -1398,7 +1543,7 @@ $('acc').onclick=()=>{if(!NET.on){stopSearch();show('game');newGame();return}cle
 $('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',id:NET.prop,accept:false});startSearch()};
 $('resB').onclick=()=>!over&&dialog('🏳',t('resignQ'),`<p class="mut">${t('resignS')}</p>`,[[t('no'),()=>{}],[t('yes'),()=>NET.game?wsSend({type:'game.resign'}):finish('l','resigned'),1]]);
 const _drawB=$('drawB').onclick;$('drawB').onclick=()=>{if(!NET.game)return _drawB();if(over||moveNo<2)return;say('🤝',true);toast(t('offered'));wsSend({type:'game.draw.offer'})};
-const _stk=$('stk').onclick;$('stk').onclick=e=>{if(!NET.game)return _stk(e);const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);wsSend({type:'chat.sticker',code:b.dataset.s})};
+// stickers online: sendSticker (08-chat.js) sends them over the socket
 const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();
  // AdsGram rewarded video. The coins are granted by the server when AdsGram calls our reward URL,
  // so the client only shows the ad and then refreshes the balance.
@@ -1584,8 +1729,10 @@ const toggleSheet=k=>{const open=$(k).hidden;closeSheets();$(k).hidden=!open};
 $('emoB').onclick=e=>{e.stopPropagation();toggleSheet('emoBar')};
 $('phrB').onclick=e=>{e.stopPropagation();toggleSheet('phrBox')};
 // a pick closes the sheet; a tap anywhere else closes it too (category tabs keep it open)
-document.addEventListener('click',e=>{if(e.target.closest('#phrCat'))return;
- if(e.target.closest('#emoBar [data-emo],#stk [data-s],#phr [data-ph]')){setTimeout(closeSheets,0);return}
+// the two sheets share a switch at the top: Phrases | Stickers
+document.addEventListener('click',e=>{const sg=e.target.closest('[data-seg]');if(sg){e.stopPropagation();closeSheets();$(sg.dataset.seg==='phr'?'phrBox':'emoBar').hidden=false;return}},true);
+document.addEventListener('click',e=>{if(e.target.closest('#phrCat,#stkTabs'))return;
+ if(e.target.closest('#emoBar [data-emo],#stk [data-s],#phrBox [data-ph]')){setTimeout(closeSheets,0);return}
  if(!e.target.closest('.sheet'))closeSheets()});
 // emoji-only chat lines stay big, text lines stay small
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('m')){const tx=n.firstChild?.textContent||'';if(!/[\p{L}\p{N}]/u.test(tx))n.classList.add('emo')}}))).observe($('msgs'),{childList:true});
@@ -2104,6 +2251,99 @@ const _sh3=show;show=function(id){const r=_sh3(id);const M=$('ldMe');if(M&&id!==
 // "back to game" pill must go as soon as the game is over, not on the next screen change
 const _fin3=finish;finish=function(...a){const r=_fin3.apply(this,a);const g=$('retG');if(g)g.hidden=true;return r};
 home3();prem3();
+
+// ===== 41-chat-text.js
+// ------------------------------------------------------------ free-text chat, quick chips, report and block
+// Online the server checks every line (80 chars, no links or phone numbers, swear words become ***, flood limit,
+// 3 finished games first) and sends it back to both players; only then is it shown. Nothing here trusts the text:
+// it is always painted with textContent.
+const CHT={uz:{segP:'Iboralar',segS:'Stikerlar',freeE:'Taxta ustida katta chiqadi · bepul',recent:'Oxirgi ishlatilganlar',owned:'Sizda bor',newB:'yangi',
+  packS:'{n} ta jonli stiker, taxtaga sakrab tushadi',msg:'Xabar',ph:'Xabar yozing…',phNew:'3 ta o\'yindan keyin yozish mumkin',phOff:'Yozuvli chat o\'chirilgan',phMute:'Yozish vaqtincha yopilgan',
+  CHAT_FAST:'Biroz sekinroq yozing',CHAT_LINK:'Havola, @username va telefon raqam yuborilmaydi',CHAT_LONG:'Xabar 80 belgidan oshmasin',CHAT_NEW:'3 ta o\'yindan keyin yozish mumkin',
+  CHAT_MUTED:'Shikoyatlar sabab yozish 24 soatga yopildi',STICKER_LOCKED:'Bu stiker paketi sizda yo\'q',REPORT_LIMIT:'Bugun juda ko\'p shikoyat yubordingiz',NO_OPPONENT:'Raqib topilmadi',
+  hide:'Bu o\'yinda xabarlarini yashirish',unhide:'Xabarlarini ko\'rsatish',report:'Shikoyat qilish',block:'Bloklash',why:'Shikoyat sababi',
+  reasons:['Haqorat yoki so\'kinish','Spam yoki reklama','Aldash yoki bot','Boshqa'],send:'Shikoyatni yuborish',reported:'Shikoyat yuborildi. Rahmat!',
+  blockQ:'Bloklaysizmi?',blockS:'U bilan qayta juftlanmaysiz va xabarlari ko\'rinmaydi. Profil sozlamalarida ochish mumkin.',blocked:'Bloklandi',
+  tcT:'Yozuvli chat',tcS:'O\'chirilsa, faqat iboralar va stikerlar qoladi',blkT:'Bloklanganlar',blkS:'Bloklagan o\'yinchilaringiz ro\'yxati',none:'Hech kim bloklanmagan',unblock:'Ochish',close:'Yopish'},
+ ru:{segP:'Фразы',segS:'Стикеры',freeE:'Большие на доске · бесплатно',recent:'Недавние',owned:'Есть у вас',newB:'новинка',
+  packS:'{n} живых стикеров, прыгают на доску',msg:'Сообщение',ph:'Напишите сообщение…',phNew:'Писать можно после 3 игр',phOff:'Текстовый чат выключен',phMute:'Чат временно закрыт',
+  CHAT_FAST:'Пишите чуть медленнее',CHAT_LINK:'Ссылки, @username и номера телефонов нельзя',CHAT_LONG:'Не больше 80 символов',CHAT_NEW:'Писать можно после 3 игр',
+  CHAT_MUTED:'Из-за жалоб чат закрыт на 24 часа',STICKER_LOCKED:'У вас нет этого набора стикеров',REPORT_LIMIT:'Сегодня слишком много жалоб',NO_OPPONENT:'Соперник не найден',
+  hide:'Скрыть его сообщения в этой игре',unhide:'Показать сообщения',report:'Пожаловаться',block:'Заблокировать',why:'Причина жалобы',
+  reasons:['Оскорбления или мат','Спам или реклама','Обман или бот','Другое'],send:'Отправить жалобу',reported:'Жалоба отправлена. Спасибо!',
+  blockQ:'Заблокировать?',blockS:'Вы больше не встретитесь в подборе, его сообщения скрыты. Разблокировать можно в профиле.',blocked:'Заблокирован',
+  tcT:'Текстовый чат',tcS:'Если выключить, останутся только фразы и стикеры',blkT:'Заблокированные',blkS:'Список заблокированных игроков',none:'Никто не заблокирован',unblock:'Разблокировать',close:'Закрыть'},
+ en:{segP:'Phrases',segS:'Stickers',freeE:'Big on the board · free',recent:'Recent',owned:'You own it',newB:'new',
+  packS:'{n} live stickers that jump onto the board',msg:'Message',ph:'Write a message…',phNew:'You can write after 3 games',phOff:'Text chat is off',phMute:'Chat is closed for now',
+  CHAT_FAST:'Write a bit slower',CHAT_LINK:'Links, @usernames and phone numbers are not allowed',CHAT_LONG:'Keep it under 80 characters',CHAT_NEW:'You can write after 3 games',
+  CHAT_MUTED:'Chat is closed for 24 hours after reports',STICKER_LOCKED:'You don\'t own this sticker pack',REPORT_LIMIT:'Too many reports today',NO_OPPONENT:'No opponent found',
+  hide:'Hide their messages this game',unhide:'Show their messages',report:'Report',block:'Block',why:'Reason',
+  reasons:['Insults or swearing','Spam or ads','Cheating or a bot','Other'],send:'Send report',reported:'Report sent. Thank you!',
+  blockQ:'Block this player?',blockS:'You won\'t be matched again and their messages are hidden. Unblock in your profile.',blocked:'Blocked',
+  tcT:'Text chat',tcS:'When off, only phrases and stickers are left',blkT:'Blocked players',blkS:'Players you have blocked',none:'Nobody is blocked',unblock:'Unblock',close:'Close'}};
+function chT(k){const d=CHT[S.lang]||(['uzc','kaa'].includes(S.lang)?CHT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CHT.ru:CHT.en);return d[k]??CHT.en[k]}
+const REASONS=['ABUSE','SPAM','CHEAT','OTHER'];
+// messages of this game's opponent hidden by the player (for this game only)
+let chatHideFor=null;
+function chatHidden(){return chatHideFor!=null&&chatHideFor===(typeof NET!=='undefined'&&NET.game?NET.game.id:'local')}
+function paintChatTexts(){document.querySelectorAll('[data-ct]').forEach(e=>e.textContent=chT(e.dataset.ct))}
+// ---- the text field: shown only against a person (the computer does not read chat)
+function chatMode(){if(!opp||opp.bot)return'bot';if(S.textChat===false)return'off';
+ if(typeof NET!=='undefined'&&NET.on&&NET.game){if(S.chatMuted&&S.chatMuted>Date.now())return'mute';if((S.games||0)<3)return'new'}return'on'}
+function paintChatBar(){const m=chatMode(),i=$('chatIn');$('chatBar').classList.toggle('bot',m==='bot');
+ const on=m==='on';i.disabled=!on;$('chatSend').disabled=!on;i.placeholder=chT({on:'ph',off:'phOff',new:'phNew',mute:'phMute',bot:'ph'}[m]);$('cinW').classList.toggle('dim',!on)}
+function chatReset(){chatHideFor=null;$('chatIn').value='';$('chatN').textContent='0/80';paintChatTexts();paintChatBar();paintChips(true)}
+$('chatIn').addEventListener('input',e=>{$('chatN').textContent=[...e.target.value].length+'/80'});
+$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendText()}});
+$('chatSend').onclick=()=>sendText();
+let lastTx=0;
+function sendText(){const i=$('chatIn'),tx=i.value.replace(/\s+/g,' ').trim();if(!tx||chatMode()!=='on')return;
+ if([...tx].length>80){toast(chT('CHAT_LONG'));return}
+ if(Date.now()-lastTx<1500){toast(chT('CHAT_FAST'));return}lastTx=Date.now();
+ i.value='';$('chatN').textContent='0/80';
+ if(typeof NET!=='undefined'&&NET.on&&NET.game){wsSend({type:'chat.text',text:tx});return} // shown when the server sends it back
+ say(tx,true);if(!S.chatMute&&Math.random()<.45){const r=['thx','haha','nice','howru','notover'];setTimeout(()=>say(phrText('p:'+r[Math.random()*r.length|0]),false),1300)}}
+handle('chat.text',m=>{const tx=String(m.text||'').slice(0,120);if(!tx)return true;
+ if(m.me){say(tx,true);return true}
+ if(S.chatMute||S.textChat===false||chatHidden())return true;say(tx,false);return true});
+const CHAT_ERR=['CHAT_FAST','CHAT_LINK','CHAT_LONG','CHAT_NEW','CHAT_MUTED','STICKER_LOCKED','REPORT_LIMIT','NO_OPPONENT'];
+handle('error',m=>{if(!CHAT_ERR.includes(m.code))return;toast(chT(m.code));
+ if(m.code==='CHAT_MUTED'){S.chatMuted=Date.now()+36e5;paintChatBar()}if(m.code==='CHAT_NEW'){S.games=Math.min(S.games||0,2);paintChatBar()}return true});
+handle('report.ok',()=>{toastG(chT('reported'));return true});
+handle('block.ok',()=>{toastG(chT('blocked'));chatHideFor=NET.game?NET.game.id:'local';return true});
+// ---- quick chips above the field: phrases that fit the moment
+function chipCodes(){if(over)return['gg','again','revenge','enjoyed'];if((moveNo||0)<2)return['hi','luck','gl','letsgo'];
+ if(turn!==1)return['think','wait','trap','tea'];return(moveNo>>1)%2?['nice','gotcha','surprise','notover']:['smart','wow','phew','cool']}
+let chipKey='';
+function paintChips(force){const box=$('chips');if(!box)return;const on=$('s-game').classList.contains('on')&&opp&&!opp.bot;box.hidden=!on;if(!on)return;
+ const c=chipCodes(),k=c.join()+S.lang;if(k===chipKey&&!force)return;chipKey=k;const L=phrL();
+ box.innerHTML=c.filter(x=>L[x]).map(x=>`<button data-chip="${x}">${L[x]}</button>`).join('')}
+$('chips').onclick=e=>{const b=e.target.closest('[data-chip]');if(b)sendPhrase(b.dataset.chip)};
+setInterval(()=>{if($('s-game').classList.contains('on'))paintChips()},700);
+// ---- opponent card: hide, report, block (from the opponent's avatar or name in an online game)
+const _dialog=dialog;dialog=function(i,ti,body,btns,col){_dialog(i,ti,body,btns,col);
+ if(NET.cardFor&&$('pcAv')){const id=NET.cardFor;NET.cardFor=null;const box=document.createElement('div');box.className='mod';
+  [['hide',()=>{const g=NET.game?NET.game.id:'local';chatHideFor=chatHideFor===g?null:g;toast(chT(chatHideFor?'hide':'unhide'))}],
+   ['report',()=>openReport()],['block',()=>_dialog('',chT('blockQ'),`<p class="mut">${esc(chT('blockS'))}</p>`,[[t('no'),()=>{}],[chT('block'),()=>wsSend({type:'player.block'}),1]])]]
+  .forEach(([k,f])=>{const b=document.createElement('button');b.className='mb '+k;b.textContent=k==='hide'&&chatHidden()?chT('unhide'):chT(k);b.onclick=()=>{$('dlg').classList.remove('on');f()};box.append(b)});
+  $('dB').append(box)}};
+const _pcard=playerCard;playerCard=function(id){if(NET.on&&id&&id===NET.oppId)NET.cardFor=id;return _pcard(id)};
+function openReport(){const rs=chT('reasons');
+ _dialog('',chT('why'),`<div class="rep">${rs.map((r,i)=>`<label><input type="radio" name="why" value="${REASONS[i]}"${i?'':' checked'}><span>${esc(r)}</span></label>`).join('')}</div>`,
+  [[t('cancel'),()=>{}],[chT('send'),()=>{const v=document.querySelector('input[name="why"]:checked')?.value||'OTHER';wsSend({type:'player.report',reason:v})},1]],1)}
+// ---- settings: text chat on/off, the block list
+$('txtChat').checked=S.textChat!==false;
+$('txtChat').onchange=e=>{S.textChat=e.target.checked;save();paintChatBar()};
+async function blocksApi(method,path){const r=await fetch(API_URL+'/api/me/blocks'+(path||''),{method,headers:NET.token?{Authorization:'Bearer '+NET.token}:{}});if(!r.ok)throw new Error(r.status);return r.json()}
+function openBlocks(){blocksApi('GET').then(list=>{
+ const body=list.length?`<div class="blk">${list.map(p=>`<div class="br"><span>${esc(p.name)}#${p.tag}</span><button data-unb="${+p.id}">${esc(chT('unblock'))}</button></div>`).join('')}</div>`:`<p class="mut">${esc(chT('none'))}</p>`;
+ dialog('',chT('blkT'),body,[[chT('close'),()=>{},1]])}).catch(netErr)}
+$('blkB').onclick=openBlocks;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-unb]');if(!b)return;b.disabled=true;
+ blocksApi('DELETE','/'+(+b.dataset.unb)).then(()=>b.closest('.br').remove()).catch(netErr)});
+paintChatTexts();
+const _shCh=show;show=function(id){const r=_shCh(id);if(id==="profile"||id==="game"){paintChatTexts();$('txtChat').checked=S.textChat!==false;paintChatBar()}return r};
+window.__shkChat={phr:()=>PHR,cats:()=>PHR_CATS,stkp:()=>STKP,set:(k,v)=>{S[k]=v},get:k=>S[k],mode:()=>chatMode(),net:m=>onNet(m)}; // test hook (no data, no secrets)
 
 // ===== 41-monetization.js
 // ---------- money, part 1: "watch an ad to double this game's coins", one ad between games for players without
