@@ -1,0 +1,79 @@
+/* design v3 (40-design-v3.js): daily gift on top, clean lists with a podium, Premium first, gold icons in text */
+/* icons that replace emoji inside text */
+.ei{display:inline-flex;vertical-align:-.16em;line-height:1}.ei svg{width:1.1em;height:1.1em}
+.ei svg.gi{width:1.1em;height:1.1em;stroke-width:2}
+.ei .eis{fill:#f0c75e}.ei .eic{display:block}
+.pri .ei svg.gi,#gt .ei svg.gi,.frGold .ei svg.gi,.retG .ei svg.gi{stroke:currentColor}.pri .ei .eis,#gt .ei .eis,.frGold .ei .eis{fill:currentColor}
+#gt{background:linear-gradient(180deg,#f6d48a,#d9a443)!important;color:#2a1a05!important}
+
+/* home: the daily gift comes first, one big Play, then level and the tournament */
+#s-menu>.hero,#s-menu>.hsToday,#s-menu>#firstM{display:none!important}
+#s-menu>.bar{order:0}#s-menu>.web-login{order:1}#s-menu>.daily{order:2;margin:12px 0 0}#s-menu>.menu{order:3}#s-menu>.lvlC{order:4;margin:12px 0 0}
+#s-menu>.tour3{order:5}#s-menu>.hsMore{order:6}#s-menu>.chips{order:7}#s-menu>p{order:8}
+#s-menu>.daily{padding:12px 14px}#s-menu>.daily [data-t="dailyS"]{display:none}
+#s-menu>.daily .week{margin:10px 0 0;gap:4px}#s-menu>.daily .week div{padding:3px 0;font-size:10px;line-height:1.25}#s-menu>.daily .week b{font-size:12px}
+#s-menu>.daily .bar button{min-height:40px;padding:6px 16px}
+#s-menu>.lvlC{padding:10px 14px}
+.tour3{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:start;border-radius:18px;padding:12px 14px;
+ background:linear-gradient(135deg,#2a2417,#1b1d26 70%);border:1px solid #e8c27a55}
+.tour3 .x{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.tour3 .x b{font-size:15px}.tour3 .x small{color:var(--mut);font-size:12.5px;font-weight:700}
+.tour3 .go{color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap}
+.online .tour3{display:none!important}
+
+/* lists: no box inside a box; a row is a line with a soft divider */
+.card .lb,.card .task,.card .tr,.lb,.task,.tr{border:0;border-bottom:1px solid #ffffff0b;border-radius:0}
+.card .lb:last-child,.card .task:last-child,.card .tr:last-child{border-bottom:0}
+.lb{padding:10px 4px;gap:12px}.lb .n{width:26px;text-align:center;color:var(--mut);font-weight:800}.lb .x{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb.you{background:linear-gradient(90deg,#e8c27a24,transparent);border-radius:12px}
+.av3{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#262833;color:var(--ink);font-weight:800;font-size:14px;box-shadow:inset 0 0 0 1px #ffffff14}
+#lead .lb.inPod{display:none}
+#ldPod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:14px 0 4px}
+#ldPod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
+#ldPod .ring{border-radius:50%;padding:3px;background:linear-gradient(180deg,#f2f4f8,#b9bfcc)}
+#ldPod .ring .av3{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2px var(--bg)}
+#ldPod .pdA .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pdA .ring .av3{width:66px;height:66px;font-size:24px}
+#ldPod .pdC .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
+#ldPod .nm{font-size:13px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ldPod .pt{font-size:12.5px;font-weight:800;color:var(--gold)}
+#ldPod .st{width:100%;border-radius:12px 12px 0 0;border:1px solid #e8c27a40;border-bottom:0;background:linear-gradient(180deg,#e8c27a33,#e8c27a05);
+ display:flex;justify-content:center;padding-top:6px;font:700 22px Fredoka,Nunito,sans-serif;color:#d9dde6;height:58px}
+#ldPod .pdA .st{height:82px;color:#f6d58e}#ldPod .pdC .st{height:44px;color:#d99a62}
+#ldPod .pd.you .nm{color:var(--gold)}
+.ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:12px;
+ border-radius:16px;padding:9px 14px;background:linear-gradient(135deg,#2a2417,#1b1d26);border:1px solid var(--gold);box-shadow:0 -6px 24px #0008}
+.ldMe[hidden]{display:none}.ldMe .n{font-weight:800;color:var(--gold);min-width:26px;text-align:center}.ldMe .av3{background:var(--gold);color:#2a1a05}
+.ldMe .x{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.ldMe .x small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-rating{padding-bottom:70px}
+/* tasks: gold progress, quiet claim button until it is ready */
+.task{padding:12px 2px}.prog{background:#ffffff0d}.prog i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
+.task button:disabled{background:transparent;box-shadow:inset 0 0 0 1px #ffffff14;color:var(--mut);opacity:1;min-height:38px;font-size:13px}
+
+/* shop and pay: Premium is the first thing you see, in gold */
+.prem3{border:1px solid var(--gold)!important;background:radial-gradient(240px 160px at 90% 0%,#e8c27a30,transparent 70%),linear-gradient(150deg,#3a2f17,#1d1a14 55%,#15161c)!important;
+ box-shadow:0 12px 30px -14px #e8c27a88!important;padding:16px!important}
+.prem3>b{display:flex!important;align-items:center;gap:10px;font:700 20px Fredoka,Nunito,sans-serif!important;color:#f6d58e}
+.prem3>b small{display:block;font:700 12px Nunito,sans-serif;color:#c9b98f}
+.prem3 .pcr svg.gi{width:32px;height:32px;stroke-width:1.6}
+#s-shop .prem3 [data-t="premS"]{display:none}
+.p3L{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:6px}.p3L li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.p3L svg.gi{width:18px;height:18px}
+#premB,.pay3 [data-pk="prem"]{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#c9973f)!important;color:#2a1a05!important;font-weight:800;min-height:48px;margin-top:10px!important;width:100%}
+#premB .ei .eis,.pay3 [data-pk="prem"] .ei .eis{fill:#2a1a05}
+.pay3 .mut{color:#cfc8b8!important}
+.pk{border:0!important;background:none}.pk button{position:relative}
+.pk .bn{position:absolute;top:8px;right:8px;background:#8fd19e22;color:var(--grn);border-radius:8px;padding:1px 6px;font-size:11.5px;font-weight:800}
+.shopGo{display:none!important}#s-shop{padding-bottom:20px!important}#s-shop>[style*="height:76px"]{display:none}
+input[type=checkbox]{accent-color:var(--gold)}
+
+/* tabs in the bottom menu need no Back button: the menu is right there */
+body.nav #s-shop .top .back,body.nav #s-tour .top .back,body.nav #s-rating .top .back,body.nav #s-profile .top .back{display:none}
+#s-tour .top,#s-rating .top,#s-profile .top{margin:0}
+
+/* game: gold edge on the board, readable coordinates, no empty chat box */
+#board{box-shadow:0 0 0 1px #e8c27a66,0 12px 30px #0009}
+#board .c .co{font-size:10.5px;opacity:.8;font-weight:800}
+#s-game #chat:has(#msgs:empty){background:transparent}
+
+/* back-to-game pill in gold */
+.retG{background:linear-gradient(180deg,#f6d48a,#d9a443)!important;color:#2a1a05!important}.retG svg.gi{stroke:#2a1a05!important}
+body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bottom))}
+.xp i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
+#board .c.l .co{color:#7a5634}#board .c.d .co{color:#f3e3c3}
