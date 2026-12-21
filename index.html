@@ -251,36 +251,100 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 /* website sign-in box (36-web-login.js) */
 .web-login{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0}
 .web-login p{margin:0;text-align:center}
+
+/* 10-home-v2.css */
+/* home screen v2: line icons in tinted badges, symmetric tiles, sections (37-home-v2.js) */
+#s-menu>.bar{order:0}#s-menu>.hero{order:1}#s-menu>.menu{order:2}#s-menu>.hsMore{order:3}#s-menu>.chips{order:4}
+#s-menu>.hsToday{order:5}#s-menu>.daily{order:6}#s-menu>.lvlC{order:7}#s-menu>p{order:8}
+#s-menu svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+#s-menu>.bar .hdr .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #e9b35666}
+#s-menu>.bar .coin,#s-menu>.bar .lang{background:#ffffff0d;border:1px solid #ffffff12;border-radius:999px;min-height:36px;padding:0 10px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--ink)}
+#s-menu>.bar .coin .cn{width:20px;height:20px;flex:none}
+#s-menu>.bar .coin .plus{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#2a1a05;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1}
+#s-menu>.bar .lang svg.i{width:18px;height:18px;color:var(--mut)}
+/* hero */
+#s-menu>.hero{background:linear-gradient(135deg,#4a5a86 0%,#33415f 50%,#2c5a55 100%);border:1px solid #ffffff14;border-radius:24px;padding:18px 16px 16px;animation:none}
+#s-menu>.hero svg.art{position:absolute;right:-8px;top:-4px;width:140px;height:130px;opacity:1;animation:none}
+#s-menu>.hero .ht{font-size:32px;line-height:1;letter-spacing:.3px}
+#s-menu>.hero .mut{color:#d6dae6;margin-top:6px;max-width:60%}
+#s-menu>.hero .live{background:#0004;padding:5px 11px;font-size:12.5px;font-weight:800}
+/* tinted icon badge */
+.hb{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;position:relative}
+.hb.big{flex-basis:46px;width:46px;height:46px;border-radius:14px}.hb.big svg.i{width:26px;height:26px}
+.c1{background:#e9b35622;color:#e9b356}.c2{background:#7aa7ff22;color:#8fb3ff}.c3{background:#8fd19e22;color:#8fd19e}.c4{background:#e07a5f22;color:#f0917a}
+.c5{background:#5fc9c022;color:#6fd6cc}.c6{background:#b59cff22;color:#c2adff}.c7{background:#e9d3a622;color:#e9d3a6}.c8{background:#ff8fb322;color:#ff9fbf}
+.hb.dot::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 2.5px var(--pan)}
+.hb .cnt{position:absolute;right:-6px;top:-6px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;border-radius:9px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--pan)}
+.hb .cnt[hidden]{display:none}
+/* play */
+.menu button.pri{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:start;border-radius:22px;padding:16px 18px;background:linear-gradient(135deg,#f6c768,#e2a23c);box-shadow:0 10px 24px -10px #e9b356aa,inset 0 1px 0 #fff6}
+.menu .pri .pb{width:52px;height:52px;border-radius:50%;background:#2a1a05;color:#f6c768;display:grid;place-items:center;flex:none}
+.menu .pri .pb svg{width:22px;height:22px;fill:currentColor;margin-inline-start:3px}
+.menu .pri .pt{display:flex;flex-direction:column;flex:1;min-width:0}
+.menu .pri .pt b{font-size:26px;line-height:1.05}
+.menu .pri .pt small{font:700 13px/1.3 Nunito,system-ui,sans-serif;opacity:.75}
+.menu .pri .ar{opacity:.6;color:#2a1a05}
+[dir=rtl] .menu .pri .ar{transform:scaleX(-1)}
+/* tiles */
+.menu button:not(.pri){background:var(--pan);border:1px solid #ffffff0a;border-radius:18px;min-height:66px;padding:10px 12px;gap:11px;font-weight:800;font-size:14.5px}
+.menu .wide{background:linear-gradient(90deg,#e9b3561c,#ffffff08)!important;border-color:#e9b35640!important}
+.menu .wide #blitzBtnT{display:flex;flex-direction:column}
+.menu .wide #blitzBtnT small{color:var(--mut);font-size:12px;font-weight:700}
+/* section titles */
+.hsec{color:var(--mut);font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:16px 4px 8px}
+/* more: one row of four */
+#s-menu>.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+#s-menu>.chips button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;background:var(--pan);border:1px solid #ffffff0a;border-radius:18px;padding:12px 4px 10px;min-height:86px;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center}
+/* daily gift */
+#s-menu>.daily{background:linear-gradient(135deg,#e9b35620,var(--pan) 60%);border:1px solid #e9b35640;border-radius:20px;margin-top:0}
+#s-menu>.daily .bar{gap:12px}
+#s-menu>.daily .x b[data-t]{display:block;font-size:15.5px}
+#s-menu>.daily .strk{display:inline-flex;align-items:center;gap:4px;color:var(--mut);font-size:12.5px;font-weight:700}
+#s-menu>.daily .strk svg.i{width:15px;height:15px;color:#f0917a}
+#s-menu>.daily .week div{border-radius:11px;font-weight:700}
+#s-menu>.daily .week .ok{background:#8fd19e1f;color:var(--grn)}#s-menu>.daily .week .ok b{color:var(--grn)}
+#s-menu>.daily .week .now{background:#e9b35626;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}#s-menu>.daily .week .now b{color:var(--acc)}
+/* level */
+#s-menu>.lvlC{display:flex;align-items:center;gap:14px;border:1px solid #ffffff0a;border-radius:20px}
+#s-menu>.lvlC .lvB{flex:1;min-width:0}
+.lvlC .ring{width:52px;height:52px;flex:none;position:relative;display:grid;place-items:center}
+.lvlC .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.lvlC .ring circle{fill:none;stroke:var(--bg);stroke-width:5}
+.lvlC .ring .rv{stroke:#8fb3ff;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.lvlC .ring b{font:700 18px Fredoka,Nunito,sans-serif}
 </style>
 </head><body><div id="boot" aria-label="loading"><div class="bootLogo"><i></i><i></i><i></i><i></i></div><b>Shashkist</b><span class="bootBar"><span></span></span></div><div class="wrap">
 
 <section class="scr on" id="s-menu">
- <div class="bar"><button class="x me hdr" data-go="profile"><div class="av" id="av">A</div><div class="hn"><b id="nm"></b><div class="mut"><b id="rt"></b> · <span id="league"></span></div></div></button><button class="coin" data-go="pay" style="min-height:36px">🪙 <span id="coins">0</span> ＋</button><button class="lang" id="langB">🌐 UZ</button></div>
+ <div class="bar"><button class="x me hdr" data-go="profile"><div class="av" id="av">A</div><div class="hn"><b id="nm"></b><div class="mut"><b id="rt"></b> · <span id="league"></span></div></div></button><button class="coin" data-go="pay" style="min-height:36px"><svg class="cn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9b356"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#a8711e" stroke-width="2"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="lang" id="langB">🌐 UZ</button></div>
  <div class="hero">
-  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="46" r="32" fill="#f6efe0"/><circle cx="48" cy="46" r="24" fill="none" stroke="#c9bfa8" stroke-width="3"/><circle cx="70" cy="70" r="27" fill="#262626"/><circle cx="70" cy="70" r="19" fill="none" stroke="#555" stroke-width="3"/><text x="70" y="78" font-size="22" text-anchor="middle" fill="#f2b84b">♛</text></svg>
+  <svg class="art" viewBox="0 0 140 130" aria-hidden="true"><defs><radialGradient id="hW" cx=".35" cy=".3"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9cdb4"/></radialGradient><radialGradient id="hK" cx=".35" cy=".3"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#151515"/></radialGradient></defs><g opacity=".16" fill="#fff"><rect x="20" y="0" width="20" height="20"/><rect x="60" y="0" width="20" height="20"/><rect x="100" y="0" width="20" height="20"/><rect x="40" y="20" width="20" height="20"/><rect x="80" y="20" width="20" height="20"/><rect x="120" y="20" width="20" height="20"/><rect x="60" y="40" width="20" height="20"/><rect x="100" y="40" width="20" height="20"/><rect x="80" y="60" width="20" height="20"/><rect x="120" y="60" width="20" height="20"/><rect x="100" y="80" width="20" height="20"/></g><ellipse cx="66" cy="70" rx="30" ry="8" fill="#0005"/><circle cx="64" cy="54" r="28" fill="url(#hW)"/><circle cx="64" cy="54" r="20" fill="none" stroke="#c4b796" stroke-width="2.5"/><ellipse cx="102" cy="104" rx="26" ry="7" fill="#0006"/><circle cx="100" cy="90" r="25" fill="url(#hK)"/><circle cx="100" cy="90" r="17" fill="none" stroke="#5a5a5a" stroke-width="2.5"/><path d="M89 95l3-11 5 6 3-8 3 8 5-6 3 11z" fill="#e9b356"/></svg>
   <h1 class="ht">Shashkist</h1>
   <div class="mut" data-t="tagline"></div>
   <div class="what" id="what"></div>
   <div class="live"><i></i><span id="liveN">12 340</span>&nbsp;<span data-t="online"></span></div>
    </div>
- <div class="card lvlC"><div class="bar"><b class="x"><span data-t="lvl"></span> <span id="lvN"></span></b><span class="mut" id="xpT"></span></div><div class="xp"><i id="xpB"></i></div>
-  <div class="mut" id="lgT"></div><div class="xp" style="height:6px"><i id="lgB"></i></div></div>
- <div class="card daily" id="dailyC" style="display:block"><div class="bar"><div style="font-size:30px">🎁</div><div class="x"><b data-t="dailyT"></b> · 🔥 <b id="lsN"></b></div><button class="pri" id="dailyB" data-t="take"></button></div>
+ <div class="card lvlC"><div class="ring" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="rv" id="lvRing" cx="24" cy="24" r="20"/></svg><b id="lvRN"></b></div><div class="lvB"><div class="bar"><b class="x"><span data-t="lvl"></span> <span id="lvN"></span></b><span class="mut" id="xpT"></span></div><div class="xp"><i id="xpB"></i></div>
+  <div class="mut" id="lgT"></div><div class="xp" style="height:6px"><i id="lgB"></i></div></div></div>
+ <div class="card daily" id="dailyC" style="display:block"><div class="bar"><span class="hb c1 big"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.5 7 6.8 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.7-5 1.7-5 1.7z"/></svg></span><div class="x"><b data-t="dailyT"></b><span class="strk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-8.3.5 1.8 1.6 2.8 2.6 3.2C11.8 6.6 13 4.4 15 3c-.3 2.8 3.5 6 3.5 11.2 0 3.9-2.7 6.8-6.5 6.8z" fill="currentColor" fill-opacity=".25"/></svg><b id="lsN"></b></span></div><button class="pri" id="dailyB" data-t="take"></button></div>
   <div class="week" id="week"></div><div class="mut" data-t="dailyS"></div></div>
  <div class="firstG" id="firstM" hidden></div><div class="menu">
-  <button class="pri" data-go="search">▶ <span data-t="play"></span></button>
-  <button class="onlyOnline wide" id="blitzBtn"><i class="ic">⚡</i><span id="blitzBtnT"></span></button>
-  <button data-go="bot"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg> <span data-t="vsBot"></span></button>
-  <button class="onlyOnline" id="friendBtn"><i class="ic">🤝</i><span id="friendBtnT"></span></button>
-  <button data-go="players" class="onlyOnline" id="playersBtn"><i class="ic">🟢</i><span id="playersBtnT"></span></button>
-  <button data-go="watch" class="onlyOnline" id="watchBtn"><i class="ic">👀</i><span id="watchBtnT"></span></button>
+  <button class="pri" data-go="search"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="pt"><b data-t="play"></b><small id="playSub"></small></span><svg class="i ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="onlyOnline wide" id="blitzBtn"><span class="hb c1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z" fill="currentColor" fill-opacity=".25"/></svg></span><span id="blitzBtnT"></span></button>
+  <button data-go="bot"><span class="hb c1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5M2 13v3M22 13v3"/><circle cx="12" cy="3.5" r="1"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg></span><span data-t="vsBot"></span></button>
+  <button class="onlyOnline" id="friendBtn"><span class="hb c2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/></svg></span><span id="friendBtnT"></span></button>
+  <button data-go="players" class="onlyOnline" id="playersBtn"><span class="hb c3 dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span id="playersBtnT"></span></button>
+  <button data-go="watch" class="onlyOnline" id="watchBtn"><span class="hb c4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span id="watchBtnT"></span></button>
  </div>
+ <div class="hsec hsMore" id="hsMore"></div>
  <div class="chips">
-  <button data-go="tasks">✅ <span data-t="tasks"></span></button>
-  <button data-go="invite">🔗 <span data-t="invite"></span></button>
-  <button data-go="rules">📖 <span data-t="rules"></span></button>
-  <button data-go="fb">💬 <span data-t="fb"></span></button>
+  <button data-go="tasks"><span class="hb c5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg><b class="cnt" id="taskCnt" hidden></b></span><span data-t="tasks"></span></button>
+  <button data-go="invite"><span class="hb c6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c0-3.6 2.9-6.4 6.5-6.4 1.3 0 2.5.4 3.5 1M18 14v6M15 17h6"/></svg></span><span data-t="invite"></span></button>
+  <button data-go="rules"><span class="hb c7"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></span><span data-t="rules"></span></button>
+  <button data-go="fb"><span class="hb c8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5v8c0 1.4-1.1 2.5-2.5 2.5H10l-4.5 3.5V17C4.7 17 4 16.3 4 15.5zM8.5 10.5h7"/></svg></span><span id="fbShort"></span></button>
  </div>
+ <div class="hsec hsToday" id="hsToday"></div>
  <p class="mut" data-t="proto" id="protoNote"></p>
 </section>
 
@@ -576,7 +640,7 @@ function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 const full=()=>S.name+'#'+S.tag;
 function applySkin(){const k=SKINS[S.skin],r=document.documentElement.style;r.setProperty('--lt',k.lt);r.setProperty('--dk',k.dk);r.setProperty('--frame',k.fr);const q=PIECES[S.pskin],inGame=document.getElementById('s-game')?.classList.contains('on'),oq=PIECES[(inGame&&S.showOpp!==false&&opp)?opp.ps:S.pskin]||q;['wA','wB','wE','wk'].forEach(x=>r.setProperty('--'+x,q[x]));['bA','bB','bE','bk'].forEach(x=>r.setProperty('--'+x,oq[x]))}
-function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langB').textContent='🌐 '+(LSHORT[S.lang]||S.lang.toUpperCase())}
+function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langB').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/></svg>'+(LSHORT[S.lang]||S.lang.toUpperCase())}
 let ltab=0;
 function render(id){i18n();applySkin();
  ['av','av2','gMav'].forEach(i=>$(i).textContent=S.name[0].toUpperCase());
@@ -1481,6 +1545,27 @@ setInterval(()=>{if(!NET.on||!NET.game||over||!NET.deadline)return;
  sc.setAttribute('data-onauth','onTelegramAuth(user)');sc.setAttribute('data-request-access','write');
  box.appendChild(sc);note.after(box);
 })();
+
+// ===== 37-home-v2.js
+// ---------- home screen v2: section titles, play subtitle, task counter, level ring
+const HV2={uz:{sub:"Reyting o'yini · raqib qidirish",more:"Boshqa",today:"Bugun",fb:"Fikr bildirish"},
+ ru:{sub:"Рейтинговая игра · поиск соперника",more:"Ещё",today:"Сегодня",fb:"Отзыв"},
+ en:{sub:"Rated game · find an opponent",more:"More",today:"Today",fb:"Feedback"}};
+const hv2=k=>{const l=S.lang;if(HV2[l])return HV2[l][k];if(l==='uzc')return cyr(HV2.uz[k]);if(l==='kaa')return HV2.uz[k];
+ return (['kk','ky','tg','tk','az'].includes(l)?HV2.ru:HV2.en)[k]};
+function homeV2(){
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+ set('playSub',hv2('sub'));set('hsMore',hv2('more'));set('hsToday',hv2('today'));set('fbShort',hv2('fb'));
+ // blitz label "Title · detail" -> title with a small second line
+ const bz=$('blitzBtnT');if(bz&&!bz.querySelector('small')){const [a,...b]=bz.textContent.split(' · ');if(b.length){bz.textContent=a;const sm=document.createElement('small');sm.textContent=b.join(' · ');bz.appendChild(sm)}}
+ // tasks that are done but not collected yet
+ const tc=$('taskCnt');if(tc){let n=0;try{const v=S.tasks?.v||[],g=S.tasks?.got||[];TGOAL.forEach((x,i)=>{if((v[i]||0)>=x&&!g[i])n++})}catch(_){}tc.hidden=!n;tc.textContent=n}
+ // level ring follows the XP bar
+ const lv=lvlOf(S.xp),a=xpAt(lv),b=xpAt(lv+1),f=Math.max(0,Math.min(1,(S.xp-a)/(b-a))),C=2*Math.PI*20;
+ set('lvRN',lv);const r=$('lvRing');if(r){r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-f)}}
+const _rHome=render;render=function(id){const r=_rHome(id);if(id==='menu')homeV2();return r};
+const _shHome=show;show=function(id){const r=_shHome(id);if(id==='menu')homeV2();return r};
+homeV2();
 
 }
 </script>
