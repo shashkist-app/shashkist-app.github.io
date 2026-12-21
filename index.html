@@ -645,6 +645,15 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 .p3S svg.gi{width:24px;height:24px;stroke:var(--gold);flex:none}.p3S span{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .p3S small{color:#cfc8b8;font-size:12.5px;font-weight:700}
 .p3X{background:none;border:0;color:#cfc8b8;font-weight:700;font-size:13px;text-decoration:underline;padding:8px 4px;min-height:44px}
+
+/* 16-board-fit.css */
+/* game screen: the board takes the full width first; the chat gets what is left (never less than its input row).
+   Before, the board was capped at "screen height minus 370px", so on shorter phones it shrank and left empty space on both sides. */
+#s-game .bw{flex:0 1 calc(min(100vw,520px) - 28px);min-height:220px;display:flex;align-items:center;justify-content:center;container-type:size}
+#s-game #board{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:none;max-height:none;margin:0;flex:none}
+#s-game #chat{flex:1 1 118px;min-height:118px}
+/* coordinates sit in the square's corner: show them only on squares without a piece, so they never cover one */
+#board .c:has(.p) .co{opacity:0}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
