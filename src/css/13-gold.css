@@ -54,3 +54,15 @@ h1,h2{color:#f1dba8}
 #s-game .ctl button:disabled{opacity:.45}
 /* search: stat badges as gold medallions */
 #s-search .bd,#s-search .bd.g,#s-search .bd.b,#s-search .bd.p{background:radial-gradient(circle at 35% 25%,#3a3426,#1a1913 70%);color:#e8c27a;box-shadow:inset 0 0 0 1px #e8c27a66}
+/* dialogs: header icon in a large medallion */
+.gm.dI{width:74px;height:74px;border-radius:24px;margin:0 auto 4px;box-shadow:inset 0 0 0 1.5px #e8c27a88,inset 0 1px 0 #fff3cf44,0 0 30px -8px #e8c27a88}
+.gm.dI.red{box-shadow:inset 0 0 0 1.5px #e0897a99,0 0 30px -8px #e0897a88}
+.gm.dI svg.gi{width:40px;height:40px;stroke-width:1.6}
+/* lists: achievements, invite tiers, medals */
+.lb .gm,.tr .gm{width:34px;height:34px;border-radius:10px}.lb .gm svg.gi,.tr .gm svg.gi{width:19px;height:19px}
+.achS{display:grid;place-items:center}.achS svg.gi{width:18px;height:18px}
+.tierN{display:inline-flex;align-items:center;gap:5px}.tierN svg.gi{width:16px;height:16px}
+.lb .n svg.gi,.tr [data-med] svg.gi{width:22px;height:22px}.tr [data-med]{display:grid;place-items:center}
+.gm.big2{width:58px;height:58px;border-radius:18px;margin-bottom:6px}.gm.big2 svg.gi{width:30px;height:30px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px}.pri.gbtn svg.gi{stroke:#2a1a05}
+.firstG .e{display:grid}.fgP{display:inline-flex;align-items:center;gap:6px}.fgP svg.gi{width:16px;height:16px;stroke:#2a1a05;fill:#2a1a05}

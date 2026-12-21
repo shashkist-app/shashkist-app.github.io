@@ -450,6 +450,18 @@ h1,h2{color:#f1dba8}
 #s-game .ctl button:disabled{opacity:.45}
 /* search: stat badges as gold medallions */
 #s-search .bd,#s-search .bd.g,#s-search .bd.b,#s-search .bd.p{background:radial-gradient(circle at 35% 25%,#3a3426,#1a1913 70%);color:#e8c27a;box-shadow:inset 0 0 0 1px #e8c27a66}
+/* dialogs: header icon in a large medallion */
+.gm.dI{width:74px;height:74px;border-radius:24px;margin:0 auto 4px;box-shadow:inset 0 0 0 1.5px #e8c27a88,inset 0 1px 0 #fff3cf44,0 0 30px -8px #e8c27a88}
+.gm.dI.red{box-shadow:inset 0 0 0 1.5px #e0897a99,0 0 30px -8px #e0897a88}
+.gm.dI svg.gi{width:40px;height:40px;stroke-width:1.6}
+/* lists: achievements, invite tiers, medals */
+.lb .gm,.tr .gm{width:34px;height:34px;border-radius:10px}.lb .gm svg.gi,.tr .gm svg.gi{width:19px;height:19px}
+.achS{display:grid;place-items:center}.achS svg.gi{width:18px;height:18px}
+.tierN{display:inline-flex;align-items:center;gap:5px}.tierN svg.gi{width:16px;height:16px}
+.lb .n svg.gi,.tr [data-med] svg.gi{width:22px;height:22px}.tr [data-med]{display:grid;place-items:center}
+.gm.big2{width:58px;height:58px;border-radius:18px;margin-bottom:6px}.gm.big2 svg.gi{width:30px;height:30px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px}.pri.gbtn svg.gi{stroke:#2a1a05}
+.firstG .e{display:grid}.fgP{display:inline-flex;align-items:center;gap:6px}.fgP svg.gi{width:16px;height:16px;stroke:#2a1a05;fill:#2a1a05}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -494,7 +506,7 @@ h1,h2{color:#f1dba8}
  <button class="card frGo onlyOnline" id="frGo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT"></b><br><span class="mut" id="frGoS"></span></span></button>
  <div class="card st" id="stats"></div>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
- <button style="width:100%" data-go="admin" id="protoAdminBtn">📊 Daromad paneli (egasi uchun)</button>
+ <button style="width:100%" data-go="admin" id="protoAdminBtn" class="gbtn" data-gi="chart">Daromad paneli (egasi uchun)</button>
  <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
  <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
 </section>
@@ -519,7 +531,7 @@ h1,h2{color:#f1dba8}
 <section class="scr" id="s-tasks">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="tasks"></h2><div class="card" id="taskL"></div>
- <div class="card adbox"><div style="font-size:30px">📺</div><div style="flex:1"><b data-t="adT"></b><div class="mut" data-t="adS"></div></div><button class="pri" id="adB">+50 🪙</button></div>
+ <div class="card adbox"><span class="gm" data-gi0="tv"></span><div style="flex:1"><b data-t="adT"></b><div class="mut" data-t="adS"></div></div><button class="pri" id="adB">+50 🪙</button></div>
 </section>
 <section class="scr" id="s-shop">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button><div style="flex:1"></div><div class="coin">🪙 <span id="coins2">0</span></div></div>
@@ -557,8 +569,8 @@ h1,h2{color:#f1dba8}
 <section class="scr" id="s-invite">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="invite"></h2>
- <div class="card"><div style="font-size:40px">🎁</div><b data-t="invT"></b><div class="mut" data-t="invS"></div>
- <div style="display:grid;gap:8px;margin-top:12px"><button class="pri" id="shareF">📨 <span data-t="sendFriend"></span></button><button id="shareG">👥 <span data-t="sendGroup"></span></button><button id="copy" data-t="copy"></button></div>
+ <div class="card"><span class="gm big2" data-gi0="gift"></span><b data-t="invT"></b><div class="mut" data-t="invS"></div>
+ <div style="display:grid;gap:8px;margin-top:12px"><button class="pri gbtn" id="shareF" data-gi="send"><span data-t="sendFriend"></span></button><button id="shareG" class="gbtn" data-gi="group"><span data-t="sendGroup"></span></button><button id="copy" data-t="copy"></button></div>
  <p><code id="link" style="word-break:break-all;font-size:13px"></code></p><p class="mut" id="copied"></p></div>
  <div class="card"><div class="bar"><b class="x" data-t="tiers"></b><span><span data-t="invited"></span>: <b id="invN">0</b></span></div><div id="tierL"></div></div>
 </section>
@@ -583,7 +595,7 @@ h1,h2{color:#f1dba8}
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <div class="hero" style="margin-top:0"><div class="mut" data-t="tourW"></div><h1 data-t="tourT"></h1><div class="prize">🏆 5 000 ⭐</div><div class="mut"><span data-t="ends"></span>: <b id="tourC"></b> · <span id="tourN"></span> <span data-t="players"></span></div></div>
  <button class="pri" style="width:100%;margin-top:12px;font-size:20px" id="tourB"></button>
- <div class="card"><div class="mut" data-t="prizes"></div><div class="tr"><span>🥇</span><span class="x">1</span><b>2 500 ⭐</b></div><div class="tr"><span>🥈</span><span class="x">2</span><b>1 500 ⭐</b></div><div class="tr"><span>🥉</span><span class="x">3</span><b>1 000 ⭐</b></div></div>
+ <div class="card"><div class="mut" data-t="prizes"></div><div class="tr"><span data-med="0"></span><span class="x">1</span><b>2 500 ⭐</b></div><div class="tr"><span data-med="1"></span><span class="x">2</span><b>1 500 ⭐</b></div><div class="tr"><span data-med="2"></span><span class="x">3</span><b>1 000 ⭐</b></div></div>
  <div class="card" id="tourL"></div>
 </section>
 
@@ -641,10 +653,36 @@ const GI={
  gift:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7.5h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.5 7 6.8 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.7-5 1.7-5 1.7z"/>',
  brush:'<path d="M14.5 4.5l5 5-7.5 7.5-5-5z"/><path d="M7 12l-1.8 1.8c-1 1-1 2.4-.4 3.6-.9.9-1.6 1.6-2.3 2.1 2.5.4 4.6-.1 6-1.5L10 16.5"/><path d="M17 7l2.5-2.5"/>',
  arena:'<path d="M3 9.5c0-2 4-3.5 9-3.5s9 1.5 9 3.5v6c0 2-4 3.5-9 3.5s-9-1.5-9-3.5z"/><path d="M3 9.5c0 2 4 3.5 9 3.5s9-1.5 9-3.5M8 12.7V19M16 12.7V19M12 3v3M12 3l3 1-3 1"/>',
+ medal:'<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.8L6 3.5h4l2 5 2-5h4l-2.5 7.3"/><path d="M12 12.8v4.4"/>',
+ coin:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+ flame:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-8.3.5 1.8 1.6 2.8 2.6 3.2C11.8 6.6 13 4.4 15 3c-.3 2.8 3.5 6 3.5 11.2 0 3.9-2.7 6.8-6.5 6.8z"/>',
+ gem:'<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>',
+ pad:'<path d="M7 7.5h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.3a2.6 2.6 0 0 1-4.5.9L14 15.5h-4l-1.8 2a2.6 2.6 0 0 1-4.5-.9l-1-3.3A4.5 4.5 0 0 1 7 7.5z"/><path d="M7.5 10.5v3M6 12h3M15.5 11.2v.1M17.5 13v.1"/>',
+ bag:'<path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+ lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+ check:'<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.3"/>',
+ send:'<path d="M21 3.5L3.5 10.5l7 3 3 7z"/><path d="M21 3.5l-10.5 10"/>',
+ group:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/>',
+ tv:'<rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M8 21h8M8.5 2.5L12 6l3.5-3.5M10.5 10v5l4-2.5z"/>',
+ chart:'<path d="M4 20.5h16M7 17v-5M12 17V7M17 17v-8"/>',
+ signal:'<path d="M12 13v8M8.5 9.5a5 5 0 0 1 7 0M5.5 6.5a9.2 9.2 0 0 1 13 0"/><circle cx="12" cy="12.5" r=".8"/>',
+ replay:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+ hourglass:'<path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 4 4.5 5.5 4.5 8.5S7.5 16.5 7.5 20.5M16.5 3.5c0 4-4.5 5.5-4.5 8.5s4.5 4.5 4.5 8.5"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/>',
+ sad:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 16c.9-1.3 2.1-2 3.5-2s2.6.7 3.5 2M9.2 9.6v.8M14.8 9.6v.8"/>',
+ play:'<path d="M8 5.5v13l10.5-6.5z"/>',
  user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/>'};
 const gi=(n,red)=>`<svg class="gi${red?' r':''}" viewBox="0 0 24 24" aria-hidden="true">${GI[n]||''}</svg>`;
+// medal in gold / silver / bronze for places 1-3
+const MEDC=['#f0cf7c','#d9dde6','#d99a62'];
+const gmed=i=>`<svg class="gi" style="stroke:${MEDC[i]}" viewBox="0 0 24 24" aria-hidden="true">${GI.medal}</svg>`;
+// dialog header emoji -> icon (dialog() in 11-game-end-ads.js)
+const DICO={'🏆':'trophy','🤝':'hand','🏳':'flag','⏱':'clock','🪙':'coin','📡':'signal','🎮':'pad','🔁':'replay','⚔️':'swords','⏳':'hourglass','🌐':'globe','📺':'tv','😔':'sad','🎁':'gift'};
 const gm=(n,red)=>`<span class="gm${red?' red':''}">${gi(n,red)}</span>`; // icon in a gold medallion
-document.querySelectorAll('[data-gi]').forEach(e=>e.insertAdjacentHTML('afterbegin',e.classList.contains('gb')?gi(e.dataset.gi,e.dataset.red):gm(e.dataset.gi,e.dataset.red)));
+document.querySelectorAll('[data-gi]').forEach(e=>e.insertAdjacentHTML('afterbegin',e.classList.contains('gb')||e.classList.contains('gbtn')?gi(e.dataset.gi,e.dataset.red):gm(e.dataset.gi,e.dataset.red)));
+document.querySelectorAll('[data-gi0]').forEach(e=>e.innerHTML=gi(e.dataset.gi0));
+document.querySelectorAll('[data-med]').forEach(e=>e.innerHTML=gmed(+e.dataset.med));
 
 // ===== 01-i18n.js
 // ---------- i18n
@@ -837,11 +875,11 @@ function render(id){i18n();applySkin();
  $('week').innerHTML=DR.map((r,i)=>`<div class="${i<pos||(dd&&i===pos)?'ok':''} ${!dd&&i===pos?'now':''}">${t('dayN')} ${i+1}<b>${i<pos||(dd&&i===pos)?'✓':r}</b></div>`).join('');
  if(id==='profile'){$('nm2').textContent=full();$('uid').textContent=`${t('rating')} ${S.rating} · ${league(S.rating)} · ${t('streak')} ${S.streak>0?S.streak:0}`;
   $('stats').innerHTML=[[t('win'),S.w],[t('loss'),S.l],[t('drawN'),S.d]].map(([a,b])=>`<div><b>${b}</b><span class="mut">${a}</span></div>`).join('');
-  $('achL').innerHTML=t('ach').map((x,i)=>{const ok=[S.w>=1,S.w>=10,S.maxStreak>=3,S.rating>=1400,S.games>=50,S.bought][i];return `<div class="lb" style="opacity:${ok?1:.4}"><span>${['🥇','🏅','🔥','💎','🎮','🛍'][i]}</span><span class="x">${x}</span><b>${ok?'✓':'🔒'}</b></div>`}).join('');
+  $('achL').innerHTML=t('ach').map((x,i)=>{const ok=[S.w>=1,S.w>=10,S.maxStreak>=3,S.rating>=1400,S.games>=50,S.bought][i];return `<div class="lb" style="opacity:${ok?1:.4}">${gm(['trophy','medal','flame','gem','pad','bag'][i])}<span class="x">${x}</span><b class="achS">${gi(ok?'check':'lock')}</b></div>`}).join('');
   $('hist').innerHTML=(NET.on?(NET.hist||[]):S.hist.slice(-8).reverse()).length?(NET.on?(NET.hist||[]).slice(0,8):S.hist.slice(-8).reverse()).map(h=>`<div class="lb"><span>${h.r==='w'?'🏆':h.r==='l'?'❌':'🤝'}</span><div class="x">${esc(h.o)}</div><b class="${h.d>=0?'up':'dn'}">${h.d>=0?'+':''}${h.d}</b></div>`).join(''):`<p class="mut">${t('noGames')}</p>`}
  if(id==='rating'){$('ltabs').innerHTML=[t('week'),t('all'),t('country')].map((x,i)=>`<button class="${i===ltab?'on':''}" data-lt="${i}">${x}</button>`).join('');
   let rows=NET.on?(NET.top||[]).map(r=>[r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
-  rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
+  rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?gmed(i):i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
  if(id==='tasks')$('taskL').innerHTML=t('tasksL').map((x,i)=>{const v=Math.min(S.tasks.v[i],TGOAL[i]),dn=v>=TGOAL[i],g=S.tasks.got[i];
   return `<div class="task"><div class="x"><b>${x}</b><div class="mut">${v}/${TGOAL[i]} · +${TREW[i]} 🪙</div><div class="prog"><i style="width:${v/TGOAL[i]*100}%"></i></div></div><button class="${dn&&!g?'pri':''}" data-tk="${i}" ${!dn||g?'disabled':''}>${g?'✓':t('take')}</button></div>`}).join('');
  if(id==='shop'){const boards=SKINS.map((k,i)=>{const own=S.owned.includes(i);
@@ -854,7 +892,7 @@ function render(id){i18n();applySkin();
   $('skinL').innerHTML=`<div class="stabs" style="grid-column:1/-1">${(STABS[S.lang]||(S.lang==='uzc'?STABS.uz.map(cyr):S.lang==='kaa'?STABS.uz:S.lang==='kk'?STABS.ru:STABS.en)).map((x,i)=>`<button class="${i===stab?'on':''}" data-st="${i}">${x}</button>`).join('')}</div>`+[boards,pcs,crs,stk,efx][stab]}
  if(id==='rules')$('rulesT').innerHTML=t('rulesL').map(x=>`<p>• ${x}</p>`).join('');
  if(id==='invite'){$('link').textContent='https://t.me/ShashkistGameBot?start=ref_'+(S.netId||S.tag);$('invN').textContent=S.invN;$('copied').textContent=''}
- if(id==='invite')$('tierL').innerHTML=TIERS.map((n,i)=>{const ok=S.invN>=n;return `<div class="tr" style="opacity:${ok?1:.75}"><span style="font-size:24px">${ok?'✅':'🎁'}</span><div class="x"><b>${n} 👥</b><div class="prog"><i style="width:${Math.min(100,S.invN/n*100)}%"></i></div></div><b>${t('tierR')[i]}</b></div>`}).join('');
+ if(id==='invite')$('tierL').innerHTML=TIERS.map((n,i)=>{const ok=S.invN>=n;return `<div class="tr" style="opacity:${ok?1:.75}">${gm(ok?'check':'gift')}<div class="x"><b class="tierN">${n} ${gi('group')}</b><div class="prog"><i style="width:${Math.min(100,S.invN/n*100)}%"></i></div></div><b>${t('tierR')[i]}</b></div>`}).join('');
  if(id==='tour'){S.tp??=0;const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,0,0);const ms=end-new Date();
   $('tourC').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h';$('tourN').textContent=(8400+S.tag%900).toLocaleString();
   $('tourB').textContent=S.tour?t('joined'):t('join');$('tourB').disabled=!!S.tour;
@@ -1109,7 +1147,7 @@ $('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').innerHTML=gm(S.snd?'snd'
 // ===== 11-game-end-ads.js
 // ---------- end, rating, ads
 const BOT_SVG='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg>';
-function dialog(i,ti,body,btns,col){$('dBtns').style.flexDirection='';$('dBtns').classList.toggle('col',!!col);if(i==='BOT')$('dI').innerHTML=BOT_SVG.replace('class="bi"','class="bi big"');else $('dI').textContent=i;$('dT').textContent=ti;$('dB').innerHTML=body;$('dBtns').innerHTML='';
+function dialog(i,ti,body,btns,col){$('dBtns').style.flexDirection='';$('dBtns').classList.toggle('col',!!col);if(i==='BOT')$('dI').innerHTML=BOT_SVG.replace('class="bi"','class="bi big"');else if(DICO[i])$('dI').innerHTML=`<span class="gm dI${i==='🏳'?' red':''}">${gi(DICO[i],i==='🏳')}</span>`;else $('dI').textContent=i;$('dT').textContent=ti;$('dB').innerHTML=body;$('dBtns').innerHTML='';
  btns.forEach(([l,f,p])=>{const b=document.createElement('button');b.textContent=l;if(p)b.className='pri';b.onclick=()=>{$('dlg').classList.remove('on');f()};$('dBtns').append(b)});$('dlg').classList.add('on')}
 $('resB').onclick=()=>!over&&dialog('🏳',t('resignQ'),`<p class="mut">${t('resignS')}</p>`,[[t('no'),()=>{}],[t('yes'),()=>finish('l','resigned'),1]]);
 $('drawB').onclick=()=>{if(over||moveNo<2)return;say('🤝',true);toast(t('offered'));const ok=evalB(B)>=-.3&&Math.random()<.6;
@@ -1533,7 +1571,7 @@ const fg=i=>(FG[S.lang]||(['uzc','kaa'].includes(S.lang)?FG.uz:['kk','ky','tg','
 const _ap2=applyProfile;applyProfile=function(p){_ap2(p);S.srvGames=p.games;paintFirst()};
 function paintFirst(){const n=NET.on?S.srvGames:(S.games||0);const show_=n===0;
  ['firstM','firstR'].forEach(k=>{const el=$(k);if(!el)return;el.hidden=!show_;
-  if(show_)el.innerHTML=`<span class="e">🏁</span><p>${fg(0)}<small>${fg(1)}</small></p><button data-go="search">▶ ${fg(2)}</button>`})}
+  if(show_)el.innerHTML=`<span class="e">${gm('flag')}</span><p>${fg(0)}<small>${fg(1)}</small></p><button data-go="search" class="fgP">${gi('play')}${fg(2)}</button>`})}
 after('game.end',()=>api('/me').then(p=>applyProfile(p.profile||p)).catch(()=>{}));
 const _sh7=show;show=function(id){const r=_sh7(id);if(id==='menu'||id==='rating')paintFirst();return r};paintFirst();
 
