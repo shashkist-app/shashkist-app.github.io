@@ -21,15 +21,28 @@ function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,
 function netRefresh(){return api('/me').then(applyProfile).catch(()=>{})}
 function netBuy(code,price){api('/shop/buy',{code}).then(p=>{if(price>0){sfx.coin();confetti()}applyProfile(p)}).catch(netErr)}
 function netFeedback(){api('/feedback').then(list=>{S.fb=list.map(f=>({type:['IDEA','COMPLAINT','BUG'].indexOf(f.kind),text:f.text,st:{NEW:'new',ACCEPTED:'ok',REJECTED:'no',DONE:'done'}[f.status]||'new'}));save();if($('s-fb').classList.contains('on'))render('fb')}).catch(()=>{})}
-function connectWs(){if(!NET.token||NET.ws)return;const ws=new WebSocket(API_URL.replace(/^http/,'ws')+'/ws?token='+encodeURIComponent(NET.token));NET.ws=ws;
- ws.onopen=()=>{NET.retry=500;NET.pending.splice(0).forEach(x=>ws.send(x))};
- ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}try{onNet(m)}catch(err){console.error(err)}};
- ws.onclose=()=>{NET.ws=null;if(NET.on){setTimeout(connectWs,NET.retry);NET.retry=Math.min(8000,NET.retry*2)}}}
+// Close code 4000 = the server gave this account's connection to another window (a second tab, the website,
+// a Telegram app left open in the background). Reconnecting on our own would kick that window, which would kick
+// us back, forever: both boards would reload every second. So we wait until this window is used again.
+const WS_REPLACED=4000;
+function connectWs(){if(!NET.token||NET.ws)return;NET.replaced=false;const ws=new WebSocket(API_URL.replace(/^http/,'ws')+'/ws?token='+encodeURIComponent(NET.token));NET.ws=ws;
+ ws.onopen=()=>{NET.retry=500;
+  // a queued move is safe to send: the position cannot change while it is our turn, and the server rejects it otherwise
+  NET.pending.splice(0).forEach(x=>ws.send(x))};
+ ws.onmessage=e=>{if(NET.ws!==ws)return;let m;try{m=JSON.parse(e.data)}catch(_){return}try{onNet(m)}catch(err){console.error(err)}};
+ ws.onclose=e=>{if(NET.ws!==ws)return;NET.ws=null;if(!NET.on)return;
+  if(e&&e.code===WS_REPLACED){NET.replaced=true;toastG('📱 '+wsT());return}
+  setTimeout(connectWs,NET.retry);NET.retry=Math.min(8000,NET.retry*2)}}
+const WST={uz:'O\'yin boshqa oynada ochildi',ru:'Игра открыта в другом окне',en:'The game is open in another window'};
+const wsT=()=>WST[S.lang]||(['uzc','kaa'].includes(S.lang)?WST.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WST.ru:WST.en);
 function wsSend(o){const x=JSON.stringify(o);if(NET.ws&&NET.ws.readyState===1)NET.ws.send(x);else{NET.pending.push(x);connectWs()}}
+// back in this window (or the phone woke up): connect now instead of waiting for the back-off timer
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET.on&&!NET.ws)connectWs()});
 setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},20000);
 const flipped=()=>NET.game&&NET.game.you==='BLACK';
 const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>-v)):b.map(r=>r.slice());
 const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
+const sameBoard=(a,b)=>!!a&&a.every((r,i)=>r.every((v,j)=>v===b[i][j]));
 function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
  return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,persona:!!o.persona,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
 function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
@@ -65,8 +78,14 @@ onNet=function(m){
  for(const fn of NET_AFTER[m.type]||[])fn(m)};
 
 function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
+ // never change the board in the middle of an animation: the animation would paint its old frames over it
+ if(!first&&animating){NET.later=m;clearTimeout(NET.laterT);NET.laterT=setTimeout(function wait(){if(animating){NET.laterT=setTimeout(wait,80);return}const x=NET.later;NET.later=null;if(x)netState(x)},80);return}
+ if(!first&&m.moveNo<NET.seen)return; // an older state that arrived late
+ NET.seen=m.moveNo;clearTimeout(NET.ackT);
  NET.deadline=Date.now()+(m.deadline?m.deadline-m.serverNow:0);
- if(first){NET.game={id:m.gameId,you:m.you};opp=netOpp(m);stopSearch();show('game');newGame();
+ // the same position again (reconnect, a spectator joined): keep the player's selection, only refresh the clock
+ if(!first&&m.result==='ONGOING'&&m.moveNo===moveNo&&(m.turn===NET.game.you)===(turn===1)&&sameBoard(B,tBoard(m.board))){tick();return}
+ if(first){NET.game={id:m.gameId,you:m.you};NET.seen=m.moveNo;opp=netOpp(m);stopSearch();show('game');newGame();
   // tell the player their colour: white always moves first
   const CT={uz:['Siz oqsiz — birinchi yurasiz','Siz qorasiz — oq birinchi yuradi'],ru:['Вы белые — ходите первым','Вы чёрные — первыми ходят белые'],en:['You are white — you move first','You are black — white moves first']};
   const ct=CT[S.lang]||(['uzc','kaa'].includes(S.lang)?CT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CT.ru:CT.en);
@@ -86,7 +105,9 @@ function netEnd(m){if(!NET.game)return;const s=m.summary||{};NET.ending=true;cle
 const _startTurn=startTurn;startTurn=function(){if(!NET.game)return _startTurn();legal=over?[]:moves(B,turn);draw();if(turn===1&&legal[0]&&legal[0].cap.length)toast(t('mustCap'));clearInterval(timer);tick();timer=setInterval(tick,1000)};
 const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Math.round((NET.deadline-Date.now())/1000));$('tMe').textContent=turn===1?'⏱ '+left:'';$('tOpp').textContent=turn===-1?'⏱ '+left:'';
  [$('tMe'),$('tOpp')].forEach(e=>e.classList.toggle('low',left<=10));$('pMe').classList.toggle('turn',turn===1);$('pOpp').classList.toggle('turn',turn===-1);if(turn===1&&left<=5&&left>0)sfx.tick()};
-const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m)};
+const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m);
+ // the board already shows our move; if the server does not confirm it soon, ask for the real position
+ clearTimeout(NET.ackT);NET.ackT=setTimeout(()=>{if(NET.game&&!over)wsSend({type:'game.sync'})},4000)};
 const _finish=finish;finish=function(res,why){if(NET.game&&!NET.ending)return;if(NET.sum){S.rating-=0}return _finish(res,why)};
 const _startSearch=startSearch;startSearch=function(){if(!NET.on)return _startSearch();stopSearch();$('searching').hidden=false;$('found').hidden=true;$('rng').textContent='±100';
  $('onl').textContent='—';let s=0;$('secs').textContent=0;sIv=setInterval(()=>{$('secs').textContent=++s;if(s%2===0)sfx.ping();if(s===2)$('rng').textContent='±150';if(s===6)$('rng').textContent='±250'},1000);sfx.ping();wsSend(NET.blitz?{type:'mm.join',blitz:true}:{type:'mm.join'})};
