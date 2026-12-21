@@ -31,12 +31,12 @@
 #ldPod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
 #ldPod .ring{border-radius:50%;padding:3px;background:linear-gradient(180deg,#f2f4f8,#b9bfcc)}
 #ldPod .ring .av3{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2px var(--bg)}
-#ldPod .pd1 .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pd1 .ring .av3{width:66px;height:66px;font-size:24px}
-#ldPod .pd2 .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
+#ldPod .pdA .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pdA .ring .av3{width:66px;height:66px;font-size:24px}
+#ldPod .pdC .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
 #ldPod .nm{font-size:13px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ldPod .pt{font-size:12.5px;font-weight:800;color:var(--gold)}
 #ldPod .st{width:100%;border-radius:12px 12px 0 0;border:1px solid #e8c27a40;border-bottom:0;background:linear-gradient(180deg,#e8c27a33,#e8c27a05);
  display:flex;justify-content:center;padding-top:6px;font:700 22px Fredoka,Nunito,sans-serif;color:#d9dde6;height:58px}
-#ldPod .pd1 .st{height:82px;color:#f6d58e}#ldPod .pd2 .st{height:44px;color:#d99a62}
+#ldPod .pdA .st{height:82px;color:#f6d58e}#ldPod .pdC .st{height:44px;color:#d99a62}
 #ldPod .pd.you .nm{color:var(--gold)}
 .ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:12px;
  border-radius:16px;padding:9px 14px;background:linear-gradient(135deg,#2a2417,#1b1d26);border:1px solid var(--gold);box-shadow:0 -6px 24px #0008}
@@ -74,3 +74,6 @@ body.nav #s-shop .top .back,body.nav #s-tour .top .back,body.nav #s-rating .top 
 
 /* back-to-game pill in gold */
 .retG{background:linear-gradient(180deg,#f6d48a,#d9a443)!important;color:#2a1a05!important}.retG svg.gi{stroke:#2a1a05!important}
+body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bottom))}
+.xp i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
+#board .c.l .co{color:#7a5634}#board .c.d .co{color:#f3e3c3}

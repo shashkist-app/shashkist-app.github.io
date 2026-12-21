@@ -497,12 +497,12 @@ h1,h2{color:#f1dba8}
 #ldPod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
 #ldPod .ring{border-radius:50%;padding:3px;background:linear-gradient(180deg,#f2f4f8,#b9bfcc)}
 #ldPod .ring .av3{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2px var(--bg)}
-#ldPod .pd1 .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pd1 .ring .av3{width:66px;height:66px;font-size:24px}
-#ldPod .pd2 .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
+#ldPod .pdA .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pdA .ring .av3{width:66px;height:66px;font-size:24px}
+#ldPod .pdC .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
 #ldPod .nm{font-size:13px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ldPod .pt{font-size:12.5px;font-weight:800;color:var(--gold)}
 #ldPod .st{width:100%;border-radius:12px 12px 0 0;border:1px solid #e8c27a40;border-bottom:0;background:linear-gradient(180deg,#e8c27a33,#e8c27a05);
  display:flex;justify-content:center;padding-top:6px;font:700 22px Fredoka,Nunito,sans-serif;color:#d9dde6;height:58px}
-#ldPod .pd1 .st{height:82px;color:#f6d58e}#ldPod .pd2 .st{height:44px;color:#d99a62}
+#ldPod .pdA .st{height:82px;color:#f6d58e}#ldPod .pdC .st{height:44px;color:#d99a62}
 #ldPod .pd.you .nm{color:var(--gold)}
 .ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:12px;
  border-radius:16px;padding:9px 14px;background:linear-gradient(135deg,#2a2417,#1b1d26);border:1px solid var(--gold);box-shadow:0 -6px 24px #0008}
@@ -540,6 +540,9 @@ body.nav #s-shop .top .back,body.nav #s-tour .top .back,body.nav #s-rating .top 
 
 /* back-to-game pill in gold */
 .retG{background:linear-gradient(180deg,#f6d48a,#d9a443)!important;color:#2a1a05!important}.retG svg.gi{stroke:#2a1a05!important}
+body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bottom))}
+.xp i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
+#board .c.l .co{color:#7a5634}#board .c.d .co{color:#f3e3c3}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -2045,13 +2048,13 @@ function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay()
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('t3T',t('tourT'));set('t3S','5 000 ⭐ · '+Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h '+hv3('left'));set('t3G',hv3('go'))}
 
 // ---------- lists: avatars, a podium for the top three, your own row pinned above the menu
-function av3(name){return `<span class="av3">${esc((String(name||'?').replace(/^\W+/u,'')[0]||'?').toUpperCase())}</span>`}
+function av3(name){return `<span class="av3">${esc((String(name||'?').replace(/^[^\p{L}\p{N}]+/u,'')[0]||'?').toUpperCase())}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
  if(n){if(i<3&&!n.querySelector('svg'))n.innerHTML=gmed(i);n.insertAdjacentHTML('afterend',av3(nm))}})}
 function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
  const rows=[...L.querySelectorAll('.lb')],top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:[...r.querySelectorAll('b')].pop()?.textContent||'',pid:r.dataset.pid,you:r.classList.contains('you')}));
  listV3(L);rows.forEach((r,i)=>r.classList.toggle('inPod',i<3&&rows.length>=3));
- P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd pd${i}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm.split('#')[0])}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
+ P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd ${['pdA','pdB','pdC'][i]}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm.split('#')[0])}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
  let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
  const yi=rows.findIndex(r=>r.classList.contains('you'));M.hidden=yi<5;
  if(yi>=5){const r=rows[yi];M.innerHTML=`<span class="n">${yi+1}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${esc(full())}</small></span><b>${esc([...r.querySelectorAll('b')].pop()?.textContent||'')}</b>`}}
