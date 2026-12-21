@@ -59,7 +59,7 @@ function onNet(m){switch(m.type){
  case 'draw.offered':dialog('🤝',t('offered'),'',[[t('no'),()=>wsSend({type:'game.draw.answer',accept:false})],[t('yes'),()=>wsSend({type:'game.draw.answer',accept:true}),1]]);break;
  case 'draw.declined':say('😅',false);toast(t('refused'));break;
  // opponent.away / opponent.back: see 26-heartbeat-away.js
- case 'chat.sticker':{if(S.chatMute)break;if(EMOTES.includes(String(m.data))){emotePop(String(m.data),false);break}const tx=phrText(String(m.data));if(tx)say(tx.slice(0,60),false);break}
+ case 'chat.sticker':stickerIn(String(m.data));break;
  case 'error':if(m.code!=='ILLEGAL_MOVE')console.warn('server:',m.code);break}}
 
 // ---- message bus
@@ -116,7 +116,7 @@ $('acc').onclick=()=>{if(!NET.on){stopSearch();show('game');newGame();return}cle
 $('decl').onclick=()=>{if(!NET.on)return startSearch();wsSend({type:'mm.answer',id:NET.prop,accept:false});startSearch()};
 $('resB').onclick=()=>!over&&dialog('🏳',t('resignQ'),`<p class="mut">${t('resignS')}</p>`,[[t('no'),()=>{}],[t('yes'),()=>NET.game?wsSend({type:'game.resign'}):finish('l','resigned'),1]]);
 const _drawB=$('drawB').onclick;$('drawB').onclick=()=>{if(!NET.game)return _drawB();if(over||moveNo<2)return;say('🤝',true);toast(t('offered'));wsSend({type:'game.draw.offer'})};
-const _stk=$('stk').onclick;$('stk').onclick=e=>{if(!NET.game)return _stk(e);const b=e.target.closest('[data-s]');if(!b)return;say(b.dataset.s,true);wsSend({type:'chat.sticker',code:b.dataset.s})};
+// stickers online: sendSticker (08-chat.js) sends them over the socket
 const _adB=$('adB').onclick;$('adB').onclick=()=>{if(!NET.on)return _adB();
  // AdsGram rewarded video. The coins are granted by the server when AdsGram calls our reward URL,
  // so the client only shows the ad and then refreshes the balance.
