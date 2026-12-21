@@ -74,3 +74,9 @@
 .rep input{accent-color:#e8c27a;width:18px;height:18px;margin:0}.rep label:has(input:checked){border-color:#e8c27a}
 .blk{display:flex;flex-direction:column;gap:6px;text-align:start}.blk .br{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#232633}
 .blk .br button{min-height:36px;padding:0 12px;font-size:13px}
+/* game controls: two icon buttons + Draw + Resign in one row, so the chat keeps its room */
+#s-game .ctl{grid-template-columns:50px 50px minmax(0,1fr) minmax(0,1fr);margin-top:8px}
+#s-game .ctl button{min-height:46px}#s-game .ctl .gb{grid-column:auto;min-height:46px;font-size:15px}#s-game .ctl .gm{width:30px;height:30px}
+#chatBar .gm{width:28px;height:28px}
+#board{max-height:calc(100svh - 370px);max-width:calc(100svh - 370px)}
+#s-game #chat{min-height:150px;margin-top:8px}

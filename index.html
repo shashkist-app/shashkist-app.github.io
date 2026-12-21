@@ -621,6 +621,12 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 .rep input{accent-color:#e8c27a;width:18px;height:18px;margin:0}.rep label:has(input:checked){border-color:#e8c27a}
 .blk{display:flex;flex-direction:column;gap:6px;text-align:start}.blk .br{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#232633}
 .blk .br button{min-height:36px;padding:0 12px;font-size:13px}
+/* game controls: two icon buttons + Draw + Resign in one row, so the chat keeps its room */
+#s-game .ctl{grid-template-columns:50px 50px minmax(0,1fr) minmax(0,1fr);margin-top:8px}
+#s-game .ctl button{min-height:46px}#s-game .ctl .gb{grid-column:auto;min-height:46px;font-size:15px}#s-game .ctl .gm{width:30px;height:30px}
+#chatBar .gm{width:28px;height:28px}
+#board{max-height:calc(100svh - 370px);max-width:calc(100svh - 370px)}
+#s-game #chat{min-height:150px;margin-top:8px}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
