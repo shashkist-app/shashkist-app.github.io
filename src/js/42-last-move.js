@@ -49,7 +49,9 @@ const _lmPlay=playSeq;playSeq=function(before,m,done){
 
 // my own move: the opponent's marks go away
 const _lmDo=doMove;doMove=function(m){const before=B,mine=turn===1;const r=_lmDo.apply(this,arguments);
- if(mine&&B!==before){OM=null;MY={path:m.path,cap:m.cap};lmBar()}return r};
+ if(mine&&B!==before){OM=null;MY={path:m.path,cap:m.cap};lmClear();lmBar()}return r};
+// take the marks off the board already drawn (a new draw() would cut short the slide of my piece)
+function lmClear(){const b=$('board');b.querySelectorAll('.lmF,.lmT,.lmV').forEach(e=>e.classList.remove('lmF','lmT','lmV'));b.querySelectorAll('.lmG,.lmA').forEach(e=>e.remove())}
 
 // online: a state can bring the opponent's move without an animation (reconnect, a state that came late)
 if(typeof netApply==='function'){const _lmNet=netApply;netApply=function(m,nb,lm){
