@@ -657,6 +657,8 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 #s-game .ctl{margin-top:6px}
 /* coordinates sit in the square's corner: show them only on squares without a piece, so they never cover one */
 #board .c:has(.p) .co{opacity:0}
+/* the message list takes no room until there is a message (bubbles show next to the player cards anyway) */
+#s-game #msgs{min-height:0}#s-game #chat:has(#msgs:empty) #msgs{display:none}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>

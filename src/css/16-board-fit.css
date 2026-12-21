@@ -8,3 +8,5 @@
 #s-game .ctl{margin-top:6px}
 /* coordinates sit in the square's corner: show them only on squares without a piece, so they never cover one */
 #board .c:has(.p) .co{opacity:0}
+/* the message list takes no room until there is a message (bubbles show next to the player cards anyway) */
+#s-game #msgs{min-height:0}#s-game #chat:has(#msgs:empty) #msgs{display:none}
