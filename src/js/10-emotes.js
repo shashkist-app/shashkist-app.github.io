@@ -31,4 +31,4 @@ $('fbTx').oninput=e=>$('fbN').textContent=e.target.value.length;
 $('fbF').onsubmit=e=>{e.preventDefault();const tx=$('fbTx').value.trim();if(tx.length<5)return;if(NET.on){api('/feedback',{kind:['IDEA','COMPLAINT','BUG'][fbType],text:tx}).then(()=>{$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));netFeedback()}).catch(netErr);return}
  // Haqiqiy versiya: POST /api/feedback (JWT bilan) -> bot admin chatiga [✅ Tasdiqlash] [❌ Rad] tugmalari bilan yuboradi
  (S.fb??=[]).push({type:fbType,text:tx,at:Date.now(),st:'new'});save();$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));sfx.coin();render('fb')};
-$('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').textContent=S.snd?'🔊':'🔇'};
+$('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').innerHTML=gm(S.snd?'snd':'mute')};

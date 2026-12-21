@@ -8,7 +8,9 @@
 <meta name="claude:search" content="Telegram Mini App uchun shashka (rus shashkasi) o'yini prototipi, 4 tilda: o'zbek, rus, tojik, qirg'iz. Raqib qidirish, 30 soniyalik taymer, ELO reyting, tangalar, kunlik vazifalar, taxta dizaynlari do'koni, reklama joylari va stikerli chat. To'q yashil uslub, yog'och taxta.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <!--@CSS-->
-</head><body><div id="boot" aria-label="loading"><div class="bootLogo"><i></i><i></i><i></i><i></i></div><b>Shashkist</b><span class="bootBar"><span></span></span></div><div class="wrap">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
+<div id="boot" aria-label="loading"><div class="bootLogo"><i></i><i></i><i></i><i></i></div><b>Shashkist</b><span class="bootBar"><span></span></span></div><div class="wrap">
 
 <section class="scr on" id="s-menu">
  <div class="bar"><button class="x me hdr" data-go="profile"><div class="av" id="av">A</div><div class="hn"><b id="nm"></b><div class="mut"><b id="rt"></b> · <span id="league"></span></div></div></button><button class="coin" data-go="pay" style="min-height:36px"><svg class="cn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9b356"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#a8711e" stroke-width="2"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="lang" id="langB">🌐 UZ</button></div>
@@ -164,7 +166,7 @@
  <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
  <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home">🏠</button><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="emoB" aria-label="emote" data-gi="smile"></button><button id="phrB" aria-label="phrases" data-gi="chat"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
 </section>
 

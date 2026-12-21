@@ -392,8 +392,68 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 /* room for the frame so it does not touch the name next to the avatar */
 .hdr .av[data-frame],.pl .av[data-frame],.me .av[data-frame]{margin-inline:9px}
 #frHero{padding:0 12px 0 0}
+
+/* 13-gold.css */
+/* dark + gold theme for the whole app (same look as the premium frames) and gold line icons (00a-icons.js) */
+:root{--bg:#121319;--pan:#1b1d26;--pan2:#252733;--ink:#efe9dc;--mut:#9a9caa;--acc:#e8c27a;--gold:#e8c27a;--gline:#e8c27a2e;--red:#e0897a}
+body{background:radial-gradient(900px 520px at 50% -12%,#3a2f1a70,transparent 65%),radial-gradient(800px 500px at 110% 110%,#2a221455,transparent 60%),var(--bg);background-attachment:fixed}
+/* icons */
+svg.gi{width:22px;height:22px;flex:none;fill:none;stroke:url(#giG);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.gi.r{stroke:url(#giR)}
+.gm{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;position:relative;
+ background:radial-gradient(circle at 35% 25%,#3a3426,#1a1913 70%);box-shadow:inset 0 0 0 1px #e8c27a66,inset 0 1px 0 #fff3cf33,0 4px 10px -4px #000}
+.gm.red{background:radial-gradient(circle at 35% 25%,#47262a,#1c1214 70%);box-shadow:inset 0 0 0 1px #e0897a77,inset 0 1px 0 #ffd6cc33,0 4px 10px -4px #000}
+/* surfaces */
+.card,.lb,.task,.st,.pk,.skin,.tr{border:1px solid var(--gline)}
+.card{background:linear-gradient(180deg,#1f212b,#191a22);box-shadow:inset 0 1px 0 #ffffff08}
+.pri,button.pri{background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05;box-shadow:inset 0 1px 0 #fff8,0 8px 18px -10px #e8c27a}
+.back{background:#ffffff08;border:1px solid #e8c27a40;color:var(--ink)}
+.tabs button.on,.tabs .on{background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05}
+h1,h2{color:#f1dba8}
+#s-menu>.hero .ht{background:linear-gradient(180deg,#fff3cf,#d9a948);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dlg .card{border:1px solid #e8c27a55;box-shadow:0 20px 60px -20px #000,0 0 40px -18px #e8c27a66}
+.dlg .row button{background:linear-gradient(180deg,#262833,#1d1e27)}
+.dlg .row button.pri{background:linear-gradient(180deg,#f6d48a,#d9a443)}
+/* home */
+#s-menu>.hero,.hero{background:radial-gradient(260px 200px at 95% 10%,#e8c27a2a,transparent 70%),linear-gradient(135deg,#25242d,#17171d);border:1px solid #e8c27a40;box-shadow:inset 0 1px 0 #fff3cf22}
+#s-menu>.hero .ht{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:36px}
+#s-menu>.hero .mut{color:#cfc8b8}
+.what span{display:flex;align-items:center;gap:8px;width:max-content;background:#0005;border:1px solid #e8c27a2e;border-radius:999px;padding:3px 12px 3px 3px!important;font-size:13px!important;font-weight:800;color:#efe3c6}
+.what{flex-direction:column;align-items:flex-start;gap:6px}
+.what .gm{width:26px;height:26px;border-radius:50%}
+.hero .what svg.gi{position:static!important;width:15px!important;height:15px;max-width:none;animation:none;opacity:1;grid-column:auto!important;grid-row:auto}
+.menu button:not(.pri),#s-menu>.chips button{background:linear-gradient(180deg,#22242f,#191a22);border:1px solid var(--gline)}
+.hb,.hb.c1,.hb.c2,.hb.c3,.hb.c4,.hb.c5,.hb.c6,.hb.c7,.hb.c8{background:radial-gradient(circle at 35% 25%,#3a3426,#1a1913 70%);color:#e8c27a;box-shadow:inset 0 0 0 1px #e8c27a66,inset 0 1px 0 #fff3cf33}
+#s-menu>.daily{background:linear-gradient(135deg,#e8c27a1f,#1b1d26 60%);border-color:#e8c27a55}
+.lvlC .ring .rv{stroke:#e8c27a}
+/* bottom nav */
+.bnav{background:color-mix(in srgb,#14151b 94%,transparent);border-top:1px solid #e8c27a33}
+.bnav button{background:none;box-shadow:none}
+.bnav button b{display:grid;place-items:center;height:28px}
+.bnav svg.gi{width:23px;height:23px;stroke:currentColor;opacity:.8}
+.bnav .on svg.gi{stroke:url(#giG);opacity:1;filter:drop-shadow(0 0 6px #e8c27a66)}
+.retG{display:inline-flex;align-items:center;gap:8px}.retG svg.gi{stroke:#fff;width:18px;height:18px}
+/* game: player cards, timer, captured */
+.pl{border:1px solid var(--gline)}
+#pMe{box-shadow:0 0 18px -6px #e8c27a66}
+.tm{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px}.tm svg.gi{width:19px;height:19px;stroke:url(#giR)}
+.capn{display:inline-flex;align-items:center;gap:4px}.capn svg.gi{width:15px;height:15px}
+/* game controls: 4 icon tiles, then Draw (gold) and Resign (rose) */
+#s-game .ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+#s-game .ctl #wCnt{grid-column:1/-1;text-align:center}
+#s-game .ctl button{flex:none;min-height:54px;padding:0;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#22242f,#191a22);box-shadow:inset 0 0 0 1px var(--gline),inset 0 1px 0 #ffffff0a}
+#s-game .ctl .gm{width:38px;height:38px}
+#s-game .ctl .gb{grid-column:span 2;min-height:50px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16px}
+#s-game .ctl #drawB{background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05;box-shadow:inset 0 1px 0 #fff8,0 8px 18px -10px #e8c27a}
+#s-game .ctl #drawB svg.gi{stroke:#2a1a05}
+#s-game .ctl #resB{background:linear-gradient(180deg,#3a2024,#241417);color:#f3b0a0;box-shadow:inset 0 0 0 1px #e0897a66}
+#s-game .ctl button:disabled{opacity:.45}
+/* search: stat badges as gold medallions */
+#s-search .bd,#s-search .bd.g,#s-search .bd.b,#s-search .bd.p{background:radial-gradient(circle at 35% 25%,#3a3426,#1a1913 70%);color:#e8c27a;box-shadow:inset 0 0 0 1px #e8c27a66}
 </style>
-</head><body><div id="boot" aria-label="loading"><div class="bootLogo"><i></i><i></i><i></i><i></i></div><b>Shashkist</b><span class="bootBar"><span></span></span></div><div class="wrap">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
+<div id="boot" aria-label="loading"><div class="bootLogo"><i></i><i></i><i></i><i></i></div><b>Shashkist</b><span class="bootBar"><span></span></span></div><div class="wrap">
 
 <section class="scr on" id="s-menu">
  <div class="bar"><button class="x me hdr" data-go="profile"><div class="av" id="av">A</div><div class="hn"><b id="nm"></b><div class="mut"><b id="rt"></b> · <span id="league"></span></div></div></button><button class="coin" data-go="pay" style="min-height:36px"><svg class="cn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9b356"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#a8711e" stroke-width="2"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="lang" id="langB">🌐 UZ</button></div>
@@ -549,7 +609,7 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
  <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
  <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
- <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home">🏠</button><button id="emoB" aria-label="emote">😊</button><button id="phrB" aria-label="phrases">💬</button><button id="sndB">🔊</button><button id="drawB">🤝 <span data-t="draw"></span></button><button id="resB">🏳 <span data-t="resign"></span></button></div>
+ <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="emoB" aria-label="emote" data-gi="smile"></button><button id="phrB" aria-label="phrases" data-gi="chat"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs"></div><div id="emoBar" class="sheet" hidden><div id="stk"></div></div><div id="phrBox" class="sheet" hidden><div id="phrCat"></div><div id="phr"></div></div></div>
 </section>
 
@@ -562,6 +622,29 @@ body:not(.online) .menu [data-go=bot]{grid-column:1/-1}
 // ===== 00-dom-helpers.js
 const $=i=>document.getElementById(i);
 const tg=window.Telegram?.WebApp;
+
+// ===== 00a-icons.js
+// ---------- gold line icons: SVG instead of emoji for the app's own controls (game bar, bottom nav, home banner)
+// Stroke colour comes from CSS (svg.gi uses the gold gradient #giG; svg.gi.r the rose one #giR, both in the page template).
+const GI={
+ home:'<path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>',
+ smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2M9.2 9.6v.8M14.8 9.6v.8"/>',
+ chat:'<path d="M4 6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5v8c0 1.4-1.1 2.5-2.5 2.5H10l-4.5 3.5V17C4.7 17 4 16.3 4 15.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/>',
+ snd:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+ mute:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+ hand:'<path d="M2.5 10.5L6 7l3 1 3-1.5 3.5 1L18 7l3.5 3.5"/><path d="M6 7l-3.5 3.5 6.8 6.8c.6.6 1.6.6 2.2 0s.6-1.6 0-2.2"/><path d="M9.3 17.3c.6.6 1.6.6 2.2 0l.3-.3c.6.6 1.6.6 2.2 0s.6-1.6 0-2.2l.4.4c.6.6 1.6.6 2.2 0s.6-1.6 0-2.2L12 8.5l-2.4 1.8c-.8.6-1.9.4-2.4-.4"/><path d="M16.6 13l1.9-2 3-.5"/>',
+ flag:'<path d="M5.5 21V4"/><path d="M5.5 4.5c4-2 6.5 2 11 0v8.5c-4.5 2-7-2-11 0"/>',
+ clock:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M10 3h4"/>',
+ target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+ swords:'<path d="M14.5 17.5L4 7V4h3l10.5 10.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L17 4h3v3l-2.5 2.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+ trophy:'<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5c0 3 1.3 4.6 3.4 5M16.5 6h3c0 3-1.3 4.6-3.4 5M12 13.5V17M8.5 20.5h7l-.8-3.5H9.3z"/>',
+ gift:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7.5h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.5 7 6.8 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.7-5 1.7-5 1.7z"/>',
+ brush:'<path d="M14.5 4.5l5 5-7.5 7.5-5-5z"/><path d="M7 12l-1.8 1.8c-1 1-1 2.4-.4 3.6-.9.9-1.6 1.6-2.3 2.1 2.5.4 4.6-.1 6-1.5L10 16.5"/><path d="M17 7l2.5-2.5"/>',
+ arena:'<path d="M3 9.5c0-2 4-3.5 9-3.5s9 1.5 9 3.5v6c0 2-4 3.5-9 3.5s-9-1.5-9-3.5z"/><path d="M3 9.5c0 2 4 3.5 9 3.5s9-1.5 9-3.5M8 12.7V19M16 12.7V19M12 3v3M12 3l3 1-3 1"/>',
+ user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/>'};
+const gi=(n,red)=>`<svg class="gi${red?' r':''}" viewBox="0 0 24 24" aria-hidden="true">${GI[n]||''}</svg>`;
+const gm=(n,red)=>`<span class="gm${red?' red':''}">${gi(n,red)}</span>`; // icon in a gold medallion
+document.querySelectorAll('[data-gi]').forEach(e=>e.insertAdjacentHTML('afterbegin',e.classList.contains('gb')?gi(e.dataset.gi,e.dataset.red):gm(e.dataset.gi,e.dataset.red)));
 
 // ===== 01-i18n.js
 // ---------- i18n
@@ -650,7 +733,7 @@ en:{fb:"Ideas & complaints",fbS:"Your message goes straight to the team. Every i
 for(const k in L){const src=FBL[k]||(k==='uzc'?deep(FBL.uz,cyr):['uz','kaa'].includes(k)?FBL.uz:['ru','kk','ky','tg'].includes(k)?FBL.ru:FBL.en);Object.assign(L[k],src)}
 {const SO={uz:["Raqib dizaynini ko'rsatish","Raqibning toshlari va toji uning tanlovida ko'rinadi. O'chirilsa, hammasi sizning dizayningizda."],ru:["Показывать дизайн соперника","Шашки и корона соперника — в его стиле. Если выключить, всё будет в вашем стиле."],en:["Show opponent's style","Opponent's pieces and crown appear in their chosen style. Turn off to see everything in yours."]};
 for(const k in L){const v=SO[k]||(k==='uzc'?SO.uz.map(cyr):['uz','kaa'].includes(k)?SO.uz:['ru','kk','ky','tg'].includes(k)?SO.ru:SO.en);L[k].soT=v[0];L[k].soS=v[1]}}
-{const W={uz:["Onlayn shashka: real odamlar bilan o'ynang","⚔️ Jonli raqiblar","🏆 Reyting va ligalar","🎁 Kunlik sovg'alar"],ru:["Онлайн-шашки: играйте с живыми людьми","⚔️ Живые соперники","🏆 Рейтинг и лиги","🎁 Ежедневные подарки"],en:["Online checkers: play real people","⚔️ Live opponents","🏆 Rating & leagues","🎁 Daily gifts"]};
+{const W={uz:["Onlayn shashka: real odamlar bilan o'ynang","Jonli raqiblar","Reyting va ligalar","Kunlik sovg'alar"],ru:["Онлайн-шашки: играйте с живыми людьми","Живые соперники","Рейтинг и лиги","Ежедневные подарки"],en:["Online checkers: play real people","Live opponents","Rating & leagues","Daily gifts"]};
 for(const k in L){const v=W[k]||(k==='uzc'?W.uz.map(cyr):['uz','kaa'].includes(k)?W.uz:['ru','kk','ky','tg'].includes(k)?W.ru:W.en);L[k].tagline=k in W||k==='uzc'?v[0]:L[k].tagline;L[k].what=v.slice(1)}}
 {const H={uz:'Asosiy',ru:'Главная',en:'Home',tg:'Асосӣ',ky:'Башкы',kk:'Басты',kaa:'Bas bet',tk:'Baş sahypa',az:'Əsas',fa:'خانه',ps:'کور',ug:'باش بەت'};for(const k in L)L[k].home=H[k]||(k==='uzc'?cyr(H.uz):H.en);const T={uz:'Turnir',ru:'Турнир',en:'Tournament',tg:'Турнир',ky:'Турнир',kk:'Турнир',kaa:'Turnir',tk:'Ýaryş',az:'Turnir',fa:'مسابقه',ps:'سیالی',ug:'مۇسابىقە'};for(const k in L)L[k].tourS=T[k]||(k==='uzc'?'Турнир':T.en)}
 {const A={uz:{away:"Siz 30 soniyadan ko'p o'yindan tashqarida bo'ldingiz",oppAway:"Raqib 30 soniyadan ko'p qaytmadi",resT:"O'yin sizni kutyapti!",resS:"Qaytmasangiz, g'alaba raqibga beriladi",resB:"▶ O'yinni davom ettirish",oppGone:"Raqib uzildi… kutilmoqda",back:"Qaytdingiz! O'yin davom etmoqda"},ru:{away:"Вы отсутствовали больше 30 секунд",oppAway:"Соперник не вернулся за 30 секунд",resT:"Партия ждёт вас!",resS:"Если не вернётесь, победа достанется сопернику",resB:"▶ Продолжить партию",oppGone:"Соперник отключился… ждём",back:"Вы вернулись! Партия продолжается"},en:{away:"You were away for more than 30 seconds",oppAway:"Opponent did not return within 30 seconds",resT:"Your game is waiting!",resS:"If you don't return, your opponent wins",resB:"▶ Continue game",oppGone:"Opponent disconnected… waiting",back:"Welcome back! The game continues"}};
@@ -731,9 +814,9 @@ const vib=(k,s)=>{try{k==='n'?tg?.HapticFeedback?.notificationOccurred(s):k==='i
 
 // ===== 04-navigation-render.js
 // ---------- navigation & render
-const NAVI=[['menu','🏠','home'],['shop','🎨','shop'],['tour','🏟','tourS'],['rating','🏆','top'],['profile','👤','profile']];
-function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.textContent='⚔️ '+(t('retG')||'');if(hide)return;
- n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${ic}</b>${t(lab)||''}</button>`).join('');
+const NAVI=[['menu','home','home'],['shop','brush','shop'],['tour','arena','tourS'],['rating','trophy','top'],['profile','user','profile']];
+function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.innerHTML=gi('swords')+(t('retG')||'');if(hide)return;
+ n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${gi(ic)}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}
 try{window.Telegram?.WebApp?.BackButton?.onClick(()=>{if($('dlg').classList.contains('on'))return;if(!$('s-game').classList.contains('on'))show('menu')})}catch(e){}
 function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{opp=mkOpp(true);opp.lvl=i;show('game');newGame()},i===(S.botLv??0)]).map((b,i)=>[b[0],()=>{S.botLv=i;save();b[1]()},b[2]]).concat([[t('back'),()=>{}]]),1);return}
@@ -787,7 +870,7 @@ function render(id){i18n();applySkin();
   const L_=S.fb||[];$('fbL').innerHTML=L_.length?L_.slice().reverse().map(f=>`<div class="lb"><span>${t('fbTypes')[f.type].split(' ')[0]}</span><div class="x">${esc(f.text.slice(0,90))}</div><span class="mut">${t('fbSt')[f.st]}</span></div>`).join(''):'<p class="mut">—</p>'}
  if(id==='shop')$('showOpp').checked=S.showOpp!==false;
  bnav(document.querySelector('.scr.on')?.id.slice(2)||'menu');
- if($('what'))$('what').innerHTML=t('what').map(x=>`<span>${x}</span>`).join('');
+ if($('what'))$('what').innerHTML=t('what').map((x,i)=>`<span>${gm(['swords','trophy','gift'][i])}${x}</span>`).join('');
  if(id==='search')startSearch();
 }
 let shBuy=null;
@@ -913,7 +996,7 @@ let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newS
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
  turn=1;kmv=0;lastMv=null;animating=false;goneSq=null;sel=partial=null;moveNo=0;last=[];over=false;newSq='';capW=capB=0;$('msgs').innerHTML='';applySkin();
  if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?(opp.persona?opp.name+' · '+cpT(0):t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0].split(' · ')[0]):opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
- $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').textContent=S.snd?'🔊':'🔇';renderPhrases();
+ $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').innerHTML=gm(S.snd?'snd':'mute');renderPhrases();
  toast(t('yourMove'));startTurn()}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
 function saveActive(){if(over)return;S.active={B,turn,moveNo,opp,capW,capB,kmv,ts:Date.now()};save()}
@@ -923,7 +1006,7 @@ function startTurn(){saveActive();legal=moves(B,turn);draw();
  if(turn===1&&legal[0].cap.length)toast(t('mustCap'));
  left=60;clearInterval(timer);tick();timer=setInterval(tick,1000);
  if(turn===-1)setTimeout(function ai(){if(over||turn!==-1)return;if(animating)return setTimeout(ai,400);if(!maybeOppDrop())return;doMove(aiMove(B));if(!opp.bot&&Math.random()<.15)say(OPP_STK[Math.random()*9|0],false)},600+Math.random()*1000)}
-function tick(){$('tMe').textContent=turn===1?'⏱ '+left:'';$('tOpp').textContent=turn===-1?'⏱ '+left:'';
+function tick(){$('tMe').innerHTML=turn===1?gi('clock')+left:'';$('tOpp').innerHTML=turn===-1?gi('clock')+left:'';
  [$('tMe'),$('tOpp')].forEach(e=>e.classList.toggle('low',left<=10));$('pMe').classList.toggle('turn',turn===1);$('pOpp').classList.toggle('turn',turn===-1);
  if(turn===1&&left<=5&&left>0)sfx.tick();
  if(left--<=0){clearInterval(timer);if(moveNo<2)return finish('c','first');finish(turn===1?'l':'w',turn===1?'time':'oppTime')}}
@@ -935,7 +1018,7 @@ function draw(){const iAmBlack=typeof NET!=='undefined'&&!!NET.game&&NET.game.yo
   const coord=(c===0?`<span class="co r">${iAmBlack?r+1:8-r}</span>`:'')+(r===7?`<span class="co f">${'abcdefgh'[iAmBlack?7-c:c]}</span>`:'');
   h+=`<div class="c ${(r+c)%2?'d':'l'} ${cur===k?'sel':''} ${hints.has(k)?'hint':''} ${last.includes(k)?'last':''}" data-r="${r}" data-c="${c}">${v?`<div class="p ${col(v>0)} ${must.has(k)&&!sel?'must':''} ${turn===1&&!sel&&!over&&!must.size&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)?'can'+(moveNo<1?' first':''):''} ${newSq===k?'new':''}" ${newSq===k?`style="--dx:${fromSq[1]-c};--dy:${fromSq[0]-r}"`:''}>${Math.abs(v)===2?`<span class="cr">${CROWNS[v>0||S.showOpp===false||!opp?S.crown:(opp.cr??S.crown)].c}</span>`:''}</div>`:goneSq&&goneSq.k===k?`<div class="p ${col(!!goneSq.w)} gone"></div>`:''}${coord}</div>`}
  $('board').innerHTML=h;newSq='';document.querySelector('.bw').classList.toggle('myturn',turn===1&&!over);
- const P_=count(),lab={uz:['urdi','qoldi'],ru:['взял','осталось'],tg:['зад','монд'],ky:['урду','калды'],uzc:['урди','қолди'],kaa:['urdı','qaldı']}[S.lang]||(S.lang==='kk'?['ұрды','қалды']:['took','left']);$('gMc').innerHTML=`<span class="capn">🎯 ${capB} ${lab[0]}</span> · ${P_.w} ${lab[1]} <span class="capi">${(iAmBlack?'⚪':'⚫').repeat(capB)}</span>`;$('gOc').innerHTML=`<span class="capn">🎯 ${capW} ${lab[0]}</span> · ${P_.b} ${lab[1]} <span class="capi">${(iAmBlack?'⚫':'⚪').repeat(capW)}</span>`}
+ const P_=count(),lab={uz:['urdi','qoldi'],ru:['взял','осталось'],tg:['зад','монд'],ky:['урду','калды'],uzc:['урди','қолди'],kaa:['urdı','qaldı']}[S.lang]||(S.lang==='kk'?['ұрды','қалды']:['took','left']);$('gMc').innerHTML=`<span class="capn">${gi('target')}${capB} ${lab[0]}</span> · ${P_.w} ${lab[1]} <span class="capi">${(iAmBlack?'⚪':'⚫').repeat(capB)}</span>`;$('gOc').innerHTML=`<span class="capn">${gi('target')}${capW} ${lab[0]}</span> · ${P_.b} ${lab[1]} <span class="capi">${(iAmBlack?'⚫':'⚪').repeat(capW)}</span>`}
 $('board').onclick=e=>{const el=e.target.closest('.c');if(!el||turn!==1||over||animating)return;const r=+el.dataset.r,c=+el.dataset.c;
  if(!partial&&side(B[r][c])===1&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)){sel=[r,c];vib('s');softTap(0,.1,1700);draw();return}
  if(!sel)return;const nx=[...(partial||[sel]),[r,c]];
@@ -1021,7 +1104,7 @@ $('fbTx').oninput=e=>$('fbN').textContent=e.target.value.length;
 $('fbF').onsubmit=e=>{e.preventDefault();const tx=$('fbTx').value.trim();if(tx.length<5)return;if(NET.on){api('/feedback',{kind:['IDEA','COMPLAINT','BUG'][fbType],text:tx}).then(()=>{$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));netFeedback()}).catch(netErr);return}
  // Haqiqiy versiya: POST /api/feedback (JWT bilan) -> bot admin chatiga [✅ Tasdiqlash] [❌ Rad] tugmalari bilan yuboradi
  (S.fb??=[]).push({type:fbType,text:tx,at:Date.now(),st:'new'});save();$('fbTx').value='';$('fbN').textContent=0;toastG('✅ '+t('fbOk'));sfx.coin();render('fb')};
-$('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').textContent=S.snd?'🔊':'🔇'};
+$('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').innerHTML=gm(S.snd?'snd':'mute')};
 
 // ===== 11-game-end-ads.js
 // ---------- end, rating, ads
@@ -1163,7 +1246,7 @@ function netEnd(m){if(!NET.game)return;const s=m.summary||{};NET.ending=true;cle
  NET.sum=s;finish(res,why);NET.ending=false;NET.sum=null;NET.game=null;netRefresh()}
 // --- overrides of the offline flow
 const _startTurn=startTurn;startTurn=function(){if(!NET.game)return _startTurn();legal=over?[]:moves(B,turn);draw();if(turn===1&&legal[0]&&legal[0].cap.length)toast(t('mustCap'));clearInterval(timer);tick();timer=setInterval(tick,1000)};
-const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Math.round((NET.deadline-Date.now())/1000));$('tMe').textContent=turn===1?'⏱ '+left:'';$('tOpp').textContent=turn===-1?'⏱ '+left:'';
+const _tick=tick;tick=function(){if(!NET.game)return _tick();left=Math.max(0,Math.round((NET.deadline-Date.now())/1000));$('tMe').innerHTML=turn===1?gi('clock')+left:'';$('tOpp').innerHTML=turn===-1?gi('clock')+left:'';
  [$('tMe'),$('tOpp')].forEach(e=>e.classList.toggle('low',left<=10));$('pMe').classList.toggle('turn',turn===1);$('pOpp').classList.toggle('turn',turn===-1);if(turn===1&&left<=5&&left>0)sfx.tick()};
 const _doMove=doMove;doMove=function(m){if(!NET.game)return _doMove(m);if(turn!==1||over)return;wsSend({type:'game.move',path:m.path.map(tSq)});_doMove(m);
  // the board already shows our move; if the server does not confirm it soon, ask for the real position

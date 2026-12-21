@@ -3,7 +3,7 @@ let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newS
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
  turn=1;kmv=0;lastMv=null;animating=false;goneSq=null;sel=partial=null;moveNo=0;last=[];over=false;newSq='';capW=capB=0;$('msgs').innerHTML='';applySkin();
  if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?(opp.persona?opp.name+' · '+cpT(0):t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0].split(' · ')[0]):opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
- $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').textContent=S.snd?'🔊':'🔇';renderPhrases();
+ $('stk').innerHTML=[...new Set(S.ownS.flatMap(i=>STKP[i]?.l||[]))].map(s=>`<button data-s="${s}" aria-label="sticker">${s}</button>`).join('');$('sndB').innerHTML=gm(S.snd?'snd':'mute');renderPhrases();
  toast(t('yourMove'));startTurn()}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
 function saveActive(){if(over)return;S.active={B,turn,moveNo,opp,capW,capB,kmv,ts:Date.now()};save()}
@@ -13,7 +13,7 @@ function startTurn(){saveActive();legal=moves(B,turn);draw();
  if(turn===1&&legal[0].cap.length)toast(t('mustCap'));
  left=60;clearInterval(timer);tick();timer=setInterval(tick,1000);
  if(turn===-1)setTimeout(function ai(){if(over||turn!==-1)return;if(animating)return setTimeout(ai,400);if(!maybeOppDrop())return;doMove(aiMove(B));if(!opp.bot&&Math.random()<.15)say(OPP_STK[Math.random()*9|0],false)},600+Math.random()*1000)}
-function tick(){$('tMe').textContent=turn===1?'⏱ '+left:'';$('tOpp').textContent=turn===-1?'⏱ '+left:'';
+function tick(){$('tMe').innerHTML=turn===1?gi('clock')+left:'';$('tOpp').innerHTML=turn===-1?gi('clock')+left:'';
  [$('tMe'),$('tOpp')].forEach(e=>e.classList.toggle('low',left<=10));$('pMe').classList.toggle('turn',turn===1);$('pOpp').classList.toggle('turn',turn===-1);
  if(turn===1&&left<=5&&left>0)sfx.tick();
  if(left--<=0){clearInterval(timer);if(moveNo<2)return finish('c','first');finish(turn===1?'l':'w',turn===1?'time':'oppTime')}}
@@ -25,7 +25,7 @@ function draw(){const iAmBlack=typeof NET!=='undefined'&&!!NET.game&&NET.game.yo
   const coord=(c===0?`<span class="co r">${iAmBlack?r+1:8-r}</span>`:'')+(r===7?`<span class="co f">${'abcdefgh'[iAmBlack?7-c:c]}</span>`:'');
   h+=`<div class="c ${(r+c)%2?'d':'l'} ${cur===k?'sel':''} ${hints.has(k)?'hint':''} ${last.includes(k)?'last':''}" data-r="${r}" data-c="${c}">${v?`<div class="p ${col(v>0)} ${must.has(k)&&!sel?'must':''} ${turn===1&&!sel&&!over&&!must.size&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)?'can'+(moveNo<1?' first':''):''} ${newSq===k?'new':''}" ${newSq===k?`style="--dx:${fromSq[1]-c};--dy:${fromSq[0]-r}"`:''}>${Math.abs(v)===2?`<span class="cr">${CROWNS[v>0||S.showOpp===false||!opp?S.crown:(opp.cr??S.crown)].c}</span>`:''}</div>`:goneSq&&goneSq.k===k?`<div class="p ${col(!!goneSq.w)} gone"></div>`:''}${coord}</div>`}
  $('board').innerHTML=h;newSq='';document.querySelector('.bw').classList.toggle('myturn',turn===1&&!over);
- const P_=count(),lab={uz:['urdi','qoldi'],ru:['взял','осталось'],tg:['зад','монд'],ky:['урду','калды'],uzc:['урди','қолди'],kaa:['urdı','qaldı']}[S.lang]||(S.lang==='kk'?['ұрды','қалды']:['took','left']);$('gMc').innerHTML=`<span class="capn">🎯 ${capB} ${lab[0]}</span> · ${P_.w} ${lab[1]} <span class="capi">${(iAmBlack?'⚪':'⚫').repeat(capB)}</span>`;$('gOc').innerHTML=`<span class="capn">🎯 ${capW} ${lab[0]}</span> · ${P_.b} ${lab[1]} <span class="capi">${(iAmBlack?'⚫':'⚪').repeat(capW)}</span>`}
+ const P_=count(),lab={uz:['urdi','qoldi'],ru:['взял','осталось'],tg:['зад','монд'],ky:['урду','калды'],uzc:['урди','қолди'],kaa:['urdı','qaldı']}[S.lang]||(S.lang==='kk'?['ұрды','қалды']:['took','left']);$('gMc').innerHTML=`<span class="capn">${gi('target')}${capB} ${lab[0]}</span> · ${P_.w} ${lab[1]} <span class="capi">${(iAmBlack?'⚪':'⚫').repeat(capB)}</span>`;$('gOc').innerHTML=`<span class="capn">${gi('target')}${capW} ${lab[0]}</span> · ${P_.b} ${lab[1]} <span class="capi">${(iAmBlack?'⚫':'⚪').repeat(capW)}</span>`}
 $('board').onclick=e=>{const el=e.target.closest('.c');if(!el||turn!==1||over||animating)return;const r=+el.dataset.r,c=+el.dataset.c;
  if(!partial&&side(B[r][c])===1&&legal.some(m=>m.path[0][0]===r&&m.path[0][1]===c)){sel=[r,c];vib('s');softTap(0,.1,1700);draw();return}
  if(!sel)return;const nx=[...(partial||[sel]),[r,c]];
