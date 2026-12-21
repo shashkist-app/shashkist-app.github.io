@@ -6,19 +6,21 @@ const w=dom.window,d=w.document,$=id=>d.getElementById(id);
 const assert=(c,m)=>{if(!c)errs.push('FAIL: '+m)};
 setTimeout(()=>{try{
  const F=w.__shkTest.frames;
- for(let i=0;i<9;i++){const s=F.svg(i);assert(/^<svg [^>]*viewBox="0 0 120 120"/.test(s)&&s.endsWith('</svg>'),'frame '+i+' is one svg');assert(!/NaN|undefined/.test(s),'frame '+i+' has no NaN')}
- assert(($('frameCss').textContent.match(/::after/g)||[]).length===9,'a CSS rule per frame');
+ for(let i=0;i<10;i++){const s=F.svg(i);assert(/^<svg [^>]*viewBox="0 0 120 120"/.test(s)&&s.endsWith('</svg>'),'frame '+i+' is one svg');assert(!/NaN|undefined/.test(s),'frame '+i+' has no NaN')}
+ assert(($('frameCss').textContent.match(/::after/g)||[]).length===10,'a CSS rule per frame');
  F.profile({name:'Ali',tag:7,rating:1250,coins:2000,wins:0,losses:0,draws:0,games:0,streak:0,maxStreak:0,xp:0,premium:false,loginStreak:0,invited:0,
   id:1,league:'SILVER',equipped:{frame:'frame:3'},owned:['frame:0','frame:3'],tasks:{progress:[0,0,0,0],claimed:[false,false,false,false]}});
  assert($('av').dataset.frame==='frame:3','home avatar wears the equipped frame');
  $('frGo').click(); // the profile button opens the screen
  assert($('s-frames').classList.contains('on'),'frames screen opens');
- assert(d.querySelectorAll('#frGrid .frIt').length===9,'nine frames listed');
+ assert(d.querySelectorAll('#frGrid .frIt').length===10,'ten frames listed');
  assert($('frCta').disabled,'equipped frame: button disabled');
  d.querySelector('[data-frc="frame:7"]').click();
  assert(/250/.test($('frCta').textContent),'Stars frame shows its price: '+$('frCta').textContent);
  d.querySelector('[data-frc="frame:8"]').click();
  assert($('frCta').disabled,'league frame cannot be bought');
+ d.querySelector('[data-frc="frame:9"]').click();
+ assert(/Premium/.test($('frCta').textContent)&&!$('frCta').disabled,'Premium frame leads to Premium: '+$('frCta').textContent);
  d.querySelector('[data-frc="frame:0"]').click();
  assert(!$('frCta').disabled,'owned frame can be chosen');
  d.querySelector('[data-frt="1"]').click();

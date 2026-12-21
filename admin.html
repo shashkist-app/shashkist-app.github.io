@@ -40,6 +40,12 @@
   .fbtext{white-space:pre-wrap;word-break:break-word;margin:4px 0}
   .gate{padding:40px 20px;text-align:center;color:var(--mut)}
   .num{font-variant-numeric:tabular-nums}
+  .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .tbl table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tbl th{color:var(--mut);font-weight:600;text-align:right;padding:9px 8px}
+  .tbl td{text-align:right;padding:8px;border-top:1px solid var(--line)}
+  .tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:12px}
+  .tbl td.acc{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -47,6 +53,7 @@
   <h1>🛠 Shashkist admin <small id="updated"></small></h1>
   <nav id="tabs">
     <button data-tab="dash" class="on">Bugun</button>
+    <button data-tab="daily">Kunlik</button>
     <button data-tab="users">O'yinchilar</button>
     <button data-tab="feedback">Takliflar</button>
     <button data-tab="payments">To'lovlar</button>
@@ -197,7 +204,30 @@ document.addEventListener("click", async (e) => {
   } catch (err) { $("#syncR").textContent = "Xato"; e.target.disabled = false; }
 });
 
-const VIEWS = { dash: renderDash, users: renderUsers, feedback: renderFeedback, payments: renderPayments };
+// D1/D7 = share of that day's new players who came back one / seven days later ("—" while that day has not come yet)
+async function renderDaily() {
+  const r = await api("/admin/daily?days=14");
+  const s = r.summary || {};
+  const p = (v) => (v == null ? "—" : String(v).replace(".", ",") + "%");
+  const n = (v) => (v == null ? "—" : String(v).replace(".", ","));
+  const kpis = [
+    ["D1 qaytish (7 kun)", p(s.d1)], ["D7 qaytish (7 kun)", p(s.d7)],
+    ["O'yin / faol o'yinchi", n(s.playsPerActive)], ["To'lovchilar ulushi (7 kun)", r.active7 ? p(Math.round(1000 * r.payers7 / r.active7) / 10) : "—"],
+  ];
+  const day = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+  $("#view").innerHTML = `
+    <div class="grid">${kpis.map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    <div class="sub" style="margin:-6px 0 10px">Oxirgi 14 kun, Toshkent vaqti. Jadvalni yonga suring.</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Kun</th><th>Yangi</th><th>Faol</th><th>O'yin</th><th>Odam vs odam</th><th>D1</th><th>D7</th><th>Reklama</th><th>Stars</th><th>To'lovchi</th></tr></thead>
+      <tbody>${(r.days || []).map((x) => `<tr><td><b>${day(x.day)}</b></td><td>${fmt(x.newUsers)}</td><td>${fmt(x.active)}</td>
+        <td>${fmt(x.games)}</td><td>${fmt(x.pvp)}</td><td class="acc">${p(x.d1)}</td><td class="acc">${p(x.d7)}</td>
+        <td>${fmt(x.ads)}</td><td>${fmt(x.stars)}</td><td>${fmt(x.payers)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <div class="sub" style="margin-top:8px">D1: shu kuni kelganlarning necha foizi ertasi kuni qaytgan. Reklama: tasdiqlangan video ko'rishlar (x2 bilan).</div>`;
+}
+
+const VIEWS = { dash: renderDash, daily: renderDaily, users: renderUsers, feedback: renderFeedback, payments: renderPayments };
 
 async function show() {
   try {

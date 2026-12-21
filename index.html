@@ -627,6 +627,24 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 #chatBar .gm{width:28px;height:28px}
 #board{max-height:calc(100svh - 370px);max-width:calc(100svh - 370px)}
 #s-game #chat{min-height:150px;margin-top:8px}
+
+/* 15-money.css */
+/* money, part 1 (41-monetization.js): the x2 offer after a win, the monthly Premium card */
+.x2{margin:12px 0 2px;padding:12px;border:1.5px solid var(--gold);border-radius:16px;text-align:start;
+ background:linear-gradient(135deg,#2a2417,#1b1d26 75%);display:flex;flex-direction:column;gap:8px}
+.x2h{display:flex;align-items:center;gap:10px}.x2h svg.gi{width:30px;height:30px;flex:none;stroke:var(--gold)}
+.x2h span{display:flex;flex-direction:column;line-height:1.3}.x2h b{font-size:15px}.x2h small{color:var(--mut);font-size:12.5px;font-weight:700}
+.x2b{min-height:46px;border:0;border-radius:13px;background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05;font-weight:800;font-size:15px;
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.x2b svg.gi{width:18px;height:18px;stroke:currentColor;fill:currentColor}.x2b:disabled{opacity:.6}
+.x2l{color:var(--mut);font-size:11.5px;text-align:center}
+.x2.ok{align-items:center}.x2.ok b{display:flex;align-items:center;gap:6px;color:#f6d48a}.x2.ok svg.gi{width:18px;height:18px}
+.p3P{display:flex;align-items:baseline;gap:6px;margin-top:6px}.p3P b{font-size:26px}.p3P span{color:#cfc8b8;font-weight:700}
+.p3N{display:block;text-align:center;color:#cfc8b8;font-size:12px;margin-top:8px}
+.p3S{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border-radius:14px;background:#0f101466;border:1px solid #e8c27a55}
+.p3S svg.gi{width:24px;height:24px;stroke:var(--gold);flex:none}.p3S span{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.p3S small{color:#cfc8b8;font-size:12.5px;font-weight:700}
+.p3X{background:none;border:0;color:#cfc8b8;font-weight:700;font-size:13px;text-decoration:underline;padding:8px 4px;min-height:44px}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -1387,6 +1405,8 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
   S.maxStreak=Math.max(S.maxStreak,S.streak);
   var xpG=res==='w'?30:res==='d'?15:10,lv0=lvlOf(S.xp);S.xp+=xpG;var lvUp=lvlOf(S.xp)>lv0;if(lvUp)coins+=50;
   if(S.tour&&!opp.bot)S.tp=(S.tp||0)+(res==='w'?3:res==='d'?1:0)*10;
+  // online: show what the server really paid (the balance itself is refreshed from the server afterwards)
+  const ns=typeof NET!=='undefined'&&NET.sum&&NET.sum.outcome?NET.sum:null;if(ns){d=ns.ratingDelta|0;coins=ns.coins|0;xpG=ns.xp|0;lvUp=!!ns.levelUp}
   S.rating+=d;S.coins+=coins;S.hist.push({o:opp.bot?'◉ '+t('vsBot'):opp.name,d,r:res});save()}
  res==='w'?(sfx.win(),confetti()):res==='l'&&sfx.lose();vib('n',res==='w'?'success':'warning');
  const ti={w:['🏆',t('win')],l:['😔',t('loss')],d:['🤝',t('drawN')],c:['⏱',t('cancelled')]}[res];
@@ -2043,16 +2063,16 @@ Object.assign(window.__shkTest||{},{searchV2,rating:()=>S.rating}); // test hook
 // ===== 39-frames.js
 // ---------- profile frames: a decorative frame around the Telegram photo (cosmetic only; the server sells and checks them)
 const FRT={uz:{t:"Ramkalar",go:"Profil ramkalari",goS:"Rasmingiz atrofidagi bezak",all:"Hammasi",mine:"Meniki",coins:"Tangaga",stars:"Stars",own:"Bor",buy:"Sotib olish",use:"Tanlash",using:"Tanlangan",league:"Oltin liga",leagueL:"Oltin ligaga chiqing",note:"Ramka faqat bezak, o'yinda ustunlik bermaydi",tg:"Telegram rasmingiz",elite:"Elita",legend:"Afsona",lg:"Liga",sub:"Profilda, o'yinda va reytingda ko'rinadi",starsT:"Telegram Stars",starsS:"Bir marta, abadiy sizniki",payB:"Stars bilan sotib olish",where:["Profilda","O'yin doskasida","Reytingda"],
-  n:["Klassik","Bronza","Kumush","Oltin","Zumrad","Safir","Yoqut","Imperator","Chempion"]},
+  n:["Klassik","Bronza","Kumush","Oltin","Zumrad","Safir","Yoqut","Imperator","Chempion","Premium"]},
  ru:{t:"Рамки",go:"Рамки профиля",goS:"Украшение вокруг вашего фото",all:"Все",mine:"Мои",coins:"За монеты",stars:"Stars",own:"Есть",buy:"Купить",use:"Выбрать",using:"Выбрано",league:"Золотая лига",leagueL:"Дойдите до Золотой лиги",note:"Рамка — только украшение, в игре не помогает",tg:"Ваше фото из Telegram",elite:"Элита",legend:"Легенда",lg:"Лига",sub:"Видна в профиле, в игре и в рейтинге",starsT:"Telegram Stars",starsS:"Один раз, навсегда ваша",payB:"Купить за Stars",where:["В профиле","В игре","В рейтинге"],
-  n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион"]},
+  n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион","Premium"]},
  en:{t:"Frames",go:"Profile frames",goS:"A border around your photo",all:"All",mine:"Mine",coins:"Coins",stars:"Stars",own:"Owned",buy:"Buy",use:"Use",using:"In use",league:"Gold league",leagueL:"Reach the Gold league",note:"Frames are decoration only and give no advantage",tg:"Your Telegram photo",elite:"Elite",legend:"Legend",lg:"League",sub:"Shown on your profile, in games and in the rating",starsT:"Telegram Stars",starsS:"One time, yours forever",payB:"Buy with Stars",where:["Profile","Game board","Rating"],
-  n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion"]}};
+  n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion","Premium"]}};
 const frt=k=>(FRT[S.lang]||(['uzc','kaa'].includes(S.lang)?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
-// rarity shown on the card: 4-6 elite, 7 legend, 8 league reward
-const FR_RAR=[0,0,0,0,1,1,1,2,3];
+// rarity shown on the card: 4-6 elite, 7 and 9 (Premium) legend, 8 league reward
+const FR_RAR=[0,0,0,0,1,1,1,2,3,2];
 // same prices as the server catalog until /catalog answers; the server always decides
-let FR_ITEMS=[[0,0,null],[800,0,null],[1500,0,null],[3000,0,null],[0,50,null],[0,75,null],[0,100,null],[0,250,null],[0,0,'GOLD']].map(([coins,stars,league],i)=>({code:'frame:'+i,index:i,coins,stars,league}));
+let FR_ITEMS=[[0,0,null],[800,0,null],[1500,0,null],[3000,0,null],[0,50,null],[0,75,null],[0,100,null],[0,250,null],[0,0,'GOLD'],[0,0,null,1]].map(([coins,stars,league,premium],i)=>({code:'frame:'+i,index:i,coins,stars,league,premium:!!premium}));
 
 // ---- drawing: each frame is one self-contained SVG (photo circle r=39 in a 120 box), used as a CSS background
 const FR_G={gold:['#fff6d0','#f2cc6a','#9a6516','#f7d885','#7a4d0e'],silver:['#ffffff','#cdd3de','#6b7280','#eef1f6','#555b67'],
@@ -2078,7 +2098,8 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
   ()=>ring(44,8,'plat')+'<circle cx="60" cy="60" r="38.6" fill="none" stroke="#5b8cff"/>'+laurel(51,200,250,6,'plat',-1)+laurel(51,160,110,6,'plat',1)+[0,120,240].map(a=>gem(a,44,4.6,'sapph','plat')).join('')+[60,180,300].map(a=>gem(a,44,2.2,'diam','plat')).join(''),
   ()=>ring(44,8,'rose')+dots(51,40,1,'rose')+laurel(52,205,320,9,'gold',-1)+laurel(52,155,40,9,'gold',1)+gem(180,44,5.2,'ruby','gold',1)+[30,330,90,270].map(a=>gem(a,44,2.4,'ruby','rose')).join(''),
   ()=>laurel(52,195,325,10,'gold',-1)+laurel(52,165,35,10,'gold',1)+ring(44,9,'gold')+'<circle cx="60" cy="60" r="38.2" fill="none" stroke="#e5193f"/>'+[45,90,135,225,270,315].map(a=>gem(a,44,2.3,'diam')).join('')+gem(180,46,6,'ruby','gold',1)+crown('gold','ruby'),
-  ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph')];
+  ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph'),
+  ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam')];
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>${defs}</defs>${(art[i]||art[0])()}</svg>`}
 // one CSS rule per frame: .av[data-frame="frame:N"]::after shows it, so it survives the avatar's photo/letter being redrawn
 (function(){const st=document.createElement('style');st.id='frameCss';
@@ -2091,7 +2112,7 @@ function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?
 function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),S.frame))}
 
 const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.ownedCodes=p.owned||[];S.leagueName=p.league;
- if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
+ if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null,premium:!!x.premiumOnly}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
  paintMyFrames();if($('s-frames')?.classList.contains('on'))paintFrames()};
 // opponent's frame comes with the game state; the player card shows it too
 const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?o.frame:null);setFrame($('gMav'),S.frame)};
@@ -2103,6 +2124,7 @@ const frOwned=f=>(S.ownedCodes||[]).includes(f.code)||f.index===0;
 function frPrice(f){const sp=document.createElement('span');sp.className='frP';
  if(frOwned(f)){sp.classList.add('own');sp.textContent=frt('own')}
  else if(f.league){sp.classList.add('lock');sp.textContent='🔒 '+frt('league')}
+ else if(f.premium){sp.classList.add('lock');sp.textContent='Premium'}
  else if(f.stars){sp.textContent='⭐ '+f.stars}
  else sp.textContent='🪙 '+f.coins.toLocaleString();return sp}
 function frAv(code,size){const a=document.createElement('div');a.className='av';a.style.cssText=`width:${size}px;height:${size}px;font-size:${size*.42}px`;
@@ -2122,6 +2144,7 @@ function paintFrames(){const sec=$('s-frames');if(!sec)return;frSel??=S.frame||'
  if(f.code===(S.frame||'frame:0')){cta.textContent=frt('using');cta.disabled=true}
  else if(frOwned(f))cta.textContent=frt('use');
  else if(f.league){cta.textContent='🔒 '+frt('leagueL');cta.disabled=true}
+ else if(f.premium)cta.textContent='Shashkist Premium';
  else if(f.stars)cta.textContent=frt('buy')+' · ⭐ '+f.stars;
  else cta.textContent=frt('buy')+' · 🪙 '+f.coins.toLocaleString()}
 function frSheet(f){const sh=$('frSheet');$('frShAv').textContent='';$('frShAv').appendChild(frAv(f.code,124));
@@ -2135,6 +2158,7 @@ document.addEventListener('click',e=>{
  const tb=e.target.closest('[data-frt]');if(tb){frTab=+tb.dataset.frt;paintFrames();return}
  const it=e.target.closest('[data-frc]');if(it){frSel=it.dataset.frc;paintFrames();return}
  if(e.target.closest('#frCta')){const f=FR_ITEMS.find(x=>x.code===frSel);if(!f||!NET.on)return;
+  if(!frOwned(f)&&f.premium){show('pay');return}
   if(!frOwned(f)&&f.stars){frSheet(f);return}
   if(!frOwned(f)&&f.coins>S.coins){dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);return}
   netBuy(f.code,frOwned(f)?0:f.coins);return}
@@ -2320,6 +2344,83 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-unb]');if(
 paintChatTexts();
 const _shCh=show;show=function(id){const r=_shCh(id);if(id==="profile"||id==="game"){paintChatTexts();$('txtChat').checked=S.textChat!==false;paintChatBar()}return r};
 window.__shkChat={phr:()=>PHR,cats:()=>PHR_CATS,stkp:()=>STKP,set:(k,v)=>{S[k]=v},get:k=>S[k],mode:()=>chatMode(),net:m=>onNet(m)}; // test hook (no data, no secrets)
+
+// ===== 41-monetization.js
+// ---------- money, part 1: "watch an ad to double this game's coins", one ad between games for players without
+// Premium, and Premium as a monthly Stars subscription. The server decides every amount; this file shows and asks.
+const ADS_INTER_BLOCK=''; // AdsGram "Interstitial" block id from the AdsGram cabinet; empty = no ads between games
+const INTER_EVERY=3;      // an ad after every 3rd finished online game (never with Premium)
+const MT={
+ uz:{x2t:"Tangani 2 baravar qiling",x2s:"Qisqa video ko'ring va yana +{c} tanga oling",x2b:"Ko'rish va +{c} olish",x2l:"Bugun yana {n} ta video ko'rsa bo'ladi",
+  x2ok:"+{c} tanga qo'shildi",x2no:"Video ko'rsatilmadi, keyinroq urinib ko'ring",month:"Oylik obuna",perM:"/ oyiga",sub:"Obuna bo'lish",subT:"Premium · oylik obuna",
+  note:"Har 30 kunda avtomatik uzayadi. Telegram'da istalgan payt bekor qilasiz.",b1:"O'yinlar orasida reklama yo'q",b2:"Premium doska, dona, toj, effekt va stikerlar",
+  b3:"Har g'alabada 1.5 baravar tanga",b4:"Faqat Premium'ga oltin ramka",on:"Premium faol",next:"Keyingi to'lov: {d}",ends:"Tugaydi: {d}",
+  cancel:"Bekor qilish",resume:"Qayta yoqish",cancelQ:"Premium uzaytirilmasinmi?",cancelS:"Premium {d} gacha qoladi, keyin to'lov olinmaydi.",resumed:"Premium yana har oy uzayadi"},
+ ru:{x2t:"Удвойте монеты",x2s:"Посмотрите короткое видео и получите ещё +{c} монет",x2b:"Смотреть и получить +{c}",x2l:"Сегодня можно посмотреть ещё {n}",
+  x2ok:"+{c} монет добавлено",x2no:"Видео не показано, попробуйте позже",month:"Подписка на месяц",perM:"/ в месяц",sub:"Оформить подписку",subT:"Premium · подписка на месяц",
+  note:"Продлевается каждые 30 дней. Отменить можно в Telegram в любой момент.",b1:"Без рекламы между играми",b2:"Premium доски, шашки, короны, эффекты и стикеры",
+  b3:"В 1.5 раза больше монет за победу",b4:"Золотая рамка только для Premium",on:"Premium активен",next:"Следующий платёж: {d}",ends:"Заканчивается: {d}",
+  cancel:"Отменить",resume:"Включить снова",cancelQ:"Не продлевать Premium?",cancelS:"Premium останется до {d}, дальше оплаты не будет.",resumed:"Premium снова продлевается каждый месяц"},
+ en:{x2t:"Double your coins",x2s:"Watch a short video and get +{c} more coins",x2b:"Watch and get +{c}",x2l:"Videos left today: {n}",
+  x2ok:"+{c} coins added",x2no:"The video did not play, try again later",month:"Monthly subscription",perM:"/ month",sub:"Subscribe",subT:"Premium · monthly subscription",
+  note:"Renews every 30 days. Cancel any time in Telegram.",b1:"No ads between games",b2:"Premium boards, pieces, crowns, effects and stickers",
+  b3:"1.5x coins for every win",b4:"Gold frame only for Premium",on:"Premium is active",next:"Next payment: {d}",ends:"Ends: {d}",
+  cancel:"Cancel",resume:"Turn back on",cancelQ:"Stop renewing Premium?",cancelS:"Premium stays until {d}, then no more payments.",resumed:"Premium renews every month again"}};
+function mt(k,v){let s=(MT[S.lang]||(['uzc','kaa'].includes(S.lang)?MT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MT.ru:MT.en))[k]||MT.en[k]||'';
+ if(v)for(const x in v)s=s.split('{'+x+'}').join(String(v[x]));return s}
+const mDate=iso=>{const d=new Date(iso);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()};
+
+// the server's profile carries the subscription and how many rewarded videos are left today
+const _apMon=applyProfile;applyProfile=function(p){_apMon(p);S.premSub=p.premiumSub||null;S.adsLeft=p.adsLeft??null;
+ if($('s-pay')?.classList.contains('on')||$('s-shop')?.classList.contains('on'))prem3()};
+
+// ---- after a game: the x2 offer on a win, and the ad between games
+const MON={since:+(localStorage.getItem('shk_inter')||0),cur:null,watched:null};
+function interDue(){return ADS_INTER_BLOCK&&!S.prem&&window.Adsgram&&MON.since>=INTER_EVERY}
+function showInter(done){MON.since=0;try{localStorage.setItem('shk_inter','0')}catch(_){}
+ try{window.Adsgram.init({blockId:ADS_INTER_BLOCK}).show().then(done,done)}catch(_){done()}}
+const _finMon=finish;finish=function(res,why){
+ const online=typeof NET!=='undefined'&&NET.on&&NET.ending&&NET.game,gid=online?NET.game.id:null,sum=online?NET.sum:null;
+ const r=_finMon.apply(this,arguments);
+ if(online&&res!=='c'){MON.since++;try{localStorage.setItem('shk_inter',String(MON.since))}catch(_){}}
+ if(online)setTimeout(()=>endExtras(res,gid,sum),560);return r};
+function endExtras(res,gid,sum){if(!$('dlg').classList.contains('on'))return;
+ const c=sum&&sum.coins|0;
+ if(res==='w'&&sum&&sum.outcome==='WIN'&&c>0&&gid&&S.adsLeft!==0&&window.Adsgram&&!$('x2')){MON.cur={id:gid,c};
+  const left=S.adsLeft==null?'':`<small class="x2l">${esc(mt('x2l',{n:S.adsLeft}))}</small>`;
+  $('dB').insertAdjacentHTML('beforeend',`<div class="x2" id="x2"><div class="x2h">${gi('tv')}<span><b>${esc(mt('x2t'))}</b><small>${esc(mt('x2s',{c}))}</small></span></div>`
+   +`<button class="x2b" id="x2b">${gi('play')}<span>${esc(mt('x2b',{c}))}</span></button>${left}</div>`)}
+ // one ad between games, when the player chooses to play again (never right after an x2 video)
+ const again=[...$('dBtns').children].find(b=>b.textContent===t('again'));
+ if(again){const go=again.onclick;again.onclick=()=>{if(interDue()&&MON.watched!==gid)showInter(()=>go());else go()}}}
+document.addEventListener('click',e=>{const b=e.target.closest('#x2b');if(!b||b.disabled||!MON.cur)return;b.disabled=true;const {id,c}=MON.cur;
+ api('/ads/double',{gameId:id}).then(()=>window.Adsgram.init({blockId:ADS_BLOCK}).show()).then(r=>{
+  if(!(r&&r.done)){b.disabled=false;return}
+  MON.watched=id;if(S.adsLeft)S.adsLeft--;sfx.coin();toastG(mt('x2ok',{c}));
+  const x=$('x2');if(x){x.classList.add('ok');x.innerHTML=`<b>${gi('check')}<span>${esc(mt('x2ok',{c}))}</span></b>`}
+  setTimeout(netRefresh,2000);setTimeout(netRefresh,6000)})
+ .catch(er=>{b.disabled=false;if(er&&(er.code==='NO_DOUBLE'||er.code==='AD_LIMIT')){$('x2')?.remove();return}toastG(mt('x2no'))})});
+
+// ---- Premium: monthly subscription card in the shop and on the pay screen
+prem3=function(){
+ const items=['b1','b2','b3','b4'].map(k=>`<li>${gi('check')}<span>${esc(mt(k))}</span></li>`).join('');
+ const L=$('p3L');if(L)L.innerHTML=items;const d=$('p3D');if(d)d.textContent=mt('month');
+ const pb=$('premB');if(pb)pb.textContent=S.premSub?mt('on'):'⭐ 150 Stars '+mt('perM');
+ const pk=$('s-pay')?.querySelector('[data-pk="prem"]');if(!pk)return;const card=pk.closest('.card');
+ card.querySelector('[data-t="premS"]')?.setAttribute('hidden','');
+ let ul=card.querySelector('.p3L');if(!ul){ul=document.createElement('ul');ul.className='p3L';(card.querySelector('[data-t="premS"]')||card.firstChild).after(ul)}ul.innerHTML=items;
+ let pr=card.querySelector('.p3P');if(!pr){pr=document.createElement('div');pr.className='p3P';ul.before(pr)}
+ pr.innerHTML=`<b>150 Stars</b><span>${esc(mt('perM'))}</span>`;
+ let n=card.querySelector('.p3N');if(!n){n=document.createElement('small');n.className='p3N';pk.after(n)}n.textContent=mt('note');
+ let st=card.querySelector('.p3S');if(!st){st=document.createElement('div');st.className='p3S';n.after(st)}
+ const sub=S.premSub;pk.hidden=n.hidden=!!sub;st.hidden=!sub;pk.textContent=mt('sub')+' · ⭐ 150 Stars';
+ if(sub){const dd=mDate(sub.until);st.innerHTML=`${gi('crown')}<span><b>${esc(mt('on'))}</b><small>${esc(sub.renews?mt('next',{d:dd}):mt('ends',{d:dd}))}</small></span>`
+  +`<button class="p3X" id="p3X" data-cancel="${sub.renews?1:0}">${esc(sub.renews?mt('cancel'):mt('resume'))}</button>`}};
+function setRenewal(cancel){api('/pay/premium/renewal',{cancel}).then(r=>{if(S.premSub)S.premSub.renews=r.renews;prem3();toastG(r.renews?mt('resumed'):mt('ends',{d:mDate(S.premSub?.until)}))}).catch(netErr)}
+document.addEventListener('click',e=>{
+ const x=e.target.closest('#p3X');if(x){if(x.dataset.cancel==='1')dialog('',mt('cancelQ'),`<p class="mut">${esc(mt('cancelS',{d:mDate(S.premSub?.until)}))}</p>`,[[t('no'),()=>{}],[t('yes'),()=>setRenewal(true),1]]);else setRenewal(false);return}
+ if(e.target.closest('[data-pk="prem"]'))$('shItem').textContent=mt('subT')});
+Object.assign(window.__shkTest||{},{money:{end:endExtras,inter:()=>MON,prem:()=>prem3(),setAdsLeft:n=>S.adsLeft=n,t}}); // test hook
 
 }
 </script>
