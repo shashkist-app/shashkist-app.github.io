@@ -28,6 +28,7 @@
   .row:first-child{border-top:0}
   .row .main{flex:1;min-width:0}
   .row .main div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .main .who:first-child{white-space:normal}
   .sub{color:var(--mut);font-size:12px}
   .tag{font-size:11px;line-height:1.2;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
   .tag.ok{color:var(--ok);border-color:var(--ok)} .tag.bad{color:var(--bad);border-color:var(--bad)} .tag.new{color:var(--acc);border-color:var(--acc)}
@@ -102,8 +103,9 @@ const RESULT = { WHITE_WINS: "Oq yutdi", BLACK_WINS: "Qora yutdi", DRAW: "Durang
 
 const SRC = { organic: "O'zi topgan / noma'lum", referral: "Do'st taklifi", instagram: "Instagram" };
 const srcName = (s) => SRC[s] || s;
-// badge next to a player's name: ad links in gold, a friend's invite in grey, nothing when the source is unknown
-const srcTag = (s) => (s ? `<span class="tag ${s === "referral" ? "" : "new"}">${esc(srcName(s))}</span>` : "");
+// badge next to a player's name: ad links in gold, a friend's invite in grey with the inviter's name, nothing when the source is unknown
+const srcTag = (u) => (u.invitedBy ? `<span class="tag">${esc(SRC.referral + ": " + u.invitedBy)}</span>`
+  : u.source ? `<span class="tag ${u.source === "referral" ? "" : "new"}">${esc(srcName(u.source))}</span>` : "");
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0) + "%";
 
 async function renderDash() {
@@ -146,7 +148,7 @@ async function renderDash() {
 
 function userRow(u) {
   return `<div class="row"><div class="main">
-      <div>${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span> ${srcTag(u.source)} ${u.bannedAt ? '<span class="tag bad">bloklangan</span>' : ""}</div>
+      <div class="who">${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span> ${srcTag(u)} ${u.bannedAt ? '<span class="tag bad">bloklangan</span>' : ""}</div>
       <div class="sub num">⭐ ${u.rating} · ${u.games} partiya · 🪙 ${fmt(u.coins)} · ${esc(u.lang)} · qo'shildi ${time(u.createdAt)} · ko'rindi ${ago(u.lastSeenAt)}</div>
     </div>
     ${state.tab === "users" ? `<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>` : ""}
