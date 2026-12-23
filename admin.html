@@ -29,7 +29,7 @@
   .row .main{flex:1;min-width:0}
   .row .main div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sub{color:var(--mut);font-size:12px}
-  .tag{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+  .tag{font-size:11px;line-height:1.2;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
   .tag.ok{color:var(--ok);border-color:var(--ok)} .tag.bad{color:var(--bad);border-color:var(--bad)} .tag.new{color:var(--acc);border-color:var(--acc)}
   .empty{padding:18px;color:var(--mut);text-align:center}
   input,select{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
@@ -100,7 +100,10 @@ function gate(text) {
 // ---------------------------------------------------------------- views
 const RESULT = { WHITE_WINS: "Oq yutdi", BLACK_WINS: "Qora yutdi", DRAW: "Durang", CANCELLED: "Bekor" };
 
-const SRC = { organic: "O'zi topgan / noma'lum", referral: "Do'st taklifi" };
+const SRC = { organic: "O'zi topgan / noma'lum", referral: "Do'st taklifi", instagram: "Instagram" };
+const srcName = (s) => SRC[s] || s;
+// badge next to a player's name: ad links in gold, a friend's invite in grey, nothing when the source is unknown
+const srcTag = (s) => (s ? `<span class="tag ${s === "referral" ? "" : "new"}">${esc(srcName(s))}</span>` : "");
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0) + "%";
 
 async function renderDash() {
@@ -122,7 +125,7 @@ async function renderDash() {
     <div class="sub" style="margin:-4px 0 8px">Reklama havolasi: <code>t.me/ShashkistGameBot?start=ad_NOM</code> (masalan <code>ad_tingla</code>)</div>
     <div class="list">${sources.length ? sources.map((x) => `
       <div class="row"><div class="main">
-        <div><b>${esc(SRC[x.source] || x.source)}</b> <span class="sub">· bugun +${fmt(x.today)}</span></div>
+        <div><b>${esc(srcName(x.source))}</b> <span class="sub">· bugun +${fmt(x.today)}</span></div>
         <div class="sub">${fmt(x.users)} kishi · o'ynadi ${fmt(x.played)} (${pct(x.played, x.users)}) · qaytdi ${fmt(x.returned)} (${pct(x.returned, x.users)})</div>
       </div></div>`).join("") : `<div class="empty">Hali ma'lumot yo'q</div>`}</div>
     <h2>Hozir o'ynalayotgan partiyalar</h2>
@@ -143,7 +146,7 @@ async function renderDash() {
 
 function userRow(u) {
   return `<div class="row"><div class="main">
-      <div>${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span> ${u.bannedAt ? '<span class="tag bad">bloklangan</span>' : ""}</div>
+      <div>${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span> ${srcTag(u.source)} ${u.bannedAt ? '<span class="tag bad">bloklangan</span>' : ""}</div>
       <div class="sub num">⭐ ${u.rating} · ${u.games} partiya · 🪙 ${fmt(u.coins)} · ${esc(u.lang)} · qo'shildi ${time(u.createdAt)} · ko'rindi ${ago(u.lastSeenAt)}</div>
     </div>
     ${state.tab === "users" ? `<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>` : ""}
