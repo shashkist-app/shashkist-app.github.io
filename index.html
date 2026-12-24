@@ -733,6 +733,13 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .endD #dBtns .pri{grid-column:1/-1;font-size:17px}
 .endD #dBtns button{border:1px solid #ffffff14}
 .endD .shr{margin-top:12px}
+
+/* 21-select.css */
+/* selected piece and move targets in gold (variant A "Oltin halqa"): no white square frame, no white dots */
+#board .c.sel{box-shadow:none}
+#board .c.sel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#f6d48a55,transparent 70%)}
+#board .c.sel .p{box-shadow:0 0 0 3px #f6d48a,0 0 0 5px #2a1a05aa,0 0 18px 4px #e8c27acc}
+#board .c.hint::after{width:28%;height:28%;background:radial-gradient(circle at 35% 30%,#fff1c4,#d9a443);box-shadow:0 0 0 2px #2a1a05aa,0 0 10px #e8c27a}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>

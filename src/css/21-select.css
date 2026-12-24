@@ -1,0 +1,5 @@
+/* selected piece and move targets in gold (variant A "Oltin halqa"): no white square frame, no white dots */
+#board .c.sel{box-shadow:none}
+#board .c.sel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#f6d48a55,transparent 70%)}
+#board .c.sel .p{box-shadow:0 0 0 3px #f6d48a,0 0 0 5px #2a1a05aa,0 0 18px 4px #e8c27acc}
+#board .c.hint::after{width:28%;height:28%;background:radial-gradient(circle at 35% 30%,#fff1c4,#d9a443);box-shadow:0 0 0 2px #2a1a05aa,0 0 10px #e8c27a}
