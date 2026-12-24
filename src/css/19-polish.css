@@ -17,3 +17,5 @@
 #s-shop .stabs{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
 /* game: an empty chat no longer looks like a big black box */
 #s-game #chat:has(#msgs:empty){background:transparent;border:1px dashed #e8c27a26;box-shadow:none}
+/* never let the page scroll sideways (Telegram desktop showed it shifted and cut on both edges) */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}

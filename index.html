@@ -698,6 +698,8 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 #s-shop .stabs{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
 /* game: an empty chat no longer looks like a big black box */
 #s-game #chat:has(#msgs:empty){background:transparent;border:1px dashed #e8c27a26;box-shadow:none}
+/* never let the page scroll sideways (Telegram desktop showed it shifted and cut on both edges) */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -1007,6 +1009,8 @@ const KEEP=/(Shashkist|Premium|Stars|XP|Telegram|Adsgram|Monetag|PvP|ELO)/;
 function cyr(str){return String(str).split(KEEP).map((part,pi)=>pi%2?part:part.replace(/([oOgG][\u2018\u2019\u02BB'])|(sh|ch|yo|yu|ya|ye)|([a-z])|([\u2019\u02BC'])/gi,(m,og,di,ch,ap,off,src)=>{
  if(ap)return off===0?m:'ъ';const low=m.toLowerCase().replace(/[\u2018\u2019\u02BB]/,"'");const ws=off===0||!/[A-Za-z\u0400-\u04FF]/.test(src[off-1]);
  let r=(low==='e'&&ws)?'э':CY[low];if(r===undefined)return m;return m[0]!==m[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r})).join('')}
+// cyr() for feature tables: keeps {placeholders}, <tags> and links as they are
+const cyrS=s=>String(s).split(/(\{\w+\}|<[^>]*>|https?:\/\/\S+)/).map((p,i)=>i%2?p:cyr(p)).join('');
 const deep=(o,f)=>typeof o==='string'?f(o):Array.isArray(o)?o.map(x=>deep(x,f)):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,deep(v,f)])):o;
 L.uzc=deep(L.uz,cyr);
 L.kaa=Object.assign(deep(L.uz,x=>x),{tagline:"Onlayn shashka — reyting ushın oyna",play:"Oynaw",tasks:"Tapsırmalar",shop:"Dúkan",invite:"Mirát etiw",rules:"Qaǵıydalar",back:"Artqa",cancel:"Biykarlaw",searching:"Qarsılas izlenbekte…",found:"Qarsılas tabıldı",accept:"Qabıllaw",decline:"Bas tartıw",draw:"Teń",resign:"Taslim bolıw",win:"Jeńis",loss:"Jeńilis",drawN:"Teń",again:"Jáne",share:"Bólisiw",yourMove:"Siziń júrisińiz",oppMove:"Qarsılas júrip atır",mustCap:"Urıw májbúriy!",dailyT:"Kúnlik sawǵa",dailyS:"Hár kúni kiriń — sawǵa úlkeyedi. Bir kún ótkerip jiberseńiz, qaytadan baslanadı.",take:"Alıw",taken:"Alındı",yes:"Awa",no:"Yaq",lvl:"Dáreje",history:"Aqırǵı oyınlar",noGames:"Házirshe oyın joq",newR:"Jańa reyting",streak:"Seriya",profile:"Profil",top:"Reyting",vsBot:"Kompyuter",lvlQ:"Kompyuter dárejesin tańlań",lv:["🐣 Ańsat — jańa baslawshılar ushın","🙂 Orta","😤 Qıyın","🧠 Sheber"],goodGame:"Jaqsı oyın! Keyingisinde álbette jeńesiz",levelUp:"Jańa dáreje!",payT:"Teńge satıp alıw",pay:"Tólew",tourT:"Úlken turnir",sendFriend:"Doska jiberiw",copy:"Kóshirip alıw",copied:"Kóshirildi",rematch:"Revansh",king:"Damka!"});
@@ -1406,7 +1410,7 @@ const PHR={uz:{c:['Salom','O\'yin','Maqtov','Hazil','Hissiyot','Xayr'],
  gotcha:'😏 Gotcha!',surprise:'😜 Didn\'t see that coming?',trap:'🪤 Careful, it\'s a trap!',tea:'🍵 Should I go make tea?',sleep:'😴 Did you fall asleep?',turtle:'🐢 A turtle would be faster',missed:'🫣 You missed that!',notover:'🙃 It\'s not over yet',
  haha:'😂 Haha',sad:'😢 Too bad',phew:'😮‍💨 Phew, escaped',thx:'🙏 Thanks!',argh:'😡 Argh!',omg:'😱 Oh no!',unlucky:'🥲 Bad luck',cool:'😎 All under control',
  gg:'🤝 Good game!',again:'🔁 One more?',bye:'👋 Bye!',youwon:'🏳️ You won this time',revenge:'😤 I\'ll get my revenge!',friends:'🤗 Shall we be friends?',enjoyed:'⭐ Enjoyed playing with you',rest:'🌙 Have a good rest'}};
-const phrL=()=>PHR[S.lang]||(['uzc','kaa'].includes(S.lang)?PHR.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PHR.ru:PHR.en);
+const phrL=()=>PHR[S.lang]||(S.lang==='uzc'?deep(PHR.uz,cyrS):S.lang==='kaa'?PHR.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PHR.ru:PHR.en);
 const phrText=code=>code&&code.startsWith('p:')?(phrL()[code.slice(2)]||null):code;
 let phrCat=0;
 function renderPhrases(){const L=phrL();
@@ -1530,7 +1534,7 @@ function connectWs(){if(!NET.token||NET.ws)return;NET.replaced=false;const ws=ne
   if(e&&e.code===WS_REPLACED){NET.replaced=true;toastG('📱 '+wsT());return}
   setTimeout(connectWs,NET.retry);NET.retry=Math.min(8000,NET.retry*2)}}
 const WST={uz:'O\'yin boshqa oynada ochildi',ru:'Игра открыта в другом окне',en:'The game is open in another window'};
-const wsT=()=>WST[S.lang]||(['uzc','kaa'].includes(S.lang)?WST.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WST.ru:WST.en);
+const wsT=()=>WST[S.lang]||(S.lang==='uzc'?deep(WST.uz,cyrS):S.lang==='kaa'?WST.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WST.ru:WST.en);
 function wsSend(o){const x=JSON.stringify(o);if(NET.ws&&NET.ws.readyState===1)NET.ws.send(x);else{NET.pending.push(x);connectWs()}}
 // back in this window (or the phone woke up): connect now instead of waiting for the back-off timer
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET.on&&!NET.ws)connectWs()});
@@ -1584,7 +1588,7 @@ function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
  if(first){NET.game={id:m.gameId,you:m.you};NET.seen=m.moveNo;opp=netOpp(m);stopSearch();show('game');newGame();
   // tell the player their colour: white always moves first
   const CT={uz:['Siz oqsiz — birinchi yurasiz','Siz qorasiz — oq birinchi yuradi'],ru:['Вы белые — ходите первым','Вы чёрные — первыми ходят белые'],en:['You are white — you move first','You are black — white moves first']};
-  const ct=CT[S.lang]||(['uzc','kaa'].includes(S.lang)?CT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CT.ru:CT.en);
+  const ct=CT[S.lang]||(S.lang==='uzc'?deep(CT.uz,cyrS):S.lang==='kaa'?CT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CT.ru:CT.en);
   toastG((m.you==='WHITE'?'⚪ ':'⚫ ')+ct[m.you==='WHITE'?0:1])}
  const nb=tBoard(m.board),mine=m.turn===m.you,lm=m.lastMove?m.lastMove.map(tSq):null,before=B;
  if(!first&&lm&&mine&&m.moveNo>moveNo&&!animating){const mv=moves(before,-1).find(x=>x.path.length===lm.length&&x.path.every((q,i)=>q[0]===lm[i][0]&&q[1]===lm[i][1]));
@@ -1642,7 +1646,7 @@ netInit().finally(bootDone);
 const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
  ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
  en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
-const wt=i=>(WT[S.lang]||(['uzc','kaa'].includes(S.lang)?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
+const wt=i=>(WT[S.lang]||(S.lang==='uzc'?deep(WT.uz,cyrS):S.lang==='kaa'?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
 const W={on:false,id:null,timer:null};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
  clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
@@ -1671,7 +1675,7 @@ $('watchBtnT').textContent=wt(0);
 const FT={uz:['Do\'st bilan o\'ynash','Havolani do\'stingizga yuboring. U ochishi bilan o\'yin boshlanadi.','Havola 15 daqiqa amal qiladi','Yuborish','Bekor qilish','Do\'stona o\'yin — reyting va tangalar o\'zgarmaydi','Havola eskirgan yoki ishlatilgan','Bu sizning havolangiz — do\'stingizga yuboring','Do\'stingiz hozir band yoki onlayn emas','Kel, shashka o\'ynaymiz! ♟'],
  ru:['Играть с другом','Отправьте ссылку другу — игра начнётся, как только он её откроет.','Ссылка действует 15 минут','Отправить','Отмена','Дружеская партия — рейтинг и монеты не меняются','Ссылка устарела или уже использована','Это ваша ссылка — отправьте её другу','Друг сейчас занят или не в сети','Давай сыграем в шашки! ♟'],
  en:['Play with a friend','Send the link to a friend — the game starts as soon as they open it.','The link is valid for 15 minutes','Send','Cancel','Friendly game — rating and coins do not change','The link has expired or was already used','This is your own link — send it to a friend','Your friend is busy or offline','Let\'s play checkers! ♟']};
-const ft=i=>(FT[S.lang]||(['uzc','kaa'].includes(S.lang)?FT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FT.ru:FT.en))[i];
+const ft=i=>(FT[S.lang]||(S.lang==='uzc'?deep(FT.uz,cyrS):S.lang==='kaa'?FT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FT.ru:FT.en))[i];
 const friendLink=c=>'https://t.me/ShashkistGameBot/play?startapp=game_'+c;
 $('friendBtnT').textContent=ft(0);
 $('friendBtn').onclick=()=>wsSend({type:'friend.create'});
@@ -1694,7 +1698,7 @@ if(_sp.startsWith('game_'))NET.pendingJoin=_sp.slice(5);
 const PT={uz:['Onlayn o\'yinchilar','Hozir onlayn: ','Hozircha boshqa hech kim onlayn emas','Chaqirish','o\'ynayapti','Sizni o\'yinga chaqiryapti','Qabul','Rad etish','Taklif yuborildi — javob kutilmoqda','Taklif rad etildi','Javob bo\'lmadi','O\'yinchi hozir band','Reytingingizga yaqin o\'yinchilar birinchi turadi'],
  ru:['Игроки онлайн','Сейчас онлайн: ','Пока больше никого нет онлайн','Вызвать','играет','Вызывает вас на партию','Принять','Отклонить','Вызов отправлен — ждём ответа','Вызов отклонён','Нет ответа','Игрок сейчас занят','Сначала игроки близкие по рейтингу'],
  en:['Players online','Online now: ','Nobody else is online yet','Challenge','playing','Challenges you to a game','Accept','Decline','Challenge sent — waiting for an answer','Challenge declined','No answer','The player is busy right now','Players close to your rating come first']};
-const pt=i=>(PT[S.lang]||(['uzc','kaa'].includes(S.lang)?PT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PT.ru:PT.en))[i];
+const pt=i=>(PT[S.lang]||(S.lang==='uzc'?deep(PT.uz,cyrS):S.lang==='kaa'?PT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PT.ru:PT.en))[i];
 $('playersBtnT').textContent=pt(0);
 const PL={timer:null};
 function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';wsSend({type:'players.online'});
@@ -1722,7 +1726,7 @@ handle('challenge.failed',m=>{toastG('⚠️ '+(m.code==='BUSY'?pt(11):pt(10)));
 const RT={uz:['Faol do\'stlar','Do\'stingiz havolangiz orqali kirib, kamida {g} ta o\'yinni yakunlasin (har birida kamida {m} ta yurish). Shunda ikkalangizga {c} 🪙.','{n} ta faol do\'st — {d} kunlik Premium','Premium berildi ✅','Kirganlar'],
  ru:['Активные друзья','Друг заходит по вашей ссылке и завершает минимум {g} партии (в каждой от {m} ходов). Тогда вам обоим {c} 🪙.','{n} активных друзей — Premium на {d} дней','Premium получен ✅','Пришли'],
  en:['Active friends','Your friend joins with your link and finishes at least {g} games ({m}+ moves each). Then you both get {c} 🪙.','{n} active friends — {d} days of Premium','Premium received ✅','Joined']};
-const rt=i=>(RT[S.lang]||(['uzc','kaa'].includes(S.lang)?RT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RT.ru:RT.en))[i];
+const rt=i=>(RT[S.lang]||(S.lang==='uzc'?deep(RT.uz,cyrS):S.lang==='kaa'?RT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RT.ru:RT.en))[i];
 function renderReferral(){const r=S.refRule;if(!r)return;const n=S.invActive||0,goal=r.friendsForPremium,f=s=>s.replace('{g}',r.games).replace('{m}',r.minMoves).replace('{c}',r.coins).replace('{n}',goal).replace('{d}',r.premiumDays);
  $('invN').textContent=n+' / '+(S.invN||0);
  $('tierL').innerHTML=`<p class="mut" style="margin:6px 0 12px">${f(rt(1))}</p>
@@ -1743,7 +1747,7 @@ after('game.end',()=>{$('gMst').innerHTML=$('gOst').innerHTML='';$('wCnt').hidde
 const RM={uz:['Revansh taklifi','yana o\'ynashni taklif qilyapti','Qabul','Rad etish','Revansh taklifi yuborildi','Raqib revanshni rad etdi','Raqib javob bermadi','Raqib band yoki chiqib ketgan'],
  ru:['Реванш','предлагает сыграть ещё','Принять','Отклонить','Предложение реванша отправлено','Соперник отказался от реванша','Соперник не ответил','Соперник занят или вышел'],
  en:['Rematch','wants to play again','Accept','Decline','Rematch offer sent','Opponent declined the rematch','No answer from opponent','Opponent is busy or left']};
-const rm=i=>(RM[S.lang]||(['uzc','kaa'].includes(S.lang)?RM.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RM.ru:RM.en))[i];
+const rm=i=>(RM[S.lang]||(S.lang==='uzc'?deep(RM.uz,cyrS):S.lang==='kaa'?RM.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RM.ru:RM.en))[i];
 handle('rematch.incoming',m=>{vib('n','success');dialog('🔁',rm(0),`<p class="mut">${esc(m.from.name)} · ⭐ ${m.from.rating} — ${rm(1)}</p>`,[[rm(3),()=>wsSend({type:'rematch.answer',id:m.id,accept:false})],[rm(2),()=>wsSend({type:'rematch.answer',id:m.id,accept:true}),1]]);return true});
 handle('rematch.sent',()=>{toastG('🔁 '+rm(4));return true});
 handle('rematch.declined',()=>{toastG('😅 '+rm(5));return true});
@@ -1755,7 +1759,7 @@ handle('rematch.failed',m=>{$('dlg').classList.remove('on');toastG('⚠️ '+(m.
 const PCT={uz:['Reyting','O\'yinlar','G\'alaba','Eng uzun seriya','Oxirgi o\'yinlar','O\'rin','Chaqirish','Yopish','Rasmimni boshqalarga ko\'rsatma','Telegram rasmingiz o\'rniga ismingiz harfi chiqadi','Hali o\'ynamagan','Daraja'],
  ru:['Рейтинг','Игры','Побед','Лучшая серия','Последние игры','Место','Вызвать','Закрыть','Не показывать моё фото','Вместо фото из Telegram будет буква имени','Ещё не играл','Уровень'],
  en:['Rating','Games','Win rate','Best streak','Recent games','Rank','Challenge','Close','Hide my photo from others','Others will see your initial instead of your Telegram photo','No games yet','Level']};
-const pc=i=>(PCT[S.lang]||(['uzc','kaa'].includes(S.lang)?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
+const pc=i=>(PCT[S.lang]||(S.lang==='uzc'?deep(PCT.uz,cyrS):S.lang==='kaa'?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
 // photo -> <img>, falls back to the first letter if missing or blocked; built with DOM APIs, no HTML from data
 function avatarInto(el,photo,name){if(!el)return;el.textContent=(name||'?')[0].toUpperCase();
  if(!photo||!/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(photo))return;
@@ -1845,7 +1849,7 @@ Object.assign(sfx,{
 const CL={uz:['o\'yin qidiryapti','Hozir o\'ynaysizmi?','Qo\'shilish','Keyinroq','Kimdir sizdan oldin qo\'shildi'],
  ru:['ищет соперника','Сыграете сейчас?','Играть','Позже','Кто-то успел раньше'],
  en:['is looking for a game','Play now?','Join','Later','Someone joined first']};
-const cl=i=>(CL[S.lang]||(['uzc','kaa'].includes(S.lang)?CL.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CL.ru:CL.en))[i];
+const cl=i=>(CL[S.lang]||(S.lang==='uzc'?deep(CL.uz,cyrS):S.lang==='kaa'?CL.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CL.ru:CL.en))[i];
 let callOpen=0;
 handle('mm.call',m=>{if(NET.game&&!over)return true;const f=m.from,id=++callOpen;try{sfx.ping()}catch(_){}vib('n','success');
   dialog('🎮',(f.flag||'')+' '+f.name+' · ⭐ '+f.rating,`<p class="mut">${cl(0)}. ${cl(1)}</p>`,
@@ -1858,7 +1862,7 @@ handle('mm.call.gone',()=>{toastG('⌛ '+cl(4));return true});
 setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},5000);
 addEventListener('pagehide',()=>{try{NET.ws&&NET.ws.close()}catch(_){}});
 const AW={uz:['Raqib oflayn','qaytmasa, siz yutasiz'],ru:['Соперник офлайн','если не вернётся — победа ваша'],en:['Opponent offline','if they don\'t return, you win']};
-const aw=i=>(AW[S.lang]||(['uzc','kaa'].includes(S.lang)?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en))[i];
+const aw=i=>(AW[S.lang]||(S.lang==='uzc'?deep(AW.uz,cyrS):S.lang==='kaa'?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en))[i];
 let awayIv=null;
 const clearAway=()=>{clearInterval(awayIv);awayIv=null;$('pOpp')?.querySelector('.away')?.remove()};
 handle('opponent.away',m=>{clearAway();clearInterval(oppIv);$('oppBar')?.remove();
@@ -1874,7 +1878,7 @@ const _sh6=show;show=function(id){if(id!=='game')clearAway();return _sh6(id)};
 const FBS={uz:{ACCEPTED:'✅ Taklifingiz qabul qilindi',REJECTED:'Taklifingiz ko\'rib chiqildi',DONE:'🎉 Taklifingiz bajarildi'},
  ru:{ACCEPTED:'✅ Ваше предложение принято',REJECTED:'Ваше предложение рассмотрено',DONE:'🎉 Ваше предложение выполнено'},
  en:{ACCEPTED:'✅ Your suggestion was accepted',REJECTED:'Your suggestion was reviewed',DONE:'🎉 Your suggestion is done'}};
-handle('feedback.status',m=>{const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lang)?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
+handle('feedback.status',m=>{const L_=FBS[S.lang]||(S.lang==='uzc'?deep(FBS.uz,cyrS):S.lang==='kaa'?FBS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FBS.ru:FBS.en);
  if(L_[m.status])toastG(L_[m.status]+' · #'+m.id);netFeedback();return true});
 
 // ===== 28-first-game.js
@@ -1882,7 +1886,7 @@ handle('feedback.status',m=>{const L_=FBS[S.lang]||(['uzc','kaa'].includes(S.lan
 const FG={uz:['Birinchi o\'yiningizni o\'ynang','Bitta o\'yinni tugatsangiz, reytingga chiqasiz','O\'ynash'],
  ru:['Сыграйте первую партию','Закончите одну игру — и вы в рейтинге','Играть'],
  en:['Play your first game','Finish one game to appear on the leaderboard','Play']};
-const fg=i=>(FG[S.lang]||(['uzc','kaa'].includes(S.lang)?FG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FG.ru:FG.en))[i];
+const fg=i=>(FG[S.lang]||(S.lang==='uzc'?deep(FG.uz,cyrS):S.lang==='kaa'?FG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FG.ru:FG.en))[i];
 const _ap2=applyProfile;applyProfile=function(p){_ap2(p);S.srvGames=p.games;paintFirst()};
 function paintFirst(){const n=NET.on?S.srvGames:(S.games||0);const show_=n===0;
  ['firstM','firstR'].forEach(k=>{const el=$(k);if(!el)return;el.hidden=!show_;
@@ -1895,8 +1899,8 @@ const _sh7=show;show=function(id){const r=_sh7(id);if(id==='menu'||id==='rating'
 const MER={uz:['💀 Shavqatsiz — yutib bo\'lmaydi','SHAVQATSIZNI YENGDINGIZ!','Siz buni uddaladingiz. Bunga juda kam odam erishadi.','Durang — Shavqatsizga qarshi!','Uni to\'xtatish ham katta yutuq.','Ajoyib!','Birinchi g\'alaba bonusi'],
  ru:['💀 Беспощадный — победить невозможно','ВЫ ПОБЕДИЛИ БЕСПОЩАДНОГО!','У вас получилось. Это удаётся единицам.','Ничья против Беспощадного!','Остановить его — уже подвиг.','Супер!','Бонус за первую победу'],
  en:['💀 Merciless — unbeatable','YOU BEAT THE MERCILESS!','You did it. Very few players ever do.','Draw against the Merciless!','Holding it to a draw is a feat.','Awesome!','First-win bonus']};
-let mer=i=>(MER[S.lang]||(['uzc','kaa'].includes(S.lang)?MER.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MER.ru:MER.en))[i];
-for(const k in L){if(Array.isArray(L[k].lv)&&L[k].lv.length===4)L[k].lv=[...L[k].lv,(MER[k]||(['uzc','kaa'].includes(k)?MER.uz:['kk','ky','tg','tk','az'].includes(k)?MER.ru:MER.en))[0]]}
+let mer=i=>(MER[S.lang]||(S.lang==='uzc'?deep(MER.uz,cyrS):S.lang==='kaa'?MER.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MER.ru:MER.en))[i];
+for(const k in L){if(Array.isArray(L[k].lv)&&L[k].lv.length===4)L[k].lv=[...L[k].lv,(MER[k]||(k==='uzc'?deep(MER.uz,cyrS):k==='kaa'?MER.uz:['kk','ky','tg','tk','az'].includes(k)?MER.ru:MER.en))[0]]}
 function wow(sp,s){const win=sp!=='MERCILESS_DRAW',el=document.createElement('div');el.className='wow';
  el.innerHTML=`<div class="tr">${win?'🏆':'🛡️'}</div><h1>${win?mer(1):mer(3)}</h1><p>${win?mer(2):mer(4)}</p>
   <div class="pr"><b>+${s.coins} 🪙</b>${s.ratingDelta>0?`<b>+${s.ratingDelta} ${({uz:'reyting',ru:'рейтинга',en:'rating'})[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?'рейтинга':'reyting')}</b>`:''}</div>${sp==='MERCILESS_FIRST_WIN'?`<p class="mut">🎁 ${mer(6)}</p>`:''}<button>${mer(5)}</button>`;
@@ -1910,7 +1914,7 @@ after('game.end',m=>{const sp=m.summary?.special;if(sp)setTimeout(()=>wow(sp,m.s
 const LEG={uz:['🐉 Afsona — eng kuchlisi','AFSONANI YENGDINGIZ!','Siz tarixga kirdingiz. Bu deyarli imkonsiz edi.','Durang — Afsonaga qarshi!','Afsonani to\'xtatgan kam.'],
  ru:['🐉 Легенда — сильнейший','ВЫ ПОБЕДИЛИ ЛЕГЕНДУ!','Вы вошли в историю. Это было почти невозможно.','Ничья против Легенды!','Мало кто может остановить Легенду.'],
  en:['🐉 Legend — the strongest','YOU BEAT THE LEGEND!','You made history. This was nearly impossible.','Draw against the Legend!','Few can hold the Legend.']};
-const lgOf=k=>LEG[k]||(['uzc','kaa'].includes(k)?LEG.uz:['kk','ky','tg','tk','az'].includes(k)?LEG.ru:LEG.en);
+const lgOf=k=>LEG[k]||(k==='uzc'?deep(LEG.uz,cyrS):k==='kaa'?LEG.uz:['kk','ky','tg','tk','az'].includes(k)?LEG.ru:LEG.en);
 for(const k in L){if(Array.isArray(L[k].lv)&&L[k].lv.length===5)L[k].lv=[...L[k].lv,lgOf(k)[0]]}
 const LV_BASE={};for(const k in L)if(Array.isArray(L[k].lv))LV_BASE[k]=L[k].lv.slice();
 const RWT={uz:['g\'alaba','1-g\'alaba'],ru:['победа','1-я победа'],en:['win','1st win']};
@@ -1936,7 +1940,7 @@ setTimeout(()=>{if(!API_URL||!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp
 const HU={uz:['Raqib topilmadi — kompyuter bilan o\'ynaysiz','Hozircha bo\'sh. Do\'stingizni taklif qiling!'],
  ru:['Соперник не найден — играете с компьютером','Пока пусто. Пригласите друга!'],
  en:['No opponent found — you play the computer','Quiet right now. Invite a friend!']};
-const hu=i=>(HU[S.lang]||(['uzc','kaa'].includes(S.lang)?HU.uz:['kk','ky','tg','tk','az'].includes(S.lang)?HU.ru:HU.en))[i];
+const hu=i=>(HU[S.lang]||(S.lang==='uzc'?deep(HU.uz,cyrS):S.lang==='kaa'?HU.uz:['kk','ky','tg','tk','az'].includes(S.lang)?HU.ru:HU.en))[i];
 
 function paintOnline(n){const e=$('liveN');if(!e)return;const box=e.closest('.live');
  if(!NET.on||typeof n!=='number'){if(box)box.hidden=true;return}
@@ -1976,7 +1980,7 @@ const TUT={uz:{title:'Qoidalar 30 soniyada',next:'Keyingisi',go:'Tushunarli, o\'
      ['Capturing is a must','Jump over an enemy piece to take it. If you can capture, you must. Pieces capture backwards too.'],
      ['Chain captures','If another capture is possible after one, keep going with the same piece.'],
      ['King','A piece reaching the last row becomes a king and moves any distance along a diagonal.']]}};
-const tut=()=>TUT[S.lang]||(['uzc','kaa'].includes(S.lang)?TUT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?TUT.ru:TUT.en);
+const tut=()=>TUT[S.lang]||(S.lang==='uzc'?deep(TUT.uz,cyrS):S.lang==='kaa'?TUT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?TUT.ru:TUT.en);
 
 // a 5x5 corner of the board; pieces: w = white, b = black, K = white king; path = squares the move visits
 const TUT_PICS=[
@@ -2017,7 +2021,7 @@ const _shTut=show;show=function(id){
  const url=()=>new URL('privacy.html',location.href).href;
  const _shPv=show;show=function(id){const r=_shPv(id);if(id==='profile'&&!$('pvLink')){
   const b=document.createElement('button');b.id='pvLink';b.className='mut';b.style.cssText='background:none;margin:14px auto 4px;display:block;font-size:13px;text-decoration:underline';
-  b.textContent=PV[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?PV.ru:['uzc','kaa'].includes(S.lang)?PV.uz:PV.en);
+  b.textContent=PV[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?PV.ru:S.lang==='uzc'?deep(PV.uz,cyrS):S.lang==='kaa'?PV.uz:PV.en);
   b.onclick=()=>{try{tg?.openLink?tg.openLink(url()):open(url(),'_blank')}catch(_){open(url(),'_blank')}};
   $('s-profile').append(b)}return r}}
 
@@ -2029,7 +2033,7 @@ const CP={uz:{t:['kompyuter','Hozircha boshqa odam yo\'q — kompyuter o\'yinchi
   s:{calm:'спокойный',attacker:'атакующий',tricky:'хитрый',solid:'надёжный',master:'мастер'}},
  en:{t:['computer','No other people right now — play the computer players: ⚔️ normal, ⚡ quick.','Quick game · 15 seconds','⚡ Quick game: 15 seconds per move','no opponent found — you play 🤖 {n} (computer)'],
   s:{calm:'calm',attacker:'attacker',tricky:'tricky',solid:'solid',master:'master'}}};
-const cpL=()=>CP[S.lang]||(['uzc','kaa'].includes(S.lang)?CP.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CP.ru:CP.en);
+const cpL=()=>CP[S.lang]||(S.lang==='uzc'?deep(CP.uz,cyrS):S.lang==='kaa'?CP.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CP.ru:CP.en);
 const cpT=i=>cpL().t[i];
 const cpStyle=k=>cpL().s[k]||'';
 const cpIdle=()=>({uz:'nofaol',ru:'неактивен',en:'away'})[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?'неактивен':'nofaol');
@@ -2047,7 +2051,7 @@ after('game.end',()=>{NET.blitz=false});
 const LG={uz:['O\'yin uzildi','Server qayta ishga tushdi yoki aloqa uzildi. Bu o\'yin hisobga olinmaydi — reyting va tangalar o\'zgarmadi.','Menyu'],
  ru:['Игра прервана','Сервер перезапустился или пропала связь. Эта партия не засчитывается — рейтинг и монеты не изменились.','Меню'],
  en:['Game interrupted','The server restarted or the connection dropped. This game does not count — rating and coins are unchanged.','Menu']};
-const lg=i=>(LG[S.lang]||(['uzc','kaa'].includes(S.lang)?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
+const lg=i=>(LG[S.lang]||(S.lang==='uzc'?deep(LG.uz,cyrS):S.lang==='kaa'?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
 
 function gameLost(){if(!NET.game||over)return;
  NET.game=null;over=true;S.active=false;clearInterval(timer);guardExit(false);
@@ -2071,7 +2075,7 @@ setInterval(()=>{if(!NET.on||!NET.game||over||!NET.deadline)return;
  const TXT={uz:'Reyting, tangalar va onlayn o\'yin uchun Telegram orqali kiring',ru:'Войдите через Telegram — рейтинг, монеты и онлайн-игра',en:'Sign in with Telegram for rating, coins and online play'};
  const note=$('protoNote');if(!note)return;
  const box=document.createElement('div');box.id='webLogin';box.className='web-login';
- const p=document.createElement('p');p.className='mut';p.textContent=TXT[S.lang]||TXT.uz;box.appendChild(p);
+ const p=document.createElement('p');p.className='mut';p.textContent=TXT[S.lang]||(S.lang==='uzc'?deep(TXT.uz,cyrS):TXT.uz);box.appendChild(p);
  window.onTelegramAuth=function(user){
   const start=new URLSearchParams(location.search).get('start');
   const w=Object.assign({},user,{lang:(navigator.language||'en').slice(0,2).toLowerCase()},start?{start}:{});
@@ -2135,7 +2139,7 @@ const FRT={uz:{t:"Ramkalar",go:"Profil ramkalari",goS:"Rasmingiz atrofidagi beza
   n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион","Premium"]},
  en:{t:"Frames",go:"Profile frames",goS:"A border around your photo",all:"All",mine:"Mine",coins:"Coins",stars:"Stars",own:"Owned",buy:"Buy",use:"Use",using:"In use",league:"Gold league",leagueL:"Reach the Gold league",note:"Frames are decoration only and give no advantage",tg:"Your Telegram photo",elite:"Elite",legend:"Legend",lg:"League",sub:"Shown on your profile, in games and in the rating",starsT:"Telegram Stars",starsS:"One time, yours forever",payB:"Buy with Stars",where:["Profile","Game board","Rating"],
   n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion","Premium"]}};
-const frt=k=>(FRT[S.lang]||(['uzc','kaa'].includes(S.lang)?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
+const frt=k=>(FRT[S.lang]||(S.lang==='uzc'?deep(FRT.uz,cyrS):S.lang==='kaa'?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
 // rarity shown on the card: 4-6 elite, 7 and 9 (Premium) legend, 8 league reward
 const FR_RAR=[0,0,0,0,1,1,1,2,3,2];
 // same prices as the server catalog until /catalog answers; the server always decides
@@ -2348,7 +2352,7 @@ const CHT={uz:{segP:'Iboralar',segS:'Stikerlar',freeE:'Taxta ustida katta chiqad
   reasons:['Insults or swearing','Spam or ads','Cheating or a bot','Other'],send:'Send report',reported:'Report sent. Thank you!',
   blockQ:'Block this player?',blockS:'You won\'t be matched again and their messages are hidden. Unblock in your profile.',blocked:'Blocked',
   tcT:'Text chat',tcS:'When off, only phrases and stickers are left',blkT:'Blocked players',blkS:'Players you have blocked',none:'Nobody is blocked',unblock:'Unblock',close:'Close'}};
-function chT(k){const d=CHT[S.lang]||(['uzc','kaa'].includes(S.lang)?CHT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CHT.ru:CHT.en);return d[k]??CHT.en[k]}
+function chT(k){const d=CHT[S.lang]||(S.lang==='uzc'?deep(CHT.uz,cyrS):S.lang==='kaa'?CHT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CHT.ru:CHT.en);return d[k]??CHT.en[k]}
 const REASONS=['ABUSE','SPAM','CHEAT','OTHER'];
 // messages of this game's opponent hidden by the player (for this game only)
 let chatHideFor=null;
@@ -2432,7 +2436,7 @@ const MT={
   note:"Renews every 30 days. Cancel any time in Telegram.",b1:"No ads between games",b2:"Premium boards, pieces, crowns, effects and stickers",
   b3:"1.5x coins for every win",b4:"Gold frame only for Premium",on:"Premium is active",next:"Next payment: {d}",ends:"Ends: {d}",
   cancel:"Cancel",resume:"Turn back on",cancelQ:"Stop renewing Premium?",cancelS:"Premium stays until {d}, then no more payments.",resumed:"Premium renews every month again"}};
-function mt(k,v){let s=(MT[S.lang]||(['uzc','kaa'].includes(S.lang)?MT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MT.ru:MT.en))[k]||MT.en[k]||'';
+function mt(k,v){let s=(MT[S.lang]||(S.lang==='uzc'?deep(MT.uz,cyrS):S.lang==='kaa'?MT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MT.ru:MT.en))[k]||MT.en[k]||'';
  if(v)for(const x in v)s=s.split('{'+x+'}').join(String(v[x]));return s}
 const mDate=iso=>{const d=new Date(iso);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()};
 
@@ -2528,7 +2532,7 @@ const RTT={
  uz:{share:"Ulashish",story:"Storiga",sent:"Yuborildi",noShare:"Rasm tayyor bo'lmadi, havola yuborildi",remT:"Bot eslatmalari",remS:"Kunlik sovg'a va qaytish eslatmalari"},
  ru:{share:"Поделиться",story:"В историю",sent:"Отправлено",noShare:"Картинка не готова, отправили ссылку",remT:"Напоминания бота",remS:"Ежедневный подарок и напоминания вернуться"},
  en:{share:"Share",story:"To Story",sent:"Sent",noShare:"The picture was not ready, the link was shared",remT:"Bot reminders",remS:"Daily gift and come-back reminders"}};
-function rtt(k){return (RTT[S.lang]||(['uzc','kaa'].includes(S.lang)?RTT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RTT.ru:RTT.en))[k]||RTT.en[k]}
+function rtt(k){return (RTT[S.lang]||(S.lang==='uzc'?deep(RTT.uz,cyrS):S.lang==='kaa'?RTT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RTT.ru:RTT.en))[k]||RTT.en[k]}
 if(typeof GI!=='undefined'){
  GI.bell=GI.bell||'<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/>';
  GI.story=GI.story||'<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/>'}

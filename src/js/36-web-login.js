@@ -7,7 +7,7 @@
  const TXT={uz:'Reyting, tangalar va onlayn o\'yin uchun Telegram orqali kiring',ru:'Войдите через Telegram — рейтинг, монеты и онлайн-игра',en:'Sign in with Telegram for rating, coins and online play'};
  const note=$('protoNote');if(!note)return;
  const box=document.createElement('div');box.id='webLogin';box.className='web-login';
- const p=document.createElement('p');p.className='mut';p.textContent=TXT[S.lang]||TXT.uz;box.appendChild(p);
+ const p=document.createElement('p');p.className='mut';p.textContent=TXT[S.lang]||(S.lang==='uzc'?deep(TXT.uz,cyrS):TXT.uz);box.appendChild(p);
  window.onTelegramAuth=function(user){
   const start=new URLSearchParams(location.search).get('start');
   const w=Object.assign({},user,{lang:(navigator.language||'en').slice(0,2).toLowerCase()},start?{start}:{});

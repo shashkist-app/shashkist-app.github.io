@@ -2,7 +2,7 @@
 const RT={uz:['Faol do\'stlar','Do\'stingiz havolangiz orqali kirib, kamida {g} ta o\'yinni yakunlasin (har birida kamida {m} ta yurish). Shunda ikkalangizga {c} 🪙.','{n} ta faol do\'st — {d} kunlik Premium','Premium berildi ✅','Kirganlar'],
  ru:['Активные друзья','Друг заходит по вашей ссылке и завершает минимум {g} партии (в каждой от {m} ходов). Тогда вам обоим {c} 🪙.','{n} активных друзей — Premium на {d} дней','Premium получен ✅','Пришли'],
  en:['Active friends','Your friend joins with your link and finishes at least {g} games ({m}+ moves each). Then you both get {c} 🪙.','{n} active friends — {d} days of Premium','Premium received ✅','Joined']};
-const rt=i=>(RT[S.lang]||(['uzc','kaa'].includes(S.lang)?RT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RT.ru:RT.en))[i];
+const rt=i=>(RT[S.lang]||(S.lang==='uzc'?deep(RT.uz,cyrS):S.lang==='kaa'?RT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RT.ru:RT.en))[i];
 function renderReferral(){const r=S.refRule;if(!r)return;const n=S.invActive||0,goal=r.friendsForPremium,f=s=>s.replace('{g}',r.games).replace('{m}',r.minMoves).replace('{c}',r.coins).replace('{n}',goal).replace('{d}',r.premiumDays);
  $('invN').textContent=n+' / '+(S.invN||0);
  $('tierL').innerHTML=`<p class="mut" style="margin:6px 0 12px">${f(rt(1))}</p>

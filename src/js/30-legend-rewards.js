@@ -2,7 +2,7 @@
 const LEG={uz:['🐉 Afsona — eng kuchlisi','AFSONANI YENGDINGIZ!','Siz tarixga kirdingiz. Bu deyarli imkonsiz edi.','Durang — Afsonaga qarshi!','Afsonani to\'xtatgan kam.'],
  ru:['🐉 Легенда — сильнейший','ВЫ ПОБЕДИЛИ ЛЕГЕНДУ!','Вы вошли в историю. Это было почти невозможно.','Ничья против Легенды!','Мало кто может остановить Легенду.'],
  en:['🐉 Legend — the strongest','YOU BEAT THE LEGEND!','You made history. This was nearly impossible.','Draw against the Legend!','Few can hold the Legend.']};
-const lgOf=k=>LEG[k]||(['uzc','kaa'].includes(k)?LEG.uz:['kk','ky','tg','tk','az'].includes(k)?LEG.ru:LEG.en);
+const lgOf=k=>LEG[k]||(k==='uzc'?deep(LEG.uz,cyrS):k==='kaa'?LEG.uz:['kk','ky','tg','tk','az'].includes(k)?LEG.ru:LEG.en);
 for(const k in L){if(Array.isArray(L[k].lv)&&L[k].lv.length===5)L[k].lv=[...L[k].lv,lgOf(k)[0]]}
 const LV_BASE={};for(const k in L)if(Array.isArray(L[k].lv))LV_BASE[k]=L[k].lv.slice();
 const RWT={uz:['g\'alaba','1-g\'alaba'],ru:['победа','1-я победа'],en:['win','1st win']};
