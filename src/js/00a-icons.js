@@ -34,6 +34,7 @@ const GI={
  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/>',
  sad:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 16c.9-1.3 2.1-2 3.5-2s2.6.7 3.5 2M9.2 9.6v.8M14.8 9.6v.8"/>',
  play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+ copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6A2 2 0 0 0 4 6v7.5a2 2 0 0 0 2 2h2.5"/>',
  user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/>'};
 const gi=(n,red)=>`<svg class="gi${red?' r':''}" viewBox="0 0 24 24" aria-hidden="true">${GI[n]||''}</svg>`;
 // medal in gold / silver / bronze for places 1-3

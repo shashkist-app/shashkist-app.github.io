@@ -677,6 +677,27 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 .shr button.pri{flex:1.6 1 0;border:0;background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05}
 .shr button.pri svg.gi{stroke:#2a1a05}
 .shr svg.gi{width:20px;height:20px}
+
+/* 19-polish.css */
+/* design audit Dec 2026: last off-style spots */
+/* tournament: title on one line, gold / silver / bronze place discs */
+#s-tour .hero h1{font-size:30px;white-space:nowrap}
+.medD{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:900;font-size:13px;color:#2a1a05;box-shadow:inset 0 1px 0 #fff8,0 3px 8px -3px #000}
+.medD.m1{background:radial-gradient(circle at 35% 30%,#fff1b8,#d9a443 60%,#8a5a12)}
+.medD.m2{background:radial-gradient(circle at 35% 30%,#fff,#b8bcc8 60%,#5d6170)}
+.medD.m3{background:radial-gradient(circle at 35% 30%,#ffd9b0,#c07a3c 60%,#6a3b12)}
+.tPrz .tr{border-bottom:1px solid #ffffff0d}.tPrz .tr:last-child{border-bottom:0}
+/* invite: link sits in a field with a real copy button */
+.lnkF{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 12px;border:1px solid #e8c27a40;border-radius:14px;background:#0006}
+.lnkF code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#d9cfb8}
+.lnkF button{flex:none;width:auto;min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #e8c27a66;background:#e8c27a14;color:#f1dba8;font-weight:800;display:flex;gap:6px;align-items:center}
+.lnkF button svg.gi{width:18px;height:18px}
+/* rating: first-game banner now sits under the tabs */
+#s-rating #firstR{margin:10px 0 4px}
+/* shop: show that the category tabs scroll */
+#s-shop .stabs{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
+/* game: an empty chat no longer looks like a big black box */
+#s-game #chat:has(#msgs:empty){background:transparent;border:1px dashed #e8c27a26;box-shadow:none}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -728,10 +749,10 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
  <div class="card"><div class="mut" data-t="achT"></div><div id="achL"></div></div>
  <div class="card"><div class="mut" data-t="history"></div><div id="hist"></div></div>
 </section>
-<section class="scr" id="s-rating"><div class="firstG" id="firstR" hidden></div>
+<section class="scr" id="s-rating">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="top"></h2>
- <div class="tabs" id="ltabs"></div>
+ <div class="tabs" id="ltabs"></div><div class="firstG" id="firstR" hidden></div>
  <div class="mut" data-t="sample"></div>
  <div class="card" id="lead"></div>
 </section>
@@ -788,8 +809,8 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="invite"></h2>
  <div class="card"><span class="gm big2" data-gi0="gift"></span><b data-t="invT"></b><div class="mut" data-t="invS"></div>
- <div style="display:grid;gap:8px;margin-top:12px"><button class="pri gbtn" id="shareF" data-gi="send"><span data-t="sendFriend"></span></button><button id="shareG" class="gbtn" data-gi="group"><span data-t="sendGroup"></span></button><button id="copy" data-t="copy"></button></div>
- <p><code id="link" style="word-break:break-all;font-size:13px"></code></p><p class="mut" id="copied"></p></div>
+ <div style="display:grid;gap:8px;margin-top:12px"><button class="pri gbtn" id="shareF" data-gi="send"><span data-t="sendFriend"></span></button><button id="shareG" class="gbtn" data-gi="group"><span data-t="sendGroup"></span></button></div>
+ <div class="lnkF"><code id="link"></code><button id="copy" class="gbtn" data-gi="copy"><span data-t="copy"></span></button></div><p class="mut" id="copied"></p></div>
  <div class="card"><div class="bar"><b class="x" data-t="tiers"></b><span><span data-t="invited"></span>: <b id="invN">0</b></span></div><div id="tierL"></div></div>
 </section>
 <section class="scr" id="s-pay">
@@ -813,7 +834,7 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <div class="hero" style="margin-top:0"><div class="mut" data-t="tourW"></div><h1 data-t="tourT"></h1><div class="prize">🏆 5 000 ⭐</div><div class="mut"><span data-t="ends"></span>: <b id="tourC"></b> · <span id="tourN"></span> <span data-t="players"></span></div></div>
  <button class="pri" style="width:100%;margin-top:12px;font-size:20px" id="tourB"></button>
- <div class="card"><div class="mut" data-t="prizes"></div><div class="tr"><span data-med="0"></span><span class="x">1</span><b>2 500 ⭐</b></div><div class="tr"><span data-med="1"></span><span class="x">2</span><b>1 500 ⭐</b></div><div class="tr"><span data-med="2"></span><span class="x">3</span><b>1 000 ⭐</b></div></div>
+ <div class="card tPrz"><div class="mut" data-t="prizes"></div><div class="tr"><span class="medD m1">1</span><span class="x"></span><b>2 500 ⭐</b></div><div class="tr"><span class="medD m2">2</span><span class="x"></span><b>1 500 ⭐</b></div><div class="tr"><span class="medD m3">3</span><span class="x"></span><b>1 000 ⭐</b></div></div>
  <div class="card" id="tourL"></div>
 </section>
 
@@ -900,6 +921,7 @@ const GI={
  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/>',
  sad:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 16c.9-1.3 2.1-2 3.5-2s2.6.7 3.5 2M9.2 9.6v.8M14.8 9.6v.8"/>',
  play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+ copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6A2 2 0 0 0 4 6v7.5a2 2 0 0 0 2 2h2.5"/>',
  user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/>'};
 const gi=(n,red)=>`<svg class="gi${red?' r':''}" viewBox="0 0 24 24" aria-hidden="true">${GI[n]||''}</svg>`;
 // medal in gold / silver / bronze for places 1-3
@@ -1095,7 +1117,7 @@ const vib=(k,s)=>{try{k==='n'?tg?.HapticFeedback?.notificationOccurred(s):k==='i
 
 // ===== 04-navigation-render.js
 // ---------- navigation & render
-const NAVI=[['menu','home','home'],['shop','brush','shop'],['tour','arena','tourS'],['rating','trophy','top'],['profile','user','profile']];
+const NAVI=[['menu','home','home'],['shop','bag','shop'],['tour','trophy','tourS'],['rating','chart','top'],['profile','user','profile']];
 function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.innerHTML=gi('swords')+(t('retG')||'');if(hide)return;
  n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${gi(ic)}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}

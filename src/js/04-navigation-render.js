@@ -1,5 +1,5 @@
 // ---------- navigation & render
-const NAVI=[['menu','home','home'],['shop','brush','shop'],['tour','arena','tourS'],['rating','trophy','top'],['profile','user','profile']];
+const NAVI=[['menu','home','home'],['shop','bag','shop'],['tour','trophy','tourS'],['rating','chart','top'],['profile','user','profile']];
 function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.innerHTML=gi('swords')+(t('retG')||'');if(hide)return;
  n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${gi(ic)}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}
