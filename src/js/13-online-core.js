@@ -8,7 +8,7 @@ const NET={booting:!!(API_URL&&(IN_TG||webLoginSaved())),on:false,token:null,ws:
 const LVL=['EASY','MEDIUM','HARD','MASTER','MERCILESS','LEGEND'];
 const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'';
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
- const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status});return j}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status,status:r.status});return j}
 function netErr(e){const c=e&&e.code;if(c==='NO_COINS')dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);else if(c==='PREMIUM_ONLY')show('pay');else toastG('⚠️ '+(c||'Error'))}
 function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,invActive:p.invitedActive||0,refRule:p.referral,netId:p.id,country:p.country,showOpp:p.showOppStyle});
  S.day=p.dailyClaimed?today():(S.day===today()?'':S.day);
@@ -129,12 +129,36 @@ function netBadge(){const n=$('protoNote');if(n)n.textContent=NET.on?'🟢 Serve
 const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBadge();if(NET.on&&id==='profile'&&!NET.histBusy)netHistory()};
 // server history mapped to the prototype's {o: opponent, d: rating change, r: w|l|d}
 function netHistory(){NET.histBusy=1;api('/me/games').then(list=>{NET.hist=list.map(g=>({o:g.vsBot?'◉ '+t('vsBot')+' · '+g.opponent:g.opponent,d:g.delta,r:g.outcome==='WIN'?'w':g.outcome==='LOSS'?'l':'d'}));NET.histBusy=0;if($('s-profile').classList.contains('on'))_render('profile')}).catch(()=>NET.histBusy=0)}
+// ---- signing in. One lost request must not leave the player in the offline demo: a temporary failure (no network,
+// no answer, server restarting) is tried again, first behind the splash and then quietly in the background.
+const AUTH_TIMEOUT=10000,AUTH_BOOT_TRIES=3,AUTH_LATER={ms:5000,max:60000,timer:null,on:false,busy:false,ready:null};
+const authTemporary=e=>!e.status||e.status>=500||e.status===429;
+function netAuth(){let to;const p=IN_TG?api('/auth',{initData:Telegram.WebApp.initData}):api('/auth/widget',webLoginSaved());
+ return Promise.race([p,new Promise((_,no)=>{to=setTimeout(()=>no(new Error('timeout')),AUTH_TIMEOUT)})]).finally(()=>clearTimeout(to))}
+function goOnline(r){NET.token=r.token;NET.on=true;NET.failed=false;delete S.active;
+ ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ document.body.classList.add('online');applyProfile(r.profile);connectWs();if(NET.pendingJoin){wsSend({type:'friend.join',code:NET.pendingJoin});NET.pendingJoin=null}}
 async function netInit(){if(!NET.booting)return;
- try{const r=IN_TG?await api('/auth',{initData:Telegram.WebApp.initData}):await api('/auth/widget',webLoginSaved());NET.token=r.token;NET.on=true;delete S.active;
-  ['protoAdminBtn','shDemo','shBal'].forEach(id=>{const e=$(id);if(e)e.hidden=true});
-  document.body.classList.add('online');applyProfile(r.profile);connectWs();if(NET.pendingJoin){wsSend({type:'friend.join',code:NET.pendingJoin});NET.pendingJoin=null}}
- catch(e){NET.failed=true;if(!IN_TG)try{localStorage.removeItem('shk_web')}catch(_){}console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')')}
+ try{let r;
+  for(let i=1;!r;i++)try{r=await netAuth()}catch(e){if(!authTemporary(e)||i>=AUTH_BOOT_TRIES)throw Object.assign(e,{auth:true});await new Promise(z=>setTimeout(z,i*1000))}
+  goOnline(r)}
+ catch(e){NET.failed=true;const again=e.auth&&authTemporary(e);if(!IN_TG&&!again)try{localStorage.removeItem('shk_web')}catch(_){}
+  console.warn('Shashkist: offline mode',e);toastG('⚠️ Server bilan aloqa yo\'q — oflayn rejim ('+(e&&(e.code||e.message)||'?')+')');if(again)authLater()}
  finally{NET.booting=false;netBadge()}}
+// never switch in the middle of an offline game, a search or an open dialog
+const offlineBusy=()=>$('s-game').classList.contains('on')&&!over||$('s-search').classList.contains('on')||$('dlg').classList.contains('on');
+function authLater(){AUTH_LATER.on=true;clearTimeout(AUTH_LATER.timer);AUTH_LATER.timer=setTimeout(authAgain,AUTH_LATER.ms)}
+async function authAgain(){const A=AUTH_LATER;if(NET.on||!A.on||A.busy)return;clearTimeout(A.timer);
+ if(document.hidden)return; // visibilitychange below brings us back
+ if(offlineBusy()){authLater();return}
+ A.busy=true;
+ try{A.ready=A.ready||await netAuth();if(offlineBusy()){A.busy=false;authLater();return}
+  const r=A.ready;A.ready=null;goOnline(r);netBadge();toastG('🟢 '+okT())}
+ catch(e){if(!NET.on&&authTemporary(e)){A.ms=Math.min(A.max,A.ms*2);authLater()}else A.on=false}
+ A.busy=false}
+const OKT={uz:'Server bilan aloqa tiklandi',ru:'Связь с сервером восстановлена',en:'Connected to the server again'};
+const okT=()=>OKT[S.lang]||(S.lang==='uzc'?deep(OKT.uz,cyrS):S.lang==='kaa'?OKT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?OKT.ru:OKT.en);
+addEventListener('online',authAgain);document.addEventListener('visibilitychange',()=>{if(!document.hidden)authAgain()});
 // the splash (#boot) stays until we know whether we are online, at most 8 s
 function bootDone(){const b=$('boot');if(!b||b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),450)}
 setTimeout(bootDone,8000);

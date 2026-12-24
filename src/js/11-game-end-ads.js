@@ -28,7 +28,7 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
   +(why_?`<p class="mut endWhy">${why_}</p>`:'')+(res==='l'?`<p class="endGg">${t('goodGame')}</p>`:'')
   +`<div class="endRw"><span>${gi('star')}+${xpG} XP</span>${coins?`<span>${gi('coin')}+${coins}</span>`:''}${S.streak>1?`<span>${gi('flame')}${S.streak}</span>`:''}</div>`
   +(lvUp?`<p class="lvup">${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')
-  +`<img id="card" alt="" hidden src="${resultCard(res,opp.bot?0:d)}">`;
+  +`<img id="card" alt="" hidden>`;
  const again=()=>{const go=()=>show(opp.bot?'bot':'search');(typeof NET==='undefined'||!NET.on)&&S.games%3===0&&res!=='c'?showAd(go):go()};
  const menu=[t('menu'),()=>show('menu')],shareB=[t('share'),()=>{show('invite');share(false)}],
   rematch=[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):wsSend({type:'rematch.offer'})}else{show('game');newGame()}}];
