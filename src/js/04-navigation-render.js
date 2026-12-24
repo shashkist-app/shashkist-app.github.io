@@ -108,7 +108,7 @@ function addCoins(n){S.coins+=n;save();sfx.coin();vib('n','success');render(docu
 function task(i,n=1){S.tasks.v[i]+=n;save()}
 document.addEventListener('click',e=>{
  const lt=e.target.closest('[data-lt]');if(lt){ltab=+lt.dataset.lt;render('rating')}
- const tk=e.target.closest('[data-tk]');if(tk){const i=+tk.dataset.tk;if(NET.on){api('/tasks/'+i+'/claim',{}).then(()=>{sfx.coin();netRefresh()}).catch(netErr);return}S.tasks.got[i]=1;addCoins(TREW[i])}
+ const tk=e.target.closest('[data-tk]');if(tk){const i=+tk.dataset.tk;if(NET.on){if(tk.disabled)return;tk.disabled=true;api('/tasks/'+i+'/claim',{}).then(()=>{sfx.coin();netRefresh()}).catch(e=>{tk.disabled=false;netErr(e)});return}S.tasks.got[i]=1;addCoins(TREW[i])}
  const st=e.target.closest('[data-st]');if(st){stab=+st.dataset.st;render('shop');return}
  const buyX=(list,own,key,i)=>{const q=list[i];if(NET.on){netBuy({PIECES:'piece',CROWNS:'crown',EFX:'effect'}[list===PIECES?'PIECES':list===CROWNS?'CROWNS':'EFX']+':'+i,q.p);return}if(own.includes(i)){S[key]=i;save();render('shop');return}if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;own.push(i);S.bought=1;S[key]=i;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])};
  const ps=e.target.closest('[data-ps]');if(ps){buyX(PIECES,S.ownP,'pskin',+ps.dataset.ps);hit(MAT[+ps.dataset.ps],1);return}
@@ -124,7 +124,7 @@ document.addEventListener('click',e=>{
   else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])}
 });
 function yday(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-$('dailyB').onclick=()=>{if(S.day===today())return;if(NET.on){api('/daily/claim',{}).then(r=>{sfx.coin();confetti();toastG('+'+r.coins+' 🪙');netRefresh()}).catch(netErr);return}S.ls=S.day===yday()?S.ls+1:1;S.day=today();addCoins(DR[(S.ls-1)%7])};
+$('dailyB').onclick=()=>{if(S.day===today())return;if(NET.on){if(NET.dailyBusy)return;NET.dailyBusy=true;api('/daily/claim',{}).then(r=>{sfx.coin();confetti();toastG('+'+r.coins+' 🪙');return netRefresh()}).catch(netErr).finally(()=>{NET.dailyBusy=false});return}S.ls=S.day===yday()?S.ls+1:1;S.day=today();addCoins(DR[(S.ls-1)%7])};
 $('langB').onclick=()=>dialog('🌐','Til / Язык','',LANGS.map(([c,n])=>[(c===S.lang?'✓ ':'')+n,()=>{S.lang=c;save();render('menu');if(NET.on)api('/me/settings',{lang:c}).catch(()=>{})},c===S.lang]),1);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('copied').textContent=t('copied')}catch(e){$('copied').textContent=$('link').textContent}};
 $('premB').onclick=()=>show('pay');

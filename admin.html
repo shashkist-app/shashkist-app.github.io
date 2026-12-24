@@ -178,7 +178,7 @@ function userTable(users, empty) {
   return table("users", cols, users.map((u) => {
     const row = [`${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span>`,
       (srcTag(u) + (u.bannedAt ? ' <span class="tag bad">bloklangan</span>' : "")) || "—",
-      fmt(u.rating), fmt(u.games), fmt(u.coins), since(u.lastSeenAt), time(u.createdAt), esc(u.lang)];
+      fmt(u.rating), fmt(u.played ?? u.games), fmt(u.coins), since(u.lastSeenAt), time(u.createdAt), esc(u.lang)];
     if (manage) row.push(`<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>`);
     return row;
   }), empty, true);
