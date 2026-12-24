@@ -698,6 +698,39 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 #s-shop .stabs{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
 /* game: an empty chat no longer looks like a big black box */
 #s-game #chat:has(#msgs:empty){background:transparent;border:1px dashed #e8c27a26;box-shadow:none}
+
+/* 20-end.css */
+/* end of game dialog (win / draw / loss), black-gold */
+.dlg.endD .card{position:relative;overflow:visible;padding:58px 18px 18px;margin-top:44px;border:1.5px solid #e8c27a88;
+ background:radial-gradient(320px 220px at 50% 0%,#e8c27a30,transparent 70%),linear-gradient(180deg,#22212a,#16161c);box-shadow:0 30px 80px -20px #000,0 0 60px -20px #e8c27a88}
+.dlg.endD.ed .card{border-color:#c9cdd877;background:radial-gradient(320px 220px at 50% 0%,#c9cdd822,transparent 70%),linear-gradient(180deg,#22212a,#16161c);box-shadow:0 30px 80px -20px #000}
+.dlg.endD.el .card{border-color:#e8c27a44;background:linear-gradient(180deg,#22212a,#16161c);box-shadow:0 30px 80px -20px #000}
+.endM{position:absolute;left:50%;top:-48px;transform:translateX(-50%);width:96px;height:96px}
+.endC{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff3cf,#e0a83c 55%,#7a4c10);box-shadow:0 0 0 4px #1c1b22,0 0 0 6px #e8c27a,0 10px 30px -6px #e8c27aaa}
+.endC svg{width:48px;height:48px;fill:none;stroke:#2a1a05;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ed .endC{background:radial-gradient(circle at 35% 28%,#fff,#b8bcc8 55%,#5d6170);box-shadow:0 0 0 4px #1c1b22,0 0 0 6px #c9cdd8,0 10px 30px -6px #0008}
+.el .endC{background:radial-gradient(circle at 35% 28%,#5a4a30,#2a2418 70%);box-shadow:0 0 0 4px #1c1b22,0 0 0 6px #e8c27a66}
+.el .endC svg{stroke:#e8c27a}
+.endL{position:absolute;left:50%;top:-14px;width:200px;height:116px;transform:translateX(-50%);fill:#e8c27a22;stroke:#e8c27a;stroke-width:2.2;stroke-linecap:round}
+.endL path{fill:none}
+.endT{margin:4px 0 2px;font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:52px;line-height:1.05;font-weight:700;background:linear-gradient(180deg,#fff3cf,#d9a443);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ed .endT{background-image:linear-gradient(180deg,#fff,#b8bcc8)}
+.el .endT{font-size:42px;background-image:linear-gradient(180deg,#efe9dc,#9a9caa)}
+.endVs{color:#cfc8b8;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.endR{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0 2px}
+.endR small{color:var(--mut);font-weight:800}.endR b{font-size:32px;font-weight:900;color:var(--ink)}
+.endR .dl{border-radius:999px;padding:3px 10px;font-weight:900;border:1px solid}
+.endR .up{background:#9fd49a22;border-color:#9fd49a77;color:#bfe8b9}.endR .dn{background:#e0897a1f;border-color:#e0897a77;color:#f0b49a}
+.endWhy{font-size:13px}.endGg{color:#d9cfb8;font-weight:700}
+.endRw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
+.endRw span{display:flex;gap:6px;align-items:center;border:1px solid #e8c27a44;background:#e8c27a12;border-radius:12px;padding:6px 12px;font-weight:900;color:#f6e3b4}
+.endRw svg.gi{width:16px;height:16px}
+.endD .lvup{color:#f6e3b4}
+.endD #dBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.endD #dBtns:has(> .pri:first-child):has(> :nth-child(3):last-child){grid-template-columns:repeat(2,1fr)}
+.endD #dBtns .pri{grid-column:1/-1;font-size:17px}
+.endD #dBtns button{border:1px solid #ffffff14}
+.endD .shr{margin-top:12px}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -1198,7 +1231,7 @@ function shake(){const b=$('board');b.animate([{transform:'scale(1)'},{transform
 function toastG(s){let e=$('gt');if(!e){e=document.createElement('div');e.id='gt';e.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#ffb526;color:#2a1a05;font-weight:800;padding:12px 18px;border-radius:14px;z-index:20;box-shadow:0 8px 20px #0007;max-width:92vw;text-align:center';document.body.append(e)}
  e.textContent=s;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas');c.width=innerWidth;c.height=innerHeight;c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:30';document.body.append(c);
- const x=c.getContext('2d'),E_=(EFX[S.efx]||EFX[0]).e,P=Array.from({length:E_?60:120},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,c:['#ffb526','#ff7a1a','#7fd88a','#5b3fd1','#fff','#e2553f'][Math.random()*6|0],r:Math.random()*6+3,a:Math.random()*6,e:E_?E_[Math.random()*E_.length|0]:null}));let f=0;x.font='26px serif';x.textAlign='center';
+ const x=c.getContext('2d'),E_=(EFX[S.efx]||EFX[0]).e,P=Array.from({length:E_?60:120},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,c:['#fff1c4','#f6d48a','#e8c27a','#d9a443','#b8862e','#fff8e6'][Math.random()*6|0],r:Math.random()*6+3,a:Math.random()*6,e:E_?E_[Math.random()*E_.length|0]:null}));let f=0;x.font='26px serif';x.textAlign='center';
  (function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.e?p.a*.2:p.a);p.e?x.fillText(p.e,0,0):x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(++f<110)requestAnimationFrame(loop);else c.remove()})()}
 function resultCard(res,d){const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const col={w:['#2f3a8f','#1f6b6b'],l:['#3a2f5f','#2b3352'],d:['#2b4a6b','#2d3352']}[res];
@@ -1461,7 +1494,7 @@ $('sndB').onclick=()=>{S.snd=S.snd?0:1;save();$('sndB').innerHTML=gm(S.snd?'snd'
 // ===== 11-game-end-ads.js
 // ---------- end, rating, ads
 const BOT_SVG='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#2d3352" stroke="#e9b356" stroke-width="1.5"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9b356" stroke-opacity=".45"/><path d="M8.4 14l3.6-4.4 3.6 4.4" stroke="#e9b356" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="14" r="1.5" fill="#8fd19e"/><circle cx="12" cy="9.6" r="1.5" fill="#8fd19e"/><circle cx="15.6" cy="14" r="1.5" fill="#8fd19e"/></svg>';
-function dialog(i,ti,body,btns,col){$('dBtns').style.flexDirection='';$('dBtns').classList.toggle('col',!!col);if(i==='BOT')$('dI').innerHTML=BOT_SVG.replace('class="bi"','class="bi big"');else if(DICO[i])$('dI').innerHTML=`<span class="gm dI${i==='🏳'?' red':''}">${gi(DICO[i],i==='🏳')}</span>`;else $('dI').textContent=i;$('dT').textContent=ti;$('dB').innerHTML=body;$('dBtns').innerHTML='';
+function dialog(i,ti,body,btns,col){$('dlg').classList.remove('endD','ew','ed','el');$('dBtns').style.flexDirection='';$('dBtns').classList.toggle('col',!!col);if(i==='BOT')$('dI').innerHTML=BOT_SVG.replace('class="bi"','class="bi big"');else if(DICO[i])$('dI').innerHTML=`<span class="gm dI${i==='🏳'?' red':''}">${gi(DICO[i],i==='🏳')}</span>`;else $('dI').textContent=i;$('dT').textContent=ti;$('dB').innerHTML=body;$('dBtns').innerHTML='';
  btns.forEach(([l,f,p])=>{const b=document.createElement('button');b.textContent=l;if(p)b.className='pri';b.onclick=()=>{$('dlg').classList.remove('on');f()};$('dBtns').append(b)});$('dlg').classList.add('on')}
 $('resB').onclick=()=>!over&&dialog('🏳',t('resignQ'),`<p class="mut">${t('resignS')}</p>`,[[t('no'),()=>{}],[t('yes'),()=>finish('l','resigned'),1]]);
 $('drawB').onclick=()=>{if(over||moveNo<2)return;say('🤝',true);toast(t('offered'));const ok=evalB(B)>=-.3&&Math.random()<.6;
@@ -1480,9 +1513,26 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
   S.rating+=d;S.coins+=coins;S.hist.push({o:opp.bot?'◉ '+t('vsBot'):opp.name,d,r:res});save()}
  res==='w'?(sfx.win(),confetti()):res==='l'&&sfx.lose();vib('n',res==='w'?'success':'warning');
  const ti={w:['🏆',t('win')],l:['😔',t('loss')],d:['🤝',t('drawN')],c:['⏱',t('cancelled')]}[res];
- const body=(res!=='c'?`<img id="card" alt="" src="${resultCard(res,opp.bot?0:d)}">`:'')+`<p class="mut">${t('why')[why]}</p>`+(res==='c'?`<p>${t('noChange')}</p>`:'')+(res==='l'?`<p>${t('goodGame')}</p>`:'')+(res!=='c'?`<p>+${xpG} XP${coins?` · +${coins} 🪙`:''}</p>`:'')+(lvUp?`<p class="lvup">⭐ ${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')+(S.streak>1?`<p>🔥 ${t('streak')}: ${S.streak}</p>`:'');
+ // end of game: black-gold card (medal, headline, rating change, rewards); 'c' (cancelled) keeps the plain dialog
+ const why_=t('why')[why]||'';
+ const body=res==='c'?`<p class="mut">${why_}</p><p>${t('noChange')}</p>`:
+  `<div class="endM">${endMedal(res)}</div><h1 class="endT">${ti[1].replace(/!$/,'')}</h1>`
+  +`<p class="endVs">${esc(S.name)}  vs  ${esc(opp.bot?t('vsBot'):opp.name||'')}</p>`
+  +`<div class="endR"><small>${t('rating')}</small><b>${S.rating}</b>${d?`<span class="dl ${d>0?'up':'dn'}">${d>0?'+':'\u2212'}${Math.abs(d)}</span>`:''}</div>`
+  +(why_?`<p class="mut endWhy">${why_}</p>`:'')+(res==='l'?`<p class="endGg">${t('goodGame')}</p>`:'')
+  +`<div class="endRw"><span>${gi('star')}+${xpG} XP</span>${coins?`<span>${gi('coin')}+${coins}</span>`:''}${S.streak>1?`<span>${gi('flame')}${S.streak}</span>`:''}</div>`
+  +(lvUp?`<p class="lvup">${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')
+  +`<img id="card" alt="" hidden src="${resultCard(res,opp.bot?0:d)}">`;
  const again=()=>{const go=()=>show(opp.bot?'bot':'search');(typeof NET==='undefined'||!NET.on)&&S.games%3===0&&res!=='c'?showAd(go):go()};
- setTimeout(()=>dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,[[t('menu'),()=>show('menu')],[t('share'),()=>{show('invite');share(false)}],...(res!=='c'?[[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):wsSend({type:'rematch.offer'})}else{show('game');newGame()}}]]:[]),[t('again'),again,1]]),500)}
+ const menu=[t('menu'),()=>show('menu')],shareB=[t('share'),()=>{show('invite');share(false)}],
+  rematch=[t('rematch'),()=>{if(NET.on){opp.bot?netBot(opp.lvl??1):wsSend({type:'rematch.offer'})}else{show('game');newGame()}}];
+ // one gold button: Share after a win or draw, Rematch after a loss
+ const btns=res==='c'?[menu,shareB,[t('again'),again,1]]:res==='l'?[[...rematch,1],menu,[t('again'),again]]:[[...shareB,1],menu,rematch,[t('again'),again]];
+ setTimeout(()=>{dialog(res==='c'?ti[0]:'',res==='c'?ti[1]:'',body,btns);if(res!=='c')$('dlg').classList.add('endD','e'+res)},500)}
+// gold crown (win), silver handshake (draw), dark flag (loss), with laurels for a win
+function endMedal(res){const ic={w:'<path d="M3 8l4.5 4 4.5-7 4.5 7L21 8l-2 11H5z"/><path d="M6 16h12"/>',d:GI.hand,l:GI.flag}[res];
+ const lau=res==='w'?'<svg class="endL" viewBox="0 0 190 110" aria-hidden="true"><path d="M60 100C25 90 12 60 22 22M130 100c35-10 48-40 38-78"/><g><ellipse cx="22" cy="40" rx="5" ry="11" transform="rotate(-20 22 40)"/><ellipse cx="22" cy="62" rx="5" ry="11" transform="rotate(-45 22 62)"/><ellipse cx="34" cy="82" rx="5" ry="11" transform="rotate(-65 34 82)"/><ellipse cx="168" cy="40" rx="5" ry="11" transform="rotate(20 168 40)"/><ellipse cx="168" cy="62" rx="5" ry="11" transform="rotate(45 168 62)"/><ellipse cx="156" cy="82" rx="5" ry="11" transform="rotate(65 156 82)"/></g></svg>':'';
+ return lau+`<span class="endC"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span>`}
 
 // ===== 12-offline-demo-invite.js
 // ---------- incoming invite (namuna: real versiyada WebSocket orqali keladi)
