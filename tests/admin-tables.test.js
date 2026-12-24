@@ -7,7 +7,7 @@ const DATA={'/auth':{token:'t'},'/admin/stats':{},
  '/admin/live':[{white:X,whiteRating:1200,black:'Computer',blackRating:1500,botLevel:'LEGEND',moveNo:7,startedAt:at}],
  '/admin/games':[{white:X,black:'Computer',botLevel:'MASTER',result:'BLACK_WINS',reason:'AWAY',endedAt:at},
   {white:'Ali#2',black:'Vali#3',botLevel:null,result:'DRAW',reason:'NEW_CODE',endedAt:at}],
- '/admin/users':[{id:9,name:'Ali',tag:2,lang:'uz',rating:1200,games:1,coins:5,createdAt:at,lastSeenAt:at,bannedAt:null}],
+ '/admin/users':[{id:9,name:'Ali',tag:2,lang:'uz',rating:1200,games:0,played:2,coins:5,createdAt:at,lastSeenAt:at,bannedAt:null}],
  '/admin/sources':[{source:'instagram',users:2,today:1,played:2,returned:1}],
  '/admin/daily':{days:[{day:'2026-12-23',newUsers:3,active:4,games:5,pvp:1,d1:33.3,d7:null,ads:0,stars:0,payers:0}],summary:{}},
  '/admin/feedback':[{id:4,player:X,kind:'BUG',text:'<b>matn</b>',status:'NEW',createdAt:at}],
@@ -34,6 +34,7 @@ const open=async tab=>{d.querySelector(`[data-tab=${tab}]`).click();await wait(6
  assert(!d.querySelector('[data-ban]'),'no ban button on the today tab');
  d.querySelector('[data-tbl=games]').scrollLeft=40;await dom.window.eval('show()');
  assert(d.querySelector('[data-tbl=games]').scrollLeft===40,'refresh keeps sideways scroll');
+ assert(text('users')[3]==='2','friendly games are counted in Partiya: '+text('users'));
  await open('users');assert(d.querySelector('[data-tbl=users] [data-ban="9"]'),'ban button in the players table');
  await open('daily');assert(text('daily')[5]==='33,3%'&&text('daily')[6]==='—','daily row');
  await open('feedback');assert(text('feedback')[2]==='<b>matn</b>'&&d.querySelectorAll('[data-fb="4"]').length===3,'feedback row');
