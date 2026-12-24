@@ -252,23 +252,29 @@ async function renderDaily() {
 }
 
 // bot reminders: on or off (REMINDERS_ENABLED on the server), today's messages, and a test that writes only to you
-const KIND = { DAILY: "Kunlik sovg'a", AWAY3: "3 kun kelmadi", AWAY7: "7 kun kelmadi", FRIEND_JOINED: "Do'st kirdi", FRIEND_ACTIVE: "Do'st faol bo'ldi" };
+const KIND = { DAILY: "Kunlik sovg'a", AWAY1: "1 kun kelmadi", AWAY3: "3 kun kelmadi", AWAY7: "7 kun kelmadi", FRIEND_JOINED: "Do'st kirdi", FRIEND_ACTIVE: "Do'st faol bo'ldi" };
 async function renderReminders() {
   const r = await api("/admin/reminders");
   const rows = Object.entries(r.today || {}).map(([k, n]) => {
     const [kind, st] = k.split(":");
     return [esc(KIND[kind] || kind), esc(st), `<b>${fmt(n)}</b>`];
   });
+  const back = (r.returns || []).map((x) => [esc(KIND[x.kind] || x.kind), fmt(x.sent), fmt(x.failed),
+    [`<b>${fmt(x.returned)}</b>${x.sent ? " " + Math.round(100 * x.returned / x.sent) + "%" : ""}`, "acc"]]);
   draw(`
     <div class="grid">
       <div class="kpi"><b>${r.enabled ? "Yoqilgan" : "O'chiq"}</b><span>Eslatmalar (REMINDERS_ENABLED)</span></div>
       <div class="kpi"><b>${fmt(r.queued)}</b><span>Navbatda (kunduzni kutmoqda)</span></div>
       <div class="kpi"><b>${fmt(r.optedOut)}</b><span>O'chirib qo'yganlar</span></div>
-      <div class="kpi"><b>${fmt(r.blocked)}</b><span>Botni bloklaganlar</span></div>
+      <div class="kpi"><b>${fmt(r.blocked)}</b><span>Xabar bormaydiganlar (bloklagan yoki botni ochmagan)</span></div>
     </div>
     <div class="bar"><button class="act" id="remTest">Hammasini o'zimga yuborish</button><span class="sub" id="remR"></span></div>
-    <div class="sub" style="margin:0 0 10px">Faqat sizga 5 ta namunaviy xabar keladi. O'yinchilarga hech narsa yuborilmaydi.</div>
-    ${table("reminders", [["Xabar"], ["Holat", "mut"], ["Soni", "n"]], rows, "Bugun xabar yuborilmagan")}`);
+    <div class="sub" style="margin:0 0 10px">Faqat sizga har bir xabardan bittadan namuna keladi. O'yinchilarga hech narsa yuborilmaydi.</div>
+    <h2>Bugun</h2>
+    ${table("reminders", [["Xabar"], ["Holat", "mut"], ["Soni", "n"]], rows, "Bugun xabar yuborilmagan")}
+    <h2>Qaytganlar, 30 kun</h2>
+    ${table("returns", [["Xabar"], ["Yetib bordi", "n"], ["Yetmadi", "n"], ["Qaytdi", "n"]], back, "Hali xabar yuborilmagan")}
+    <div class="sub" style="margin-top:8px">Qaytdi: xabardan keyin 3 kun ichida o'yinga kirganlar.</div>`);
 }
 
 document.addEventListener("click", async (e) => {
@@ -276,8 +282,8 @@ document.addEventListener("click", async (e) => {
   e.target.disabled = true;
   try {
     const r = await api("/admin/reminders/test", {});
-    const ok = Object.values(r).filter((v) => v === "OK").length;
-    $("#remR").textContent = ok === 5 ? "5 ta xabar yuborildi, Telegram'ni tekshiring" : "Yuborildi: " + ok + " / 5 (" + Object.values(r).join(", ") + ")";
+    const all = Object.values(r).length, ok = Object.values(r).filter((v) => v === "OK").length;
+    $("#remR").textContent = ok === all ? ok + " ta xabar yuborildi, Telegram'ni tekshiring" : "Yuborildi: " + ok + " / " + all + " (" + Object.values(r).join(", ") + ")";
   } catch (err) { $("#remR").textContent = "Xato"; }
   e.target.disabled = false;
 });

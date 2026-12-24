@@ -12,7 +12,7 @@ const DATA={'/auth':{token:'t'},'/admin/stats':{},
  '/admin/daily':{days:[{day:'2026-12-23',newUsers:3,active:4,games:5,pvp:1,d1:33.3,d7:null,ads:0,stars:0,payers:0}],summary:{}},
  '/admin/feedback':[{id:4,player:X,kind:'BUG',text:'<b>matn</b>',status:'NEW',createdAt:at}],
  '/admin/payments':[{id:1,player:X,product:'frame.3',stars:50,status:'PAID',createdAt:at}],
- '/admin/reminders':{enabled:true,today:{'DAILY:QUEUED':2}}};
+ '/admin/reminders':{enabled:true,today:{'DAILY:QUEUED':2},returns:[{kind:'AWAY1',sent:40,failed:3,returned:10}]}};
 const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/',beforeParse(w){
  w.Telegram={WebApp:{initData:'x',ready(){},expand(){}}};
  w.fetch=async u=>({ok:true,status:200,json:async()=>DATA[new URL(u).pathname.replace('/api','')]});
@@ -39,5 +39,6 @@ const open=async tab=>{d.querySelector(`[data-tab=${tab}]`).click();await wait(6
  await open('feedback');assert(text('feedback')[2]==='<b>matn</b>'&&d.querySelectorAll('[data-fb="4"]').length===3,'feedback row');
  await open('payments');assert(text('payments').slice(0,4).join('|')===X+"|frame.3|50|To'langan",'payment row');
  await open('reminders');assert(text('reminders')[0]==="Kunlik sovg'a"&&text('reminders')[2]==='2','reminder row');
+ assert(text('returns').join('|')==='1 kun kelmadi|40|3|10 25%','returned row '+text('returns'));
  console.log('errs',errs);process.exit(0);
 })();
