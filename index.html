@@ -700,6 +700,9 @@ body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bott
 #s-game #chat:has(#msgs:empty){background:transparent;border:1px dashed #e8c27a26;box-shadow:none}
 /* never let the page scroll sideways (Telegram desktop showed it shifted and cut on both edges) */
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+/* Telegram reports parts of the web view it covers (desktop window edges, phone notches): keep content inside them */
+body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px),var(--tg-content-safe-area-inset-left,0px));
+ padding-right:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px),var(--tg-content-safe-area-inset-right,0px))}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -2586,6 +2589,15 @@ function sendTz(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZ
 $('remOn')&&($('remOn').onchange=e=>{S.reminders=e.target.checked;api('/me/settings',{reminders:S.reminders}).catch(netErr)});
 const _shRet=show;show=function(id){const r=_shRet(id);if(id==='profile')setTimeout(paintRem,0);return r};
 Object.assign(window.__shkTest||{},{retention:{row:shareRow,shr:SHR,msg:shareMsg,story:shareStory,rtt,profile:p=>applyProfile(p)}}); // test hook
+
+// ===== 44-one-game.js
+// ---------- one game at a time: while a game is still running, "Play" / "Computer" take you back to it
+// (the server already answers a new search with the running game; this keeps the screen from showing a search)
+const OG={uz:"Avval boshlangan o'yinni tugating",ru:'Сначала доиграйте начатую партию',en:'Finish the game you started first'};
+const ogT=()=>OG[S.lang]||(S.lang==='uzc'?cyrS(OG.uz):S.lang==='kaa'?OG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?OG.ru:OG.en);
+const liveGame=()=>typeof over!=='undefined'&&!over&&!!B&&!!(S.active||(typeof NET!=='undefined'&&NET.game));
+const _shOne=show;show=function(id){if((id==='search'||id==='bot')&&liveGame()){const r=_shOne('game');toastG(ogT());return r}return _shOne(id)};
+Object.assign(window.__shkTest||{},{oneGame:{live:liveGame,text:ogT}}); // test hook
 
 }
 </script>

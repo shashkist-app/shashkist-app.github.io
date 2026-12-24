@@ -19,3 +19,6 @@
 #s-game #chat:has(#msgs:empty){background:transparent;border:1px dashed #e8c27a26;box-shadow:none}
 /* never let the page scroll sideways (Telegram desktop showed it shifted and cut on both edges) */
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+/* Telegram reports parts of the web view it covers (desktop window edges, phone notches): keep content inside them */
+body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px),var(--tg-content-safe-area-inset-left,0px));
+ padding-right:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px),var(--tg-content-safe-area-inset-right,0px))}
