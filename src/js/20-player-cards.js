@@ -17,7 +17,7 @@ function playerCard(id){if(!NET.on||!id)return;
    <div class="lg">⭐ ${p.rating} · ${esc(league(p.rating))}</div><div class="mut">${pc(11)} ${p.level}${p.rank?` · ${pc(5)} #${p.rank}`:''}</div>
    <div class="gr"><div><b>${p.games}</b><span class="mut">${pc(1)}</span></div><div><b>${p.winRate}%</b><span class="mut">${pc(2)}</span></div><div><b>${p.maxStreak}</b><span class="mut">${pc(3)}</span></div></div>
    <div class="mut">${pc(4)}</div><div class="lst">${p.last.length?p.last.map(o=>OUT[o]||'').join(''):`<span class="mut" style="font-size:14px">${pc(10)}</span>`}</div></div>`,
-   canCh?[[pc(7),()=>{}],['⚔️ '+pc(6),()=>wsSend({type:'challenge.send',to:id}),1]]:[[pc(7),()=>{},1]]);
+   canCh?[[pc(7),()=>{}],['⚔️ '+pc(6),()=>challengeSend(id),1]]:[[pc(7),()=>{},1]]);
   avatarInto($('pcAv'),p.photo,p.name)}).catch(netErr)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-pid]');if(!el||e.target.closest('button'))return;playerCard(+el.dataset.pid)});
 // remember the online list so the card knows whether "Challenge" makes sense

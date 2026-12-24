@@ -12,5 +12,5 @@ handle('friend.failed',()=>{if(fwOpen)$('dlg').classList.remove('on');fwOpen=fal
 handle('game.state',()=>{fwOpen=false});
 handle('friend.arrived',m=>{if(NET.game&&!over)return true;vib('n','success');
  if($('dlg').classList.contains('on')){toastG('🤝 '+fw(2)+': '+m.name);return true} // never replace a window the player is using
- dialog('🤝',fw(2),`<p class="mut">${esc(fw(3,m.name))}</p>`,[[fw(4),()=>{}],[fw(5),()=>wsSend({type:'challenge.send',to:+m.id}),1]]);return true});
+ dialog('🤝',fw(2),`<p class="mut">${esc(fw(3,m.name))}</p>`,[[fw(4),()=>{}],[fw(5),()=>challengeSend(+m.id),1]]);return true});
 Object.assign(window.__shkTest||{},{sendTo:a=>{NET.ws={readyState:1,send:x=>a.push(JSON.parse(x))}}}); // test hook
