@@ -2,7 +2,7 @@
 const PCT={uz:['Reyting','O\'yinlar','G\'alaba','Eng uzun seriya','Oxirgi o\'yinlar','O\'rin','Chaqirish','Yopish','Rasmimni boshqalarga ko\'rsatma','Telegram rasmingiz o\'rniga ismingiz harfi chiqadi','Hali o\'ynamagan','Daraja'],
  ru:['Рейтинг','Игры','Побед','Лучшая серия','Последние игры','Место','Вызвать','Закрыть','Не показывать моё фото','Вместо фото из Telegram будет буква имени','Ещё не играл','Уровень'],
  en:['Rating','Games','Win rate','Best streak','Recent games','Rank','Challenge','Close','Hide my photo from others','Others will see your initial instead of your Telegram photo','No games yet','Level']};
-const pc=i=>(PCT[S.lang]||(['uzc','kaa'].includes(S.lang)?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
+const pc=i=>(PCT[S.lang]||(S.lang==='uzc'?deep(PCT.uz,cyrS):S.lang==='kaa'?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
 // photo -> <img>, falls back to the first letter if missing or blocked; built with DOM APIs, no HTML from data
 function avatarInto(el,photo,name){if(!el)return;el.textContent=(name||'?')[0].toUpperCase();
  if(!photo||!/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(photo))return;

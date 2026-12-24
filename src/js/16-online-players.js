@@ -2,7 +2,7 @@
 const PT={uz:['Onlayn o\'yinchilar','Hozir onlayn: ','Hozircha boshqa hech kim onlayn emas','Chaqirish','o\'ynayapti','Sizni o\'yinga chaqiryapti','Qabul','Rad etish','Taklif yuborildi — javob kutilmoqda','Taklif rad etildi','Javob bo\'lmadi','O\'yinchi hozir band','Reytingingizga yaqin o\'yinchilar birinchi turadi'],
  ru:['Игроки онлайн','Сейчас онлайн: ','Пока больше никого нет онлайн','Вызвать','играет','Вызывает вас на партию','Принять','Отклонить','Вызов отправлен — ждём ответа','Вызов отклонён','Нет ответа','Игрок сейчас занят','Сначала игроки близкие по рейтингу'],
  en:['Players online','Online now: ','Nobody else is online yet','Challenge','playing','Challenges you to a game','Accept','Decline','Challenge sent — waiting for an answer','Challenge declined','No answer','The player is busy right now','Players close to your rating come first']};
-const pt=i=>(PT[S.lang]||(['uzc','kaa'].includes(S.lang)?PT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PT.ru:PT.en))[i];
+const pt=i=>(PT[S.lang]||(S.lang==='uzc'?deep(PT.uz,cyrS):S.lang==='kaa'?PT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PT.ru:PT.en))[i];
 $('playersBtnT').textContent=pt(0);
 const PL={timer:null};
 function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';wsSend({type:'players.online'});

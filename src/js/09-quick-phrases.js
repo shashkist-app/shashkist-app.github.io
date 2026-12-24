@@ -25,7 +25,7 @@ const PHR={uz:{c:['Salom','O\'yin','Maqtov','Hazil','Hissiyot','Xayr'],
  gotcha:'😏 Gotcha!',surprise:'😜 Didn\'t see that coming?',trap:'🪤 Careful, it\'s a trap!',tea:'🍵 Should I go make tea?',sleep:'😴 Did you fall asleep?',turtle:'🐢 A turtle would be faster',missed:'🫣 You missed that!',notover:'🙃 It\'s not over yet',
  haha:'😂 Haha',sad:'😢 Too bad',phew:'😮‍💨 Phew, escaped',thx:'🙏 Thanks!',argh:'😡 Argh!',omg:'😱 Oh no!',unlucky:'🥲 Bad luck',cool:'😎 All under control',
  gg:'🤝 Good game!',again:'🔁 One more?',bye:'👋 Bye!',youwon:'🏳️ You won this time',revenge:'😤 I\'ll get my revenge!',friends:'🤗 Shall we be friends?',enjoyed:'⭐ Enjoyed playing with you',rest:'🌙 Have a good rest'}};
-const phrL=()=>PHR[S.lang]||(['uzc','kaa'].includes(S.lang)?PHR.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PHR.ru:PHR.en);
+const phrL=()=>PHR[S.lang]||(S.lang==='uzc'?deep(PHR.uz,cyrS):S.lang==='kaa'?PHR.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PHR.ru:PHR.en);
 const phrText=code=>code&&code.startsWith('p:')?(phrL()[code.slice(2)]||null):code;
 let phrCat=0;
 function renderPhrases(){const L=phrL();

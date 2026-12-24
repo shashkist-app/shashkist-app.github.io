@@ -3,7 +3,7 @@
 const LG={uz:['O\'yin uzildi','Server qayta ishga tushdi yoki aloqa uzildi. Bu o\'yin hisobga olinmaydi — reyting va tangalar o\'zgarmadi.','Menyu'],
  ru:['Игра прервана','Сервер перезапустился или пропала связь. Эта партия не засчитывается — рейтинг и монеты не изменились.','Меню'],
  en:['Game interrupted','The server restarted or the connection dropped. This game does not count — rating and coins are unchanged.','Menu']};
-const lg=i=>(LG[S.lang]||(['uzc','kaa'].includes(S.lang)?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
+const lg=i=>(LG[S.lang]||(S.lang==='uzc'?deep(LG.uz,cyrS):S.lang==='kaa'?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
 
 function gameLost(){if(!NET.game||over)return;
  NET.game=null;over=true;S.active=false;clearInterval(timer);guardExit(false);

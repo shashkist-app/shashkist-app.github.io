@@ -33,7 +33,7 @@ function connectWs(){if(!NET.token||NET.ws)return;NET.replaced=false;const ws=ne
   if(e&&e.code===WS_REPLACED){NET.replaced=true;toastG('📱 '+wsT());return}
   setTimeout(connectWs,NET.retry);NET.retry=Math.min(8000,NET.retry*2)}}
 const WST={uz:'O\'yin boshqa oynada ochildi',ru:'Игра открыта в другом окне',en:'The game is open in another window'};
-const wsT=()=>WST[S.lang]||(['uzc','kaa'].includes(S.lang)?WST.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WST.ru:WST.en);
+const wsT=()=>WST[S.lang]||(S.lang==='uzc'?deep(WST.uz,cyrS):S.lang==='kaa'?WST.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WST.ru:WST.en);
 function wsSend(o){const x=JSON.stringify(o);if(NET.ws&&NET.ws.readyState===1)NET.ws.send(x);else{NET.pending.push(x);connectWs()}}
 // back in this window (or the phone woke up): connect now instead of waiting for the back-off timer
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET.on&&!NET.ws)connectWs()});
@@ -87,7 +87,7 @@ function netState(m){const first=!NET.game||NET.game.id!==m.gameId;
  if(first){NET.game={id:m.gameId,you:m.you};NET.seen=m.moveNo;opp=netOpp(m);stopSearch();show('game');newGame();
   // tell the player their colour: white always moves first
   const CT={uz:['Siz oqsiz — birinchi yurasiz','Siz qorasiz — oq birinchi yuradi'],ru:['Вы белые — ходите первым','Вы чёрные — первыми ходят белые'],en:['You are white — you move first','You are black — white moves first']};
-  const ct=CT[S.lang]||(['uzc','kaa'].includes(S.lang)?CT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CT.ru:CT.en);
+  const ct=CT[S.lang]||(S.lang==='uzc'?deep(CT.uz,cyrS):S.lang==='kaa'?CT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CT.ru:CT.en);
   toastG((m.you==='WHITE'?'⚪ ':'⚫ ')+ct[m.you==='WHITE'?0:1])}
  const nb=tBoard(m.board),mine=m.turn===m.you,lm=m.lastMove?m.lastMove.map(tSq):null,before=B;
  if(!first&&lm&&mine&&m.moveNo>moveNo&&!animating){const mv=moves(before,-1).find(x=>x.path.length===lm.length&&x.path.every((q,i)=>q[0]===lm[i][0]&&q[1]===lm[i][1]));

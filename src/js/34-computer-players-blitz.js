@@ -5,7 +5,7 @@ const CP={uz:{t:['kompyuter','Hozircha boshqa odam yo\'q — kompyuter o\'yinchi
   s:{calm:'спокойный',attacker:'атакующий',tricky:'хитрый',solid:'надёжный',master:'мастер'}},
  en:{t:['computer','No other people right now — play the computer players: ⚔️ normal, ⚡ quick.','Quick game · 15 seconds','⚡ Quick game: 15 seconds per move','no opponent found — you play 🤖 {n} (computer)'],
   s:{calm:'calm',attacker:'attacker',tricky:'tricky',solid:'solid',master:'master'}}};
-const cpL=()=>CP[S.lang]||(['uzc','kaa'].includes(S.lang)?CP.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CP.ru:CP.en);
+const cpL=()=>CP[S.lang]||(S.lang==='uzc'?deep(CP.uz,cyrS):S.lang==='kaa'?CP.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CP.ru:CP.en);
 const cpT=i=>cpL().t[i];
 const cpStyle=k=>cpL().s[k]||'';
 const cpIdle=()=>({uz:'nofaol',ru:'неактивен',en:'away'})[S.lang]||(['kk','ky','tg','tk','az'].includes(S.lang)?'неактивен':'nofaol');

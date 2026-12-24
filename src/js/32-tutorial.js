@@ -15,7 +15,7 @@ const TUT={uz:{title:'Qoidalar 30 soniyada',next:'Keyingisi',go:'Tushunarli, o\'
      ['Capturing is a must','Jump over an enemy piece to take it. If you can capture, you must. Pieces capture backwards too.'],
      ['Chain captures','If another capture is possible after one, keep going with the same piece.'],
      ['King','A piece reaching the last row becomes a king and moves any distance along a diagonal.']]}};
-const tut=()=>TUT[S.lang]||(['uzc','kaa'].includes(S.lang)?TUT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?TUT.ru:TUT.en);
+const tut=()=>TUT[S.lang]||(S.lang==='uzc'?deep(TUT.uz,cyrS):S.lang==='kaa'?TUT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?TUT.ru:TUT.en);
 
 // a 5x5 corner of the board; pieces: w = white, b = black, K = white king; path = squares the move visits
 const TUT_PICS=[
