@@ -16,19 +16,13 @@
   nav{display:flex;gap:4px;overflow-x:auto}
   nav button{flex:none;background:none;border:0;color:var(--mut);padding:8px 12px;font:inherit;border-bottom:2px solid transparent;cursor:pointer}
   nav button.on{color:var(--tx);border-color:var(--acc)}
-  main{padding:14px;max-width:960px;margin:auto}
+  main{padding:14px;max-width:1200px;margin:auto}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
   .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
   .kpi span{color:var(--mut);font-size:12px}
   .kpi.live b{color:var(--ok)}
   h2{font-size:15px;margin:18px 0 8px;color:var(--mut);font-weight:600}
-  .list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
-  .row:first-child{border-top:0}
-  .row .main{flex:1;min-width:0}
-  .row .main div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row .main .who:first-child{white-space:normal}
   .sub{color:var(--mut);font-size:12px}
   .tag{font-size:11px;line-height:1.2;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
   .tag.ok{color:var(--ok);border-color:var(--ok)} .tag.bad{color:var(--bad);border-color:var(--bad)} .tag.new{color:var(--acc);border-color:var(--acc)}
@@ -38,15 +32,27 @@
   .bar select{width:auto}
   button.act{background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
   button.act.bad{color:var(--bad);border-color:var(--bad)} button.act.ok{color:var(--ok);border-color:var(--ok)}
-  .fbtext{white-space:pre-wrap;word-break:break-word;margin:4px 0}
   .gate{padding:40px 20px;text-align:center;color:var(--mut)}
   .num{font-variant-numeric:tabular-nums}
-  .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .tbl table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .tbl th{color:var(--mut);font-weight:600;text-align:right;padding:9px 8px}
-  .tbl td{text-align:right;padding:8px;border-top:1px solid var(--line)}
-  .tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:12px}
-  .tbl td.acc{color:var(--acc)}
+  .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+  .tbl table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tbl th{background:#232730;color:var(--mut);font-size:12px;font-weight:600;text-align:left;padding:9px 10px}
+  .tbl td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
+  .tbl tbody tr:nth-child(even) td{background:#20242c}
+  .tbl tbody tr:hover td{background:#272c36}
+  .tbl th.n,.tbl td.n{text-align:right}
+  .tbl td.acc{color:var(--acc)} .tbl td.mut{color:var(--mut)} .tbl td.win{color:var(--ok);font-weight:600}
+  .tbl td.wrap{white-space:pre-wrap;word-break:break-word;min-width:220px}
+  .tbl td.name{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  /* the first column (who / which day) stays in place while a wide table is scrolled sideways */
+  .tbl .pin th:first-child,.tbl .pin td:first-child{position:sticky;left:0;z-index:1;background:var(--card);border-right:1px solid var(--line)}
+  .tbl .pin th:first-child{background:#232730}
+  .tbl .pin tbody tr:nth-child(even) td:first-child{background:#20242c}
+  .acts{display:flex;gap:6px}
+  @media (max-width:600px){
+    .tbl th,.tbl td{padding:8px 7px} .tbl table{font-size:12.5px}
+    .tbl td.name{max-width:118px}
+  }
 </style>
 </head>
 <body>
@@ -93,6 +99,25 @@ async function api(path, body) {
   return res.json();
 }
 
+/* Every list in the panel is a table. cols = [title, class]; rows = arrays of ready (already escaped) HTML cells,
+   a cell may be [html, extra class]. pin keeps the first column visible while scrolling sideways. */
+function table(id, cols, rows, empty, pin) {
+  if (!rows.length) return `<div class="tbl"><div class="empty">${empty}</div></div>`;
+  const cls = (...c) => { const k = c.filter(Boolean).join(" "); return k ? ` class="${k}"` : ""; };
+  return `<div class="tbl" data-tbl="${id}"><table${cls(pin && "pin")}>
+    <thead><tr>${cols.map(([t, c]) => `<th${cls(c === "n" && c)}>${t}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map((r) => `<tr>${r.map((v, i) => Array.isArray(v) ? `<td${cls(cols[i][1], v[1])}>${v[0]}</td>` : `<td${cls(cols[i][1])}>${v}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+// redraws the page but keeps each table's sideways scroll: the "today" tab refreshes itself every 10 seconds
+function draw(html) {
+  const left = {};
+  document.querySelectorAll("[data-tbl]").forEach((t) => { left[t.dataset.tbl] = t.scrollLeft; });
+  $("#view").innerHTML = html;
+  document.querySelectorAll("[data-tbl]").forEach((t) => { t.scrollLeft = left[t.dataset.tbl] || 0; });
+}
+
 function gate(text) {
   clearInterval(state.timer);
   $("#view").innerHTML = `<div class="gate">${esc(text)}</div>`;
@@ -100,6 +125,12 @@ function gate(text) {
 
 // ---------------------------------------------------------------- views
 const RESULT = { WHITE_WINS: "Oq yutdi", BLACK_WINS: "Qora yutdi", DRAW: "Durang", CANCELLED: "Bekor" };
+const REASON = { NO_PIECES: "Donalar tugadi", NO_MOVES: "Yurish qolmadi", RESIGN: "Taslim bo'ldi", TIMEOUT: "Vaqt tugadi", AWAY: "O'yindan chiqib ketdi",
+  AGREED: "Kelishildi", ONE_KING_EACH: "Bittadan damka qoldi", NO_PROGRESS: "Natijasiz yurishlar", CANCELLED: "Bekor qilindi" };
+const LEVEL = { EASY: "Oson", MEDIUM: "O'rta", HARD: "Qiyin", MASTER: "Usta", MERCILESS: "Shavqatsiz", LEGEND: "Afsona" };
+const level = (l) => (l ? esc(LEVEL[l] || l) : "—");
+const player = (name) => (name === "Computer" ? "Kompyuter" : esc(name));
+const since = (iso) => ago(iso).replace(" oldin", "");
 
 const SRC = { organic: "O'zi topgan / noma'lum", referral: "Do'st taklifi", instagram: "Instagram" };
 const srcName = (s) => SRC[s] || s;
@@ -121,83 +152,73 @@ async function renderDash() {
     ["Bugun ⭐", s.starsToday], ["Jami ⭐", s.starsTotal],
     ["Yangi takliflar", s.feedbackNew], ["Bloklangan", s.banned],
   ];
-  $("#view").innerHTML = `
+  draw(`
     <div class="grid">${kpis.map(([l, v, c]) => `<div class="kpi ${c || ""}"><b>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
     <h2>Qayerdan kelishdi</h2>
     <div class="sub" style="margin:-4px 0 8px">Reklama havolasi: <code>t.me/ShashkistGameBot?start=ad_NOM</code> (masalan <code>ad_tingla</code>)</div>
-    <div class="list">${sources.length ? sources.map((x) => `
-      <div class="row"><div class="main">
-        <div><b>${esc(srcName(x.source))}</b> <span class="sub">· bugun +${fmt(x.today)}</span></div>
-        <div class="sub">${fmt(x.users)} kishi · o'ynadi ${fmt(x.played)} (${pct(x.played, x.users)}) · qaytdi ${fmt(x.returned)} (${pct(x.returned, x.users)})</div>
-      </div></div>`).join("") : `<div class="empty">Hali ma'lumot yo'q</div>`}</div>
+    ${table("sources", [["Manba"], ["Keldi", "n"], ["Bugun", "n"], ["O'ynadi", "n"], ["Qaytdi", "n"]], sources.map((x) => [
+      `<b>${esc(srcName(x.source))}</b>`, fmt(x.users), "+" + fmt(x.today),
+      `${fmt(x.played)} <span class="sub">${pct(x.played, x.users)}</span>`, `${fmt(x.returned)} <span class="sub">${pct(x.returned, x.users)}</span>`]), "Hali ma'lumot yo'q")}
     <h2>Hozir o'ynalayotgan partiyalar</h2>
-    <div class="list">${live.length ? live.map((g) => `
-      <div class="row"><div class="main">
-        <div>${esc(g.white)} <span class="sub">${g.whiteRating}</span> — ${esc(g.black)} <span class="sub">${g.blackRating}</span></div>
-        <div class="sub">${g.botLevel ? "🤖 " + g.botLevel + " · " : ""}${g.moveNo}-yurish · ${ago(g.startedAt)} boshlangan</div>
-      </div></div>`).join("") : `<div class="empty">Hozir hech kim o'ynamayapti</div>`}</div>
+    ${table("live", [["Oq", "name"], ["Qora", "name"], ["Daraja"], ["Yurish", "n"], ["Boshlandi", "mut"]], live.map((g) => [
+      `${player(g.white)} <span class="sub">${g.whiteRating}</span>`, `${player(g.black)} <span class="sub">${g.blackRating}</span>`,
+      level(g.botLevel), g.moveNo, since(g.startedAt)]), "Hozir hech kim o'ynamayapti")}
     <h2>Oxirgi partiyalar</h2>
-    <div class="list">${games.length ? games.map((g) => `
-      <div class="row"><div class="main">
-        <div>${esc(g.white)} — ${esc(g.black)}</div>
-        <div class="sub">${RESULT[g.result] || g.result} · ${esc(g.reason)}${g.botLevel ? " · 🤖 " + g.botLevel : ""}</div>
-      </div><span class="sub">${ago(g.endedAt)}</span></div>`).join("") : `<div class="empty">Hali partiya yo'q</div>`}</div>
+    ${table("games", [["Oq", "name"], ["Qora", "name"], ["Daraja"], ["Natija"], ["Vaqt", "mut"], ["Sabab", "mut"]], games.map((g) => [
+      [player(g.white), g.result === "WHITE_WINS" && "win"], [player(g.black), g.result === "BLACK_WINS" && "win"],
+      level(g.botLevel), RESULT[g.result] || esc(g.result), since(g.endedAt), esc(REASON[g.reason] || g.reason)]), "Hali partiya yo'q")}
     <h2>Yangi qo'shilganlar</h2>
-    <div class="list">${users.map(userRow).join("") || `<div class="empty">Hali o'yinchi yo'q</div>`}</div>`;
+    ${userTable(users, "Hali o'yinchi yo'q")}`);
 }
 
-function userRow(u) {
-  return `<div class="row"><div class="main">
-      <div class="who">${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span> ${srcTag(u)} ${u.bannedAt ? '<span class="tag bad">bloklangan</span>' : ""}</div>
-      <div class="sub num">⭐ ${u.rating} · ${u.games} partiya · 🪙 ${fmt(u.coins)} · ${esc(u.lang)} · qo'shildi ${time(u.createdAt)} · ko'rindi ${ago(u.lastSeenAt)}</div>
-    </div>
-    ${state.tab === "users" ? `<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>` : ""}
-  </div>`;
+function userTable(users, empty) {
+  const manage = state.tab === "users";
+  const cols = [["O'yinchi", "name"], ["Manba"], ["Reyting", "n"], ["Partiya", "n"], ["Tanga", "n"], ["Ko'rindi", "mut"], ["Qo'shildi", "mut"], ["Til", "mut"]];
+  if (manage) cols.push(["Amal"]);
+  return table("users", cols, users.map((u) => {
+    const row = [`${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span>`,
+      (srcTag(u) + (u.bannedAt ? ' <span class="tag bad">bloklangan</span>' : "")) || "—",
+      fmt(u.rating), fmt(u.games), fmt(u.coins), since(u.lastSeenAt), time(u.createdAt), esc(u.lang)];
+    if (manage) row.push(`<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>`);
+    return row;
+  }), empty, true);
 }
 
 async function renderUsers() {
   const list = await api("/admin/users?limit=100&q=" + encodeURIComponent(state.userQuery));
-  $("#view").innerHTML = `
+  draw(`
     <div class="bar"><input id="q" placeholder="Ism, ism#teg yoki ID bo'yicha qidirish" value="${esc(state.userQuery)}"></div>
-    <div class="list">${list.map(userRow).join("") || `<div class="empty">Topilmadi</div>`}</div>`;
+    ${userTable(list, "Topilmadi")}`);
   const q = $("#q");
   q.addEventListener("change", () => { state.userQuery = q.value; show(); });
 }
 
-const FB_KIND = { IDEA: "💡 Taklif", COMPLAINT: "😠 Shikoyat", BUG: "🐞 Xato" };
+const FB_KIND = { IDEA: "Taklif", COMPLAINT: "Shikoyat", BUG: "Xato" };
 const FB_TAG = { NEW: "new", ACCEPTED: "ok", DONE: "ok", REJECTED: "bad" };
+const FB_STATUS = { NEW: "Yangi", ACCEPTED: "Qabul qilingan", DONE: "Bajarilgan", REJECTED: "Rad etilgan" };
 
 async function renderFeedback() {
   const list = await api("/admin/feedback?limit=100&status=" + state.fbStatus);
-  $("#view").innerHTML = `
+  draw(`
     <div class="bar"><select id="fbs">${["NEW", "ACCEPTED", "DONE", "REJECTED", ""].map((s) =>
-      `<option value="${s}" ${s === state.fbStatus ? "selected" : ""}>${s || "Hammasi"}</option>`).join("")}</select></div>
-    <div class="list">${list.map((f) => `
-      <div class="row"><div class="main">
-        <div>${FB_KIND[f.kind] || f.kind} · ${esc(f.player)} <span class="tag ${FB_TAG[f.status] || ""}">${f.status}</span></div>
-        <div class="fbtext">${esc(f.text)}</div>
-        <div class="sub">#${f.id} · ${time(f.createdAt)}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        ${f.status !== "ACCEPTED" ? `<button class="act ok" data-fb="${f.id}" data-st="ACCEPTED">Qabul</button>` : ""}
-        ${f.status !== "DONE" ? `<button class="act" data-fb="${f.id}" data-st="DONE">Bajarildi</button>` : ""}
-        ${f.status !== "REJECTED" ? `<button class="act bad" data-fb="${f.id}" data-st="REJECTED">Rad</button>` : ""}
-      </div></div>`).join("") || `<div class="empty">Bo'sh</div>`}</div>`;
+      `<option value="${s}" ${s === state.fbStatus ? "selected" : ""}>${FB_STATUS[s] || "Hammasi"}</option>`).join("")}</select></div>
+    ${table("feedback", [["O'yinchi", "name"], ["Tur"], ["Matn", "wrap"], ["Holat"], ["Sana", "mut"], ["Amal"]], list.map((f) => [
+      esc(f.player), esc(FB_KIND[f.kind] || f.kind), esc(f.text),
+      `<span class="tag ${FB_TAG[f.status] || ""}">${esc(FB_STATUS[f.status] || f.status)}</span>`, time(f.createdAt),
+      `<div class="acts">${[["ACCEPTED", "Qabul", "ok"], ["DONE", "Bajarildi", ""], ["REJECTED", "Rad", "bad"]].filter(([st]) => st !== f.status)
+        .map(([st, label, c]) => `<button class="act ${c}" data-fb="${f.id}" data-st="${st}">${label}</button>`).join("")}</div>`]), "Bo'sh", true)}`);
   $("#fbs").addEventListener("change", (e) => { state.fbStatus = e.target.value; show(); });
 }
 
 async function renderPayments() {
   const list = await api("/admin/payments?limit=100");
   const total = list.filter((p) => p.status === "PAID").reduce((a, p) => a + p.stars, 0);
-  $("#view").innerHTML = `
+  draw(`
     <div class="grid"><div class="kpi"><b>${fmt(total)} ⭐</b><span>Oxirgi ${list.length} ta to'lov</span></div></div>
     <div class="bar"><button class="act" id="sync">🔄 Telegram bilan solishtirish</button><span class="sub" id="syncR"></span></div>
-    <div class="list">${list.map((p) => `
-      <div class="row"><div class="main">
-        <div>${esc(p.player)} · ${esc(p.product)}</div>
-        <div class="sub">${time(p.createdAt)}</div>
-      </div><b class="num">${p.stars} ⭐</b> <span class="tag ${p.status === "PAID" ? "ok" : ""}">${p.status}</span></div>`).join("")
-      || `<div class="empty">Hali to'lov yo'q</div>`}</div>`;
+    ${table("payments", [["O'yinchi", "name"], ["Mahsulot"], ["Stars", "n"], ["Holat"], ["Sana", "mut"]], list.map((p) => [
+      esc(p.player), esc(p.product), `<b>${fmt(p.stars)}</b>`,
+      `<span class="tag ${p.status === "PAID" ? "ok" : ""}">${p.status === "PAID" ? "To'langan" : esc(p.status)}</span>`, time(p.createdAt)]), "Hali to'lov yo'q")}`);
 }
 
 document.addEventListener("click", async (e) => {
@@ -221,25 +242,24 @@ async function renderDaily() {
     ["O'yin / faol o'yinchi", n(s.playsPerActive)], ["To'lovchilar ulushi (7 kun)", r.active7 ? p(Math.round(1000 * r.payers7 / r.active7) / 10) : "—"],
   ];
   const day = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
-  $("#view").innerHTML = `
+  draw(`
     <div class="grid">${kpis.map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     <div class="sub" style="margin:-6px 0 10px">Oxirgi 14 kun, Toshkent vaqti. Jadvalni yonga suring.</div>
-    <div class="tbl"><table>
-      <thead><tr><th>Kun</th><th>Yangi</th><th>Faol</th><th>O'yin</th><th>Odam vs odam</th><th>D1</th><th>D7</th><th>Reklama</th><th>Stars</th><th>To'lovchi</th></tr></thead>
-      <tbody>${(r.days || []).map((x) => `<tr><td><b>${day(x.day)}</b></td><td>${fmt(x.newUsers)}</td><td>${fmt(x.active)}</td>
-        <td>${fmt(x.games)}</td><td>${fmt(x.pvp)}</td><td class="acc">${p(x.d1)}</td><td class="acc">${p(x.d7)}</td>
-        <td>${fmt(x.ads)}</td><td>${fmt(x.stars)}</td><td>${fmt(x.payers)}</td></tr>`).join("")}</tbody>
-    </table></div>
-    <div class="sub" style="margin-top:8px">D1: shu kuni kelganlarning necha foizi ertasi kuni qaytgan. Reklama: tasdiqlangan video ko'rishlar (x2 bilan).</div>`;
+    ${table("daily", [["Kun"], ["Yangi", "n"], ["Faol", "n"], ["O'yin", "n"], ["Odam vs odam", "n"], ["D1", "n"], ["D7", "n"], ["Reklama", "n"], ["Stars", "n"], ["To'lovchi", "n"]],
+      (r.days || []).map((x) => [`<b>${day(x.day)}</b>`, fmt(x.newUsers), fmt(x.active), fmt(x.games), fmt(x.pvp), [p(x.d1), "acc"], [p(x.d7), "acc"],
+        fmt(x.ads), fmt(x.stars), fmt(x.payers)]), "Hali ma'lumot yo'q", true)}
+    <div class="sub" style="margin-top:8px">D1: shu kuni kelganlarning necha foizi ertasi kuni qaytgan. Reklama: tasdiqlangan video ko'rishlar (x2 bilan).</div>`);
 }
 
 // bot reminders: on or off (REMINDERS_ENABLED on the server), today's messages, and a test that writes only to you
 const KIND = { DAILY: "Kunlik sovg'a", AWAY3: "3 kun kelmadi", AWAY7: "7 kun kelmadi", FRIEND_JOINED: "Do'st kirdi", FRIEND_ACTIVE: "Do'st faol bo'ldi" };
 async function renderReminders() {
   const r = await api("/admin/reminders");
-  const rows = Object.entries(r.today || {}).map(([k, n]) => { const [kind, st] = k.split(":"); return `
-      <div class="row"><div class="main"><div>${esc(KIND[kind] || kind)}</div><div class="sub">${esc(st)}</div></div><b class="num">${fmt(n)}</b></div>`; }).join("");
-  $("#view").innerHTML = `
+  const rows = Object.entries(r.today || {}).map(([k, n]) => {
+    const [kind, st] = k.split(":");
+    return [esc(KIND[kind] || kind), esc(st), `<b>${fmt(n)}</b>`];
+  });
+  draw(`
     <div class="grid">
       <div class="kpi"><b>${r.enabled ? "Yoqilgan" : "O'chiq"}</b><span>Eslatmalar (REMINDERS_ENABLED)</span></div>
       <div class="kpi"><b>${fmt(r.queued)}</b><span>Navbatda (kunduzni kutmoqda)</span></div>
@@ -248,7 +268,7 @@ async function renderReminders() {
     </div>
     <div class="bar"><button class="act" id="remTest">Hammasini o'zimga yuborish</button><span class="sub" id="remR"></span></div>
     <div class="sub" style="margin:0 0 10px">Faqat sizga 5 ta namunaviy xabar keladi. O'yinchilarga hech narsa yuborilmaydi.</div>
-    <div class="list">${rows || `<div class="empty">Bugun xabar yuborilmagan</div>`}</div>`;
+    ${table("reminders", [["Xabar"], ["Holat", "mut"], ["Soni", "n"]], rows, "Bugun xabar yuborilmagan")}`);
 }
 
 document.addEventListener("click", async (e) => {

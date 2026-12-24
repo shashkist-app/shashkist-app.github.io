@@ -14,7 +14,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/',beforeP
  w.addEventListener('error',e=>errs.push(e.message))}});
 const d=dom.window.document;
 setTimeout(()=>{
- const row=name=>[...d.querySelectorAll('.row')].find(r=>r.textContent.includes(name+'#'));
+ const row=name=>[...d.querySelectorAll('[data-tbl=users] tbody tr')].find(r=>r.textContent.includes(name+'#'));
  const tag=name=>{const r=row(name);assert(r,name+' is listed');return r&&r.querySelector('.tag')};
  assert(tag('Aziz')&&tag('Aziz').textContent==='Instagram'&&tag('Aziz').classList.contains('new'),'ad badge');
  assert(tag('Malika')&&tag('Malika').textContent==="Do'st taklifi",'invite badge');
@@ -22,6 +22,6 @@ setTimeout(()=>{
  assert(tag('Sardor')&&tag('Sardor').textContent==='<b>x','tag is escaped');
  assert(!tag('Jasur'),'no badge for an unknown source');
  assert(!tag('OldServer'),'no badge from an older server');
- assert(d.querySelector('.list b').textContent==='Instagram','readable name in the sources table');
+ assert(d.querySelector('[data-tbl=sources] td b').textContent==='Instagram','readable name in the sources table');
  console.log('errs',errs);process.exit(0);
 },500);
