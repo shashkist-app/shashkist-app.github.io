@@ -17,7 +17,7 @@ const MT={
   note:"Renews every 30 days. Cancel any time in Telegram.",b1:"No ads between games",b2:"Premium boards, pieces, crowns, effects and stickers",
   b3:"1.5x coins for every win",b4:"Gold frame only for Premium",on:"Premium is active",next:"Next payment: {d}",ends:"Ends: {d}",
   cancel:"Cancel",resume:"Turn back on",cancelQ:"Stop renewing Premium?",cancelS:"Premium stays until {d}, then no more payments.",resumed:"Premium renews every month again"}};
-function mt(k,v){let s=(MT[S.lang]||(['uzc','kaa'].includes(S.lang)?MT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MT.ru:MT.en))[k]||MT.en[k]||'';
+function mt(k,v){let s=(MT[S.lang]||(S.lang==='uzc'?deep(MT.uz,cyrS):S.lang==='kaa'?MT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?MT.ru:MT.en))[k]||MT.en[k]||'';
  if(v)for(const x in v)s=s.split('{'+x+'}').join(String(v[x]));return s}
 const mDate=iso=>{const d=new Date(iso);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()};
 

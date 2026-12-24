@@ -4,7 +4,7 @@ const RTT={
  uz:{share:"Ulashish",story:"Storiga",sent:"Yuborildi",noShare:"Rasm tayyor bo'lmadi, havola yuborildi",remT:"Bot eslatmalari",remS:"Kunlik sovg'a va qaytish eslatmalari"},
  ru:{share:"Поделиться",story:"В историю",sent:"Отправлено",noShare:"Картинка не готова, отправили ссылку",remT:"Напоминания бота",remS:"Ежедневный подарок и напоминания вернуться"},
  en:{share:"Share",story:"To Story",sent:"Sent",noShare:"The picture was not ready, the link was shared",remT:"Bot reminders",remS:"Daily gift and come-back reminders"}};
-function rtt(k){return (RTT[S.lang]||(['uzc','kaa'].includes(S.lang)?RTT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RTT.ru:RTT.en))[k]||RTT.en[k]}
+function rtt(k){return (RTT[S.lang]||(S.lang==='uzc'?deep(RTT.uz,cyrS):S.lang==='kaa'?RTT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RTT.ru:RTT.en))[k]||RTT.en[k]}
 if(typeof GI!=='undefined'){
  GI.bell=GI.bell||'<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/>';
  GI.story=GI.story||'<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/>'}

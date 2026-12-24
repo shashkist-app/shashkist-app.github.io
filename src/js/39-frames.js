@@ -5,7 +5,7 @@ const FRT={uz:{t:"Ramkalar",go:"Profil ramkalari",goS:"Rasmingiz atrofidagi beza
   n:["Классика","Бронза","Серебро","Золото","Изумруд","Сапфир","Рубин","Император","Чемпион","Premium"]},
  en:{t:"Frames",go:"Profile frames",goS:"A border around your photo",all:"All",mine:"Mine",coins:"Coins",stars:"Stars",own:"Owned",buy:"Buy",use:"Use",using:"In use",league:"Gold league",leagueL:"Reach the Gold league",note:"Frames are decoration only and give no advantage",tg:"Your Telegram photo",elite:"Elite",legend:"Legend",lg:"League",sub:"Shown on your profile, in games and in the rating",starsT:"Telegram Stars",starsS:"One time, yours forever",payB:"Buy with Stars",where:["Profile","Game board","Rating"],
   n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion","Premium"]}};
-const frt=k=>(FRT[S.lang]||(['uzc','kaa'].includes(S.lang)?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
+const frt=k=>(FRT[S.lang]||(S.lang==='uzc'?deep(FRT.uz,cyrS):S.lang==='kaa'?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
 // rarity shown on the card: 4-6 elite, 7 and 9 (Premium) legend, 8 league reward
 const FR_RAR=[0,0,0,0,1,1,1,2,3,2];
 // same prices as the server catalog until /catalog answers; the server always decides

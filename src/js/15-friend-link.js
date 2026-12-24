@@ -2,7 +2,7 @@
 const FT={uz:['Do\'st bilan o\'ynash','Havolani do\'stingizga yuboring. U ochishi bilan o\'yin boshlanadi.','Havola 15 daqiqa amal qiladi','Yuborish','Bekor qilish','Do\'stona o\'yin — reyting va tangalar o\'zgarmaydi','Havola eskirgan yoki ishlatilgan','Bu sizning havolangiz — do\'stingizga yuboring','Do\'stingiz hozir band yoki onlayn emas','Kel, shashka o\'ynaymiz! ♟'],
  ru:['Играть с другом','Отправьте ссылку другу — игра начнётся, как только он её откроет.','Ссылка действует 15 минут','Отправить','Отмена','Дружеская партия — рейтинг и монеты не меняются','Ссылка устарела или уже использована','Это ваша ссылка — отправьте её другу','Друг сейчас занят или не в сети','Давай сыграем в шашки! ♟'],
  en:['Play with a friend','Send the link to a friend — the game starts as soon as they open it.','The link is valid for 15 minutes','Send','Cancel','Friendly game — rating and coins do not change','The link has expired or was already used','This is your own link — send it to a friend','Your friend is busy or offline','Let\'s play checkers! ♟']};
-const ft=i=>(FT[S.lang]||(['uzc','kaa'].includes(S.lang)?FT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FT.ru:FT.en))[i];
+const ft=i=>(FT[S.lang]||(S.lang==='uzc'?deep(FT.uz,cyrS):S.lang==='kaa'?FT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FT.ru:FT.en))[i];
 const friendLink=c=>'https://t.me/ShashkistGameBot/play?startapp=game_'+c;
 $('friendBtnT').textContent=ft(0);
 $('friendBtn').onclick=()=>wsSend({type:'friend.create'});

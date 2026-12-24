@@ -4,7 +4,7 @@
 const HU={uz:['Raqib topilmadi — kompyuter bilan o\'ynaysiz','Hozircha bo\'sh. Do\'stingizni taklif qiling!'],
  ru:['Соперник не найден — играете с компьютером','Пока пусто. Пригласите друга!'],
  en:['No opponent found — you play the computer','Quiet right now. Invite a friend!']};
-const hu=i=>(HU[S.lang]||(['uzc','kaa'].includes(S.lang)?HU.uz:['kk','ky','tg','tk','az'].includes(S.lang)?HU.ru:HU.en))[i];
+const hu=i=>(HU[S.lang]||(S.lang==='uzc'?deep(HU.uz,cyrS):S.lang==='kaa'?HU.uz:['kk','ky','tg','tk','az'].includes(S.lang)?HU.ru:HU.en))[i];
 
 function paintOnline(n){const e=$('liveN');if(!e)return;const box=e.closest('.live');
  if(!NET.on||typeof n!=='number'){if(box)box.hidden=true;return}

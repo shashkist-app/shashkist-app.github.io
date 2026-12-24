@@ -26,7 +26,7 @@ const CHT={uz:{segP:'Iboralar',segS:'Stikerlar',freeE:'Taxta ustida katta chiqad
   reasons:['Insults or swearing','Spam or ads','Cheating or a bot','Other'],send:'Send report',reported:'Report sent. Thank you!',
   blockQ:'Block this player?',blockS:'You won\'t be matched again and their messages are hidden. Unblock in your profile.',blocked:'Blocked',
   tcT:'Text chat',tcS:'When off, only phrases and stickers are left',blkT:'Blocked players',blkS:'Players you have blocked',none:'Nobody is blocked',unblock:'Unblock',close:'Close'}};
-function chT(k){const d=CHT[S.lang]||(['uzc','kaa'].includes(S.lang)?CHT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CHT.ru:CHT.en);return d[k]??CHT.en[k]}
+function chT(k){const d=CHT[S.lang]||(S.lang==='uzc'?deep(CHT.uz,cyrS):S.lang==='kaa'?CHT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CHT.ru:CHT.en);return d[k]??CHT.en[k]}
 const REASONS=['ABUSE','SPAM','CHEAT','OTHER'];
 // messages of this game's opponent hidden by the player (for this game only)
 let chatHideFor=null;
