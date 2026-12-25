@@ -23,9 +23,8 @@ const _finRet=finish;finish=function(res,why){
 // win/draw dialog: the server's picture, then [Share][To Story] in place of the old link-only Share button
 function shareRow(card){if(!$('dlg').classList.contains('on')||$('shr'))return;
  const img=$('card');if(img&&card)img.src=card;
- const canStory=twaAt('7.8')&&typeof twa().shareToStory==='function';
  const row=`<div class="shr" id="shr"><button type="button" class="pri" id="shrM">${gi('send')}<span>${esc(rtt('share'))}</span></button>`
-  +(canStory?`<button type="button" id="shrS">${gi('story')}<span>${esc(rtt('story'))}</span></button>`:'')+'</div>';
+  +`<button type="button" id="shrS">${gi('story')}<span>${esc(rtt('story'))}</span></button></div>`;
  if(img)img.insertAdjacentHTML('afterend',row);else $('dB').insertAdjacentHTML('afterbegin',row);
  const bs=[...$('dBtns').children];
  bs.find(b=>b.textContent===t('share'))?.remove();
@@ -43,9 +42,7 @@ function shareMsg(){if(SHR.busy||!SHR.gid)return;SHR.busy=true;
   shareLink(p.text,p.link)})
  .catch(()=>{toastG(rtt('noShare'));shareLink()})
  .finally(()=>{SHR.busy=false})}
-function shareStory(){if(SHR.busy||!SHR.gid)return;SHR.busy=true;
- prepShare().then(p=>{const w=twa();if(p.story&&w?.shareToStory)w.shareToStory(p.story,{text:String(p.text||'').slice(0,200)})})
- .catch(()=>toastG(rtt('noShare'))).finally(()=>{SHR.busy=false})}
+let shareStory=()=>{}; // 46-story-share.js: a sheet to choose Telegram or Instagram
 document.addEventListener('click',e=>{if(e.target.closest('#shrM'))shareMsg();else if(e.target.closest('#shrS'))shareStory()});
 
 // ---- profile: the reminders switch, and the player's time zone so the bot never writes at night
@@ -57,4 +54,4 @@ function sendTz(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZ
  api('/me/settings',{tz}).catch(()=>{try{localStorage.removeItem('shk_tz')}catch(_){}})}
 $('remOn')&&($('remOn').onchange=e=>{S.reminders=e.target.checked;api('/me/settings',{reminders:S.reminders}).catch(netErr)});
 const _shRet=show;show=function(id){const r=_shRet(id);if(id==='profile')setTimeout(paintRem,0);return r};
-Object.assign(window.__shkTest||{},{retention:{row:shareRow,shr:SHR,msg:shareMsg,story:shareStory,rtt,profile:p=>applyProfile(p)}}); // test hook
+Object.assign(window.__shkTest||{},{retention:{row:shareRow,shr:SHR,msg:shareMsg,story:()=>shareStory(),rtt,profile:p=>applyProfile(p)}}); // test hook

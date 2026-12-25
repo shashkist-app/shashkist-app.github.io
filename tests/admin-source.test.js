@@ -6,7 +6,7 @@ const user=(id,name,source)=>({id,name,tag:1000+id,source,lang:'uz',country:null
 const inv=Object.assign(user(6,'Bobur','referral'),{invitedBy:'<i>Aziz#1001'});
 const old=user(5,'OldServer');delete old.source; // a server without this field yet
 const DATA={'/auth':{token:'t'},'/admin/stats':{},'/admin/live':[],'/admin/games':[],
- '/admin/users':[user(1,'Aziz','instagram'),user(2,'Malika','referral'),user(3,'Sardor','<b>x'),user(4,'Jasur',null),old,inv],
+ '/admin/users':[user(1,'Aziz','instagram'),user(2,'Malika','referral'),user(3,'Sardor','<b>x'),user(4,'Jasur',null),old,inv,Object.assign(user(7,'Lola','story_ig'),{invitedBy:'Aziz#1001'})],
  '/admin/sources':[{source:'instagram',users:1,today:1,played:1,returned:0}]};
 const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/',beforeParse(w){
  w.Telegram={WebApp:{initData:'x',ready(){},expand(){}}};
@@ -19,6 +19,7 @@ setTimeout(()=>{
  assert(tag('Aziz')&&tag('Aziz').textContent==='Instagram'&&tag('Aziz').classList.contains('new'),'ad badge');
  assert(tag('Malika')&&tag('Malika').textContent==="Do'st taklifi",'invite badge');
  assert(tag('Bobur')&&tag('Bobur').textContent==="Do'st taklifi: <i>Aziz#1001",'invite badge names the inviter, escaped');
+ assert(tag('Lola')&&tag('Lola').textContent==='Instagram storis: Aziz#1001','a Story badge names the kind of Story and the sharer');
  assert(tag('Sardor')&&tag('Sardor').textContent==='<b>x','tag is escaped');
  assert(!tag('Jasur'),'no badge for an unknown source');
  assert(!tag('OldServer'),'no badge from an older server');

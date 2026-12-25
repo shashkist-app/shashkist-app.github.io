@@ -746,6 +746,29 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 #board .c.sel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#f6d48a55,transparent 70%)}
 #board .c.sel .p{box-shadow:0 0 0 3px #f6d48a,0 0 0 5px #2a1a05aa,0 0 18px 4px #e8c27acc}
 #board .c.hint::after{width:28%;height:28%;background:radial-gradient(circle at 35% 30%,#fff1c4,#d9a443);box-shadow:0 0 0 2px #2a1a05aa,0 0 10px #e8c27a}
+
+/* 22-story.css */
+/* "Post to a Story" sheet (46-story-share.js), black-gold; opens over the win dialog */
+#stySh{position:fixed;inset:0;z-index:45;background:#000a;display:none;align-items:flex-end;justify-content:center}
+#stySh.on{display:flex}
+#stySh .in{width:100%;max-width:520px;max-height:100dvh;overflow-y:auto;border-radius:26px 26px 0 0;border-top:1.5px solid #e8c27a88;padding:10px 18px calc(16px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,#22212a,#16161c);box-shadow:0 -12px 40px #0009;color:var(--ink)}
+#stySh .gr{display:block;width:44px;height:4px;border-radius:9px;background:#ffffff33;margin:0 auto 10px}
+#stySh h2{margin:0 0 14px;text-align:center;font:700 28px/1.1 "Cormorant Garamond","Playfair Display",Georgia,serif;color:#f1dba8}
+#stySh button{font:inherit;color:inherit;text-align:left}
+#stySh .x{flex:1;min-width:0}#stySh .x b{display:block;font-weight:800;font-size:16px}
+#stySh .x small{display:block;color:#a9abb8;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+#stySh svg.gi{width:20px;height:20px;flex:none}
+.styP{height:min(277px,38dvh);aspect-ratio:9/16;margin:0 auto 16px;border-radius:12px;overflow:hidden;background:#121319;box-shadow:0 0 0 1px #e8c27a88}
+.styP img{width:100%;height:100%;object-fit:cover;display:block}.styP img:not([src]){visibility:hidden}
+#stySh .styR,#stySh .styL{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0 0 10px;padding:10px 14px;border-radius:16px;border:1px solid #e8c27a44;background:#ffffff08}
+.styM{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff3cf,#e0a83c 60%,#9a6418)}
+#stySh .styM svg.gi,#stySh .styG svg.gi{stroke:#2a1a05}
+#stySh .styL{margin-bottom:16px}#stySh .styL.ok{border-color:#9fd49a66;background:#9fd49a14}#stySh .styL small{white-space:nowrap}
+.styS{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.styS>i{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid #e8c27a;color:#f1dba8;display:grid;place-items:center;font-style:normal;font-weight:800}
+#stySh .styG{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:14px;font-weight:800;font-size:16px;color:#2a1a05;background:linear-gradient(180deg,#f6d48a,#d9a443)}
+#stySh .styC{display:block;width:100%;min-height:44px;margin:4px 0 0;border:0;background:none;text-align:center;color:#cfc8b8;font-weight:800}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -2635,9 +2658,8 @@ const _finRet=finish;finish=function(res,why){
 // win/draw dialog: the server's picture, then [Share][To Story] in place of the old link-only Share button
 function shareRow(card){if(!$('dlg').classList.contains('on')||$('shr'))return;
  const img=$('card');if(img&&card)img.src=card;
- const canStory=twaAt('7.8')&&typeof twa().shareToStory==='function';
  const row=`<div class="shr" id="shr"><button type="button" class="pri" id="shrM">${gi('send')}<span>${esc(rtt('share'))}</span></button>`
-  +(canStory?`<button type="button" id="shrS">${gi('story')}<span>${esc(rtt('story'))}</span></button>`:'')+'</div>';
+  +`<button type="button" id="shrS">${gi('story')}<span>${esc(rtt('story'))}</span></button></div>`;
  if(img)img.insertAdjacentHTML('afterend',row);else $('dB').insertAdjacentHTML('afterbegin',row);
  const bs=[...$('dBtns').children];
  bs.find(b=>b.textContent===t('share'))?.remove();
@@ -2655,9 +2677,7 @@ function shareMsg(){if(SHR.busy||!SHR.gid)return;SHR.busy=true;
   shareLink(p.text,p.link)})
  .catch(()=>{toastG(rtt('noShare'));shareLink()})
  .finally(()=>{SHR.busy=false})}
-function shareStory(){if(SHR.busy||!SHR.gid)return;SHR.busy=true;
- prepShare().then(p=>{const w=twa();if(p.story&&w?.shareToStory)w.shareToStory(p.story,{text:String(p.text||'').slice(0,200)})})
- .catch(()=>toastG(rtt('noShare'))).finally(()=>{SHR.busy=false})}
+let shareStory=()=>{}; // 46-story-share.js: a sheet to choose Telegram or Instagram
 document.addEventListener('click',e=>{if(e.target.closest('#shrM'))shareMsg();else if(e.target.closest('#shrS'))shareStory()});
 
 // ---- profile: the reminders switch, and the player's time zone so the bot never writes at night
@@ -2669,7 +2689,7 @@ function sendTz(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZ
  api('/me/settings',{tz}).catch(()=>{try{localStorage.removeItem('shk_tz')}catch(_){}})}
 $('remOn')&&($('remOn').onchange=e=>{S.reminders=e.target.checked;api('/me/settings',{reminders:S.reminders}).catch(netErr)});
 const _shRet=show;show=function(id){const r=_shRet(id);if(id==='profile')setTimeout(paintRem,0);return r};
-Object.assign(window.__shkTest||{},{retention:{row:shareRow,shr:SHR,msg:shareMsg,story:shareStory,rtt,profile:p=>applyProfile(p)}}); // test hook
+Object.assign(window.__shkTest||{},{retention:{row:shareRow,shr:SHR,msg:shareMsg,story:()=>shareStory(),rtt,profile:p=>applyProfile(p)}}); // test hook
 
 // ===== 44-one-game.js
 // ---------- one game at a time: while a game is still running, "Play" / "Computer" take you back to it
@@ -2697,6 +2717,83 @@ handle('friend.arrived',m=>{if(NET.game&&!over)return true;vib('n','success');
  if($('dlg').classList.contains('on')){toastG('🤝 '+fw(2)+': '+m.name);return true} // never replace a window the player is using
  dialog('🤝',fw(2),`<p class="mut">${esc(fw(3,m.name))}</p>`,[[fw(4),()=>{}],[fw(5),()=>challengeSend(+m.id),1]]);return true});
 Object.assign(window.__shkTest||{},{sendTo:a=>{NET.ws={readyState:1,send:x=>a.push(JSON.parse(x))}}}); // test hook
+
+// ===== 46-story-share.js
+// ---------- "Storiga" after a win or draw: one sheet to post the picture to a Telegram or an Instagram Story.
+// Telegram shows a tappable link only in Premium members' Stories. Instagram takes no link from a web page at all, so
+// the link is copied and three steps explain how to add it as a sticker. Both links credit the sharer as inviter.
+const STT={
+ uz:{title:"Storisga joylash",tg:"Telegram storis",tgS:"Rasm tayyor holda ochiladi",ig:"Instagram storis",igS:"Rasm va havola tayyorlab beriladi",save:"Rasmni saqlash",saveS:"Keyin istalgan joyga joylaysiz",
+  cancel:"Bekor qilish",back:"Orqaga",copied:"Havolangiz nusxalandi",copy:"Havolani nusxalash uchun bosing",go:"Instagramga o'tish",link:"Meni yeng-chi!",fail:"Rasm tayyor bo'lmadi, qayta urinib ko'ring",again:"Yana bir marta bosing",
+  steps:[["Instagramni tanlang","Ochilgan ro'yxatdan Instagram, keyin Storis"],["Stiker qo'shing","Yuqoridagi stiker belgisi, keyin «Havola» (Link)"],["Havolani qo'ying","Bosib turing va «Qo'yish» ni tanlang. Tayyor!"]]},
+ ru:{title:"Поделиться в истории",tg:"История Telegram",tgS:"Откроется готовая картинка",ig:"История Instagram",igS:"Подготовим картинку и ссылку",save:"Сохранить картинку",saveS:"Потом выложите её где угодно",
+  cancel:"Отмена",back:"Назад",copied:"Ваша ссылка скопирована",copy:"Нажмите, чтобы скопировать ссылку",go:"Перейти в Instagram",link:"Обыграй меня!",fail:"Картинка не готова, попробуйте ещё раз",again:"Нажмите ещё раз",
+  steps:[["Выберите Instagram","В открывшемся списке: Instagram, затем «История»"],["Добавьте стикер","Значок стикера сверху, затем «Ссылка»"],["Вставьте ссылку","Удерживайте и нажмите «Вставить». Готово!"]]},
+ en:{title:"Post to a Story",tg:"Telegram Story",tgS:"Opens with the picture ready",ig:"Instagram Story",igS:"We prepare the picture and the link",save:"Save the picture",saveS:"Then post it anywhere",
+  cancel:"Cancel",back:"Back",copied:"Your link is copied",copy:"Tap to copy the link",go:"Go to Instagram",link:"Beat me!",fail:"The picture is not ready, try again",again:"Tap once more",
+  steps:[["Choose Instagram","In the list that opens: Instagram, then Story"],["Add a sticker","The sticker icon at the top, then Link"],["Paste the link","Press and hold, then Paste. Done!"]]}};
+const stt=k=>(STT[S.lang]||(S.lang==='uzc'?deep(STT.uz,cyrS):S.lang==='kaa'?STT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?STT.ru:STT.en))[k];
+GI.insta='<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.4 7.6h.01"/>';
+GI.chev='<path d="M9 5l7 7-7 7"/>';GI.down='<path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14"/>';
+const STY={p:null,file:null,gid:null};
+const canTgStory=()=>twaAt('7.8')&&typeof twa().shareToStory==='function';
+// Instagram Stories are posted from a phone; on a computer the picture is saved instead
+function onPhone(){const pl=twa()?.platform;if(pl&&pl!=='unknown')return /^(android|android_x|ios)$/.test(pl);return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}
+const canSendFile=()=>{try{return !!STY.file&&typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files:[STY.file]}))}catch(_){return false}};
+
+function openStory(){if(!SHR.gid)return;const gid=SHR.gid;
+ if(STY.gid!==gid){Object.assign(STY,{gid,p:null,file:null})}
+ let o=$('stySh');if(!o){o=document.createElement('div');o.id='stySh';o.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>';document.body.append(o);
+  o.addEventListener('click',onStyTap)}
+ paintStory();o.classList.add('on');loadStory(gid)}
+function closeStory(){$('stySh')?.classList.remove('on')}
+// the link and the picture are fetched as the sheet opens: the phone's share list must open straight from the tap
+function loadStory(gid){if(STY.load&&STY.loadGid===gid)return STY.load;STY.loadGid=gid;
+ return STY.load=prepShare().then(async p=>{if(STY.gid!==gid)return;STY.p=p;const im=$('styImg');if(im)im.src=p.story;
+  // its own address (dl=1): a copy cached by <img> has no permission header and could not be read here
+  if(onPhone())try{const r=await fetch(p.story+'&dl=1');if(!r.ok)throw 0;const b=await r.blob();if(STY.gid===gid)STY.file=new File([b],'shashkist.jpg',{type:'image/jpeg'})}catch(_){}
+ }).catch(()=>{if(STY.gid===gid)toastG(stt('fail'))}).finally(()=>{if(!STY.file||!STY.p)STY.load=null})}
+
+const styRow=(id,ic,k)=>`<button type="button" class="styR" id="${id}"><span class="styM">${gi(ic)}</span><span class="x"><b>${esc(stt(k))}</b><small>${esc(stt(k+'S'))}</small></span>${gi('chev')}</button>`;
+function paintStory(){const b=$('stySh').firstElementChild;
+ b.innerHTML=`<i class="gr"></i><h2>${esc(stt('title'))}</h2><div class="styP"><img id="styImg" alt=""></div>`
+  +(canTgStory()?styRow('styTg','send','tg'):'')+(onPhone()?styRow('styIg','insta','ig'):styRow('stySv','down','save'))
+  +`<button type="button" class="styC" id="styX">${esc(stt('cancel'))}</button>`;
+ if(STY.p)$('styImg').src=STY.p.story}
+const igLink=()=>STY.p?.linkIg||STY.p?.link||refLink();
+function paintInsta(ok){const b=$('stySh').firstElementChild;
+ b.innerHTML=`<i class="gr"></i><h2>${esc(stt('ig'))}</h2><button type="button" class="styL${ok?' ok':''}" id="styCp">${ok?gi('check'):''}<span class="x"><b>${esc(stt(ok?'copied':'copy'))}</b><small>${esc(igLink().replace('https://',''))}</small></span>${gi('copy')}</button>`
+  +stt('steps').map(([a,c],i)=>`<div class="styS"><i>${i+1}</i><span class="x"><b>${esc(a)}</b><small>${esc(c)}</small></span></div>`).join('')
+  +`<button type="button" class="styG" id="styGo">${gi('insta')}<span>${esc(stt('go'))}</span></button><button type="button" class="styC" id="styBk">${esc(stt('back'))}</button>`}
+async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(_){}
+ const a=document.createElement('textarea');a.value=s;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}
+
+async function onStyTap(e){const hit=q=>e.target.closest(q);
+ if(e.target.id==='stySh'||hit('#styX'))return closeStory();
+ if(hit('#styBk'))return paintStory();
+ if(hit('#styTg')){if(!STY.p)await loadStory(STY.gid);if(STY.p)postTgStory();return}
+ if(hit('#styIg')){if(!STY.p)await loadStory(STY.gid);if(STY.p)paintInsta(await copyText(igLink()));return}
+ if(hit('#styCp'))return paintInsta(await copyText(igLink()));
+ if(hit('#styGo'))return sendInsta();
+ if(hit('#stySv')){if(!STY.p)await loadStory(STY.gid);if(STY.p)savePic()}}
+function postTgStory(){const w=twa(),p=STY.p,premium=!!w.initDataUnsafe?.user?.is_premium,at='@ShashkistGameBot';
+ let text=String(p.text||'').slice(0,200);
+ // without Premium the picture and the caption name the bot instead of a link
+ if(!premium&&text.length+at.length<200)text+='\n'+at;
+ const o={text};if(premium)o.widget_link={url:p.linkTg||p.link,name:stt('link')};
+ closeStory();w.shareToStory(p.story,o)}
+async function sendInsta(){if(!STY.file)await loadStory(STY.gid);
+ if(!canSendFile())return STY.p&&savePic();
+ // only the file: with a text or address next to it Instagram may drop out of the phone's list
+ try{await navigator.share({files:[STY.file]});closeStory()}
+ catch(e){if(e?.name==='NotAllowedError')toastG(stt('again'));else if(e?.name!=='AbortError')savePic()}}
+function savePic(){const u=STY.p.story+'&dl=1',w=twa();
+ if(twaAt('8.0')&&typeof w.downloadFile==='function')try{w.downloadFile({url:u,file_name:'shashkist.jpg'});return}catch(_){}
+ try{if(w?.openLink&&w.initData)w.openLink(u);else window.open(u,'_blank')}catch(_){}}
+shareStory=openStory; // the button under the win picture (43-retention.js) opens the sheet
+const _shSty=show;show=function(id){closeStory();return _shSty(id)};
+Object.assign(window.__shkTest||{},{story:{st:STY,tap:sendInsta}}); // test hook
 
 }
 </script>
