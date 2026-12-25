@@ -18,6 +18,7 @@ const last=()=>sockets.at(-1),asks=t=>last().sent.filter(x=>x.type===t),names=()
 const P=(id,name,rating,playing)=>({id,name,flag:'',rating,playing:!!playing,idle:false,founder:false,photo:null});
 const G=(id,white,moveNo,startedAt)=>({id,white,whiteRating:1200,black:'Vali',blackRating:1200,botLevel:null,moveNo,watchers:0,startedAt});
 const go=(screen,to)=>d.querySelector(`#${screen} [data-go="${to}"]`).click();
+const tab=()=>[...d.querySelectorAll('#bnav .on')].map(b=>b.dataset.go).join();
 const ok=(c,m)=>{if(!c)errs.push(m)};
 const press=(t,el)=>el.dispatchEvent(new w.Event(t,{bubbles:true}));
 (async()=>{await sleep(1500);try{
@@ -34,6 +35,7 @@ const press=(t,el)=>el.dispatchEvent(new w.Event(t,{bubbles:true}));
  ok(asks('players.online').length===1&&asks('players.online')[0].live===true,'one live request: '+JSON.stringify(asks('players.online')));
  last().recv({type:'players.online',live:true,near:1200,total:3,players:[P(5,'Ali',1210),P(6,'Vali',1300),bot]});
  ok(names()==='Ali,Vali','full list: '+names());
+ ok(tab()==='menu','online players belong to Home in the bottom menu: '+tab());
  last().recv({type:'players.changed',total:4,set:[P(7,'Soli',1250),P(5,'Ali',1210,true)],gone:[]});
  ok(names()==='Ali,Soli,Vali','a newcomer takes the place by rating: '+names());
  ok($('plTitle').textContent.includes('4'),'number in the title');
@@ -58,6 +60,7 @@ const press=(t,el)=>el.dispatchEvent(new w.Event(t,{bubbles:true}));
  // live games, newest first; a watched game needs no list
  go('s-players','menu');$('watchBtn').click();await sleep(20);
  ok(asks('watch.list').at(-1)?.live===true,'live games ask');
+ ok(tab()==='menu','live games belong to Home: '+tab());
  last().recv({type:'watch.list',live:true,games:[G('g1','Ali',5,'2026-12-25T10:00:00Z')]});
  last().recv({type:'watch.changed',total:2,set:[G('g2','Soli',0,'2026-12-25T10:05:00Z'),G('g1','Ali',6,'2026-12-25T10:00:00Z')],gone:[]});
  ok([...d.querySelectorAll('#wList .wl')].map(e=>e.dataset.w).join()==='g2,g1','new game on top');
