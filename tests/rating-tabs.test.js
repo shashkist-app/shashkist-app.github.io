@@ -10,7 +10,7 @@ const assert=(c,m)=>{if(!c)errs.push('FAIL: '+m)};
 const P=(id,name,rating,gain)=>({id,name,tag:id,country:'UZ',rating,gain});
 const tab=i=>d.querySelector(`#ltabs [data-lt="${i}"]`).click(),scopes=()=>calls.map(u=>u.split('scope=')[1]).join();
 setTimeout(async()=>{try{
- const R=w.__shkTest.rating;
+ const R=w.__shkTest.ratingTabs;
  d.querySelector('#bnav [data-go="rating"]').click();assert(!$('topNote').hidden&&$('topNote').textContent,'offline the list is called sample data');
 
  const lists={all:{scope:'all',top:[P(1,'Ali',1300),P(2,'Vali',1290)]},week:{scope:'week',top:[P(2,'Vali',1290,24)]},country:{scope:'country',country:null,top:[]}};

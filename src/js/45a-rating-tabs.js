@@ -18,4 +18,4 @@ function loadTop(){const scope=TOP_SCOPES[ltab],c=topNow();
 function paintTopNote(){$('ltabs').hidden=!!(NET.on&&NET.topOld);const n=$('topNote'),c=NET.on&&topNow().country;
  n.textContent=!NET.on?t('sample'):ltab===0?rtT('week'):ltab===2&&c?flagOf(c)+' '+c:'';n.hidden=!n.textContent}
 function topEmpty(){const c=topNow();return `<p class="mut">${c.list?ltab===0?rtT('weekE'):ltab===2&&!c.country?rtT('countryE'):t('noGames'):rtT(c.fail?'fail':'load')}</p>`}
-Object.assign(window.__shkTest||{},{rating:{on:v=>{NET.on=v;NET.tops=null;NET.top=[];NET.topOld=false}}}); // test hook
+Object.assign(window.__shkTest||{},{ratingTabs:{on:v=>{NET.on=v;NET.tops=null;NET.top=[];NET.topOld=false}}}); // test hook
