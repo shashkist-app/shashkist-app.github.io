@@ -10,7 +10,7 @@ const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()]
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status,status:r.status});return j}
 function netErr(e){const c=e&&e.code;if(c==='NO_COINS')dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);else if(c==='PREMIUM_ONLY')show('pay');else toastG('⚠️ '+(c||'Error'))}
-function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,invActive:p.invitedActive||0,refRule:p.referral,netId:p.id,country:p.country,showOpp:p.showOppStyle});
+function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,invActive:p.invitedActive||0,refRule:p.referral,netId:p.id,country:p.country,showOpp:p.showOppStyle,founder:!!p.founder});
  S.day=p.dailyClaimed?today():(S.day===today()?'':S.day);
  S.tasks={d:today(),v:p.tasks.progress,got:p.tasks.claimed.map(x=>x?1:0)};
  const own=k=>p.owned.filter(c=>c.startsWith(k+':')).map(c=>+c.split(':')[1]),eq=k=>+String(p.equipped[k]||(k+':0')).split(':')[1];

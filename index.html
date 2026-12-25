@@ -769,6 +769,28 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .styS>i{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid #e8c27a;color:#f1dba8;display:grid;place-items:center;font-style:normal;font-weight:800}
 #stySh .styG{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:14px;font-weight:800;font-size:16px;color:#2a1a05;background:linear-gradient(180deg,#f6d48a,#d9a443)}
 #stySh .styC{display:block;width:100%;min-height:44px;margin:4px 0 0;border:0;background:none;text-align:center;color:#cfc8b8;font-weight:800}
+
+/* 23-founder.css */
+/* the maker of the game (47-founder.js): gold name, label, laurel frame */
+.fdN{color:#f3d182!important}
+[data-fd]::after{content:attr(data-fd);display:inline-block;vertical-align:middle;white-space:nowrap;margin-inline-start:7px;border-radius:999px;padding:4px 8px 4px 20px;color:#2a1a05;-webkit-text-fill-color:#2a1a05;
+ font:900 10px/1 Inter,system-ui,sans-serif;letter-spacing:.7px;box-shadow:0 0 10px -2px #e8c27a99,inset 0 1px 0 #fff8;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.2C14.8 3.1 17.8 4 21 4.1V11.6C21 17 17.2 20.8 12 23C6.8 20.8 3 17 3 11.6V4.1C6.2 4 9.2 3.1 12 1.2Z' fill='%232a1a05'/%3E%3Ccircle cx='12' cy='11.6' r='5.6' fill='%23f3d182'/%3E%3Ccircle cx='12' cy='11.6' r='3.1' fill='none' stroke='%232a1a05' stroke-width='1.3'/%3E%3C/svg%3E") 6px center/12px 12px no-repeat,linear-gradient(180deg,#fff0c4,#efc76f 45%,#c8912f)}
+.fdC{background:linear-gradient(90deg,#e8c27a2b,#e8c27a08 70%),#1b1d26!important;border:1px solid #e8c27a88!important}
+.pr.fdC{border-radius:14px;padding-inline:4px 6px;gap:6px}
+.pr .av[data-frame]{margin-inline:9px}
+.av[data-frame="founder"]{background:radial-gradient(circle at 40% 30%,#4a3d1f,#1c1810);color:#f6d48a}
+/* under the text instead of after it, where a row is narrow */
+.pr .x[data-fd]::after,#dT[data-fd]::after,.pc h2[data-fd]::after,#ldPod .nm[data-fd]::after,.ldMe .x[data-fd]::after,.lb .x[data-fd]::after{display:table;margin:4px 0 0}
+#dT[data-fd]::after,.pc h2[data-fd]::after{margin:10px auto 6px;font-size:12px;padding:6px 12px 6px 25px;background-size:15px 15px,auto;background-position:7px center,0 0}
+#ldPod .nm[data-fd]::after{margin:4px auto 0;font-size:8.5px;padding:3px 7px 3px 16px;background-size:9px 9px,auto;background-position:5px center,0 0}
+.gp[data-fd]::after{margin:0;font-size:8.5px;letter-spacing:.4px;padding:3px 7px 3px 17px;background-size:10px 10px,auto;background-position:5px center,0 0}
+.stk3[data-fd]{margin-inline-start:0}.stk3[data-fd]::after{margin:0;font-size:8.5px;letter-spacing:.4px;padding:3px 7px 3px 17px;background-size:10px 10px,auto;background-position:5px center,0 0}
+.pc .av[data-frame="founder"]{margin:26px auto 30px;width:92px;height:92px}
+.av3[data-frame="founder"]{position:relative;overflow:visible}
+.av3[data-frame="founder"]::after{content:"";position:absolute;inset:-27%;background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none}
+.fdS{color:var(--gold);font-size:13px;font-weight:700;margin-bottom:6px}
+.fdU{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:2px 0 10px;padding:6px 14px;border-radius:999px;border:1px solid #e8c27a66;background:#e8c27a14;color:#f3d79b;font-size:14px;font-weight:700}.fdU svg.gi{width:16px;height:16px}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -1198,7 +1220,7 @@ try{window.Telegram?.WebApp?.BackButton?.onClick(()=>{if($('dlg').classList.cont
 function show(id){if(id==='bot'){dialog('BOT',t('lvlQ'),'',t('lv').map((x,i)=>[x,()=>{opp=mkOpp(true);opp.lvl=i;show('game');newGame()},i===(S.botLv??0)]).map((b,i)=>[b[0],()=>{S.botLv=i;save();b[1]()},b[2]]).concat([[t('back'),()=>{}]]),1);return}
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));render(id);vib('s');scrollTo(0,0)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
-const full=()=>S.name+'#'+S.tag;
+const full=()=>S.founder?S.name:S.name+'#'+S.tag; // the founder has a label instead of a #tag
 function applySkin(){const k=SKINS[S.skin],r=document.documentElement.style;r.setProperty('--lt',k.lt);r.setProperty('--dk',k.dk);r.setProperty('--frame',k.fr);const q=PIECES[S.pskin],inGame=document.getElementById('s-game')?.classList.contains('on'),oq=PIECES[(inGame&&S.showOpp!==false&&opp)?opp.ps:S.pskin]||q;['wA','wB','wE','wk'].forEach(x=>r.setProperty('--'+x,q[x]));['bA','bB','bE','bk'].forEach(x=>r.setProperty('--'+x,oq[x]))}
 function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langB').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/></svg>'+(LSHORT[S.lang]||S.lang.toUpperCase())}
 let ltab=0;
@@ -1216,7 +1238,7 @@ function render(id){i18n();applySkin();
   $('achL').innerHTML=t('ach').map((x,i)=>{const ok=[S.w>=1,S.w>=10,S.maxStreak>=3,S.rating>=1400,S.games>=50,S.bought][i];return `<div class="lb" style="opacity:${ok?1:.4}">${gm(['trophy','medal','flame','gem','pad','bag'][i])}<span class="x">${x}</span><b class="achS">${gi(ok?'check':'lock')}</b></div>`}).join('');
   $('hist').innerHTML=(NET.on?(NET.hist||[]):S.hist.slice(-8).reverse()).length?(NET.on?(NET.hist||[]).slice(0,8):S.hist.slice(-8).reverse()).map(h=>`<div class="lb"><span>${h.r==='w'?'🏆':h.r==='l'?'❌':'🤝'}</span><div class="x">${esc(h.o)}</div><b class="${h.d>=0?'up':'dn'}">${h.d>=0?'+':''}${h.d}</b></div>`).join(''):`<p class="mut">${t('noGames')}</p>`}
  if(id==='rating'){$('ltabs').innerHTML=[t('week'),t('all'),t('country')].map((x,i)=>`<button class="${i===ltab?'on':''}" data-lt="${i}">${x}</button>`).join('');
-  let rows=NET.on?(NET.top||[]).map(r=>[r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
+  let rows=NET.on?(NET.top||[]).map(r=>[r.founder?r.name:r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
   rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?gmed(i):i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
  if(id==='tasks')$('taskL').innerHTML=t('tasksL').map((x,i)=>{const v=Math.min(S.tasks.v[i],TGOAL[i]),dn=v>=TGOAL[i],g=S.tasks.got[i];
   return `<div class="task"><div class="x"><b>${x}</b><div class="mut">${v}/${TGOAL[i]} · +${TREW[i]} 🪙</div><div class="prog"><i style="width:${v/TGOAL[i]*100}%"></i></div></div><button class="${dn&&!g?'pri':''}" data-tk="${i}" ${!dn||g?'disabled':''}>${g?'✓':t('take')}</button></div>`}).join('');
@@ -1576,7 +1598,7 @@ const flagOf=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()]
 async function api(path,body){const r=await fetch(API_URL+'/api'+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},NET.token?{Authorization:'Bearer '+NET.token}:{}),body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||String(r.status)),{code:j.error||r.status,status:r.status});return j}
 function netErr(e){const c=e&&e.code;if(c==='NO_COINS')dialog('🪙',t('noCoins'),'',[['OK',()=>{}]]);else if(c==='PREMIUM_ONLY')show('pay');else toastG('⚠️ '+(c||'Error'))}
-function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,invActive:p.invitedActive||0,refRule:p.referral,netId:p.id,country:p.country,showOpp:p.showOppStyle});
+function applyProfile(p){Object.assign(S,{name:p.name,tag:p.tag,rating:p.rating,coins:p.coins,w:p.wins,l:p.losses,d:p.draws,games:p.games,streak:p.streak,maxStreak:p.maxStreak,xp:p.xp,prem:p.premium,ls:p.loginStreak,invN:p.invited,invActive:p.invitedActive||0,refRule:p.referral,netId:p.id,country:p.country,showOpp:p.showOppStyle,founder:!!p.founder});
  S.day=p.dailyClaimed?today():(S.day===today()?'':S.day);
  S.tasks={d:today(),v:p.tasks.progress,got:p.tasks.claimed.map(x=>x?1:0)};
  const own=k=>p.owned.filter(c=>c.startsWith(k+':')).map(c=>+c.split(':')[1]),eq=k=>+String(p.equipped[k]||(k+':0')).split(':')[1];
@@ -1877,12 +1899,12 @@ function playerCard(id){if(!NET.on||!id)return;
  api('/players/'+id).then(p=>{
   const on=(PL.last||[]).find(x=>x.id===id),canCh=on&&!on.playing&&!(NET.game&&!over);
   const OUT={WIN:'✅',LOSS:'❌',DRAW:'➖'};
-  dialog('','',`<div class="pc"><div class="av" id="pcAv"></div><h2 style="margin:0">${p.flag||''} ${esc(p.displayName)}${p.premium?' 👑':''}</h2>
+  dialog('','',`<div class="pc"><div class="av" id="pcAv"></div><h2 id="pcNm" style="margin:0">${p.flag||''} ${esc(p.displayName)}${p.premium?' 👑':''}</h2>
    <div class="lg">⭐ ${p.rating} · ${esc(league(p.rating))}</div><div class="mut">${pc(11)} ${p.level}${p.rank?` · ${pc(5)} #${p.rank}`:''}</div>
    <div class="gr"><div><b>${p.games}</b><span class="mut">${pc(1)}</span></div><div><b>${p.winRate}%</b><span class="mut">${pc(2)}</span></div><div><b>${p.maxStreak}</b><span class="mut">${pc(3)}</span></div></div>
    <div class="mut">${pc(4)}</div><div class="lst">${p.last.length?p.last.map(o=>OUT[o]||'').join(''):`<span class="mut" style="font-size:14px">${pc(10)}</span>`}</div></div>`,
    canCh?[[pc(7),()=>{}],['⚔️ '+pc(6),()=>challengeSend(id),1]]:[[pc(7),()=>{},1]]);
-  avatarInto($('pcAv'),p.photo,p.name)}).catch(netErr)}
+  avatarInto($('pcAv'),p.photo,p.name);founderCard(p)}).catch(netErr)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-pid]');if(!el||e.target.closest('button'))return;playerCard(+el.dataset.pid)});
 // remember the online list so the card knows whether "Challenge" makes sense
 const _pl=playersList;playersList=function(m){PL.last=m.players;return _pl(m)};
@@ -2277,7 +2299,9 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
   ()=>ring(44,8,'rose')+dots(51,40,1,'rose')+laurel(52,205,320,9,'gold',-1)+laurel(52,155,40,9,'gold',1)+gem(180,44,5.2,'ruby','gold',1)+[30,330,90,270].map(a=>gem(a,44,2.4,'ruby','rose')).join(''),
   ()=>laurel(52,195,325,10,'gold',-1)+laurel(52,165,35,10,'gold',1)+ring(44,9,'gold')+'<circle cx="60" cy="60" r="38.2" fill="none" stroke="#e5193f"/>'+[45,90,135,225,270,315].map(a=>gem(a,44,2.3,'diam')).join('')+gem(180,46,6,'ruby','gold',1)+crown('gold','ruby'),
   ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph'),
-  ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam')];
+  ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam'),
+  // 10: the founder's frame (47-founder.js). Not in FR_ITEMS: it is never sold, the server only marks the owner's account
+  ()=>laurel(52,190,325,10,'gold',-1)+laurel(52,170,35,10,'gold',1)+ring(43,8,'gold')+'<circle cx="60" cy="60" r="43" fill="none" stroke="#14120c" stroke-width="2.4"/><g transform="translate(44 87) scale(1.35)"><path d="M12 1.2C14.8 3.1 17.8 4 21 4.1V11.6C21 17 17.2 20.8 12 23C6.8 20.8 3 17 3 11.6V4.1C6.2 4 9.2 3.1 12 1.2Z" fill="url(#gold)" stroke="#2a1a05" stroke-width=".8"/><circle cx="12" cy="11.6" r="5.6" fill="#17130a"/><circle cx="12" cy="11.6" r="3.1" fill="none" stroke="#f2cc6a" stroke-width="1.3"/></g>'];
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>${defs}</defs>${(art[i]||art[0])()}</svg>`}
 // one CSS rule per frame: .av[data-frame="frame:N"]::after shows it, so it survives the avatar's photo/letter being redrawn
 (function(){const st=document.createElement('style');st.id='frameCss';
@@ -2285,16 +2309,17 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
  document.head.appendChild(st)})();
 const frIdx=c=>{const m=/^frame:(\d)$/.exec(c||'');return m&&+m[1]<FR_ITEMS.length?+m[1]:0};
 // frame:0 keeps the avatar's normal look
-function setFrame(el,code){if(!el)return;const i=frIdx(code);if(i)el.dataset.frame='frame:'+i;else delete el.dataset.frame}
+function setFrame(el,code){if(!el)return;if(code==='founder'){el.dataset.frame=code;return}const i=frIdx(code);if(i)el.dataset.frame='frame:'+i;else delete el.dataset.frame}
 function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url||S.photo):null}
-function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),S.frame))}
+const myFrame=()=>S.founder?'founder':S.frame,frameOf=p=>p.founder?'founder':p.frame;
+function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),myFrame()))}
 
 const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.ownedCodes=p.owned||[];S.leagueName=p.league;
  if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null,premium:!!x.premiumOnly}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
  paintMyFrames();if($('s-frames')?.classList.contains('on'))paintFrames()};
 // opponent's frame comes with the game state; the player card shows it too
-const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?o.frame:null);setFrame($('gMav'),S.frame)};
-const _pcFr=playerCard;playerCard=function(id){_pcFr(id);if(NET.on&&id&&id!==S.netId)api('/players/'+id).then(p=>setFrame($('pcAv'),p.frame)).catch(()=>{})};
+const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?frameOf(o):null);setFrame($('gMav'),myFrame())};
+const _pcFr=playerCard;playerCard=function(id){_pcFr(id);if(NET.on&&id&&id!==S.netId)api('/players/'+id).then(p=>setFrame($('pcAv'),frameOf(p))).catch(()=>{})};
 
 // ---- the Frames screen
 let frSel=null,frTab=0;
@@ -2794,6 +2819,51 @@ function savePic(){const u=STY.p.story+'&dl=1',w=twa();
 shareStory=openStory; // the button under the win picture (43-retention.js) opens the sheet
 const _shSty=show;show=function(id){closeStory();return _shSty(id)};
 Object.assign(window.__shkTest||{},{story:{st:STY,tap:sendInsta}}); // test hook
+
+// ===== 47-founder.js
+// ---------- the maker of the game: gold name, a label and a laurel frame of their own.
+// Only the server's `founder` flag (one account, by Telegram id) turns it on: a name cannot copy it and it is never sold or won.
+// The label is a CSS ::after with the text from data-fd, so it survives names being redrawn.
+const FD_LABEL='CREATOR'; // the owner's choice: the same English word in every language
+function founderMark(el,on){if(!el)return;if(on)el.dataset.fd=FD_LABEL;else delete el.dataset.fd}
+// the card opened by a tap on the name says in words what the label means
+const FDS={uz:"O'yin yaratuvchisi",ru:'Создатель игры',en:'Creator of the game'};
+const fdS=()=>FDS[S.lang]||(S.lang==='uzc'?cyrS(FDS.uz):S.lang==='kaa'?FDS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FDS.ru:FDS.en);
+function founderCard(p){if(!p.founder)return;const h=$('pcNm');if(!h)return;founderMark(h,true);const e=document.createElement('div');e.className='fdS';e.textContent=fdS();h.after(e);
+ // the @username the owner chose to show: opens a Telegram chat with them
+ if(!/^[A-Za-z0-9_]{4,32}$/.test(p.username||''))return;const u=document.createElement('button');u.className='fdU';u.innerHTML=gi('send')+'<span></span>';u.lastChild.textContent='@'+p.username;
+ u.onclick=()=>{const url='https://t.me/'+p.username;try{tg?.initData&&tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}catch(_){}};e.after(u)}
+// a tap on the marked element opens the player card (the [data-pid] listener in 20-player-cards.js)
+const fdTap=(el,p)=>{if(!el)return;if(p&&p.founder&&p.id)el.dataset.pid=p.id;else delete el.dataset.pid};
+const fdName=(el,on)=>el&&el.classList.toggle('fdN',!!on);
+(function(){const st=document.createElement('style');st.id='founderCss';
+ st.textContent=`.av[data-frame="founder"]::after,.av3[data-frame="founder"]::after{background-image:url("data:image/svg+xml,${encodeURIComponent(frSvg(10))}")}`;document.head.appendChild(st)})();
+
+// own name on the home bar and the profile
+function paintMeFounder(){fdName($('nm'),S.founder);fdName($('nm2'),S.founder);founderMark($('nm2'),S.founder)}
+const _apFd=applyProfile;applyProfile=function(p){_apFd(p);paintMeFounder()};
+// a game: the label sits on the line under the name, away from the captured pieces
+const _nsFd=netState;netState=function(m){_nsFd(m);const o=m.you==='WHITE'?m.black:m.white,me=m.you==='WHITE'?m.white:m.black;
+ [['pOpp','gOnm','gOst',o],['pMe','gMnm','gMst',me]].forEach(([c,n,l,p])=>{const on=!!(p&&p.founder);$(c).classList.toggle('fdC',on);fdName($(n),on);founderMark($(l),on);fdTap($(l),p)})};
+const _ngFd=newGame;newGame=function(){['pOpp','pMe'].forEach(k=>$(k).classList.remove('fdC'));['gOnm','gMnm'].forEach(k=>fdName($(k),false));['gOst','gMst'].forEach(k=>{founderMark($(k),false);fdTap($(k),null)});return _ngFd()};
+// players online
+const _plFd=playersList;playersList=function(m){const r=_plFd(m);m.players.filter(p=>p.founder).forEach(p=>{const x=document.querySelector(`#plList .x[data-pid="${+p.id}"]`),row=x?.closest('.pr');if(!row)return;
+ row.classList.add('fdC');row.querySelector('.av').dataset.frame='founder';fdName(x.firstElementChild,true);founderMark(x,true)});return r};
+// live games: the list and the watched board
+const _wlFd=watchList;watchList=function(g){_wlFd(g);if(W.id)return;g.forEach(q=>{if(!q.whiteFounder&&!q.blackFounder)return;const s=document.querySelectorAll(`#wList [data-w="${q.id}"] .gp`);
+ [q.whiteFounder,q.blackFounder].forEach((on,i)=>{if(on&&s[i]){fdName(s[i].querySelector('.nm'),true);founderMark(s[i],true)}})})};
+const _wsFd=watchState;watchState=function(m){const r=_wsFd(m);if(r)[['wWhite',m.white],['wBlack',m.black]].forEach(([k,p])=>{fdName($(k),p.founder);founderMark($(k),p.founder);fdTap($(k),p)});return r};
+// rating: the place comes from the rating alone, only the look differs
+const _rFd=render;render=function(id){const r=_rFd(id);if(id==='profile'||id==='menu')paintMeFounder();
+ if(id==='rating'&&NET.on){(NET.top||[]).filter(p=>p.founder).forEach(p=>document.querySelectorAll(`#lead [data-pid="${+p.id}"],#ldPod [data-pid="${+p.id}"]`).forEach(row=>{
+  const n=row.querySelector('.x,.nm'),a=row.querySelector('.av3');fdName(n,true);founderMark(n,true);if(a)a.dataset.frame='founder'}))
+  const me=$('ldMe');if(me&&!me.hidden&&S.founder){fdName(me.querySelector('.x b'),true);founderMark(me.querySelector('.x'),true);me.querySelector('.av3').dataset.frame='founder'}}
+ return r};
+// dialogs: a challenge or an open call from the founder
+const _dgFd=dialog;dialog=function(...a){founderMark($('dT'),false);return _dgFd(...a)};
+const _ciFd=challengeIncoming;challengeIncoming=function(m){_ciFd(m);founderMark($('dT'),m.from.founder)};
+handle('mm.call',m=>{if(m.from.founder&&!(NET.game&&!over))setTimeout(()=>{if($('dT').textContent.includes(m.from.name))founderMark($('dT'),true)},0)});
+Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g),card:founderCard}}); // test hook
 
 }
 </script>
