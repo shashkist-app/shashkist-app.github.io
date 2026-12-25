@@ -13,9 +13,10 @@ setTimeout(()=>{try{
  const T=w.__shkTest;
  T.net(state('g1',P(5,'Doston#1',true)));
  assert($('gOst').dataset.fd==='CREATOR'&&$('gOnm').classList.contains('fdN')&&$('gOav').dataset.frame==='founder','founder is marked in a game');
+ assert($('gOst').dataset.pid==='5','a tap on the label in a game opens the card');
  assert(!$('gMst').dataset.fd,'the other player is not');
  T.net(state('g2',P(6,'CREATOR#2',false)));
- assert(!$('gOst').dataset.fd&&!$('gOnm').classList.contains('fdN')&&$('gOav').dataset.frame==='frame:3','a name does not give the label, and it is gone in the next game');
+ assert(!$('gOst').dataset.fd&&!$('gOst').dataset.pid&&!$('gOnm').classList.contains('fdN')&&$('gOav').dataset.frame==='frame:3','a name does not give the label, and it is gone in the next game');
 
  T.net({type:'players.online',total:2,players:[P(5,'Doston#1',true),P(6,'Vali#2',false)]});
  assert(d.querySelectorAll('#plList [data-fd]').length===1&&d.querySelector('#plList [data-fd]').dataset.pid==='5','one label in the online list');
