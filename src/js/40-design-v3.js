@@ -45,7 +45,7 @@ function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay()
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('t3T',t('tourT'));set('t3S','5 000 ⭐ · '+Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h '+hv3('left'));set('t3G',hv3('go'))}
 
 // ---------- lists: avatars, a podium for the top three, your own row pinned above the menu
-function av3(name){return `<span class="av3">${esc((String(name||'?').replace(/^[^\p{L}\p{N}]+/u,'')[0]||'?').toUpperCase())}</span>`}
+function av3(name){return `<span class="av3">${esc(initialOf(name))}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
  if(n){if(i<3&&!n.querySelector('svg'))n.innerHTML=gmed(i);n.insertAdjacentHTML('afterend',av3(nm))}})}
 function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}

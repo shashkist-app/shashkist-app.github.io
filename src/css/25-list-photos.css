@@ -1,0 +1,6 @@
+/* player photos in lists (49-list-photos.js): the photo lies over the letter */
+.av .lph,.av3 .lph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pr .av,.av3{position:relative}
+.hasPh{color:transparent!important}
+.wl .av3{width:24px;height:24px;font-size:11px}
+.wl .gp{margin:3px 0}

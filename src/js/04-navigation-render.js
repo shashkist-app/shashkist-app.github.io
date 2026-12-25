@@ -12,7 +12,7 @@ function applySkin(){const k=SKINS[S.skin],r=document.documentElement.style;r.se
 function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langB').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/></svg>'+(LSHORT[S.lang]||S.lang.toUpperCase())}
 let ltab=1; // rating tab: 0 week, 1 all, 2 country
 function render(id){i18n();applySkin();
- ['av','av2','gMav'].forEach(i=>$(i).textContent=S.name[0].toUpperCase());
+ ['av','av2','gMav'].forEach(i=>$(i).textContent=initialOf(S.name));
  $('nm').textContent=full();$('rt').textContent=S.rating;$('league').textContent=league(S.rating);$('coins').textContent=$('coins2').textContent=S.coins;
  const dd=S.day===today();$('dailyB').disabled=dd;$('dailyB').textContent=dd?t('taken'):t('take');
  const lv=lvlOf(S.xp),a=xpAt(lv),b=xpAt(lv+1);$('lvN').textContent=lv;$('xpT').textContent=(S.xp-a)+' / '+(b-a)+' XP';$('xpB').style.width=((S.xp-a)/(b-a)*100)+'%';

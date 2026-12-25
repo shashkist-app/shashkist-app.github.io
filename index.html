@@ -806,6 +806,14 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .bcG{margin:14px 0 4px;border:1px solid #e8c27a66;border-radius:18px;background:#e8c27a12;text-align:start}
 .bcG>div{display:flex;align-items:center;gap:12px;padding:10px 14px}.bcG>div+div{border-top:1px solid #e8c27a26}
 .bcG b{display:block;font-size:15px;color:#f6e3b4}.bcG small{display:block;color:#a9abb8;font-size:12.5px}.bcG svg.gi{width:28px;height:28px;flex:none;stroke-width:1.5}
+
+/* 25-list-photos.css */
+/* player photos in lists (49-list-photos.js): the photo lies over the letter */
+.av .lph,.av3 .lph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pr .av,.av3{position:relative}
+.hasPh{color:transparent!important}
+.wl .av3{width:24px;height:24px;font-size:11px}
+.wl .gp{margin:3px 0}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -991,6 +999,8 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 // ===== 00-dom-helpers.js
 const $=i=>document.getElementById(i);
 const tg=window.Telegram?.WebApp;
+// the letter in a round avatar: skips emoji and signs, turns fancy letters (𝓐, 𝔃) into plain ones, never cuts a character in half
+const initialOf=n=>{const s=String(n||'').normalize('NFKC');return([...s.replace(/^[^\p{L}\p{N}]+/u,'')][0]||[...s.trim()][0]||'?').toUpperCase()};
 
 // ===== 00a-icons.js
 // ---------- gold line icons: SVG instead of emoji for the app's own controls (game bar, bottom nav, home banner)
@@ -1240,7 +1250,7 @@ function applySkin(){const k=SKINS[S.skin],r=document.documentElement.style;r.se
 function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langB').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/></svg>'+(LSHORT[S.lang]||S.lang.toUpperCase())}
 let ltab=1; // rating tab: 0 week, 1 all, 2 country
 function render(id){i18n();applySkin();
- ['av','av2','gMav'].forEach(i=>$(i).textContent=S.name[0].toUpperCase());
+ ['av','av2','gMav'].forEach(i=>$(i).textContent=initialOf(S.name));
  $('nm').textContent=full();$('rt').textContent=S.rating;$('league').textContent=league(S.rating);$('coins').textContent=$('coins2').textContent=S.coins;
  const dd=S.day===today();$('dailyB').disabled=dd;$('dailyB').textContent=dd?t('taken'):t('take');
  const lv=lvlOf(S.xp),a=xpAt(lv),b=xpAt(lv+1);$('lvN').textContent=lv;$('xpT').textContent=(S.xp-a)+' / '+(b-a)+' XP';$('xpB').style.width=((S.xp-a)/(b-a)*100)+'%';
@@ -1350,7 +1360,7 @@ function startSearch(){stopSearch();$('searching').hidden=false;$('found').hidde
  sT=[setTimeout(()=>$('rng').textContent='±200',1800),setTimeout(found,2200+Math.random()*2200)]}
 function stopSearch(){sT.forEach(clearTimeout);clearInterval(sIv);clearInterval(accIv)}
 function found(){clearInterval(sIv);opp=mkOpp();$('searching').hidden=true;$('found').hidden=false;
- $('oav').textContent=opp.name[0];$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
+ $('oav').textContent=initialOf(opp.name);$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
  $('ochance').textContent=t('chance')+': '+Math.round(100/(1+10**((opp.rating-S.rating)/400)))+'%';vib('n','success');sfx.found();
  let a=10;$('accT').textContent=a;accIv=setInterval(()=>{$('accT').textContent=--a;if(a<=0){clearInterval(accIv);startSearch()}},1000)}
 $('cancelS').onclick=()=>{stopSearch();show('menu')};
@@ -1388,7 +1398,7 @@ function aiMove(b){const ms=moves(b,-1),L_=opp?.bot?BOTLV[opp.lvl??1]:null,depth
 let kmv=0,fromSq=[0,0],B,turn,sel,partial,legal,timer,left,moveNo,last,over,newSq,capW,capB;
 function newGame(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
  turn=1;kmv=0;lastMv=null;animating=false;goneSq=null;sel=partial=null;moveNo=0;last=[];over=false;newSq='';capW=capB=0;$('msgs').innerHTML='';applySkin();
- if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=opp.name[0];$('gOnm').textContent=opp.bot?(opp.persona?opp.name+' · '+cpT(0):t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0].split(' · ')[0]):opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
+ if(opp.bot)$('gOav').innerHTML=BOT_SVG;else $('gOav').textContent=initialOf(opp.name);$('gOnm').textContent=opp.bot?(opp.persona?opp.name+' · '+cpT(0):t('vsBot')+' · '+t('lv')[opp.lvl??1].split(' —')[0].split(' · ')[0]):opp.flag+' '+opp.name+' · '+opp.rating;if(!opp.bot&&(opp.ps||opp.cr))$('gOnm').textContent+=' · 🎨'+CROWNS[opp.cr].c;applySkin();$('gMnm').textContent=full()+' · '+S.rating;
  renderStickers();chatReset();$('sndB').innerHTML=gm(S.snd?'snd':'mute');renderPhrases();
  toast(t('yourMove'));startTurn()}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
@@ -1595,7 +1605,7 @@ function endMedal(res){const ic={w:'<path d="M3 8l4.5 4 4.5-7 4.5 7L21 8l-2 11H5
 // ---------- incoming invite (namuna: real versiyada WebSocket orqali keladi)
 function incoming(){if(NET.on||NET.booting)return;if($('s-game').classList.contains('on')||$('s-search').classList.contains('on')||$('dlg').classList.contains('on'))return;
  const o=mkOpp();let s=15;vib('n','warning');sfx.ring();
- dialog('⚔️',t('incT'),`<div class="av" style="margin:8px auto;width:64px;height:64px;font-size:28px;background:var(--lt)">${esc(o.name[0])}</div><p><b>${esc(o.flag+' '+o.name)}</b> ${t('incS')}</p><p class="mut">${t('rating')}: ${o.rating} · ${league(o.rating)}</p><p class="delta" id="incS">${s}</p>`,
+ dialog('⚔️',t('incT'),`<div class="av" style="margin:8px auto;width:64px;height:64px;font-size:28px;background:var(--lt)">${esc(initialOf(o.name))}</div><p><b>${esc(o.flag+' '+o.name)}</b> ${t('incS')}</p><p class="mut">${t('rating')}: ${o.rating} · ${league(o.rating)}</p><p class="delta" id="incS">${s}</p>`,
   [[t('decline'),()=>clearInterval(iv)],[t('accept'),()=>{clearInterval(iv);opp=o;show('game');newGame()},1]]);
  const iv=setInterval(()=>{s--;const e=$('incS');if(e)e.textContent=s;if(e&&s>0&&s%4===0){sfx.ring();vib('n','warning')}if(s<=0||!e){clearInterval(iv);if(s<=0)$('dlg').classList.remove('on')}},1000)}
 setTimeout(incoming,8000);setInterval(()=>Math.random()<.7&&incoming(),25000);
@@ -1653,7 +1663,7 @@ function onNet(m){switch(m.type){
  case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
  case 'mm.waiting':break;
  case 'mm.found':{clearInterval(sIv);opp={name:m.opponent.name,flag:m.opponent.flag||'',rating:m.opponent.rating};NET.prop=m.id;$('searching').hidden=true;$('found').hidden=false;
-  $('oav').textContent=(opp.name||'?')[0];$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
+  $('oav').textContent=initialOf(opp.name);$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
   $('ochance').textContent=t('chance')+': '+Math.round(100/(1+10**((opp.rating-S.rating)/400)))+'%';vib('n','success');sfx.found();
   let a=m.acceptSeconds||10;$('accT').textContent=a;clearInterval(accIv);accIv=setInterval(()=>{$('accT').textContent=Math.max(0,--a);if(a<=0)clearInterval(accIv)},1000);break}
  case 'mm.failed':clearInterval(accIv);if(m.requeued&&$('s-search').classList.contains('on')){$('found').hidden=true;$('searching').hidden=false}else if($('s-search').classList.contains('on'))startSearch();break;
@@ -1778,7 +1788,7 @@ const W={on:false,id:null,timer:null};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
  clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
 // one line per player: on a shared line the second name was cut to "…" and that player seemed to be missing
-const watchSeat=(name,rating,black)=>`<div class="gp"><i class="dot${black?' b':''}"></i><span class="nm">${esc(name)}</span><span class="mut">${rating}</span></div>`;
+const watchSeat=(name,rating,black)=>`<div class="gp"><i class="dot${black?' b':''}"></i><span class="av3">${esc(initialOf(name))}</span><span class="nm">${esc(name)}</span><span class="mut">${rating}</span></div>`;
 function watchList(games){if(W.id)return;
  $('wList').innerHTML=games.length?games.map(g=>`<div class="wl" data-w="${g.id}"><span>${g.botLevel?'🤖':'⚔️'}</span><div class="x">${watchSeat(g.white,g.whiteRating)}${watchSeat(g.black,g.blackRating,1)}<div class="mut">${g.moveNo} ${wt(4)}${g.watchers?' · 👀 '+g.watchers:''}</div></div><b>›</b></div>`).join(''):`<p class="mut" style="padding:12px">${wt(1)}</p>`;
  $('wHint').textContent=games.length?wt(2):''}
@@ -1847,7 +1857,7 @@ function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textCo
  clearInterval(PL.timer);PL.timer=setInterval(()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'});else clearInterval(PL.timer)},8000)}
 function playerRow(p){
  if(p.bot)return`<div class="pr bot"><div class="av">🤖</div><div class="x"><div>${esc(p.name)} <span class="mut">· ${cpStyle(p.style)}</span></div><div class="mut">⭐ ${p.rating} · ${cpT(0)}</div></div><span class="two"><button class="go" data-ch="${p.id}">⚔️ ${pt(3)}</button><button class="go bz" data-ch="${p.id}" data-bz="1">⚡ 15s</button></span></div>`;
- return`<div class="pr"><div class="av" data-pid="${+p.id}">${esc((p.name||'?')[0].toUpperCase())}</div><div class="x" data-pid="${+p.id}"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}${p.idle?` · 💤 ${cpIdle()}`:''}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}"${CLG.to===p.id?' disabled':''}>⚔️ ${CLG.to===p.id?clgT(0):pt(3)}</button>`}</div>`}
+ return`<div class="pr"><div class="av" data-pid="${+p.id}">${esc(initialOf(p.name))}</div><div class="x" data-pid="${+p.id}"><div>${p.flag||''} ${esc(p.name)}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}${p.idle?` · 💤 ${cpIdle()}`:''}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}"${CLG.to===p.id?' disabled':''}>⚔️ ${CLG.to===p.id?clgT(0):pt(3)}</button>`}</div>`}
 function playersList(m){const humans=m.players.filter(p=>!p.bot).length;$('plTitle').textContent='🟢 '+pt(0)+' · '+m.total;
  $('plList').innerHTML=(humans?'':`<p class="mut" style="padding:6px 4px">${cpT(1)}</p>`)+m.players.map(playerRow).join('')}
 $('plList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;challengeSend(+b.dataset.ch,!!b.dataset.bz)});
@@ -1906,10 +1916,11 @@ const PCT={uz:['Reyting','O\'yinlar','G\'alaba','Eng uzun seriya','Oxirgi o\'yin
  en:['Rating','Games','Win rate','Best streak','Recent games','Rank','Challenge','Close','Hide my photo from others','Others will see your initial instead of your Telegram photo','No games yet','Level']};
 const pc=i=>(PCT[S.lang]||(S.lang==='uzc'?deep(PCT.uz,cyrS):S.lang==='kaa'?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
 // photo -> <img>, falls back to the first letter if missing or blocked; built with DOM APIs, no HTML from data
-function avatarInto(el,photo,name){if(!el)return;el.textContent=(name||'?')[0].toUpperCase();
- if(!photo||!/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(photo))return;
+const photoOk=u=>/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(u||'');
+function avatarInto(el,photo,name){if(!el)return;el.textContent=initialOf(name);el._ph=photo; // a slow photo of the previous player must not land here
+ if(!photoOk(photo))return;
  const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';
- im.onload=()=>{el.textContent='';el.appendChild(im)};im.src=photo}
+ im.onload=()=>{if(el._ph!==photo)return;el.textContent='';el.appendChild(im)};im.src=photo}
 function playerCard(id){if(!NET.on||!id)return;
  if(id===S.netId)return show('profile');
  api('/players/'+id).then(p=>{
@@ -2438,7 +2449,7 @@ function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay()
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('t3T',t('tourT'));set('t3S','5 000 ⭐ · '+Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h '+hv3('left'));set('t3G',hv3('go'))}
 
 // ---------- lists: avatars, a podium for the top three, your own row pinned above the menu
-function av3(name){return `<span class="av3">${esc((String(name||'?').replace(/^[^\p{L}\p{N}]+/u,'')[0]||'?').toUpperCase())}</span>`}
+function av3(name){return `<span class="av3">${esc(initialOf(name))}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
  if(n){if(i<3&&!n.querySelector('svg'))n.innerHTML=gmed(i);n.insertAdjacentHTML('afterend',av3(nm))}})}
 function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
@@ -2938,6 +2949,29 @@ const _apBc=applyProfile;applyProfile=function(p){_apBc(p);S.founderWin=p.founde
 const _rBc=render;render=function(id){const r=_rBc(id);if(id==='profile')paintBeat();return r};
 // the card other players see
 const _fcBc=founderCard;founderCard=function(p){_fcBc(p);if(p.founderWin)$('pcNm')?.insertAdjacentHTML('afterend',`<div class="bcC">${beatPill()}</div>`)};
+
+// ===== 49-list-photos.js
+// ---------- Telegram photos in the lists: rating, players online, live games, the offered opponent, own seat in a game.
+// The server sends the address with the list (null when the player has none or hides it), so there is no request per player.
+const LPH={ok:new Set(),bad:new Set()};
+/** Lays the photo over the letter. The letter stays when the photo is missing, blocked or still loading. */
+function photoOver(el,url){if(!el||!photoOk(url)||LPH.bad.has(url)||el.querySelector('img'))return;
+ const im=document.createElement('img'),seen=LPH.ok.has(url);im.className='lph';im.alt='';im.referrerPolicy='no-referrer';
+ // lists are redrawn every few seconds: a photo already seen is shown at once, without a blink of the letter
+ im.loading=seen?'eager':'lazy';im.decoding=seen?'sync':'async';if(seen)el.classList.add('hasPh');
+ im.onload=()=>{LPH.ok.add(url);el.classList.add('hasPh')};
+ im.onerror=()=>{LPH.bad.add(url);LPH.ok.delete(url);el.classList.remove('hasPh');im.remove()};
+ im.src=url;el.appendChild(im)}
+const _rPh=render;render=function(id){const r=_rPh(id);if(NET.on)avatarInto($('gMav'),myPhoto(),S.name); // every render writes the letter back
+ if(id==='rating'&&NET.on){
+  (NET.top||[]).forEach(p=>p.photo&&document.querySelectorAll(`#lead [data-pid="${+p.id}"] .av3,#ldPod [data-pid="${+p.id}"] .av3`).forEach(a=>photoOver(a,p.photo)));
+  photoOver(document.querySelector('#ldMe .av3'),myPhoto())}
+ return r};
+const _plPh=playersList;playersList=function(m){const r=_plPh(m);m.players.forEach(p=>p.photo&&photoOver(document.querySelector(`#plList .av[data-pid="${+p.id}"]`),p.photo));return r};
+const _wlPh=watchList;watchList=function(g){_wlPh(g);if(W.id)return;g.forEach(q=>{if(!q.whitePhoto&&!q.blackPhoto)return;
+ const a=document.querySelectorAll(`#wList [data-w="${q.id}"] .av3`);photoOver(a[0],q.whitePhoto);photoOver(a[1],q.blackPhoto)})};
+after('mm.found',m=>avatarInto($('oav'),m.opponent.photo,m.opponent.name));
+Object.assign(window.__shkTest||{},{photos:LPH}); // test hook
 
 }
 </script>

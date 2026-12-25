@@ -7,7 +7,7 @@ function startSearch(){stopSearch();$('searching').hidden=false;$('found').hidde
  sT=[setTimeout(()=>$('rng').textContent='±200',1800),setTimeout(found,2200+Math.random()*2200)]}
 function stopSearch(){sT.forEach(clearTimeout);clearInterval(sIv);clearInterval(accIv)}
 function found(){clearInterval(sIv);opp=mkOpp();$('searching').hidden=true;$('found').hidden=false;
- $('oav').textContent=opp.name[0];$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
+ $('oav').textContent=initialOf(opp.name);$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
  $('ochance').textContent=t('chance')+': '+Math.round(100/(1+10**((opp.rating-S.rating)/400)))+'%';vib('n','success');sfx.found();
  let a=10;$('accT').textContent=a;accIv=setInterval(()=>{$('accT').textContent=--a;if(a<=0){clearInterval(accIv);startSearch()}},1000)}
 $('cancelS').onclick=()=>{stopSearch();show('menu')};
