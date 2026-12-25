@@ -19,7 +19,7 @@ src/css/NN-*.css          styles, applied in file-name order
 src/js/NN-*.js            code, concatenated in file-name order inside one block
 build.mjs                 src/ → index.html (one self-contained file: Telegram never mixes old and new parts)
 tests/*.test.js           page tests with jsdom; tests/run.js runs them all
-admin.html                owner panel (opened from the bot's /admin)
+admin.html                owner panel: https://shashkist.games/admin.html (Telegram Login) or the bot's /admin
 privacy.html              privacy policy (bot /privacy)
 ```
 

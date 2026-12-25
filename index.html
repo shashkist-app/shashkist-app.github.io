@@ -801,7 +801,30 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .bcG>div{display:flex;align-items:center;gap:12px;padding:10px 14px}.bcG>div+div{border-top:1px solid #e8c27a26}
 .bcG b{display:block;font-size:15px;color:#f6e3b4}.bcG small{display:block;color:#a9abb8;font-size:12.5px}.bcG svg.gi{width:28px;height:28px;flex:none;stroke-width:1.5}
 
-/* 26-tournament.css */
+/* 26-game-offers.css */
+/* the small "want to play?" card above the bottom menu (50-game-offers.js); the page behind it stays usable */
+.ofr{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),460px);z-index:8;border-radius:20px;padding:13px;border:1px solid #e8c27a88;
+ background:radial-gradient(240px 130px at 0 0,#e8c27a24,transparent 70%),linear-gradient(180deg,#272833,#191a22);box-shadow:0 18px 44px -10px #000,0 0 34px -14px #e8c27a99,inset 0 1px 0 #fff3cf2b;animation:ofrIn .28s ease-out}
+@keyframes ofrIn{from{transform:translate(-50%,24px);opacity:0}}
+.ofr .t{display:flex;align-items:center;gap:12px}
+.ofr .rg{position:relative;width:56px;height:56px;flex:none}
+.ofr .rg svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:#e8c27a2e;stroke-width:3}
+.ofr .rg .v{stroke:#e8c27a;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ofr .rg .av{position:absolute;inset:6px;width:44px;height:44px;margin:0;font-size:20px;color:#efe9dc;background:radial-gradient(circle at 35% 25%,#3c4053,#20222d 75%);box-shadow:none;overflow:hidden}
+.ofr .rg .av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ofr .x{min-width:0;flex:1}
+.ofr .x>b{display:block;font-size:17px;line-height:1.25;color:#f5ead0;overflow-wrap:anywhere}
+.ofr .x>span{display:flex;align-items:center;gap:5px;color:#b4b3b8;font-size:14px;margin-top:3px}
+.ofr .x svg.gi{width:16px;height:16px}
+.ofr .s{font-style:normal;font-weight:800;color:#e8c27a;font-size:17px;align-self:flex-start;font-variant-numeric:tabular-nums}
+.ofr .r{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin-top:12px}
+.ofr .r.one{grid-template-columns:1fr}
+.ofr button{min-height:46px;border-radius:14px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffff08;border:1px solid #e8c27a40;color:#efe9dc}
+.ofr button.pri{background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05;border:0}
+.ofr button.pri svg.gi{stroke:#2a1a05;width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.ofr{animation:none}}
+
+/* 28-tournament.css */
 /* the free Sunday tournament (51-tournament.js) */
 .tour3{padding:14px;border-radius:18px;border:1px solid #e8c27a88;background:linear-gradient(135deg,#3a2f17,#1b1d26 70%)}
 #s-menu>.tour3{order:2;margin-top:12px}
@@ -906,6 +929,7 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
  <button class="card frGo onlyOnline" id="frGo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#e8c27a" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8c27a" stroke-opacity=".45"/><path d="M12 1.5l2 2.5-2 2.5-2-2.5z" fill="#e5193f"/></svg><span><b id="frGoT"></b><br><span class="mut" id="frGoS"></span></span></button>
  <div class="card st" id="stats"></div>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="hidePh" style="width:22px;height:22px"><span><b id="hidePhT"></b><br><span class="mut" id="hidePhS"></span></span></label>
+ <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="offOn" style="width:22px;height:22px;flex:none"><span><b id="offT"></b><br><span class="mut" id="offS"></span></span></label>
  <label class="card onlyOnline" style="gap:10px;align-items:center"><input type="checkbox" id="remOn" style="width:22px;height:22px"><span><b id="remT"></b><br><span class="mut" id="remS"></span></span></label>
  <label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="txtChat" style="width:22px;height:22px"><span><b data-ct="tcT"></b><br><span class="mut" data-ct="tcS"></span></span></label>
  <button class="card onlyOnline" id="blkB" style="width:100%"><span style="flex:1;text-align:start"><b data-ct="blkT"></b><br><span class="mut" data-ct="blkS"></span></span></button>
@@ -2034,19 +2058,6 @@ Object.assign(sfx,{
  ping:()=>snd(587,.35,'sine',.035),
  combo:n=>warm(n>2?[440,554,659,880]:[440,554,659],.1,.04)});
 
-// ===== 25-open-calls.js
-// ------------------------------------------------------------ "X is looking for a game" for idle players
-const CL={uz:['o\'yin qidiryapti','Hozir o\'ynaysizmi?','Qo\'shilish','Keyinroq','Kimdir sizdan oldin qo\'shildi'],
- ru:['ищет соперника','Сыграете сейчас?','Играть','Позже','Кто-то успел раньше'],
- en:['is looking for a game','Play now?','Join','Later','Someone joined first']};
-const cl=i=>(CL[S.lang]||(S.lang==='uzc'?deep(CL.uz,cyrS):S.lang==='kaa'?CL.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CL.ru:CL.en))[i];
-let callOpen=0;
-handle('mm.call',m=>{if(NET.game&&!over)return true;const f=m.from,id=++callOpen;try{sfx.ping()}catch(_){}vib('n','success');
-  dialog('🎮',(f.flag||'')+' '+f.name+' · ⭐ '+f.rating,`<p class="mut">${cl(0)}. ${cl(1)}</p>`,
-   [[cl(3),()=>{}],[cl(2),()=>wsSend({type:'mm.call.accept',from:f.id}),1]]);
-  setTimeout(()=>{if(callOpen===id&&$('dlg').classList.contains('on')&&$('dT').textContent.includes(f.name))$('dlg').classList.remove('on')},(m.ttlSeconds||25)*1000);return true});
-handle('mm.call.gone',()=>{toastG('⌛ '+cl(4));return true});
-
 // ===== 26-heartbeat-away.js
 // ------------------------------------------------------------ heartbeat + "opponent offline" countdown on their panel
 setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},5000);
@@ -2940,10 +2951,9 @@ const _rFd=render;render=function(id){const r=_rFd(id);if(id==='profile'||id==='
   const n=row.querySelector('.x,.nm'),a=row.querySelector('.av3');fdName(n,true);founderMark(n,true);if(a)a.dataset.frame='founder'}))
   const me=$('ldMe');if(me&&!me.hidden&&S.founder){fdName(me.querySelector('.x b'),true);founderMark(me.querySelector('.x'),true);me.querySelector('.av3').dataset.frame='founder'}}
  return r};
-// dialogs: a challenge or an open call from the founder
+// dialogs: a challenge from the founder
 const _dgFd=dialog;dialog=function(...a){founderMark($('dT'),false);return _dgFd(...a)};
 const _ciFd=challengeIncoming;challengeIncoming=function(m){_ciFd(m);founderMark($('dT'),m.from.founder)};
-handle('mm.call',m=>{if(m.from.founder&&!(NET.game&&!over))setTimeout(()=>{if($('dT').textContent.includes(m.from.name))founderMark($('dT'),true)},0)});
 Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g),card:p=>founderCard(p)}}); // test hook
 
 // ===== 48-beat-creator.js
@@ -2980,6 +2990,73 @@ const _apBc=applyProfile;applyProfile=function(p){_apBc(p);S.founderWin=p.founde
 const _rBc=render;render=function(id){const r=_rBc(id);if(id==='profile')paintBeat();return r};
 // the card other players see
 const _fcBc=founderCard;founderCard=function(p){_fcBc(p);if(p.founderWin)$('pcNm')?.insertAdjacentHTML('afterend',`<div class="bcC">${beatPill()}</div>`)};
+
+// ===== 50-game-offers.js
+// ---------- a small card on the home screen: "Ali is free too, play?" and "Ali is looking for a game"
+// The server decides who gets a card and how often; the game starts there, only when both accepted.
+// The app only says whether the player is free: home screen in the foreground for a while, nothing open on it.
+const OFT={
+ uz:{free:"{n} ham bo'sh. O'ynaysizmi?",call:"{n} raqib qidiryapti. O'ynaysizmi?",wait:'{n} javobi kutilmoqda',no:"{n} hozir o'ynay olmadi",noS:'Boshqa raqib topib beraymi?',rated:"Reytingli o'yin",later:'Keyinroq',play:"O'ynash",cancel:'Bekor qilish',close:'Yopish',find:'Raqib qidirish',late:"Kimdir sizdan oldin qo'shildi",swT:"Bo'sh payt o'yin taklifi",swS:"Bosh ekranda turganingizda bo'sh o'yinchi bilan o'yin taklif qilinadi"},
+ ru:{free:'{n} тоже свободен(а). Сыграете?',call:'{n} ищет соперника. Сыграете?',wait:'Ждём ответа: {n}',no:'{n} сейчас не может играть',noS:'Найти другого соперника?',rated:'Рейтинговая игра',later:'Позже',play:'Играть',cancel:'Отменить',close:'Закрыть',find:'Найти соперника',late:'Кто-то успел раньше',swT:'Предлагать игру, когда я свободен',swS:'На главном экране предлагаем партию с другим свободным игроком'},
+ en:{free:'{n} is free too. Play?',call:'{n} is looking for a game. Play?',wait:'Waiting for {n}',no:"{n} can't play right now",noS:'Find you another opponent?',rated:'Rated game',later:'Later',play:'Play',cancel:'Cancel',close:'Close',find:'Find opponent',late:'Someone joined first',swT:'Offer me games when I am free',swS:'On the home screen we suggest a game with another free player'}};
+const oft=(k,n)=>(OFT[S.lang]||(S.lang==='uzc'?deep(OFT.uz,cyrS):S.lang==='kaa'?OFT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?OFT.ru:OFT.en))[k].replace('{n}',()=>n||'');
+const OF={after:8000,since:0,told:false,server:false,card:null};
+const ofSend=o=>{if(!NET.ws||NET.ws.readyState!==1)return false;NET.ws.send(JSON.stringify(o));return true}; // never queued: an old answer is worth nothing
+const ofHome=()=>NET.on&&!document.hidden&&$('s-menu').classList.contains('on')&&!$('dlg').classList.contains('on')&&!$('sheet').classList.contains('on')&&!liveGame();
+function ofTell(on){if(OF.told!==on&&OF.server&&ofSend({type:'offer.ready',on}))OF.told=on}
+function ofCheck(){
+ if(!ofHome())ofClose();
+ if(!ofHome()||S.gameOffers===false||OF.card?.step==='no'){OF.since=0;ofTell(false);return}
+ OF.since||=Date.now();if(Date.now()-OF.since>=OF.after)ofTell(true)}
+setInterval(ofCheck,1000);document.addEventListener('visibilitychange',ofCheck);
+const _shOf=show;show=function(id){const r=_shOf(id);ofCheck();return r};
+const _dgOf=dialog;dialog=function(...a){const r=_dgOf(...a);ofCheck();return r};
+
+const ofName=n=>{const s=String(n||'').replace(/#\d{1,4}$/,''),c=[...s];return c.length>18?c.slice(0,17).join('').trim()+'…':s};
+function ofClose(){const c=OF.card;if(!c)return;OF.card=null;clearInterval(c.iv);c.el.remove()}
+/** kind: 'offer' (id = the offer) or 'call' (id = the player who is searching) */
+function ofOpen(kind,id,from,ttl){ofClose();
+ const el=document.createElement('div');el.className='ofr';el.setAttribute('role','status');el.style.bottom=(($('bnav')?.offsetHeight||66)+10)+'px';
+ const c=OF.card={kind,id,from,el,step:'ask',name:ofName(from.name),ttl,until:Date.now()+ttl*1000,shown:Date.now()};
+ ofPaint();document.body.appendChild(el);c.iv=setInterval(ofCount,250);try{vib('n','success')}catch(_){}}
+function ofPaint(){const c=OF.card,no=c.step==='no',C=2*Math.PI*26;
+ const btn=(act,txt,icon)=>`<button type="button" data-of="${act}"${icon?' class="pri"':''}>${icon?gi(icon):''}<span>${esc(txt)}</span></button>`;
+ c.el.innerHTML=`<div class="t"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/>${no?'':`<circle class="v" cx="28" cy="28" r="26" stroke-dasharray="${C}"/>`}</svg><div class="av"></div></div>`
+  +`<div class="x"><b>${esc(oft(no?'no':c.step==='wait'?'wait':c.kind==='call'?'call':'free',c.name))}</b><span>${no?esc(oft('noS')):gi('trophy')+(+c.from.rating||0)+' · '+esc(oft('rated'))}</span></div>${no?'':'<i class="s" aria-hidden="true"></i>'}</div>`
+  +`<div class="r${c.step==='wait'?' one':''}">${c.step==='ask'?btn('later',oft('later'))+btn('play',oft('play'),'play'):c.step==='wait'?btn('later',oft('cancel')):btn('close',oft('close'))+btn('find',oft('find'),'swords')}</div>`;
+ avatarInto(c.el.querySelector('.av'),c.from.photo,c.name);fdName(c.el.querySelector('.x b'),c.from.founder);
+ if(!no)ofCount()}
+function ofCount(){const c=OF.card;if(!c)return;const ms=c.until-Date.now();
+ if(c.step==='no'){if(ms<=0)ofClose();return}
+ const v=c.el.querySelector('.v'),s=c.el.querySelector('.s');s.textContent=Math.max(0,Math.ceil(ms/1000));v.style.strokeDashoffset=2*Math.PI*26*(1-Math.max(0,ms/1000/c.ttl));
+ // the server closes the card too; this is for a lost connection
+ if(c.step==='ask'&&ms<=0)ofClose();else if(c.step==='wait'&&ms<=-3000)ofNo()}
+/** They did not play: never says that they refused. */
+function ofNo(){const c=OF.card;c.step='no';c.until=Date.now()+10000;ofPaint();ofCheck()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-of]'),c=OF.card;if(!b||!c)return;
+ const act=b.dataset.of;if(act==='play'&&Date.now()-c.shown<400)return; // the card slid in under a finger that was after something else
+ if(act==='close')return ofClose();
+ if(act==='find'){ofClose();document.querySelector('#s-menu .menu [data-go="search"]').click();return}
+ const yes=act==='play';
+ if(c.kind==='call'){ofClose();ofSend(yes?{type:'mm.call.accept',from:c.id}:{type:'mm.call.decline',from:c.id});return}
+ if(!ofSend({type:'offer.answer',id:c.id,accept:yes})||!yes)return ofClose();
+ c.step='wait';ofPaint()});
+
+handle('hello',m=>{ofClose();OF.server=!!m.offers;OF.since=0;OF.told=false;
+ if(OF.server)ofSend({type:'offer.ready',on:false})}); // tells the server that this app has the card
+handle('offer.new',m=>{if(ofHome())ofOpen('offer',m.id,m.from,+m.ttlSeconds||15);return true});
+handle('offer.closed',m=>{const c=OF.card;if(c&&c.kind==='offer'&&c.id===m.id){if(c.step==='wait')ofNo();else if(c.step==='ask')ofClose()}return true});
+handle('mm.call',m=>{if(ofHome()&&S.gameOffers!==false&&!OF.card)ofOpen('call',m.from.id,m.from,+m.ttlSeconds||15);return true});
+handle('mm.call.end',m=>{if(OF.card?.kind==='call'&&OF.card.id===m.from)ofClose();return true});
+handle('mm.call.gone',()=>{toastG(oft('late'));return true});
+handle('game.state',m=>{if(m.you)ofClose()});
+
+// ---- the switch in the profile
+const paintOf=()=>{const c=$('offOn');if(!c)return;c.checked=S.gameOffers!==false;$('offT').textContent=oft('swT');$('offS').textContent=oft('swS')};
+const _apOf=applyProfile;applyProfile=function(p){_apOf(p);S.gameOffers=p.gameOffers!==false;paintOf()};
+$('offOn').onchange=e=>{S.gameOffers=e.target.checked;ofCheck();api('/me/settings',{gameOffers:S.gameOffers}).catch(netErr)};
+const _reOf=render;render=function(id){const r=_reOf(id);if(id==='profile')paintOf();return r};
+Object.assign(window.__shkTest||{},{offers:{of:OF,check:ofCheck,on:v=>{NET.on=v}}}); // test hook
 
 // ===== 51-tournament.js
 // ---------- the free Sunday tournament: home card, Tournament tab, after-game dialog and results.
