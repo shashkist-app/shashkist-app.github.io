@@ -1,7 +1,7 @@
 // first win against the maker of the game: its own win dialog, a mark in the profile and on the player card, only when the server says so
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace(/<script src=[^>]+><\/script>/g,'');
-const errs=[];const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://x.test/',beforeParse(w){w.__skipTutorial=true;w.AudioContext=undefined;w.scrollTo=()=>{};w.navigator.vibrate=()=>{};w.matchMedia=()=>({matches:false,addListener(){}});w.HTMLElement.prototype.animate=()=>({});w.addEventListener('error',e=>errs.push(e.message))}});
+const errs=[];const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://x.test/',beforeParse(w){w.__skipTutorial=true;w.AudioContext=undefined;w.scrollTo=()=>{};w.navigator.vibrate=()=>{};w.matchMedia=()=>({matches:true,addListener(){}});w.HTMLElement.prototype.animate=()=>({});w.addEventListener('error',e=>errs.push(e.message))}});
 const w=dom.window,d=w.document,$=id=>d.getElementById(id);
 const assert=(c,m)=>{if(!c)errs.push('FAIL: '+m)};const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const P=(id,name,founder)=>({id,name,flag:'',rating:1200,bot:false,pieces:'piece:0',crown:'crown:0',frame:'frame:0',founder});
