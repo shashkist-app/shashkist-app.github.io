@@ -76,7 +76,7 @@
  <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 id="wTitle"></h2>
  <div id="wListBox"><div class="card" id="wList"></div><p class="mut" id="wHint"></p></div>
- <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="mut" id="wTurn"></span></div></div>
+ <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="ts" id="wTurnB"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="ts" id="wTurn"></span></div></div>
 </section>
 <section class="scr" id="s-tasks">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
@@ -164,9 +164,9 @@
 </section>
 
 <section class="scr" id="s-game">
- <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
+ <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div><div class="cap" id="gOaw"></div></div><div class="rt"><div class="tm" id="tOpp"></div><div class="ts" id="nOpp"></div></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
- <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
+ <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="rt"><div class="tm" id="tMe"></div><div class="ts" id="nMe"></div></div></div>
  <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs" aria-live="polite"></div>
   <div id="emoBar" class="sheet" hidden><div class="seg" role="tablist"><button data-seg="phr" role="tab" aria-selected="false" data-ct="segP"></button><button data-seg="stk" class="on" role="tab" aria-selected="true" data-ct="segS"></button></div>

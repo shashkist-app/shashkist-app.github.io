@@ -11,8 +11,7 @@ function paintOnline(n){const e=$('liveN');if(!e)return;const box=e.closest('.li
  if(box)box.hidden=false;e.textContent=n.toLocaleString('ru-RU')}
 paintOnline();
 handle('hello',m=>{paintOnline(m.online)});
-handle('online.count',m=>{paintOnline(m.n);return true});
-setInterval(()=>{if(NET.on&&$('s-menu').classList.contains('on'))wsSend({type:'online.count'})},30000);
+handle('online.count',m=>{liveGot(m);paintOnline(m.n);return true});
 
 // say it plainly when the server gave us the computer because nobody was searching
 handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId,o=m.you==='WHITE'?m.black:m.white;

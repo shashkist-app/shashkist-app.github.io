@@ -93,7 +93,7 @@ function tourHome(){const c=$('tour3');if(!c)return;c.hidden=!tourOn();if(c.hidd
 
 // ---- the Tournament screen
 const tourAv=(p,c='')=>`<span class="av3 ${c}" data-tav="${+p.id}"></span>`;
-const tourRow=p=>`<div class="lb${p.id===S.netId?' you':''}" data-pid="${+p.id}"><span class="n">${p.place<=3?`<span class="medD m${p.place}">${p.place}</span>`:+p.place}</span>${tourAv(p)}<span class="x"><b>${esc(p.name)}</b><small>${esc(tt('games',{n:p.games}))}</small></span><b class="tPt">${+p.points}</b></div>`;
+const tourRow=p=>`<div class="lb${p.id===S.netId?' you':''}" data-pid="${+p.id}"><span class="n">${p.place<=3?`<span class="medD m${p.place}">${p.place}</span>`:+p.place}</span>${tourAv(p)}<span class="x"><b>${esc(noTag(p.name))}</b><small>${esc(tt('games',{n:p.games}))}</small></span><b class="tPt">${+p.points}</b></div>`;
 const tourCoin=n=>`<b class="tCoin">${COIN_SVG}${(+n).toLocaleString('ru-RU')}</b>`;
 function tourPrizes(){const s=TOUR.st;return `<div class="card tPrz"><div class="mut">${esc(tt('prizes'))}</div>`
  +s.prizes.map((n,i)=>`<div class="tr"><span class="medD m${i+1}">${i+1}</span><span class="x">${i?'':esc(tt('frame'))}</span>${tourCoin(n)}</div>`).join('')
@@ -109,7 +109,7 @@ function tourPlanHtml(){const s=TOUR.st,l=s.last,w=l?.status==='FINISHED'&&l.tab
  +(s.joined?`<div class="tSigned">${gi('check')}<b>${esc(tt('signed'))}</b></div>`:tourJoinB())
  +(tourNow()<s.startsAt-TOUR_REMIND_MS&&S.reminders!==false?`<div class="tNote">${gi('bell')}<span>${esc(tt('bell',{t:tourAt(s.startsAt-TOUR_REMIND_MS)}))}</span></div>`:'')
  +tourPrizes()
- +(w?`<div class="card" data-pid="${+w.id}"><div class="mut">${esc(tt('lastW'))}</div><div class="bar tWin">${tourAv(w,'champ')}<span class="x"><b>${esc(w.name)}</b><small>${esc(tt('pts',{n:w.points})+' · '+tt('games',{n:w.games}))}</small></span>${gi('crown')}</div></div>`:'')
+ +(w?`<div class="card" data-pid="${+w.id}"><div class="mut">${esc(tt('lastW'))}</div><div class="bar tWin">${tourAv(w,'champ')}<span class="x"><b>${esc(noTag(w.name))}</b><small>${esc(tt('pts',{n:w.points})+' · '+tt('games',{n:w.games}))}</small></span>${gi('crown')}</div></div>`:'')
  +tourRules()+(s.joined?`<button class="tQuit" data-tour="leave">${esc(tt('cancel'))}</button>`:'')}
 
 function tourLiveHtml(p){const s=TOUR.st,me=s.me;let mid='';
@@ -126,7 +126,7 @@ function tourLiveHtml(p){const s=TOUR.st,me=s.me;let mid='';
  +mid+`<div class="card tTab"><div class="mut">${esc(tt('table',{n:s.playing}))}</div>${tb.length?tb.map(tourRow).join('')+mine:`<p class="mut">${esc(tt('empty'))}</p>`}</div>`+(tb.length?'':tourPrizes()+tourRules())}
 
 function tourDoneHtml(){const s=TOUR.st,l=s.last,tb=l.table,me=l.me;
- return `<h2>${esc(tt('done'))}</h2><div class="tPod">${[1,0,2].map(i=>{const p=tb[i];return p?`<div class="p${i+1}" data-pid="${+p.id}">${tourAv(p,'r'+(i+1))}<b>${esc(p.name)}</b><small>${esc(tt('pts',{n:p.points}))}</small><div class="st">${i+1}</div></div>`:'<div></div>'}).join('')}</div>`
+ return `<h2>${esc(tt('done'))}</h2><div class="tPod">${[1,0,2].map(i=>{const p=tb[i];return p?`<div class="p${i+1}" data-pid="${+p.id}">${tourAv(p,'r'+(i+1))}<b>${esc(noTag(p.name))}</b><small>${esc(tt('pts',{n:p.points}))}</small><div class="st">${i+1}</div></div>`:'<div></div>'}).join('')}</div>`
  +(me?`<div class="card tMine"><b class="pl">${+me.place}</b><span class="x"><b>${esc(tt('mine',{n:me.place}))}</b><small>${esc(tt('pts',{n:me.points})+' · '+tt('games',{n:me.games}))}</small></span>${me.prize?`<b class="tCoin">${COIN_SVG}+${+me.prize}</b>`:''}</div>
  <button class="pri tBig" data-tour="share">${gi('send')}<span>${esc(tt('share'))}</span></button>`:'')
  +(tb.length>3?`<div class="card tTab">${tb.slice(3).map(tourRow).join('')}</div>`:'')

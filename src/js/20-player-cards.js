@@ -4,10 +4,11 @@ const PCT={uz:['Reyting','O\'yinlar','G\'alaba','Eng uzun seriya','Oxirgi o\'yin
  en:['Rating','Games','Win rate','Best streak','Recent games','Rank','Challenge','Close','Hide my photo from others','Others will see your initial instead of your Telegram photo','No games yet','Level']};
 const pc=i=>(PCT[S.lang]||(S.lang==='uzc'?deep(PCT.uz,cyrS):S.lang==='kaa'?PCT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PCT.ru:PCT.en))[i];
 // photo -> <img>, falls back to the first letter if missing or blocked; built with DOM APIs, no HTML from data
-function avatarInto(el,photo,name){if(!el)return;el.textContent=(name||'?')[0].toUpperCase();
- if(!photo||!/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(photo))return;
+const photoOk=u=>/^https:\/\/([a-z0-9-]+\.)*(t\.me|telegram\.org)\//i.test(u||'');
+function avatarInto(el,photo,name){if(!el)return;el.textContent=initialOf(name);el._ph=photo; // a slow photo of the previous player must not land here
+ if(!photoOk(photo))return;
  const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';
- im.onload=()=>{el.textContent='';el.appendChild(im)};im.src=photo}
+ im.onload=()=>{if(el._ph!==photo)return;el.textContent='';el.appendChild(im)};im.src=photo}
 function playerCard(id){if(!NET.on||!id)return;
  if(id===S.netId)return show('profile');
  api('/players/'+id).then(p=>{
