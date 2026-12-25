@@ -496,22 +496,11 @@ h1,h2{color:#f1dba8}
 .lb.you{background:linear-gradient(90deg,#e8c27a24,transparent);border-radius:12px}
 .av3{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#262833;color:var(--ink);font-weight:800;font-size:14px;box-shadow:inset 0 0 0 1px #ffffff14}
 #lead .lb.inPod{display:none}
-#ldPod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:14px 0 4px}
-#ldPod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
-#ldPod .ring{border-radius:50%;padding:3px;background:linear-gradient(180deg,#f2f4f8,#b9bfcc)}
-#ldPod .ring .av3{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2px var(--bg)}
-#ldPod .pdA .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pdA .ring .av3{width:66px;height:66px;font-size:24px}
-#ldPod .pdC .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
-#ldPod .nm{font-size:13px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ldPod .pt{font-size:12.5px;font-weight:800;color:var(--gold)}
-#ldPod .st{width:100%;border-radius:12px 12px 0 0;border:1px solid #e8c27a40;border-bottom:0;background:linear-gradient(180deg,#e8c27a33,#e8c27a05);
- display:flex;justify-content:center;padding-top:6px;font:700 22px Fredoka,Nunito,sans-serif;color:#d9dde6;height:58px}
-#ldPod .pdA .st{height:82px;color:#f6d58e}#ldPod .pdC .st{height:44px;color:#d99a62}
-#ldPod .pd.you .nm{color:var(--gold)}
 .ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:12px;
  border-radius:16px;padding:9px 14px;background:linear-gradient(135deg,#2a2417,#1b1d26);border:1px solid var(--gold);box-shadow:0 -6px 24px #0008}
 .ldMe[hidden]{display:none}.ldMe .n{font-weight:800;color:var(--gold);min-width:26px;text-align:center}.ldMe .av3{background:var(--gold);color:#2a1a05}
 .ldMe .x{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.ldMe .x small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#s-rating{padding-bottom:70px}
+#s-rating{padding-bottom:92px}
 /* tasks: gold progress, quiet claim button until it is ready */
 .task{padding:12px 2px}.prog{background:#ffffff0d}.prog i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
 .task button:disabled{background:transparent;box-shadow:inset 0 0 0 1px #ffffff14;color:var(--mut);opacity:1;min-height:38px;font-size:13px}
@@ -814,6 +803,48 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .hasPh{color:transparent!important}
 .wl .av3{width:24px;height:24px;font-size:11px}
 .wl .gp{margin:3px 0}
+
+/* 26-podium.css */
+/* rating: gold, silver and bronze pedestals (50-podium.js). One moving part, by transform only, so weak phones stay smooth */
+#ldPod{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:end;gap:5px;margin:10px 0 0;padding:16px 8px 0;border-radius:24px;
+ border:1px solid #e8c27a4d;border-bottom-color:#e8c27a;background:radial-gradient(60% 55% at 50% 30%,#e8c27a4d,transparent 75%),linear-gradient(180deg,#231d11,#15141a 70%,#0f0f14);box-shadow:inset 0 1px 0 #fff3cf33,0 18px 34px -18px #000}
+#ldPod .rays{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+#ldPod .pd{display:flex;flex-direction:column;align-items:center;min-width:0}
+#ldPod .pdA{--a:#fff6d0;--b:#f2cc6a;--c:#b07a1e;--d:#6b430b;--t:#f6d58e}
+#ldPod .pdB{--a:#fff;--b:#cfd6e2;--c:#808999;--d:#484e5b;--t:#e3e8f1}
+#ldPod .pdC{--a:#ffe0bf;--b:#d99258;--c:#8f5026;--d:#4d260e;--t:#eeb283}
+/* photo in its metal */
+#ldPod .hd{position:relative;flex:none;width:84px;height:84px;margin-bottom:4px;display:grid;place-items:center}
+#ldPod .pdA .hd{width:132px;height:132px;margin-bottom:0}
+#ldPod .mtl{position:absolute;inset:0;width:100%;height:100%}
+#ldPod .av3,#ldPod .fr3{width:66px;height:66px;font-size:27px;color:var(--t);background:radial-gradient(circle at 50% 25%,#3b3e4d,#16171f 75%);box-shadow:none}
+#ldPod .pdA .av3,#ldPod .pdA .fr3{width:88px;height:88px;font-size:36px}
+/* CREATOR keeps the laurel frame instead of the metal */
+#ldPod .hd:has([data-frame="founder"]) .mtl{display:none}
+#ldPod .hd:has([data-frame="founder"]){margin-bottom:10px}
+#ldPod .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:100%;text-align:center;font-weight:800;font-size:13.5px;line-height:1.18}
+#ldPod .pdA .nm{font-size:15.5px}#ldPod .you .nm{color:var(--gold)}
+#ldPod .nm[data-fd]{-webkit-line-clamp:3}
+#ldPod .pt{margin:2px 0 8px;font-size:16px;line-height:1.2;font-weight:900;color:var(--t);font-variant-numeric:tabular-nums}#ldPod .pdA .pt{font-size:21px}
+/* pedestal: lit top edge and a metal front with a carved number */
+#ldPod .cap{width:100%;height:13px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(90deg,var(--c),var(--a) 45%,var(--b) 60%,var(--c))}
+#ldPod .st{position:relative;overflow:hidden;display:block;text-align:center;width:100%;height:80px;padding:0;border-radius:0;border-top:3px solid var(--a);background:linear-gradient(90deg,var(--d),var(--c) 18%,var(--b) 48%,var(--c) 82%,var(--d))}
+#ldPod .pdA .st{height:112px}#ldPod .pdC .st{height:62px}
+#ldPod .st::before{content:"";position:absolute;inset:7px 8px 0;border:1px solid #0005;border-bottom:0;box-shadow:inset 0 1px 0 #fff5,0 -1px 0 #fff4;background:linear-gradient(180deg,#0000,#0006)}
+#ldPod .st b{position:relative;display:block;margin-top:16px;font:900 46px/1 Inter,Nunito,system-ui,sans-serif;color:#1d1204;text-shadow:0 1px 0 #fff9;opacity:.88}
+#ldPod .pdA .st b{font-size:66px}#ldPod .pdC .st b{font-size:38px;margin-top:13px}
+#ldPod .shn{position:absolute;top:-10%;bottom:-10%;left:0;width:26%;background:linear-gradient(100deg,transparent,#fff5 50%,transparent);transform:translateX(-160%) skewX(-14deg);animation:pdShn 6s ease-in-out infinite}
+@keyframes pdShn{0%,60%{transform:translateX(-160%) skewX(-14deg)}90%,100%{transform:translateX(520%) skewX(-14deg)}}
+/* a free place */
+#ldPod .fr3{display:grid;place-items:center;border-radius:50%;background:#0005;border:1.5px dashed var(--t)}
+#ldPod .fr3 svg{width:44%;height:44%;fill:none;stroke:var(--t);stroke-width:1.8;stroke-linecap:round}
+#ldPod .free .nm{color:var(--t);font-weight:700}
+#ldPod .free .cap,#ldPod .free .st{filter:brightness(.42) saturate(.8)}
+/* own row: the place and how many points are left */
+.ldMe .x{position:relative}.ldMe .x b{font-size:15px}
+.ldMe .x small{color:#e9dcc0;font-weight:600;white-space:normal}.ldMe small em{font-style:normal;font-weight:800;color:var(--gold)}
+.ldMe .pg{height:5px;margin-top:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.ldMe .pg i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b8862f,#fff0c4)}
+.ldMe .x[data-fd]::after{position:absolute;top:0;inset-inline-end:0;margin:0}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -2454,13 +2485,7 @@ function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay()
 function av3(name){return `<span class="av3">${esc(initialOf(name))}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
  if(n){if(i<3&&!n.querySelector('svg'))n.innerHTML=gmed(i);n.insertAdjacentHTML('afterend',av3(nm))}})}
-function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
- const rows=[...L.querySelectorAll('.lb')],top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:[...r.querySelectorAll('b')].pop()?.textContent||'',pid:r.dataset.pid,you:r.classList.contains('you')}));
- listV3(L);rows.forEach((r,i)=>r.classList.toggle('inPod',i<3&&rows.length>=3));
- P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd ${['pdA','pdB','pdC'][i]}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm)}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
- let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
- const yi=rows.findIndex(r=>r.classList.contains('you'));M.hidden=yi<5;
- if(yi>=5){const r=rows[yi];M.innerHTML=`<span class="n">${yi+1}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${esc(S.name)}</small></span><b>${esc([...r.querySelectorAll('b')].pop()?.textContent||'')}</b>`}}
+function rating3(){const L=$('lead');if(!L)return;listV3(L);paintPodium(L,[...L.querySelectorAll('.lb')])} // 50-podium.js
 
 // ---------- shop and pay: Premium at the top in gold, coin packs show their bonus
 (function(){const sh=$('s-shop'),pb=$('premB'),pc=pb?.closest('.card');if(sh&&pc&&!pc.classList.contains('prem3')){pc.classList.add('prem3');
@@ -2974,6 +2999,52 @@ const _wlPh=watchList;watchList=function(g){_wlPh(g);if(W.id)return;g.forEach(q=
  const a=document.querySelectorAll(`#wList [data-w="${q.id}"] .av3`);photoOver(a[0],q.whitePhoto);photoOver(a[1],q.blackPhoto)})};
 after('mm.found',m=>avatarInto($('oav'),m.opponent.photo,m.opponent.name));
 Object.assign(window.__shkTest||{},{photos:LPH}); // test hook
+
+// ===== 50-podium.js
+// ---------- rating: the top three on gold, silver and bronze pedestals, and the way up for everybody else.
+// First place gets a sun of pointed rays: the crown means Premium, the laurel and the shield mean CREATOR.
+// Called by rating3() (40-design-v3.js). Founder marks (47) and photos (49) are laid over .pd, .av3 and .nm afterwards.
+const PDT={uz:{free:"Bu joy bo'sh",up:"{n}-o'ringa <em>{p}</em> · top 3 ga <em>{q} ochko</em>",top:'Top 3 ga <em>{q} ochko</em> qoldi',win:"<em>{n}-o'rin bo'sh:</em> yuting va egallang",week:'Top 3 uchun bu hafta <em>+{q} ochko</em> kerak'},
+ ru:{free:'Место свободно',up:'До {n}-го места <em>{p}</em> · до топ-3 <em>{q}</em>',top:'До топ-3 очков: <em>{q}</em>',win:'<em>{n}-е место свободно:</em> победите и займите',week:'Для топ-3 на этой неделе нужно <em>+{q}</em>'},
+ en:{free:'Free place',up:'<em>{p}</em> to place {n} · <em>{q} points</em> to top 3',top:'<em>{q} points</em> to top 3',win:'<em>Place {n} is free:</em> win and take it',week:'Top 3 takes <em>+{q} points</em> this week'}};
+const pdT=(k,v={})=>(PDT[S.lang]||(S.lang==='uzc'?deep(PDT.uz,cyrS):S.lang==='kaa'?PDT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PDT.ru:PDT.en))[k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
+
+// drawings: metal gradients and rays once per podium, then a sun for the first place and plain rings for the other two
+const PD_METAL={G:['#fff6d0','#f2cc6a','#9a6516','#f7d885','#7a4d0e'],S:['#ffffff','#cdd3de','#6b7280','#eef1f6','#555b67'],B:['#ffd9b0','#cf8a4e','#6a3713','#e6a771','#53290c']};
+const PD_BACK=(()=>{const cx=180,cy=82,n=22,R=420,f=x=>x.toFixed(1),at=a=>f(cx+R*Math.cos(a))+' '+f(cy+R*Math.sin(a));
+ return `<svg class="rays" viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="pdR" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="230"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".42"/><stop offset="1" stop-color="#e8c27a" stop-opacity="0"/></radialGradient>`
+  +Object.entries(PD_METAL).map(([k,s])=>`<linearGradient id="pd${k}" x1="0" y1="0" x2=".3" y2="1">${s.map((c,j)=>`<stop offset="${[0,.25,.5,.72,1][j]}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')
+  +`</defs><path fill="url(#pdR)" d="${Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n;return `M${cx} ${cy}L${at(a)}L${at(a+Math.PI/n*.8)}z`}).join('')}"/></svg>`})();
+const PD_SUN='<svg class="mtl" viewBox="0 0 120 120" aria-hidden="true">'+Array.from({length:32},(_,i)=>{const w=i%2?2.4:3.4;return `<path transform="rotate(${i*11.25} 60 60)" d="M${60-w} 17L60 ${i%2?8.5:1}L${60+w} 17z" fill="url(#pdG)"/>`}).join('')
+ +'<circle cx="60" cy="60" r="43.4" fill="none" stroke="#2a1a05" stroke-width="8"/><circle cx="60" cy="60" r="43.6" fill="none" stroke="url(#pdG)" stroke-width="6"/><circle cx="60" cy="60" r="40.6" fill="none" stroke="#fff3cf" stroke-width=".7"/></svg>';
+const pdRing=k=>`<svg class="mtl" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#0008" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#pd${k})" stroke-width="9"/><circle cx="60" cy="60" r="56.5" fill="none" stroke="#fff6"/></svg>`;
+const PD_FREE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+/** The three places. `top` holds 0-3 players {nm, pt, pid, you}; a missing one is drawn as a free place. */
+function podiumHtml(top){return PD_BACK+[1,0,2].map(i=>{const p=top[i],c=['pdA','pdB','pdC'][i];
+ return `<div class="pd ${c}${p?p.you?' you':'':' free'}"${p&&p.pid?` data-pid="${+p.pid}"`:''}><div class="hd">${p?(i?pdRing(i===1?'S':'B'):PD_SUN)+av3(p.nm):`<span class="fr3">${PD_FREE}</span>`}</div>`
+  +`<b class="nm">${p?esc(p.nm):pdT('free')}</b><span class="pt">${p?esc(p.pt):'&nbsp;'}</span><div class="cap"></div><div class="st"><b>${i+1}</b>${p&&!i?'<i class="shn"></i>':''}</div></div>`}).join('')}
+
+/** What the own row says: {n: place, line, pct, pt}, or null when there is nothing true to say. pts: points of every listed player, best first. */
+function wayUp(pts,yi){const third=pts[2],week=ltab===0,from=week?0:1200; // 1200: everybody's first rating
+ const pct=v=>Math.round(Math.max(3,Math.min(97,(v-from)/((third-from)||1)*100)));
+ if(yi>=0){if(yi<3)return null;const me=pts[yi],q=third-me+1;
+  return{n:yi+1,line:yi===3?pdT('top',{q}):pdT('up',{n:yi,p:pts[yi-1]-me+1,q}),pct:pct(me),pt:(week&&NET.on?'+':'')+me}}
+ // not listed: the server sends the first 100 players who finished a game (in the week: only those who are up)
+ if(!NET.on||!S.srvGames||!topNow().list)return null;
+ if(week)return pts.length<3?{n:'–',line:pdT('win',{n:pts.length+1}),pct:0,pt:''}:{n:'–',line:pdT('week',{q:third+1}),pct:0,pt:''};
+ return pts.length>=100?{n:'100+',line:pdT('top',{q:third-S.rating+1}),pct:pct(S.rating),pt:S.rating}:null}
+
+function paintPodium(L,rows){let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
+ const pt=r=>[...r.querySelectorAll('b')].pop()?.textContent||'',top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:pt(r),pid:r.dataset.pid,you:r.classList.contains('you')}));
+ rows.forEach((r,i)=>r.classList.toggle('inPod',i<3));
+ // an empty list that did load shows three free places; while loading, after a failure or with no country there is no podium
+ const c=NET.on?topNow():{};P.hidden=!rows.length&&!(c.list&&!c.list.length&&(ltab!==2||c.country));if(!P.hidden)P.innerHTML=podiumHtml(top);
+ L.hidden=rows.length>0&&rows.length<=3; // everybody stands on the podium: no empty card under it
+ let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
+ const w=wayUp(rows.map(r=>parseInt(pt(r),10)||0),rows.findIndex(r=>r.classList.contains('you')));M.hidden=!w;
+ if(w)M.innerHTML=`<span class="n">${w.n}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${w.line}</small>${w.pct?`<span class="pg"><i style="width:${w.pct}%"></i></span>`:''}</span><b>${w.pt}</b>`}
+Object.assign(window.__shkTest||{},{podium:{games:n=>S.srvGames=n,rating:n=>S.rating=n,lang:l=>{S.lang=l;render('rating')},me:(name,tag)=>{S.name=name;S.tag=tag}}}); // test hook
 
 }
 </script>
