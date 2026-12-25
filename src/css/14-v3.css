@@ -6,19 +6,14 @@
 .pri .ei svg.gi,#gt .ei svg.gi,.frGold .ei svg.gi,.retG .ei svg.gi{stroke:currentColor}.pri .ei .eis,#gt .ei .eis,.frGold .ei .eis{fill:currentColor}
 #gt{background:linear-gradient(180deg,#f6d48a,#d9a443)!important;color:#2a1a05!important}
 
-/* home: the daily gift comes first, one big Play, then level and the tournament */
+/* home: the daily gift comes first, one big Play, then level */
 #s-menu>.hero,#s-menu>.hsToday,#s-menu>#firstM{display:none!important}
 #s-menu>.bar{order:0}#s-menu>.web-login{order:1}#s-menu>.daily{order:2;margin:12px 0 0}#s-menu>.menu{order:3}#s-menu>.lvlC{order:4;margin:12px 0 0}
-#s-menu>.tour3{order:5}#s-menu>.hsMore{order:6}#s-menu>.chips{order:7}#s-menu>p{order:8}
+#s-menu>.hsMore{order:6}#s-menu>.chips{order:7}#s-menu>p{order:8}
 #s-menu>.daily{padding:12px 14px}#s-menu>.daily [data-t="dailyS"]{display:none}
 #s-menu>.daily .week{margin:10px 0 0;gap:4px}#s-menu>.daily .week div{padding:3px 0;font-size:10px;line-height:1.25}#s-menu>.daily .week b{font-size:12px}
 #s-menu>.daily .bar button{min-height:40px;padding:6px 16px}
 #s-menu>.lvlC{padding:10px 14px}
-.tour3{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:start;border-radius:18px;padding:12px 14px;
- background:linear-gradient(135deg,#2a2417,#1b1d26 70%);border:1px solid #e8c27a55}
-.tour3 .x{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.tour3 .x b{font-size:15px}.tour3 .x small{color:var(--mut);font-size:12.5px;font-weight:700}
-.tour3 .go{color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap}
-.online .tour3{display:none!important}
 
 /* lists: no box inside a box; a row is a line with a soft divider */
 .card .lb,.card .task,.card .tr,.lb,.task,.tr{border:0;border-bottom:1px solid #ffffff0b;border-radius:0}
@@ -64,8 +59,8 @@
 input[type=checkbox]{accent-color:var(--gold)}
 
 /* tabs in the bottom menu need no Back button: the menu is right there */
-body.nav #s-shop .top .back,body.nav #s-tour .top .back,body.nav #s-rating .top .back,body.nav #s-profile .top .back{display:none}
-#s-tour .top,#s-rating .top,#s-profile .top{margin:0}
+body.nav #s-shop .top .back,body.nav #s-rating .top .back,body.nav #s-profile .top .back{display:none}
+#s-rating .top,#s-profile .top{margin:0}
 
 /* game: gold edge on the board, readable coordinates, no empty chat box */
 #board{box-shadow:0 0 0 1px #e8c27a66,0 12px 30px #0009}

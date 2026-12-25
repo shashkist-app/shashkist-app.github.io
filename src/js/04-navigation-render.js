@@ -1,5 +1,5 @@
 // ---------- navigation & render
-const NAVI=[['menu','home','home'],['shop','bag','shop'],['tour','trophy','tourS'],['rating','chart','top'],['profile','user','profile']];
+const NAVI=[['menu','home','home'],['shop','bag','shop'],['rating','chart','top'],['profile','user','profile']];
 function bnav(id){const hide=['game','search'].includes(id);document.body.classList.toggle('nav',!hide);const n=$('bnav');n.hidden=hide;const rg=$('retG'),live=typeof over!=='undefined'&&!over&&(S.active||(typeof NET!=='undefined'&&NET.game))&&B;rg.hidden=!(live&&id!=='game');rg.innerHTML=gi('swords')+(t('retG')||'');if(hide)return;
  n.innerHTML=NAVI.map(([k,ic,lab])=>`<button data-go="${k}" class="${k===id?'on':''}" aria-label="${t(lab)||k}"><b>${gi(ic)}</b>${t(lab)||''}</button>`).join('');
  const tg=window.Telegram?.WebApp;try{if(id==='menu')tg?.BackButton?.hide();else tg?.BackButton?.show()}catch(e){}}
@@ -41,11 +41,6 @@ function render(id){i18n();applySkin();
  if(id==='rules')$('rulesT').innerHTML=t('rulesL').map(x=>`<p>• ${x}</p>`).join('');
  if(id==='invite'){$('link').textContent='https://t.me/ShashkistGameBot?start=ref_'+(S.netId||S.tag);$('invN').textContent=S.invN;$('copied').textContent=''}
  if(id==='invite')$('tierL').innerHTML=TIERS.map((n,i)=>{const ok=S.invN>=n;return `<div class="tr" style="opacity:${ok?1:.75}">${gm(ok?'check':'gift')}<div class="x"><b class="tierN">${n} ${gi('group')}</b><div class="prog"><i style="width:${Math.min(100,S.invN/n*100)}%"></i></div></div><b>${t('tierR')[i]}</b></div>`}).join('');
- if(id==='tour'){S.tp??=0;const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,0,0);const ms=end-new Date();
-  $('tourC').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h';$('tourN').textContent=(8400+S.tag%900).toLocaleString();
-  $('tourB').textContent=S.tour?t('joined'):t('join');$('tourB').disabled=!!S.tour;
-  const rows=LEAD.slice(0,10).map((r,i)=>[r[0],r[1],420-i*31]);if(S.tour)rows.push([full(),'🇺🇿',S.tp,1]);rows.sort((a,b)=>b[2]-a[2]);
-  $('tourL').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"><span class="n">${i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
  if(id==='pay'){$('coins3').textContent=S.coins;$('packs').innerHTML=PACKS.map(([c,st,tg2],i)=>`<button class="${tg2==='best'?'best':''}" data-pk="${i}">${tg2?`<span class="tag">${t(tg2)}</span>`:''}<b>🪙 ${c.toLocaleString()}</b>⭐ ${st}</button>`).join('')}
  if(id==='admin'){const sl=S.sales||[],tot=sl.reduce((a,x)=>a+x.stars,0),D21=21*864e5,ok=sl.filter(x=>Date.now()-x.at>=D21).reduce((a,x)=>a+x.stars,0),usd=v=>'$'+(v*0.013).toFixed(2);
   const ads=(S.games||0)*3,adUsd=ads/1000*1;
@@ -67,7 +62,6 @@ $('shX').onclick=()=>$('sheet').classList.remove('on');
 $('shPay').onclick=()=>{if(!shBuy)return;const {prem,pk,stars}=shBuy;$('shPay').textContent='…';$('shPay').disabled=true;
  setTimeout(()=>{$('shPay').disabled=false;$('sheet').classList.remove('on');if(prem){S.prem=1;if(!S.owned.includes(4))S.owned.push(4);if(!S.ownP.includes(5))S.ownP.push(5);if(!S.ownC.includes(5))S.ownC.push(5);if(!S.ownS.includes(5))S.ownS.push(5);if(!S.ownE.includes(5))S.ownE.push(5)}else S.coins+=pk[0];
   (S.sales??=[]).push({at:Date.now(),stars,item:prem?'Premium':pk[0]+' tanga',who:full()});save();sfx.win();confetti();toastG('✅ '+t('payOk'));render('pay')},1200)};
-$('tourB').onclick=()=>{S.tour=1;S.tp=0;save();sfx.win();confetti();render('tour')};
 const refLink=()=>'https://t.me/ShashkistGameBot?start=ref_'+(S.netId||S.tag);
 function share(group){const txt=t('shareTxt'),url='https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent(txt);let ok=false;
  // Opens Telegram's own "send to chat" picker (works for friends and groups; inline mode is not needed).

@@ -1,8 +1,8 @@
 // ---------- design v3: daily gift on top, gold icons instead of emoji, podium lists, Premium first in the shop
 // Texts: small {uz,ru,en} table, same fallback rule as 37-home-v2.js.
-const HV3={uz:{you:'Siz',go:'Qatnashish',days:'30 kun',left:'qoldi',st:["G'alaba","Mag'lubiyat",'Durang']},
- ru:{you:'Вы',go:'Участвовать',days:'30 дней',left:'осталось',st:['Победы','Поражения','Ничьи']},
- en:{you:'You',go:'Join',days:'30 days',left:'left',st:['Wins','Losses','Draws']}};
+const HV3={uz:{you:'Siz',days:'30 kun',st:["G'alaba","Mag'lubiyat",'Durang']},
+ ru:{you:'Вы',days:'30 дней',st:['Победы','Поражения','Ничьи']},
+ en:{you:'You',days:'30 days',st:['Wins','Losses','Draws']}};
 const hv3=k=>{const l=S.lang;if(HV3[l])return HV3[l][k];if(l==='uzc')return typeof HV3.uz[k]==='string'?cyr(HV3.uz[k]):HV3.uz[k].map(cyr);if(l==='kaa')return HV3.uz[k];
  return (['kk','ky','tg','tk','az'].includes(l)?HV3.ru:HV3.en)[k]};
 
@@ -38,12 +38,6 @@ try{new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')swa
  .observe(document.body,{childList:true,subtree:true,characterData:true})}catch(_){}
 swapIn(document.body);
 
-// ---------- home: weekly tournament card (prototype only: hidden online like the Tournament tab)
-(function(){const m=$('s-menu');if(!m||$('tour3'))return;const b=document.createElement('button');b.id='tour3';b.className='tour3';b.dataset.go='tour';
- b.innerHTML=`${gm('trophy')}<span class="x"><b id="t3T"></b><small id="t3S"></small></span><span class="go" id="t3G"></span>`;m.append(b)})();
-function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,0,0);const ms=end-new Date();
- const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('t3T',t('tourT'));set('t3S','5 000 ⭐ · '+Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h '+hv3('left'));set('t3G',hv3('go'))}
-
 // ---------- lists: avatars, a podium for the top three, your own row pinned above the menu
 function av3(name){return `<span class="av3">${esc((String(name||'?').replace(/^[^\p{L}\p{N}]+/u,'')[0]||'?').toUpperCase())}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
@@ -70,10 +64,10 @@ function pay3(){const base=PACKS[0][0]/PACKS[0][1];document.querySelectorAll('#p
 function profile3(){const L=hv3('st');document.querySelectorAll('#stats .mut').forEach((e,i)=>{if(L[i])e.textContent=L[i]})}
 
 const _r3=render;render=function(id){const r=_r3(id);try{
- if(id==='menu')home3();if(id==='rating')rating3();if(id==='tour')listV3($('tourL'));if(id==='profile')profile3();
+ if(id==='rating')rating3();if(id==='profile')profile3();
  if(id==='shop'||id==='pay')prem3();if(id==='pay')pay3()}catch(e){console.error(e)}
  const M=$('ldMe');if(M&&!$('s-rating')?.classList.contains('on'))M.hidden=true;return r};
 const _sh3=show;show=function(id){const r=_sh3(id);const M=$('ldMe');if(M&&id!=='rating')M.hidden=true;return r};
 // "back to game" pill must go as soon as the game is over, not on the next screen change
 const _fin3=finish;finish=function(...a){const r=_fin3.apply(this,a);const g=$('retG');if(g)g.hidden=true;return r};
-home3();prem3();
+prem3();

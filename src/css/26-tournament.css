@@ -1,0 +1,60 @@
+/* the free Sunday tournament (51-tournament.js) */
+.tour3{padding:14px;border-radius:18px;border:1px solid #e8c27a88;background:linear-gradient(135deg,#3a2f17,#1b1d26 70%)}
+#s-menu>.tour3{order:2;margin-top:12px}
+.tour3 .t3a{display:flex;align-items:center;gap:12px;width:100%;padding:0;min-height:0;background:none;border:0;text-align:start;color:inherit}
+.tour3 .x{flex:1;min-width:0}.tour3 .x b,.tour3 .x small{display:block}.tour3 .t3a b{font-size:16.5px;line-height:1.25}
+.tour3 small{color:var(--mut);font-size:13px;font-weight:700}.tour3 small::first-letter{text-transform:uppercase}
+.tour3 .t3b{display:flex;align-items:center;gap:12px;margin-top:10px}.tour3 .t3b .x b{font-size:18px;line-height:1.25;color:var(--gold);font-variant-numeric:tabular-nums}
+.tour3 .t3b button{flex:none;min-height:42px;padding:8px 16px;font-family:Nunito,sans-serif;font-size:15.5px}
+.tour3 .tr3Ok{display:flex;align-items:center;gap:7px;background:#e8c27a14;border:1px solid #e8c27a55;color:#f1dba8;font-weight:800}
+.tour3 .tr3Ok svg.gi{width:19px;height:19px}
+.t3dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:7px}
+
+#tourBox small{color:var(--mut);font-size:13.5px;display:block;font-weight:600}
+#tourBox .x{flex:1;min-width:0}#tourBox .x b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tourBox .bar{display:flex;align-items:center;gap:12px}
+.tHero{padding:16px;text-align:center;border-radius:18px;border:1px solid #e8c27a66;background:radial-gradient(260px 160px at 50% 0,#e8c27a30,transparent 75%),#1b1c24}
+.tWhen{font:700 28px/1.2 Fredoka,Nunito,sans-serif;color:#f6d58e;margin:2px 0 10px}
+.tCd{display:flex;justify-content:center;gap:10px;margin-bottom:10px}.tCd div{width:78px;padding:7px 0;border-radius:12px;background:#0006}
+.tCd b{display:block;font:700 24px/1.2 Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.tBig{width:100%;margin-top:12px;min-height:52px;font-size:17.5px;display:flex;align-items:center;justify-content:center;gap:9px}.tBig svg.gi{stroke:currentColor}
+.tSigned{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin-top:12px;border-radius:14px;border:1px solid #8fd19e66;background:#8fd19e14;color:#bfe8b9}
+.tSigned svg.gi,.tYes svg.gi{stroke:currentColor}
+.tNote{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--mut);font-size:14px;margin-top:9px}.tNote svg.gi{width:17px;height:17px;flex:none}
+.tQuit{display:block;margin:6px auto 0;background:none;color:var(--mut);font-size:14.5px}
+.tOff{color:#f1dba8;font-weight:700}
+.tCoin{display:inline-flex;align-items:center;gap:6px;flex:none}.tCoin svg{width:17px;height:17px;flex:none}
+.tPrz .tr{display:flex;align-items:center;gap:12px;padding:8px 0}.tPrz .tOk{width:30px;display:grid;place-items:center;flex:none}
+.tRul p{margin:7px 0 0;font-size:14.5px;line-height:1.4;color:#d5d3cc}
+.tWin{margin-top:8px}.tWin .av3{width:42px;height:42px}
+#tourBox .av3,.tEnd .av3{overflow:hidden}#tourBox .av3 img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#tourBox .av3[data-frame]{overflow:visible}
+.av3.champ{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #e8c27a}
+.tTop h2{margin:0}.tTop{margin-bottom:10px}
+.tPill{display:inline-flex;align-items:center;border:1px solid #e8c27a40;border-radius:99px;padding:6px 13px;font-weight:800;font-size:14.5px;color:#f6d58e;background:#0004;font-variant-numeric:tabular-nums}
+.tThree{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tThree>div{text-align:center;padding:9px 4px;border:1px solid #e8c27a2e;border-radius:16px;background:linear-gradient(180deg,#1f212b,#191a22)}
+.tThree b{font:700 27px/1.2 Fredoka,Nunito,sans-serif;color:#f6d58e}
+.tNext{display:flex;align-items:center;gap:15px;padding:14px;margin-top:12px;border:1px solid #e8c27a88;border-radius:18px;background:linear-gradient(180deg,#1f212b,#191a22)}
+#tourBox .tNext .x b{white-space:normal;font-size:17px;line-height:1.25}
+.tRad{position:relative;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid #e8c27a33}
+.tRad.spin::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:#e8c27a;animation:tSpin 1.1s linear infinite}@keyframes tSpin{to{transform:rotate(360deg)}}
+.tTwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tTwo button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #e8c27a40;font-weight:800;font-size:15.5px}
+.tTab .lb{cursor:pointer;padding:8px 6px}.tTab .lb .n{width:30px;display:grid;place-items:center;flex:none}.tTab .medD{width:27px;height:27px}.tPt{font-size:18px;color:var(--gold)}
+.tPod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;margin-top:20px}.tPod>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;cursor:pointer}
+.tPod .av3{width:58px;height:58px;font-size:22px;margin-bottom:5px;box-shadow:0 0 0 3px #c9ced8}.tPod .r1{width:76px;height:76px;font-size:28px;box-shadow:0 0 0 3px var(--bg),0 0 0 6px #e8c27a,0 0 30px #e8c27a66}.tPod .r3{box-shadow:0 0 0 3px #c07a3c}
+.tPod>div>b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tourBox .tPod small{color:var(--gold);font-weight:800}
+.tPod .st{display:block;width:100%;border:1px solid #e8c27a40;border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#e8c27a33,#e8c27a05);text-align:center;font:700 24px Fredoka,Nunito,sans-serif;padding-top:7px;margin-top:5px;height:62px}
+.tPod .p1 .st{height:88px;color:#f6d58e}.tPod .p3 .st{height:46px;color:#d99a62}
+.tMine{display:flex;align-items:center;gap:14px;margin-top:0;border:1px solid #e8c27a88}.tMine .pl{font:700 32px/1 Fredoka,Nunito,sans-serif;color:#f6d58e}.tMine .tCoin{color:var(--gold);font-size:17px}
+.tNx{display:flex;align-items:center;gap:12px}.tNx button{flex:none;border:1px solid #e8c27a55;font-weight:800;font-size:15px}.tYes{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:800;color:#bfe8b9;max-width:38%}
+
+/* after a tournament game */
+.tT{font-family:Fredoka,Nunito,sans-serif;font-size:34px;color:#f6d58e;margin:4px 0 0}
+.tPlus{font:700 25px/1.2 Fredoka,Nunito,sans-serif;color:var(--grn);margin:4px 0}.tPlus.z{color:var(--mut)}
+.tMv{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:11px 14px;border:1px solid #e8c27a2e;border-radius:16px;background:linear-gradient(180deg,#1f212b,#191a22);text-align:start}
+.tMv .x{flex:1;min-width:0}.tMv .x b,.tMv .x small{display:block}.tMv small{color:var(--mut);font-size:13.5px;font-weight:700}
+.tMv .old{font:600 23px/1 Fredoka,Nunito,sans-serif;color:var(--mut)}.tMv .new{font:700 31px/1 Fredoka,Nunito,sans-serif;color:#f6d58e}.tMv>svg.gi{width:15px;height:15px}
+.tCnt>b{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid #e8c27a;display:grid;place-items:center;font:700 22px Fredoka,Nunito,sans-serif;color:#f6d58e}
+.dlg p.tKeep{font-size:12.5px;line-height:1.35;margin:10px 0 0}
+.dlg.tEnd #dBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (prefers-reduced-motion:reduce){.tRad.spin::after{animation-duration:4s}}

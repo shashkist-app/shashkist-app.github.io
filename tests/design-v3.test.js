@@ -1,4 +1,4 @@
-// design v3: no coin/star emoji in app text, podium on the rating screen, Premium first in the shop, pack bonuses, tournament card
+// design v3: no coin/star emoji in app text, podium on the rating screen, Premium first in the shop, pack bonuses
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const dom=new JSDOM(fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://x.test/',beforeParse(w){w.__skipTutorial=true;w.scrollTo=()=>{};w.matchMedia=()=>({matches:true})}});
 const w=dom.window,errs=[];w.addEventListener('error',e=>errs.push(e.message));
@@ -6,7 +6,7 @@ const assert=(c,m)=>{if(!c)errs.push('FAIL: '+m)};
 const appText=(d,sel)=>{const el=d.querySelector(sel).cloneNode(true);el.querySelectorAll('.pv,.cr,#chat').forEach(x=>x.remove());return el.textContent};
 const tick=()=>new Promise(r=>setTimeout(r,20));
 setTimeout(async()=>{const d=w.document,$=id=>d.getElementById(id),go=k=>d.querySelector(`#bnav [data-go="${k}"]`)?.click()||w.show(k);
- assert($('tour3'),'tournament card on home');
+ assert($('tour3').hidden&&!d.querySelector('#bnav [data-go="tour"]'),'no tournament without a server');
  const kids=[...$('s-menu').children].filter(e=>getComputedStyleSafe(e)),order=e=>+w.getComputedStyle(e).order||0;
  assert(order($('dailyC'))<order(d.querySelector('#s-menu>.menu')),'daily gift comes before Play');
  go('rating');assert($('ldPod')&&$('ldPod').querySelectorAll('.pd').length===3,'podium has three places');

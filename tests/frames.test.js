@@ -6,8 +6,8 @@ const w=dom.window,d=w.document,$=id=>d.getElementById(id);
 const assert=(c,m)=>{if(!c)errs.push('FAIL: '+m)};
 setTimeout(()=>{try{
  const F=w.__shkTest.frames;
- for(let i=0;i<10;i++){const s=F.svg(i);assert(/^<svg [^>]*viewBox="0 0 120 120"/.test(s)&&s.endsWith('</svg>'),'frame '+i+' is one svg');assert(!/NaN|undefined/.test(s),'frame '+i+' has no NaN')}
- assert(($('frameCss').textContent.match(/::after/g)||[]).length===10,'a CSS rule per frame');
+ for(const i of [0,1,2,3,4,5,6,7,8,9,11]){const s=F.svg(i);assert(/^<svg [^>]*viewBox="0 0 120 120"/.test(s)&&s.endsWith('</svg>'),'frame '+i+' is one svg');assert(!/NaN|undefined/.test(s),'frame '+i+' has no NaN')}
+ assert(($('frameCss').textContent.match(/::after/g)||[]).length===11,'a CSS rule per frame');
  F.profile({name:'Ali',tag:7,rating:1250,coins:2000,wins:0,losses:0,draws:0,games:0,streak:0,maxStreak:0,xp:0,premium:false,loginStreak:0,invited:0,
   id:1,league:'SILVER',equipped:{frame:'frame:3'},owned:['frame:0','frame:3'],tasks:{progress:[0,0,0,0],claimed:[false,false,false,false]}});
  assert($('av').dataset.frame==='frame:3','home avatar wears the equipped frame');
