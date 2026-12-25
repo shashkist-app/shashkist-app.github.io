@@ -31,7 +31,9 @@ h1,h2,.pri,.delta,.lvup,.coin,.prize,.tm,.capn,.big{font-family:Fredoka,Nunito,s
 .onlyOnline{display:none!important}.online .onlyOnline{display:flex!important;justify-content:center;align-items:center;gap:6px}
 #wBoard{max-width:min(100%,calc(100dvh - 300px));margin:10px auto}
 .wl{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid #ffffff14;cursor:pointer}.wl:first-child{border-top:0}
-.wl .x{flex:1;min-width:0}.wl .x div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl .x{flex:1;min-width:0}.wl .gp{display:flex;align-items:center;gap:7px;line-height:1.55}
+.wl .gp .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.wl .gp .mut{flex:none}
+.wl .dot{width:15px;height:15px;border-radius:50%;flex:none;background:#e9e7e1}.wl .dot.b{background:#111;box-shadow:inset 0 0 0 1px #6b6f7c}
 .wpl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}.wpl .turn{color:var(--acc,#f3b24a)}
 .pr{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid #ffffff14}.pr:first-child{border-top:0}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
@@ -1714,8 +1716,10 @@ const wt=i=>(WT[S.lang]||(S.lang==='uzc'?deep(WT.uz,cyrS):S.lang==='kaa'?WT.uz:[
 const W={on:false,id:null,timer:null};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
  clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
+// one line per player: on a shared line the second name was cut to "…" and that player seemed to be missing
+const watchSeat=(name,rating,black)=>`<div class="gp"><i class="dot${black?' b':''}"></i><span class="nm">${esc(name)}</span><span class="mut">${rating}</span></div>`;
 function watchList(games){if(W.id)return;
- $('wList').innerHTML=games.length?games.map(g=>`<div class="wl" data-w="${g.id}"><span>${g.botLevel?'🤖':'⚔️'}</span><div class="x"><div>⚪ ${esc(g.white)} <span class="mut">${g.whiteRating}</span> — ⚫ ${esc(g.black)} <span class="mut">${g.blackRating}</span></div><div class="mut">${g.moveNo} ${wt(4)}${g.watchers?' · 👀 '+g.watchers:''}</div></div><b>›</b></div>`).join(''):`<p class="mut" style="padding:12px">${wt(1)}</p>`;
+ $('wList').innerHTML=games.length?games.map(g=>`<div class="wl" data-w="${g.id}"><span>${g.botLevel?'🤖':'⚔️'}</span><div class="x">${watchSeat(g.white,g.whiteRating)}${watchSeat(g.black,g.blackRating,1)}<div class="mut">${g.moveNo} ${wt(4)}${g.watchers?' · 👀 '+g.watchers:''}</div></div><b>›</b></div>`).join(''):`<p class="mut" style="padding:12px">${wt(1)}</p>`;
  $('wHint').textContent=games.length?wt(2):''}
 function watchState(m){if(!W.id||m.gameId!==W.id)return false;
  $('wListBox').hidden=true;$('wGame').hidden=false;

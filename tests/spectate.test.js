@@ -10,6 +10,8 @@ setTimeout(()=>{
   console.log('screen on:',w.document.getElementById('s-watch').classList.contains('on'),'title:',w.document.getElementById('wTitle').textContent);
   w.__shkTest.net({type:'watch.list',games:[{id:'g1',white:'Ali#1',whiteRating:1210,black:'Vali#2',blackRating:1190,botLevel:null,moveNo:5,watchers:2}]});
   console.log('list:',w.document.getElementById('wList').textContent.trim().slice(0,80));
+  const seats=[...w.document.querySelectorAll('#wList .wl .gp')].map(e=>e.querySelector('.nm').textContent+' '+e.querySelector('.mut').textContent+(e.querySelector('.dot.b')?' black':' white'));
+  if(seats.join('|')!=='Ali#1 1210 white|Vali#2 1190 black')errs.push('each player must have an own line: '+seats.join('|'));
   w.document.querySelector('[data-w]').click();
   const B=[...Array(8)].map((_,r)=>[...Array(8)].map((_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0));
   w.__shkTest.net({type:'game.state',gameId:'g1',you:null,board:B,turn:'BLACK',moveNo:5,lastMove:[[5,0],[4,1]],white:{name:'Ali#1',rating:1210},black:{name:'Vali#2',rating:1190}});
