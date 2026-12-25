@@ -87,7 +87,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function addCoins(n){S.coins+=n;save();sfx.coin();vib('n','success');render(document.querySelector('.scr.on').id.slice(2))}
 function task(i,n=1){S.tasks.v[i]+=n;save()}
 document.addEventListener('click',e=>{
- const lt=e.target.closest('[data-lt]');if(lt){ltab=+lt.dataset.lt;render('rating')}
+ const lt=e.target.closest('[data-lt]');if(lt)openTop(+lt.dataset.lt)
  const tk=e.target.closest('[data-tk]');if(tk){const i=+tk.dataset.tk;if(NET.on){if(tk.disabled)return;tk.disabled=true;api('/tasks/'+i+'/claim',{}).then(()=>{sfx.coin();netRefresh()}).catch(e=>{tk.disabled=false;netErr(e)});return}S.tasks.got[i]=1;addCoins(TREW[i])}
  const st=e.target.closest('[data-st]');if(st){stab=+st.dataset.st;render('shop');return}
  const buyX=(list,own,key,i)=>{const q=list[i];if(NET.on){netBuy({PIECES:'piece',CROWNS:'crown',EFX:'effect'}[list===PIECES?'PIECES':list===CROWNS?'CROWNS':'EFX']+':'+i,q.p);return}if(own.includes(i)){S[key]=i;save();render('shop');return}if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;own.push(i);S.bought=1;S[key]=i;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])};
