@@ -6,7 +6,10 @@ function founderMark(el,on){if(!el)return;if(on)el.dataset.fd=FD_LABEL;else dele
 // the card opened by a tap on the name says in words what the label means
 const FDS={uz:"O'yin yaratuvchisi",ru:'Создатель игры',en:'Creator of the game'};
 const fdS=()=>FDS[S.lang]||(S.lang==='uzc'?cyrS(FDS.uz):S.lang==='kaa'?FDS.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FDS.ru:FDS.en);
-function founderCard(p){if(!p.founder)return;const h=$('pcNm');if(!h)return;founderMark(h,true);const e=document.createElement('div');e.className='fdS';e.textContent=fdS();h.after(e)}
+function founderCard(p){if(!p.founder)return;const h=$('pcNm');if(!h)return;founderMark(h,true);const e=document.createElement('div');e.className='fdS';e.textContent=fdS();h.after(e);
+ // the @username the owner chose to show: opens a Telegram chat with them
+ if(!/^[A-Za-z0-9_]{4,32}$/.test(p.username||''))return;const u=document.createElement('button');u.className='fdU';u.innerHTML=gi('send')+'<span></span>';u.lastChild.textContent='@'+p.username;
+ u.onclick=()=>{const url='https://t.me/'+p.username;try{tg?.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}catch(_){}};e.after(u)}
 const fdName=(el,on)=>el&&el.classList.toggle('fdN',!!on);
 (function(){const st=document.createElement('style');st.id='founderCss';
  st.textContent=`.av[data-frame="founder"]::after,.av3[data-frame="founder"]::after{background-image:url("data:image/svg+xml,${encodeURIComponent(frSvg(10))}")}`;document.head.appendChild(st)})();
@@ -35,4 +38,4 @@ const _rFd=render;render=function(id){const r=_rFd(id);if(id==='profile'||id==='
 const _dgFd=dialog;dialog=function(...a){founderMark($('dT'),false);return _dgFd(...a)};
 const _ciFd=challengeIncoming;challengeIncoming=function(m){_ciFd(m);founderMark($('dT'),m.from.founder)};
 handle('mm.call',m=>{if(m.from.founder&&!(NET.game&&!over))setTimeout(()=>{if($('dT').textContent.includes(m.from.name))founderMark($('dT'),true)},0)});
-Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g)}}); // test hook
+Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g),card:founderCard}}); // test hook

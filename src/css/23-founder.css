@@ -17,3 +17,4 @@
 .av3[data-frame="founder"]{position:relative;overflow:visible}
 .av3[data-frame="founder"]::after{content:"";position:absolute;inset:-27%;background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none}
 .fdS{color:var(--gold);font-size:13px;font-weight:700;margin-bottom:6px}
+.fdU{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:2px 0 10px;padding:6px 14px;border-radius:999px;border:1px solid #e8c27a66;background:#e8c27a14;color:#f3d79b;font-size:14px;font-weight:700}.fdU svg.gi{width:16px;height:16px}

@@ -51,7 +51,7 @@ function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?
 const myFrame=()=>S.founder?'founder':S.frame,frameOf=p=>p.founder?'founder':p.frame;
 function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),myFrame()))}
 
-const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.founder=!!p.founder;S.ownedCodes=p.owned||[];S.leagueName=p.league;
+const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.ownedCodes=p.owned||[];S.leagueName=p.league;
  if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null,premium:!!x.premiumOnly}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
  paintMyFrames();if($('s-frames')?.classList.contains('on'))paintFrames()};
 // opponent's frame comes with the game state; the player card shows it too

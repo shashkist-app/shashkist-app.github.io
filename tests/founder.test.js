@@ -29,7 +29,11 @@ setTimeout(()=>{try{
  T.net({type:'challenge.incoming',id:7,from:P(5,'Doston#1',true),ttlSeconds:30});assert($('dT').dataset.fd,'label on a challenge');
  T.net({type:'challenge.incoming',id:8,from:P(6,'Vali#2',false),ttlSeconds:30});assert(!$('dT').dataset.fd,'gone in the next dialog');
 
- T.founder.profile(prof(true));assert($('nm2').dataset.fd&&$('av').dataset.frame==='founder','own profile');
- T.founder.profile(prof(false));assert(!$('nm2').dataset.fd&&$('av').dataset.frame==='frame:3','ordinary profile keeps its own frame');
+ const card=p=>{$('dB').innerHTML='<h2 id="pcNm"></h2>';T.founder.card(p);return $('dB').querySelector('.fdU')};
+ assert(card({founder:true,username:'owner_uz'})?.textContent==='@owner_uz','username on the founder card');
+ assert(!card({founder:false,username:'owner_uz'})&&!card({founder:true})&&!card({founder:true,username:'a/b?<i>'}),'only for the founder, only a valid one');
+
+ T.founder.profile(prof(true));d.querySelector('[data-go="profile"]').click();assert($('nm2').textContent==='Ali','no #tag in the founder name');assert($('nm2').dataset.fd&&$('av').dataset.frame==='founder','own profile');
+ T.founder.profile(prof(false));d.querySelector('[data-go="profile"]').click();assert($('nm2').textContent==='Ali#7','other names keep the #tag');assert(!$('nm2').dataset.fd&&$('av').dataset.frame==='frame:3','ordinary profile keeps its own frame');
  assert(T.frames.items().length===10,'the founder frame is not in the shop');
 }catch(e){errs.push(e.stack)}console.log('errs',errs);process.exit(0)},1500);
