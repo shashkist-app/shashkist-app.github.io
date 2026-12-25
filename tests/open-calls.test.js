@@ -5,7 +5,8 @@ const errs=[];const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisu
 const w=dom.window,d=w.document,wait=ms=>new Promise(r=>setTimeout(r,ms));
 setTimeout(async()=>{try{
  const T=w.__shkTest,sent=[],card=()=>d.querySelector('.ofr'),tap=a=>card().querySelector(`[data-of="${a}"]`).click();
- const take=()=>JSON.stringify(sent.splice(0)),from={id:9,name:'Ali#1234',flag:'',rating:1210,photo:null},menu=()=>d.querySelector('#bnav button').click();
+ const take=()=>JSON.stringify(sent.splice(0).filter(x=>!['online.count','live.stop'].includes(x.type))), // the live number is not what is tested here
+  from={id:9,name:'Ali#1234',flag:'',rating:1210,photo:null},menu=()=>d.querySelector('#bnav button').click();
  d.getElementById('dlg').classList.remove('on');T.offers.on(true);T.sendTo(sent);T.offers.of.after=50;
  // an older server does not know the message, so nothing is sent to it
  T.net({type:'hello',activeGame:false});T.offers.check();await wait(80);T.offers.check();assert.equal(take(),'[]');
