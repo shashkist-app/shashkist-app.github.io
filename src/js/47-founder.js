@@ -36,8 +36,7 @@ const _rFd=render;render=function(id){const r=_rFd(id);if(id==='profile'||id==='
   const n=row.querySelector('.x,.nm'),a=row.querySelector('.av3');fdName(n,true);founderMark(n,true);if(a)a.dataset.frame='founder'}))
   const me=$('ldMe');if(me&&!me.hidden&&S.founder){fdName(me.querySelector('.x b'),true);founderMark(me.querySelector('.x'),true);me.querySelector('.av3').dataset.frame='founder'}}
  return r};
-// dialogs: a challenge or an open call from the founder
+// dialogs: a challenge from the founder
 const _dgFd=dialog;dialog=function(...a){founderMark($('dT'),false);return _dgFd(...a)};
 const _ciFd=challengeIncoming;challengeIncoming=function(m){_ciFd(m);founderMark($('dT'),m.from.founder)};
-handle('mm.call',m=>{if(m.from.founder&&!(NET.game&&!over))setTimeout(()=>{if($('dT').textContent.includes(m.from.name))founderMark($('dT'),true)},0)});
 Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g),card:p=>founderCard(p)}}); // test hook
