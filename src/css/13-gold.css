@@ -39,7 +39,6 @@ h1,h2{color:#f1dba8}
 .retG{display:inline-flex;align-items:center;gap:8px}.retG svg.gi{stroke:#fff;width:18px;height:18px}
 /* game: player cards, timer, captured */
 .pl{border:1px solid var(--gline)}
-#pMe{box-shadow:0 0 18px -6px #e8c27a66}
 .tm{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px}.tm svg.gi{width:19px;height:19px;stroke:url(#giR)}
 .capn{display:inline-flex;align-items:center;gap:4px}.capn svg.gi{width:15px;height:15px}
 /* game controls: 4 icon tiles, then Draw (gold) and Resign (rose) */

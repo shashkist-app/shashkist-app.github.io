@@ -174,8 +174,6 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 /* calm game screen: board first, chat tools open on demand */
 #s-game #chat{position:relative;min-height:64px}
 .pl{position:relative}
-.away{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:inherit;background:#2a1d1d;padding:0 14px;border:1px solid #ef8f8666;font-weight:700;font-size:15px}.away span:first-child{white-space:nowrap}
-.away b{font-family:Fredoka,Nunito,sans-serif;font-size:26px;color:#ef8f86;min-width:36px;text-align:center}
 .bub{position:absolute;left:64px;right:8px;z-index:7;background:#fff;color:#1b1d24;font-weight:600;font-size:16px;line-height:1.25;padding:8px 12px;border-radius:14px;box-shadow:0 6px 18px #0008;animation:bubIn .18s ease-out;pointer-events:none;word-break:break-word;width:max-content;max-width:calc(100% - 72px)}
 .bub.emo{font-size:30px;padding:4px 10px}
 #pOpp .bub{top:calc(100% - 6px);border-top-left-radius:4px}
@@ -438,7 +436,6 @@ h1,h2{color:#f1dba8}
 .retG{display:inline-flex;align-items:center;gap:8px}.retG svg.gi{stroke:#fff;width:18px;height:18px}
 /* game: player cards, timer, captured */
 .pl{border:1px solid var(--gline)}
-#pMe{box-shadow:0 0 18px -6px #e8c27a66}
 .tm{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px}.tm svg.gi{width:19px;height:19px;stroke:url(#giR)}
 .capn{display:inline-flex;align-items:center;gap:4px}.capn svg.gi{width:15px;height:15px}
 /* game controls: 4 icon tiles, then Draw (gold) and Resign (rose) */
@@ -814,6 +811,32 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .hasPh{color:transparent!important}
 .wl .av3{width:24px;height:24px;font-size:11px}
 .wl .gp{margin:3px 0}
+
+/* 25-turn-note.css */
+/* whose turn: the active player's card lights up in gold with a short note under the clock, the other card steps back.
+   The note's line is always reserved, so the cards keep their height and the board never moves. */
+.rt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex:none}
+.rt .tm{min-height:24px}
+.ts{display:inline-flex;align-items:center;gap:6px;min-height:17px;font-weight:800;font-size:13px;line-height:1.3;color:#f1dba8;white-space:nowrap}
+.ts svg.gi{width:16px;height:16px}[dir=rtl] .ts svg.go{transform:scaleX(-1)}
+.dots{display:inline-flex;gap:3px}.dots i{width:5px;height:5px;border-radius:50%;background:#e8c27a;animation:tdot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+#s-game .pl{transition:box-shadow .25s,border-color .25s}
+#s-game .pl .x{min-width:0}#s-game .pl .cap{white-space:nowrap;overflow:hidden}
+#s-game .pl .x,#s-game .pl .av{transition:opacity .25s}
+#s-game .pl.turn{border-color:#e8c27a;background:linear-gradient(90deg,var(--pan) 35%,#3a2f1a);box-shadow:0 0 0 1.5px #e8c27a,0 0 20px -4px #e8c27a99}
+[dir=rtl] #s-game .pl.turn{background:linear-gradient(270deg,var(--pan) 35%,#3a2f1a)}
+#s-game .pl.idle>.x,#s-game .pl.idle>.av{opacity:.6}
+/* the opponent lost connection: their clock counts down to my win */
+#s-game .pl.off{border-color:#ef8f8699}#s-game .pl.off .ts,#s-game .pl.off .tm{color:#ef8f86}
+#s-game .pl.off:not(.turn){box-shadow:none}
+/* the hint lies over the captured count, so the card keeps its height */
+#pOpp .x{position:relative}#s-game #gOaw{display:none;position:absolute;inset-inline:0;bottom:0;text-overflow:ellipsis}
+#s-game .pl.off #gOc{visibility:hidden}#s-game .pl.off #gOaw{display:block}
+/* watching a live game */
+.wpl.turn #wBlack,.wpl.turn #wWhite{color:#f1dba8}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.8}}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -881,7 +904,7 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
  <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 id="wTitle"></h2>
  <div id="wListBox"><div class="card" id="wList"></div><p class="mut" id="wHint"></p></div>
- <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="mut" id="wTurn"></span></div></div>
+ <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="ts" id="wTurnB"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="ts" id="wTurn"></span></div></div>
 </section>
 <section class="scr" id="s-tasks">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
@@ -973,9 +996,9 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 </section>
 
 <section class="scr" id="s-game">
- <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
+ <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div><div class="cap" id="gOaw"></div></div><div class="rt"><div class="tm" id="tOpp"></div><div class="ts" id="nOpp"></div></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
- <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
+ <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="rt"><div class="tm" id="tMe"></div><div class="ts" id="nMe"></div></div></div>
  <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs" aria-live="polite"></div>
   <div id="emoBar" class="sheet" hidden><div class="seg" role="tablist"><button data-seg="phr" role="tab" aria-selected="false" data-ct="segP"></button><button data-seg="stk" class="on" role="tab" aria-selected="true" data-ct="segS"></button></div>
@@ -1782,9 +1805,9 @@ netInit().finally(bootDone);
 
 // ===== 14-spectate.js
 // ------------------------------------------------------------ spectator mode (online only)
-const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
- ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
- en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
+const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin'],
+ ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.'],
+ en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching']};
 const wt=i=>(WT[S.lang]||(S.lang==='uzc'?deep(WT.uz,cyrS):S.lang==='kaa'?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
 const W={on:false,id:null,timer:null};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
@@ -1797,7 +1820,7 @@ function watchList(games){if(W.id)return;
 function watchState(m){if(!W.id||m.gameId!==W.id)return false;
  $('wListBox').hidden=true;$('wGame').hidden=false;
  $('wWhite').textContent='⚪ '+noTag(m.white.name)+' · '+m.white.rating;$('wBlack').textContent='⚫ '+noTag(m.black.name)+' · '+m.black.rating;
- $('wInfo').textContent=m.moveNo+' '+wt(4);$('wTurn').textContent=m.turn==='WHITE'?wt(6):wt(7);
+ $('wInfo').textContent=m.moveNo+' '+wt(4);
  const lm=m.lastMove?m.lastMove.map(q=>q.join()):[];let h='';
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;
   h+=`<div class="c ${(r+c)%2?'d':'l'} ${lm.includes(k)?'last':''}">${v?`<div class="p ${v>0?'w':'b'}">${Math.abs(v)===2?'<span class="cr">♛</span>':''}</div>`:''}</div>`}
@@ -2016,17 +2039,16 @@ handle('mm.call',m=>{if(NET.game&&!over)return true;const f=m.from,id=++callOpen
 handle('mm.call.gone',()=>{toastG('⌛ '+cl(4));return true});
 
 // ===== 26-heartbeat-away.js
-// ------------------------------------------------------------ heartbeat + "opponent offline" countdown on their panel
+// ------------------------------------------------------------ heartbeat + "opponent offline" countdown
 setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},5000);
 addEventListener('pagehide',()=>{try{NET.ws&&NET.ws.close()}catch(_){}});
-const AW={uz:['Raqib oflayn','qaytmasa, siz yutasiz'],ru:['Соперник офлайн','если не вернётся — победа ваша'],en:['Opponent offline','if they don\'t return, you win']};
-const aw=i=>(AW[S.lang]||(S.lang==='uzc'?deep(AW.uz,cyrS):S.lang==='kaa'?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en))[i];
-let awayIv=null;
-const clearAway=()=>{clearInterval(awayIv);awayIv=null;$('pOpp')?.querySelector('.away')?.remove()};
+const AW={uz:'qaytmasa, siz yutasiz',ru:'если не вернётся — победа ваша',en:'if they don\'t return, you win'};
+const aw=()=>AW[S.lang]||(S.lang==='uzc'?deep(AW.uz,cyrS):S.lang==='kaa'?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en);
+let awayIv=null,awayLeft=null; // seconds until the absent opponent loses; null while they are here. Painted by 50-turn-note.js
+const clearAway=()=>{clearInterval(awayIv);awayIv=null;if(awayLeft!==null){awayLeft=null;paintTurn()}};
 handle('opponent.away',m=>{clearAway();clearInterval(oppIv);$('oppBar')?.remove();
-  let left=+m.data||30;const el=document.createElement('div');el.className='away';
-  const tk=()=>{el.innerHTML=`<span>📴 ${aw(0)}</span><b>${Math.max(0,left)}</b><span class="mut" style="font-size:12px">${aw(1)}</span>`;if(--left<0)clearInterval(awayIv)};
-  tk();$('pOpp').append(el);awayIv=setInterval(tk,1000);try{vib('n','warning')}catch(_){}return true});
+  awayLeft=+m.data||30;paintTurn();awayIv=setInterval(()=>{if(awayLeft>0)awayLeft--;else clearInterval(awayIv);paintTurn()},1000);
+  try{vib('n','warning')}catch(_){}return true});
 handle('opponent.back',()=>{clearAway()});
 handle('game.end',()=>{clearAway()});
 const _sh6=show;show=function(id){if(id!=='game')clearAway();return _sh6(id)};
@@ -2212,7 +2234,7 @@ const LG={uz:['O\'yin uzildi','Server qayta ishga tushdi yoki aloqa uzildi. Bu o
 const lg=i=>(LG[S.lang]||(S.lang==='uzc'?deep(LG.uz,cyrS):S.lang==='kaa'?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
 
 function gameLost(){if(!NET.game||over)return;
- NET.game=null;over=true;S.active=false;clearInterval(timer);guardExit(false);
+ NET.game=null;over=true;S.active=false;clearInterval(timer);paintTurn();guardExit(false);
  dialog('📡',lg(0),`<p class="mut">${lg(1)}</p>`,[[lg(2),()=>show('menu'),1]])}
 
 handle('hello',m=>{if(!m.activeGame)gameLost()});   // reconnected and the server has no game for us
@@ -2974,6 +2996,60 @@ const _wlPh=watchList;watchList=function(g){_wlPh(g);if(W.id)return;g.forEach(q=
  const a=document.querySelectorAll(`#wList [data-w="${q.id}"] .av3`);photoOver(a[0],q.whitePhoto);photoOver(a[1],q.blackPhoto)})};
 after('mm.found',m=>avatarInto($('oav'),m.opponent.photo,m.opponent.name));
 Object.assign(window.__shkTest||{},{photos:LPH}); // test hook
+
+// ===== 50-turn-note.js
+// ------------------------------------------------------------ whose turn it is: a note under the clock of the active player
+// "Thinking", "Your turn", "Must capture" or "No connection". Same for the computer, online and friend games;
+// spectators see it on the seat that is to move.
+const TN={ // thinking, your turn, must capture, opponent lost connection
+ uz:['O\'ylayapti','Navbat sizda','Urish shart','Aloqa uzildi'],
+ kaa:['Oylanıp atır','Gezek sizde','Urıw shárt','Baylanıs úzildi'],
+ ru:['Думает','Ваш ход','Нужно бить','Нет связи'],
+ kk:['Ойланып жатыр','Кезек сізде','Ұру міндетті','Байланыс үзілді'],
+ ky:['Ойлонуп жатат','Кезек сизде','Уруу керек','Байланыш үзүлдү'],
+ tg:['Фикр мекунад','Навбати шумо','Задан ҳатмист','Алоқа канда шуд'],
+ tk:['Oýlanýar','Nobat sizde','Urmak hökman','Baglanyşyk ýok'],
+ az:['Düşünür','Növbə sizdə','Vurmaq şərtdir','Əlaqə kəsildi'],
+ en:['Thinking','Your turn','Must capture','Offline'],
+ fa:['در حال فکر','نوبت شما','زدن اجباری','اتصال قطع شد'],
+ ps:['فکر کوي','ستاسو وار','وهل لازم دي','اړیکه پرې شوه'],
+ ug:['ئويلاۋاتىدۇ','نۆۋەت سىزدە','يېيىش شەرت','ئالاقە ئۈزۈلدى']};
+TN.uzc=deep(TN.uz,cyrS);
+const tn=i=>(TN[S.lang]||TN.en)[i];
+const DOTS='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+const GO='<svg class="gi go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+// written only when it changes: the clock repaints every second and must not restart the dots
+const noteSet=(el,html)=>{if(el&&el._h!==html){el._h=html;el.innerHTML=html}};
+
+let tnSince=0,tnMine=null,tnOff=false; // when the opponent began to think; whose turn was painted last; were they offline
+const LONG_WAIT=3000; // a quick reply needs no signal: the player is still looking at the board
+function paintTurn(){if(!B)return;const live=!over,mine=turn===1,off=awayLeft!==null&&live;
+ const my=live&&mine,op=live&&!mine;
+ $('pMe').classList.toggle('turn',my);$('pOpp').classList.toggle('turn',op);
+ $('pMe').classList.toggle('idle',op);$('pOpp').classList.toggle('idle',my&&!off);$('pOpp').classList.toggle('off',off);
+ noteSet($('nMe'),my?(legal?.[0]?.cap.length?gi('target')+tn(2):GO+tn(1)):'');
+ noteSet($('nOpp'),off?tn(3):op?tn(0)+DOTS:'');
+ if(off){$('tOpp').innerHTML=gi('clock')+awayLeft;$('gOaw').textContent=aw()}
+ else if(tnOff)$('tOpp').innerHTML=op?gi('clock')+left:'';
+ tnOff=off;
+ if(!live){tnMine=null;return}
+ if(tnMine===mine)return;
+ if(mine&&tnMine===false&&Date.now()-tnSince>=LONG_WAIT)turnSignal();
+ if(!mine)tnSince=Date.now();
+ tnMine=mine}
+/** A soft two-note bell (silent when the game sound is off) and a light vibration: the opponent has moved at last. */
+function turnSignal(){bell(784,.12,.05);bell(1046,.26,.05);vib('n','success')}
+
+const _tkTn=tick;tick=function(){const r=_tkTn();paintTurn();return r};
+const _drTn=draw;draw=function(){const r=_drTn.apply(this,arguments);if(over)paintTurn();return r};
+const _fnTn=finish;finish=function(){const r=_fnTn.apply(this,arguments);paintTurn();return r};
+const _ngTn=newGame;newGame=function(){tnMine=null;return _ngTn.apply(this,arguments)};
+
+// spectators
+const _wsTn=watchState;watchState=function(m){const r=_wsTn(m);if(r)paintWatch(m.result&&m.result!=='ONGOING'?null:m.turn);return r};
+function paintWatch(side){[['wTurn','WHITE'],['wTurnB','BLACK']].forEach(([id,s])=>{const on=side===s;noteSet($(id),on?tn(0)+DOTS:'');$(id).parentElement.classList.toggle('turn',on)})}
+handle('watch.end',m=>{if(W.id===m.gameId)paintWatch(null)});
+Object.assign(window.__shkTest||{},{turnNote:{texts:TN,lang:l=>{S.lang=l;paintTurn()},onSignal:f=>{turnSignal=f},ago:ms=>{tnSince-=ms}}}); // test hook
 
 }
 </script>

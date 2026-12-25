@@ -6,7 +6,7 @@ const LG={uz:['O\'yin uzildi','Server qayta ishga tushdi yoki aloqa uzildi. Bu o
 const lg=i=>(LG[S.lang]||(S.lang==='uzc'?deep(LG.uz,cyrS):S.lang==='kaa'?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
 
 function gameLost(){if(!NET.game||over)return;
- NET.game=null;over=true;S.active=false;clearInterval(timer);guardExit(false);
+ NET.game=null;over=true;S.active=false;clearInterval(timer);paintTurn();guardExit(false);
  dialog('📡',lg(0),`<p class="mut">${lg(1)}</p>`,[[lg(2),()=>show('menu'),1]])}
 
 handle('hello',m=>{if(!m.activeGame)gameLost()});   // reconnected and the server has no game for us
