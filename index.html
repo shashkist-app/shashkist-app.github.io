@@ -861,7 +861,7 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 data-t="top"></h2>
  <div class="tabs" id="ltabs"></div><div class="firstG" id="firstR" hidden></div>
- <div class="mut" data-t="sample"></div>
+ <div class="mut" id="topNote"></div>
  <div class="card" id="lead"></div>
 </section>
 <section class="scr" id="s-players">
@@ -1238,7 +1238,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 const full=()=>S.founder?S.name:S.name+'#'+S.tag; // the founder has a label instead of a #tag
 function applySkin(){const k=SKINS[S.skin],r=document.documentElement.style;r.setProperty('--lt',k.lt);r.setProperty('--dk',k.dk);r.setProperty('--frame',k.fr);const q=PIECES[S.pskin],inGame=document.getElementById('s-game')?.classList.contains('on'),oq=PIECES[(inGame&&S.showOpp!==false&&opp)?opp.ps:S.pskin]||q;['wA','wB','wE','wk'].forEach(x=>r.setProperty('--'+x,q[x]));['bA','bB','bE','bk'].forEach(x=>r.setProperty('--'+x,oq[x]))}
 function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.documentElement.dir=RTL.has(S.lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langB').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.3 5 3.3 8.5s-1 6.2-3.3 8.5c-2.3-2.3-3.3-5-3.3-8.5s1-6.2 3.3-8.5z"/></svg>'+(LSHORT[S.lang]||S.lang.toUpperCase())}
-let ltab=0;
+let ltab=1; // rating tab: 0 week, 1 all, 2 country
 function render(id){i18n();applySkin();
  ['av','av2','gMav'].forEach(i=>$(i).textContent=S.name[0].toUpperCase());
  $('nm').textContent=full();$('rt').textContent=S.rating;$('league').textContent=league(S.rating);$('coins').textContent=$('coins2').textContent=S.coins;
@@ -1253,8 +1253,9 @@ function render(id){i18n();applySkin();
   $('achL').innerHTML=t('ach').map((x,i)=>{const ok=[S.w>=1,S.w>=10,S.maxStreak>=3,S.rating>=1400,S.games>=50,S.bought][i];return `<div class="lb" style="opacity:${ok?1:.4}">${gm(['trophy','medal','flame','gem','pad','bag'][i])}<span class="x">${x}</span><b class="achS">${gi(ok?'check':'lock')}</b></div>`}).join('');
   $('hist').innerHTML=(NET.on?(NET.hist||[]):S.hist.slice(-8).reverse()).length?(NET.on?(NET.hist||[]).slice(0,8):S.hist.slice(-8).reverse()).map(h=>`<div class="lb"><span>${h.r==='w'?'🏆':h.r==='l'?'❌':'🤝'}</span><div class="x">${esc(h.o)}</div><b class="${h.d>=0?'up':'dn'}">${h.d>=0?'+':''}${h.d}</b></div>`).join(''):`<p class="mut">${t('noGames')}</p>`}
  if(id==='rating'){$('ltabs').innerHTML=[t('week'),t('all'),t('country')].map((x,i)=>`<button class="${i===ltab?'on':''}" data-lt="${i}">${x}</button>`).join('');
-  let rows=NET.on?(NET.top||[]).map(r=>[r.founder?r.name:r.name+'#'+r.tag,flagOf(r.country),r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');if(NET.on&&!NET.topBusy){NET.topBusy=1;api('/leaderboard'+(ltab===2&&S.country?'?country='+S.country:'')).then(r=>{NET.top=r.top;NET.topBusy=0;if($('s-rating').classList.contains('on'))render('rating')}).catch(()=>NET.topBusy=0)}
-  rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?gmed(i):i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
+  if(NET.on)loadTop();paintTopNote();
+  let rows=NET.on?(NET.top||[]).map(r=>[r.founder?r.name:r.name+'#'+r.tag,flagOf(r.country),r.gain??r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');
+  rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?gmed(i):i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${NET.on&&ltab===0?'+':''}${r[2]}</b></div>`).join('')||topEmpty()}
  if(id==='tasks')$('taskL').innerHTML=t('tasksL').map((x,i)=>{const v=Math.min(S.tasks.v[i],TGOAL[i]),dn=v>=TGOAL[i],g=S.tasks.got[i];
   return `<div class="task"><div class="x"><b>${x}</b><div class="mut">${v}/${TGOAL[i]} · +${TREW[i]} 🪙</div><div class="prog"><i style="width:${v/TGOAL[i]*100}%"></i></div></div><button class="${dn&&!g?'pri':''}" data-tk="${i}" ${!dn||g?'disabled':''}>${g?'✓':t('take')}</button></div>`}).join('');
  if(id==='shop'){const boards=SKINS.map((k,i)=>{const own=S.owned.includes(i);
@@ -1314,7 +1315,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function addCoins(n){S.coins+=n;save();sfx.coin();vib('n','success');render(document.querySelector('.scr.on').id.slice(2))}
 function task(i,n=1){S.tasks.v[i]+=n;save()}
 document.addEventListener('click',e=>{
- const lt=e.target.closest('[data-lt]');if(lt){ltab=+lt.dataset.lt;render('rating')}
+ const lt=e.target.closest('[data-lt]');if(lt)openTop(+lt.dataset.lt)
  const tk=e.target.closest('[data-tk]');if(tk){const i=+tk.dataset.tk;if(NET.on){if(tk.disabled)return;tk.disabled=true;api('/tasks/'+i+'/claim',{}).then(()=>{sfx.coin();netRefresh()}).catch(e=>{tk.disabled=false;netErr(e)});return}S.tasks.got[i]=1;addCoins(TREW[i])}
  const st=e.target.closest('[data-st]');if(st){stab=+st.dataset.st;render('shop');return}
  const buyX=(list,own,key,i)=>{const q=list[i];if(NET.on){netBuy({PIECES:'piece',CROWNS:'crown',EFX:'effect'}[list===PIECES?'PIECES':list===CROWNS?'CROWNS':'EFX']+':'+i,q.p);return}if(own.includes(i)){S[key]=i;save();render('shop');return}if(q.p<0){show('pay');return}if(S.coins>=q.p){S.coins-=q.p;own.push(i);S.bought=1;S[key]=i;save();sfx.coin();confetti();render('shop')}else dialog('🪙',t('noCoins'),'',[[t('adT'),()=>{show('tasks');$('adB').click()},1],['OK',()=>{}]])};
@@ -2757,6 +2758,29 @@ handle('friend.arrived',m=>{if(NET.game&&!over)return true;vib('n','success');
  if($('dlg').classList.contains('on')){toastG('🤝 '+fw(2)+': '+m.name);return true} // never replace a window the player is using
  dialog('🤝',fw(2),`<p class="mut">${esc(fw(3,m.name))}</p>`,[[fw(4),()=>{}],[fw(5),()=>challengeSend(+m.id),1]]);return true});
 Object.assign(window.__shkTest||{},{sendTo:a=>{NET.ws={readyState:1,send:x=>a.push(JSON.parse(x))}}}); // test hook
+
+// ===== 45a-rating-tabs.js
+// ---------- rating tabs: week (points won since Monday), all, own country. The server counts all three.
+// Each tab keeps its own list, so a slow answer for one tab never lands in another.
+const TOP_SCOPES=['week','all','country'],TOP_FRESH_MS=15000;
+const RTAB={uz:{week:'Shu hafta yig\'ilgan ochkolar. Har dushanba yangidan boshlanadi.',weekE:'Bu hafta hali hech kim ochko to\'plamadi. Birinchi bo\'ling!',countryE:'Mamlakatingiz hali aniqlanmadi',load:'Yuklanmoqda…',fail:'Yuklab bo\'lmadi. Birozdan keyin qayta kiring.'},
+ ru:{week:'Очки, набранные за эту неделю. Каждый понедельник счёт начинается заново.',weekE:'На этой неделе ещё никто не набрал очков. Будьте первым!',countryE:'Ваша страна пока не определена',load:'Загрузка…',fail:'Не удалось загрузить. Зайдите чуть позже.'},
+ en:{week:'Points won this week. The count starts again every Monday.',weekE:'Nobody has won points this week yet. Be the first!',countryE:'Your country is not known yet',load:'Loading…',fail:'Could not load. Please try again a little later.'}};
+const rtT=k=>(RTAB[S.lang]||(S.lang==='uzc'?deep(RTAB.uz,cyrS):S.lang==='kaa'?RTAB.uz:['kk','ky','tg','tk','az'].includes(S.lang)?RTAB.ru:RTAB.en))[k];
+const topNow=()=>(NET.tops||={})[TOP_SCOPES[ltab]]||={};
+/** NET.top is the list on screen. Opening a tab shows what we already have for it. */
+function openTop(i){ltab=i;NET.top=topNow().list||[];render('rating')}
+/** Asks the server only when the open tab's list is older than 15 s. */
+function loadTop(){const scope=TOP_SCOPES[ltab],c=topNow();
+ if(c.busy||Date.now()-(c.at||0)<TOP_FRESH_MS)return;c.busy=true;
+ api('/leaderboard?scope='+scope).then(r=>{
+  if(!r.scope){NET.topOld=true;ltab=1;(NET.tops.all||={}).list=r.top;NET.tops.all.at=Date.now()} // server not updated yet: it only knows the full list
+  else{c.list=r.top;c.country=r.country}c.fail=false;if(TOP_SCOPES[ltab]===scope||!r.scope)NET.top=r.top}).catch(()=>{c.fail=true})
+  .finally(()=>{c.busy=false;c.at=Date.now();if($('s-rating').classList.contains('on'))render('rating')})}
+function paintTopNote(){$('ltabs').hidden=!!(NET.on&&NET.topOld);const n=$('topNote'),c=NET.on&&topNow().country;
+ n.textContent=!NET.on?t('sample'):ltab===0?rtT('week'):ltab===2&&c?flagOf(c)+' '+c:'';n.hidden=!n.textContent}
+function topEmpty(){const c=topNow();return `<p class="mut">${c.list?ltab===0?rtT('weekE'):ltab===2&&!c.country?rtT('countryE'):t('noGames'):rtT(c.fail?'fail':'load')}</p>`}
+Object.assign(window.__shkTest||{},{ratingTabs:{on:v=>{NET.on=v;NET.tops=null;NET.top=[];NET.topOld=false}}}); // test hook
 
 // ===== 46-story-share.js
 // ---------- "Storiga" after a win or draw: one sheet to post the picture to a Telegram or an Instagram Story.
