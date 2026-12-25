@@ -12,9 +12,9 @@ const prof=f=>({name:'Ali',tag:7,rating:1250,coins:0,wins:0,losses:0,draws:0,gam
 setTimeout(()=>{try{
  const T=w.__shkTest;
  T.net(state('g1',P(5,'Doston#1',true)));
- assert($('gOst').dataset.fd&&$('gOnm').classList.contains('fdN')&&$('gOav').dataset.frame==='founder','founder is marked in a game');
+ assert($('gOst').dataset.fd==='CREATOR'&&$('gOnm').classList.contains('fdN')&&$('gOav').dataset.frame==='founder','founder is marked in a game');
  assert(!$('gMst').dataset.fd,'the other player is not');
- T.net(state('g2',P(6,'ASOSCHI#2',false)));
+ T.net(state('g2',P(6,'CREATOR#2',false)));
  assert(!$('gOst').dataset.fd&&!$('gOnm').classList.contains('fdN')&&$('gOav').dataset.frame==='frame:3','a name does not give the label, and it is gone in the next game');
 
  T.net({type:'players.online',total:2,players:[P(5,'Doston#1',true),P(6,'Vali#2',false)]});
