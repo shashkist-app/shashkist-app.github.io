@@ -36,7 +36,9 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
   ()=>ring(44,8,'rose')+dots(51,40,1,'rose')+laurel(52,205,320,9,'gold',-1)+laurel(52,155,40,9,'gold',1)+gem(180,44,5.2,'ruby','gold',1)+[30,330,90,270].map(a=>gem(a,44,2.4,'ruby','rose')).join(''),
   ()=>laurel(52,195,325,10,'gold',-1)+laurel(52,165,35,10,'gold',1)+ring(44,9,'gold')+'<circle cx="60" cy="60" r="38.2" fill="none" stroke="#e5193f"/>'+[45,90,135,225,270,315].map(a=>gem(a,44,2.3,'diam')).join('')+gem(180,46,6,'ruby','gold',1)+crown('gold','ruby'),
   ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph'),
-  ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam')];
+  ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam'),
+  // 10: the founder's frame (47-founder.js). Not in FR_ITEMS: it is never sold, the server only marks the owner's account
+  ()=>laurel(52,190,325,10,'gold',-1)+laurel(52,170,35,10,'gold',1)+ring(43,8,'gold')+'<circle cx="60" cy="60" r="43" fill="none" stroke="#14120c" stroke-width="2.4"/><g transform="translate(44 87) scale(1.35)"><path d="M12 1.2C14.8 3.1 17.8 4 21 4.1V11.6C21 17 17.2 20.8 12 23C6.8 20.8 3 17 3 11.6V4.1C6.2 4 9.2 3.1 12 1.2Z" fill="url(#gold)" stroke="#2a1a05" stroke-width=".8"/><circle cx="12" cy="11.6" r="5.6" fill="#17130a"/><circle cx="12" cy="11.6" r="3.1" fill="none" stroke="#f2cc6a" stroke-width="1.3"/></g>'];
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>${defs}</defs>${(art[i]||art[0])()}</svg>`}
 // one CSS rule per frame: .av[data-frame="frame:N"]::after shows it, so it survives the avatar's photo/letter being redrawn
 (function(){const st=document.createElement('style');st.id='frameCss';
@@ -44,16 +46,17 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
  document.head.appendChild(st)})();
 const frIdx=c=>{const m=/^frame:(\d)$/.exec(c||'');return m&&+m[1]<FR_ITEMS.length?+m[1]:0};
 // frame:0 keeps the avatar's normal look
-function setFrame(el,code){if(!el)return;const i=frIdx(code);if(i)el.dataset.frame='frame:'+i;else delete el.dataset.frame}
+function setFrame(el,code){if(!el)return;if(code==='founder'){el.dataset.frame=code;return}const i=frIdx(code);if(i)el.dataset.frame='frame:'+i;else delete el.dataset.frame}
 function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url||S.photo):null}
-function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),S.frame))}
+const myFrame=()=>S.founder?'founder':S.frame,frameOf=p=>p.founder?'founder':p.frame;
+function paintMyFrames(){['av','av2','sAv','gMav'].forEach(k=>setFrame($(k),myFrame()))}
 
-const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.ownedCodes=p.owned||[];S.leagueName=p.league;
+const _apFr=applyProfile;applyProfile=function(p){_apFr(p);S.frame=p.equipped?.frame||'frame:0';S.founder=!!p.founder;S.ownedCodes=p.owned||[];S.leagueName=p.league;
  if(!NET.frCat)api('/catalog').then(c=>{const f=(c.items||[]).filter(x=>x.type==='FRAME');if(f.length){FR_ITEMS=f.map(x=>({code:x.code,index:x.index,coins:x.coins,stars:x.stars||0,league:x.league||null,premium:!!x.premiumOnly}));NET.frCat=1;if($('s-frames').classList.contains('on'))paintFrames()}}).catch(()=>{});
  paintMyFrames();if($('s-frames')?.classList.contains('on'))paintFrames()};
 // opponent's frame comes with the game state; the player card shows it too
-const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?o.frame:null);setFrame($('gMav'),S.frame)};
-const _pcFr=playerCard;playerCard=function(id){_pcFr(id);if(NET.on&&id&&id!==S.netId)api('/players/'+id).then(p=>setFrame($('pcAv'),p.frame)).catch(()=>{})};
+const _nsFr=netState;netState=function(m){_nsFr(m);const o=m.you==='WHITE'?m.black:m.white;setFrame($('gOav'),o&&!o.bot?frameOf(o):null);setFrame($('gMav'),myFrame())};
+const _pcFr=playerCard;playerCard=function(id){_pcFr(id);if(NET.on&&id&&id!==S.netId)api('/players/'+id).then(p=>setFrame($('pcAv'),frameOf(p))).catch(()=>{})};
 
 // ---- the Frames screen
 let frSel=null,frTab=0;

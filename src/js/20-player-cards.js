@@ -13,12 +13,12 @@ function playerCard(id){if(!NET.on||!id)return;
  api('/players/'+id).then(p=>{
   const on=(PL.last||[]).find(x=>x.id===id),canCh=on&&!on.playing&&!(NET.game&&!over);
   const OUT={WIN:'✅',LOSS:'❌',DRAW:'➖'};
-  dialog('','',`<div class="pc"><div class="av" id="pcAv"></div><h2 style="margin:0">${p.flag||''} ${esc(p.displayName)}${p.premium?' 👑':''}</h2>
+  dialog('','',`<div class="pc"><div class="av" id="pcAv"></div><h2 id="pcNm" style="margin:0">${p.flag||''} ${esc(p.displayName)}${p.premium?' 👑':''}</h2>
    <div class="lg">⭐ ${p.rating} · ${esc(league(p.rating))}</div><div class="mut">${pc(11)} ${p.level}${p.rank?` · ${pc(5)} #${p.rank}`:''}</div>
    <div class="gr"><div><b>${p.games}</b><span class="mut">${pc(1)}</span></div><div><b>${p.winRate}%</b><span class="mut">${pc(2)}</span></div><div><b>${p.maxStreak}</b><span class="mut">${pc(3)}</span></div></div>
    <div class="mut">${pc(4)}</div><div class="lst">${p.last.length?p.last.map(o=>OUT[o]||'').join(''):`<span class="mut" style="font-size:14px">${pc(10)}</span>`}</div></div>`,
    canCh?[[pc(7),()=>{}],['⚔️ '+pc(6),()=>challengeSend(id),1]]:[[pc(7),()=>{},1]]);
-  avatarInto($('pcAv'),p.photo,p.name)}).catch(netErr)}
+  avatarInto($('pcAv'),p.photo,p.name);founderCard(p)}).catch(netErr)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-pid]');if(!el||e.target.closest('button'))return;playerCard(+el.dataset.pid)});
 // remember the online list so the card knows whether "Challenge" makes sense
 const _pl=playersList;playersList=function(m){PL.last=m.players;return _pl(m)};
