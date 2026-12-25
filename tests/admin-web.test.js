@@ -38,6 +38,12 @@ const w=dom.window,d=w.document,wait=(ms=80)=>new Promise(r=>setTimeout(r,ms)),o
  assert(calls[calls.length-1].body.feedbackId===4,'an answer names its feedback');
  d.querySelector('[data-page="3"]').click();await wait();
  assert(calls[calls.length-1].q.startsWith('?page=3&'),'page 3 '+calls[calls.length-1].q);
+ // a block of the bot page: choices survive a redraw, and it can ask for the 10 second refresh
+ DATA['/admin/reminders']={};
+ w.eval(`MESSAGE_CARDS.push(async()=>{state.live=true;return '<input data-keep="who"><input type="checkbox" data-keep="uz">'})`);
+ d.querySelector('[data-tab=reminders]').click();await wait();
+ d.querySelector('[data-keep=who]').value='hamma';d.querySelector('[data-keep=uz]').checked=true;await w.eval('show()');
+ assert(d.querySelector('[data-keep=who]').value==='hamma'&&d.querySelector('[data-keep=uz]').checked&&w.eval('state.live'),'choices survive a redraw');
  d.querySelector('#logout').click();
  assert(!opened()&&!w.localStorage.getItem('shk_web')&&!d.querySelector('.pager'),'sign out clears the page');
  console.log('errs',errs);process.exit(0);

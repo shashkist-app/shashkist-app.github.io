@@ -134,7 +134,7 @@ const API = (window.SHASHKIST_API || "https://api.shashkist.games").replace(/\/$
 const BOT = "ShashkistGameBot";
 const tg = window.Telegram && Telegram.WebApp;
 const IN_TG = !!(tg && tg.initData);
-const state = { token: null, tab: "dash", timer: null, userQuery: "", userFilter: "", userId: null, fbStatus: "NEW", page: 1, draws: 0 };
+const state = { token: null, tab: "dash", timer: null, userQuery: "", userFilter: "", userId: null, fbStatus: "NEW", page: 1, draws: 0, live: false };
 
 // ---------------------------------------------------------------- small helpers
 const ICONS = {
@@ -234,10 +234,15 @@ const legend = (items) => `<div class="lg">${items.map(([n, c]) => `<span><i sty
 
 // redraws the page but keeps each table's sideways scroll: the first tab refreshes itself every 10 seconds
 function draw(html) {
-  const left = {};
+  const left = {}, kept = {};
+  document.querySelectorAll("#view [data-keep]").forEach((f) => { kept[f.dataset.keep] = f.type === "checkbox" || f.type === "radio" ? f.checked : f.value; });
   document.querySelectorAll("[data-tbl]").forEach((t) => { left[t.dataset.tbl] = t.scrollLeft; });
   $("#view").innerHTML = html;
   document.querySelectorAll("[data-tbl]").forEach((t) => { t.scrollLeft = left[t.dataset.tbl] || 0; });
+  document.querySelectorAll("#view [data-keep]").forEach((f) => { // a choice made on the page outlives a redraw
+    const v = kept[f.dataset.keep];
+    if (v !== undefined) f[typeof v === "boolean" ? "checked" : "value"] = v;
+  });
   $("#updated").textContent = "Yangilandi " + new Date().toLocaleTimeString("ru-RU", { timeZone: TZ });
 }
 
@@ -245,7 +250,7 @@ function draw(html) {
 function niceMax(v) { // axis top that splits into two whole steps
   if (v <= 2) return 2;
   const p = 10 ** Math.floor(Math.log10(v));
-  return [1, 2, 4, 6, 8, 10].map((x) => x * p).find((x) => x >= v && x % 2 === 0) || 10 * p;
+  return [1, 2, 3, 4, 5, 6, 8, 10].map((x) => x * p).find((x) => x >= v && x % 2 === 0) || 10 * p;
 }
 const grid = (max, y, L, W, unit) => [0, max / 2, max].map((t) => `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? "#ffffff0f" : "#ffffff2a"}"/>
   <text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}${unit}</text>`).join("");
@@ -610,7 +615,8 @@ const KIND = { DAILY: "Kunlik sovg'a", AWAY1: "1 kun kelmadi", AWAY3: "3 kun kel
 const BOT_STATUS = { SENT: "Yuborildi", QUEUED: "Navbatda", FAILED: "Yetmadi", SKIPPED: "O'tkazib yuborildi", DRY: "Telegram o'chiq" };
 const returnsTable = (r) => table("returns", [["Xabar"], ["Yetdi", "n"], ["Yetmadi", "n"], ["Qaytdi", "n"]],
   (r.returns || []).map((x) => [esc(KIND[x.kind] || x.kind), fmt(x.sent), fmt(x.failed), share(x.returned, x.sent)]), "Hali xabar yuborilmagan");
-// each block of the page is one function: add a new one to this list to extend the page
+// Each block of the page is one function (may be async): add a new one to this list to extend the page.
+// state.live = true inside it redraws the page every 10 seconds; a field with a unique data-keep="name" keeps its value.
 const MESSAGE_CARDS = [
   (r) => `<div class="g k4">${kpi("Eslatmalar", r.enabled ? "Yoqilgan" : "O'chiq")}${kpi("Navbatda", fmt(r.queued), "kunduzni kutmoqda")}
     ${kpi("O'chirib qo'yganlar", fmt(r.optedOut))}${kpi("Xabar bormaydi", fmt(r.blocked), "botni bloklagan")}</div>`,
@@ -623,7 +629,8 @@ const MESSAGE_CARDS = [
 ];
 async function renderReminders() {
   const r = await api("/admin/reminders");
-  return head("Bot xabarlari") + MESSAGE_CARDS.map((f) => f(r)).join("");
+  state.live = false; // a card sets it to true while its numbers are changing
+  return head("Bot xabarlari") + (await Promise.all(MESSAGE_CARDS.map((f) => f(r)))).join("");
 }
 
 // ---------------------------------------------------------------- menu and page switching
@@ -789,7 +796,7 @@ async function start() {
   $("#view").innerHTML = '<div class="empty">Yuklanmoqda…</div>';
   await go("dash");
   clearInterval(state.timer);
-  state.timer = setInterval(() => { if (state.tab === "dash" && !document.hidden) show(); }, 10000);
+  state.timer = setInterval(() => { if ((state.tab === "dash" || (state.tab === "reminders" && state.live)) && !document.hidden) show(); }, 10000);
 }
 start();
 </script>
