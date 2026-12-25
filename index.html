@@ -1780,15 +1780,47 @@ function bootDone(){const b=$('boot');if(!b||b.classList.contains('out'))return;
 setTimeout(bootDone,8000);
 netInit().finally(bootDone);
 
+// ===== 13a-live-lists.js
+// ---------- live lists: players online, live games, the "online" number on the home screen
+// The open screen asks once with live:true. The server then sends only what changed (players.changed, watch.changed,
+// online.count) until live.stop, another live list or the end of the connection; after a reconnect "hello" asks again.
+// A server that does not know this answers without "live": then the list is asked again on a timer (poll).
+// renew: a full copy once a minute. It also counts as the player being here, like the old timer did.
+const LIVE={menu:{ask:'online.count',poll:30000},players:{ask:'players.online',poll:8000,renew:60000},watch:{ask:'watch.list',poll:5000,renew:60000}};
+const LV={on:false,timer:null,ack:null,ackMs:8000};
+const liveScreen=()=>{const s=document.querySelector('.scr.on')?.id.slice(2);return s==='watch'&&W.id?null:LIVE[s]||null};
+const wsOpen=()=>!!NET.ws&&NET.ws.readyState===1;
+/** Call after anything that may change what is on the screen; many calls in a row make one request. */
+function liveAsk(){clearTimeout(LV.timer);LV.timer=setTimeout(liveNow,0)}
+function liveNow(){clearTimeout(LV.timer);clearTimeout(LV.ack);const k=document.hidden?null:liveScreen();
+ if(!k){if(LV.on&&wsOpen())NET.ws.send('{"type":"live.stop"}');LV.on=false;return}
+ if(!wsOpen())return; // "hello" asks when the connection is back
+ const ws=NET.ws;ws.send(JSON.stringify({type:k.ask,live:true}));
+ // no answer: the connection is dead although the browser still calls it open, so take a new one
+ LV.ack=setTimeout(()=>{if(NET.ws!==ws)return;NET.ws=null;try{ws.close()}catch(_){}connectWs()},LV.ackMs)}
+/** A full list arrived. */
+function liveGot(m){const k=liveScreen();
+ if(!k||k.ask!==m.type){if(m.live&&!k){LV.on=true;liveAsk()}return} // the screen was left before the answer came
+ clearTimeout(LV.ack);clearTimeout(LV.timer);LV.on=!!m.live;const ms=m.live?k.renew:k.poll;if(ms)LV.timer=setTimeout(liveNow,ms)}
+/** Rows with the changes applied. */
+function liveMerge(rows,m){const by=new Map(rows.map(r=>[r.id,r]));m.gone.forEach(id=>by.delete(id));m.set.forEach(r=>by.set(r.id,r));return[...by.values()]}
+// a row must not move away under a finger that is already pressing it: the list is drawn when the finger is lifted
+const PRESS={on:false,draw:null};
+function liveDraw(draw){if(PRESS.on)PRESS.draw=draw;else draw()}
+document.addEventListener('pointerdown',()=>{PRESS.on=true},true);
+['pointerup','pointercancel'].forEach(e=>document.addEventListener(e,()=>setTimeout(()=>{PRESS.on=false;const f=PRESS.draw;PRESS.draw=null;if(f)f()},50),true));
+handle('hello',()=>{LV.on=false;liveAsk()});
+document.addEventListener('visibilitychange',liveAsk);
+const _shLive=show;show=function(id){const r=_shLive(id);liveAsk();return r};
+
 // ===== 14-spectate.js
 // ------------------------------------------------------------ spectator mode (online only)
 const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
  ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
  en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
 const wt=i=>(WT[S.lang]||(S.lang==='uzc'?deep(WT.uz,cyrS):S.lang==='kaa'?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
-const W={on:false,id:null,timer:null};
-function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
- clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
+const W={on:false,id:null,games:[]};
+function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';connectWs();liveAsk()}
 // one line per player: on a shared line the second name was cut to "…" and that player seemed to be missing
 const watchSeat=(name,rating,black)=>`<div class="gp"><i class="dot${black?' b':''}"></i><span class="av3">${esc(initialOf(name))}</span><span class="nm">${esc(noTag(name))}</span><span class="mut">${rating}</span></div>`;
 function watchList(games){if(W.id)return;
@@ -1802,10 +1834,12 @@ function watchState(m){if(!W.id||m.gameId!==W.id)return false;
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;
   h+=`<div class="c ${(r+c)%2?'d':'l'} ${lm.includes(k)?'last':''}">${v?`<div class="p ${v>0?'w':'b'}">${Math.abs(v)===2?'<span class="cr">♛</span>':''}</div>`:''}</div>`}
  $('wBoard').innerHTML=h;return true}
-$('wList').addEventListener('click',e=>{const el=e.target.closest('[data-w]');if(!el)return;W.id=el.dataset.w;wsSend({type:'watch.join',gameId:W.id})});
+$('wList').addEventListener('click',e=>{const el=e.target.closest('[data-w]');if(!el)return;W.id=el.dataset.w;liveAsk();wsSend({type:'watch.join',gameId:W.id})});
 $('wBack').onclick=()=>{if(W.id){wsSend({type:'watch.leave'});watchOpen()}else show('menu')};
 const _show2=show;show=function(id){if(id!=='watch'&&W.id){wsSend({type:'watch.leave'});W.id=null}_show2(id);if(id==='watch')watchOpen();if(id==='menu'&&$('watchBtnT'))$('watchBtnT').textContent=wt(0)};
-handle('watch.list',m=>{watchList(m.games||[]);return true});
+const watchDraw=()=>liveDraw(()=>watchList(W.games));
+handle('watch.list',m=>{liveGot(m);W.games=m.games||[];watchDraw();return true});
+handle('watch.changed',m=>{W.games=liveMerge(W.games,m).sort((a,b)=>a.startedAt<b.startedAt?1:a.startedAt>b.startedAt?-1:0);watchDraw();return true});
 handle('watch.end',m=>{if(W.id===m.gameId){toastG('🏁 '+wt(3));W.id=null;setTimeout(watchOpen,1500)}return true});
 handle('game.state',m=>m.you===null&&watchState(m)===true);
 handle('error',m=>{if((m.code==='GAME_NOT_FOUND'||m.code==='WATCHERS_FULL')&&W.id){W.id=null;watchOpen();return true}});
@@ -1841,7 +1875,7 @@ const PT={uz:['Onlayn o\'yinchilar','Hozir onlayn: ','Hozircha boshqa hech kim o
  en:['Players online','Online now: ','Nobody else is online yet','Challenge','playing','Challenges you to a game','Accept','Decline','Challenge sent — waiting for an answer','Challenge declined','No answer','The player is busy right now','Players close to your rating come first']};
 const pt=i=>(PT[S.lang]||(S.lang==='uzc'?deep(PT.uz,cyrS):S.lang==='kaa'?PT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PT.ru:PT.en))[i];
 $('playersBtnT').textContent=pt(0);
-const PL={timer:null};
+const PL={list:null};
 // an outgoing challenge: the button says "waiting" from the tap until an answer, and silence is never left unexplained
 const CLGT={uz:['Kutilmoqda','Server javob bermadi, qayta bosib ko\'ring'],ru:['Ждём ответа','Сервер не ответил, попробуйте ещё раз'],en:['Waiting','No answer from the server, try again']};
 const clgT=i=>(CLGT[S.lang]||(S.lang==='uzc'?deep(CLGT.uz,cyrS):S.lang==='kaa'?CLGT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?CLGT.ru:CLGT.en))[i];
@@ -1855,8 +1889,7 @@ function challengeSend(to,blitz){
  wsSend(blitz?{type:'challenge.send',to,blitz:true}:{type:'challenge.send',to});
  // no reply at all: the connection is dead although the browser still calls it open, so take a new one
  CLG.timer=setTimeout(()=>{clgDone();toastG('⚠️ '+clgT(1));const ws=NET.ws;NET.ws=null;try{ws&&ws.close()}catch(_){}connectWs()},CLG.ackMs)}
-function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';wsSend({type:'players.online'});
- clearInterval(PL.timer);PL.timer=setInterval(()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'});else clearInterval(PL.timer)},8000)}
+function playersOpen(){$('plTitle').textContent='🟢 '+pt(0);$('plHint').textContent=pt(12);$('plList').innerHTML='…';connectWs();liveAsk()}
 function playerRow(p){
  if(p.bot)return`<div class="pr bot"><div class="av">🤖</div><div class="x"><div>${esc(p.name)} <span class="mut">· ${cpStyle(p.style)}</span></div><div class="mut">⭐ ${p.rating} · ${cpT(0)}</div></div><span class="two"><button class="go" data-ch="${p.id}">⚔️ ${pt(3)}</button><button class="go bz" data-ch="${p.id}" data-bz="1">⚡ 15s</button></span></div>`;
  return`<div class="pr"><div class="av" data-pid="${+p.id}">${esc(initialOf(p.name))}</div><div class="x" data-pid="${+p.id}"><div>${p.flag||''} ${esc(noTag(p.name))}</div><div class="mut">⭐ ${p.rating} · ${league(p.rating)}${p.idle?` · 💤 ${cpIdle()}`:''}</div></div>${p.playing?`<span class="busy">🎮 ${pt(4)}</span>`:`<button data-ch="${p.id}"${CLG.to===p.id?' disabled':''}>⚔️ ${CLG.to===p.id?clgT(0):pt(3)}</button>`}</div>`}
@@ -1867,8 +1900,12 @@ function challengeIncoming(m){vib('n','success');try{sfx.found()}catch(_){}
  dialog('⚔️',(m.from.flag||'')+' '+noTag(m.from.name),`<p class="mut">${pt(5)} · ⭐ ${m.from.rating}</p>`,
   [[pt(7),()=>wsSend({type:'challenge.answer',id:m.id,accept:false})],[pt(6),()=>wsSend({type:'challenge.answer',id:m.id,accept:true}),1]])}
 const _show3=show;show=function(id){_show3(id);if(id==='players')playersOpen();if(id==='menu'&&$('playersBtnT'))$('playersBtnT').textContent=pt(0)};
-const refreshPlayers=()=>{if($('s-players').classList.contains('on'))wsSend({type:'players.online'})};
-handle('players.online',m=>{playersList(m);return true});
+const refreshPlayers=()=>{if($('s-players').classList.contains('on'))liveAsk()};
+const playersDraw=()=>liveDraw(()=>playersList(PL.list));
+handle('players.online',m=>{liveGot(m);PL.list=m;playersDraw();return true});
+// the same order as on the server: closest rating first, the computer players stay at the end
+handle('players.changed',m=>{if(!PL.list)return true;const near=PL.list.near,far=p=>Math.abs(p.rating-near),bots=PL.list.players.filter(p=>p.bot);
+ PL.list={...PL.list,total:m.total,players:liveMerge(PL.list.players.filter(p=>!p.bot),m).sort((a,b)=>far(a)-far(b)||a.id-b.id).concat(bots)};playersDraw();return true});
 handle('challenge.incoming',m=>{challengeIncoming(m);return true});
 handle('challenge.sent',m=>{clearTimeout(CLG.timer);
  // the server says nothing when the other player disconnects, so stop waiting a little after the challenge runs out
@@ -2105,8 +2142,7 @@ function paintOnline(n){const e=$('liveN');if(!e)return;const box=e.closest('.li
  if(box)box.hidden=false;e.textContent=n.toLocaleString('ru-RU')}
 paintOnline();
 handle('hello',m=>{paintOnline(m.online)});
-handle('online.count',m=>{paintOnline(m.n);return true});
-setInterval(()=>{if(NET.on&&$('s-menu').classList.contains('on'))wsSend({type:'online.count'})},30000);
+handle('online.count',m=>{liveGot(m);paintOnline(m.n);return true});
 
 // the tournament tab is a demo until real tournaments exist on the server
 const _apHonest=applyProfile;applyProfile=function(p){_apHonest(p);const i=NAVI.findIndex(x=>x[0]==='tour');if(i>=0){NAVI.splice(i,1);bnav(document.querySelector('.scr.on')?.id.slice(2)||'menu')}};
