@@ -13,7 +13,7 @@ function i18n(){document.documentElement.lang=LHTML[S.lang]||'uz';document.docum
 let ltab=1; // rating tab: 0 week, 1 all, 2 country
 function render(id){i18n();applySkin();
  ['av','av2','gMav'].forEach(i=>$(i).textContent=initialOf(S.name));
- $('nm').textContent=full();$('rt').textContent=S.rating;$('league').textContent=league(S.rating);$('coins').textContent=$('coins2').textContent=S.coins;
+ $('nm').textContent=S.name;$('rt').textContent=S.rating;$('league').textContent=league(S.rating);$('coins').textContent=$('coins2').textContent=S.coins;
  const dd=S.day===today();$('dailyB').disabled=dd;$('dailyB').textContent=dd?t('taken'):t('take');
  const lv=lvlOf(S.xp),a=xpAt(lv),b=xpAt(lv+1);$('lvN').textContent=lv;$('xpT').textContent=(S.xp-a)+' / '+(b-a)+' XP';$('xpB').style.width=((S.xp-a)/(b-a)*100)+'%';
  const LB=[1200,1300,1500,1700,2000],li=LB.findIndex(x=>S.rating<x),lo=LB[Math.max(0,li-1)],hi=LB[li<0?4:li];
@@ -26,7 +26,7 @@ function render(id){i18n();applySkin();
   $('hist').innerHTML=(NET.on?(NET.hist||[]):S.hist.slice(-8).reverse()).length?(NET.on?(NET.hist||[]).slice(0,8):S.hist.slice(-8).reverse()).map(h=>`<div class="lb"><span>${h.r==='w'?'🏆':h.r==='l'?'❌':'🤝'}</span><div class="x">${esc(h.o)}</div><b class="${h.d>=0?'up':'dn'}">${h.d>=0?'+':''}${h.d}</b></div>`).join(''):`<p class="mut">${t('noGames')}</p>`}
  if(id==='rating'){$('ltabs').innerHTML=[t('week'),t('all'),t('country')].map((x,i)=>`<button class="${i===ltab?'on':''}" data-lt="${i}">${x}</button>`).join('');
   if(NET.on)loadTop();paintTopNote();
-  let rows=NET.on?(NET.top||[]).map(r=>[r.founder?r.name:r.name+'#'+r.tag,flagOf(r.country),r.gain??r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[r[0],r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[full(),'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');
+  let rows=NET.on?(NET.top||[]).map(r=>[r.name,flagOf(r.country),r.gain??r.rating,r.name===S.name&&r.tag===S.tag?1:0,r.id]):[...LEAD.map(r=>[noTag(r[0]),r[1],ltab===0?r[2]-200+(r[0].length*13%90):r[2]]),[S.name,'🇺🇿',S.rating,1]];if(!NET.on&&ltab===2)rows=rows.filter(r=>r[1]==='🇺🇿');
   rows.sort((a,b)=>b[2]-a[2]);$('lead').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"${r[4]&&NET.on?` data-pid="${+r[4]}"`:''}><span class="n">${i<3?gmed(i):i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${NET.on&&ltab===0?'+':''}${r[2]}</b></div>`).join('')||topEmpty()}
  if(id==='tasks')$('taskL').innerHTML=t('tasksL').map((x,i)=>{const v=Math.min(S.tasks.v[i],TGOAL[i]),dn=v>=TGOAL[i],g=S.tasks.got[i];
   return `<div class="task"><div class="x"><b>${x}</b><div class="mut">${v}/${TGOAL[i]} · +${TREW[i]} 🪙</div><div class="prog"><i style="width:${v/TGOAL[i]*100}%"></i></div></div><button class="${dn&&!g?'pri':''}" data-tk="${i}" ${!dn||g?'disabled':''}>${g?'✓':t('take')}</button></div>`}).join('');
@@ -44,7 +44,7 @@ function render(id){i18n();applySkin();
  if(id==='tour'){S.tp??=0;const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,0,0);const ms=end-new Date();
   $('tourC').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h';$('tourN').textContent=(8400+S.tag%900).toLocaleString();
   $('tourB').textContent=S.tour?t('joined'):t('join');$('tourB').disabled=!!S.tour;
-  const rows=LEAD.slice(0,10).map((r,i)=>[r[0],r[1],420-i*31]);if(S.tour)rows.push([full(),'🇺🇿',S.tp,1]);rows.sort((a,b)=>b[2]-a[2]);
+  const rows=LEAD.slice(0,10).map((r,i)=>[noTag(r[0]),r[1],420-i*31]);if(S.tour)rows.push([S.name,'🇺🇿',S.tp,1]);rows.sort((a,b)=>b[2]-a[2]);
   $('tourL').innerHTML=rows.map((r,i)=>`<div class="lb ${r[3]?'you':''}"><span class="n">${i+1}</span><span>${r[1]}</span><span class="x">${esc(r[0])}</span><b>${r[2]}</b></div>`).join('')}
  if(id==='pay'){$('coins3').textContent=S.coins;$('packs').innerHTML=PACKS.map(([c,st,tg2],i)=>`<button class="${tg2==='best'?'best':''}" data-pk="${i}">${tg2?`<span class="tag">${t(tg2)}</span>`:''}<b>🪙 ${c.toLocaleString()}</b>⭐ ${st}</button>`).join('')}
  if(id==='admin'){const sl=S.sales||[],tot=sl.reduce((a,x)=>a+x.stars,0),D21=21*864e5,ok=sl.filter(x=>Date.now()-x.at>=D21).reduce((a,x)=>a+x.stars,0),usd=v=>'$'+(v*0.013).toFixed(2);

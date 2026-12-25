@@ -27,4 +27,12 @@ setTimeout(()=>{try{
  const a=d.querySelectorAll('#wList .av3');assert(a.length===2&&!a[0].querySelector('img')&&a[1].querySelector('img'),'live games: on the right side');
  T.founder.watch([{id:'g',white:'Vali#2',whiteRating:1200,black:'Ali#1',blackRating:1200,moveNo:3}]);
  assert(d.querySelectorAll('#wList .av3').length===2&&!q('#wList img'),'a server without photos still works');
+
+ // the number after a name stays out of the lists and the game; the player card keeps it
+ T.founder.top(top);assert(!/#\d/.test(q('#lead').textContent+q('#ldPod').textContent),'no numbers in the rating');
+ assert(!/#\d/.test(q('#plList').textContent+q('#wList').textContent),'nor in players online and live games');
+ T.net({type:'challenge.incoming',id:7,from:{name:'Bek#1234',flag:'',rating:1250},ttlSeconds:30});assert(q('#dT').textContent.trim()==='Bek','nor on a challenge');
+ const board=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?-1:r>4?1:0):0)),P=(id,name)=>({id,name,flag:'',rating:1200,bot:false,pieces:'piece:0',crown:'crown:0',frame:'frame:0'});
+ T.net({type:'game.state',gameId:'g1',you:'WHITE',turn:'WHITE',moveNo:0,board,lastMove:null,legal:[],white:P(1,'Men#1001'),black:P(5,'Doston#1002'),result:'ONGOING'});
+ assert(q('#gOnm').textContent.includes('Doston')&&!/#\d/.test(q('#gOnm').textContent+q('#gMnm').textContent),'nor during a game');
 }catch(e){errs.push(e.stack)}console.log('errs',errs);process.exit(0)},1500);

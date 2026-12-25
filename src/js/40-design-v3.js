@@ -51,10 +51,10 @@ function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,
 function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
  const rows=[...L.querySelectorAll('.lb')],top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:[...r.querySelectorAll('b')].pop()?.textContent||'',pid:r.dataset.pid,you:r.classList.contains('you')}));
  listV3(L);rows.forEach((r,i)=>r.classList.toggle('inPod',i<3&&rows.length>=3));
- P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd ${['pdA','pdB','pdC'][i]}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm.split('#')[0])}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
+ P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd ${['pdA','pdB','pdC'][i]}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm)}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
  let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
  const yi=rows.findIndex(r=>r.classList.contains('you'));M.hidden=yi<5;
- if(yi>=5){const r=rows[yi];M.innerHTML=`<span class="n">${yi+1}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${esc(full())}</small></span><b>${esc([...r.querySelectorAll('b')].pop()?.textContent||'')}</b>`}}
+ if(yi>=5){const r=rows[yi];M.innerHTML=`<span class="n">${yi+1}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${esc(S.name)}</small></span><b>${esc([...r.querySelectorAll('b')].pop()?.textContent||'')}</b>`}}
 
 // ---------- shop and pay: Premium at the top in gold, coin packs show their bonus
 (function(){const sh=$('s-shop'),pb=$('premB'),pc=pb?.closest('.card');if(sh&&pc&&!pc.classList.contains('prem3')){pc.classList.add('prem3');

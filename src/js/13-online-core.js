@@ -43,12 +43,12 @@ const tBoard=b=>flipped()?b.slice().reverse().map(r=>r.slice().reverse().map(v=>
 const tSq=([r,c])=>flipped()?[7-r,7-c]:[r,c];
 const sameBoard=(a,b)=>!!a&&a.every((r,i)=>r.every((v,j)=>v===b[i][j]));
 function netOpp(m){const o=m.you==='WHITE'?m.black:m.white,ix=c=>+String(c||':0').split(':')[1]||0;
- return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):o.name,flag:o.flag||'',rating:o.rating,bot:o.bot,persona:!!o.persona,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
+ return{name:o.bot?(o.persona?'🤖 '+o.name:t('vsBot')):noTag(o.name),flag:o.flag||'',rating:o.rating,bot:o.bot,persona:!!o.persona,lvl:o.bot?Math.max(0,LVL.indexOf(o.botLevel)):undefined,ps:ix(o.pieces),cr:ix(o.crown)}}
 function netBot(i){opp=null;wsSend({type:'mm.join',bot:LVL[i]})}
 function onNet(m){switch(m.type){
  case 'hello':if(!m.activeGame&&NET.game&&!over){NET.game=null}break;
  case 'mm.waiting':break;
- case 'mm.found':{clearInterval(sIv);opp={name:m.opponent.name,flag:m.opponent.flag||'',rating:m.opponent.rating};NET.prop=m.id;$('searching').hidden=true;$('found').hidden=false;
+ case 'mm.found':{clearInterval(sIv);opp={name:noTag(m.opponent.name),flag:m.opponent.flag||'',rating:m.opponent.rating};NET.prop=m.id;$('searching').hidden=true;$('found').hidden=false;
   $('oav').textContent=initialOf(opp.name);$('onm').textContent=opp.name;$('ort').textContent=opp.rating;$('oflag').textContent=opp.flag+' '+league(opp.rating);
   $('ochance').textContent=t('chance')+': '+Math.round(100/(1+10**((opp.rating-S.rating)/400)))+'%';vib('n','success');sfx.found();
   let a=m.acceptSeconds||10;$('accT').textContent=a;clearInterval(accIv);accIv=setInterval(()=>{$('accT').textContent=Math.max(0,--a);if(a<=0)clearInterval(accIv)},1000);break}
@@ -128,7 +128,7 @@ const _show=show;show=function(id){if(NET.on&&id==='bot'){dialog('BOT',t('lvlQ')
 function netBadge(){const n=$('protoNote');if(n)n.textContent=NET.on?'🟢 Server: ulangan':'⚪ Oflayn rejim — natijalar saqlanmaydi'}
 const _render=render;render=function(id){_render(id);if(NET.on||NET.failed)netBadge();if(NET.on&&id==='profile'&&!NET.histBusy)netHistory()};
 // server history mapped to the prototype's {o: opponent, d: rating change, r: w|l|d}
-function netHistory(){NET.histBusy=1;api('/me/games').then(list=>{NET.hist=list.map(g=>({o:g.vsBot?'◉ '+t('vsBot')+' · '+g.opponent:g.opponent,d:g.delta,r:g.outcome==='WIN'?'w':g.outcome==='LOSS'?'l':'d'}));NET.histBusy=0;if($('s-profile').classList.contains('on'))_render('profile')}).catch(()=>NET.histBusy=0)}
+function netHistory(){NET.histBusy=1;api('/me/games').then(list=>{NET.hist=list.map(g=>({o:g.vsBot?'◉ '+t('vsBot')+' · '+g.opponent:noTag(g.opponent),d:g.delta,r:g.outcome==='WIN'?'w':g.outcome==='LOSS'?'l':'d'}));NET.histBusy=0;if($('s-profile').classList.contains('on'))_render('profile')}).catch(()=>NET.histBusy=0)}
 // ---- signing in. One lost request must not leave the player in the offline demo: a temporary failure (no network,
 // no answer, server restarting) is tried again, first behind the splash and then quietly in the background.
 const AUTH_TIMEOUT=10000,AUTH_BOOT_TRIES=3,AUTH_LATER={ms:5000,max:60000,timer:null,on:false,busy:false,ready:null};

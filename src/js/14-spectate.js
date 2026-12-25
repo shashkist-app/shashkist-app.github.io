@@ -7,13 +7,13 @@ const W={on:false,id:null,timer:null};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
  clearInterval(W.timer);W.timer=setInterval(()=>{if(!W.id&&$('s-watch').classList.contains('on'))wsSend({type:'watch.list'});else if(!$('s-watch').classList.contains('on'))clearInterval(W.timer)},5000)}
 // one line per player: on a shared line the second name was cut to "…" and that player seemed to be missing
-const watchSeat=(name,rating,black)=>`<div class="gp"><i class="dot${black?' b':''}"></i><span class="av3">${esc(initialOf(name))}</span><span class="nm">${esc(name)}</span><span class="mut">${rating}</span></div>`;
+const watchSeat=(name,rating,black)=>`<div class="gp"><i class="dot${black?' b':''}"></i><span class="av3">${esc(initialOf(name))}</span><span class="nm">${esc(noTag(name))}</span><span class="mut">${rating}</span></div>`;
 function watchList(games){if(W.id)return;
  $('wList').innerHTML=games.length?games.map(g=>`<div class="wl" data-w="${g.id}"><span>${g.botLevel?'🤖':'⚔️'}</span><div class="x">${watchSeat(g.white,g.whiteRating)}${watchSeat(g.black,g.blackRating,1)}<div class="mut">${g.moveNo} ${wt(4)}${g.watchers?' · 👀 '+g.watchers:''}</div></div><b>›</b></div>`).join(''):`<p class="mut" style="padding:12px">${wt(1)}</p>`;
  $('wHint').textContent=games.length?wt(2):''}
 function watchState(m){if(!W.id||m.gameId!==W.id)return false;
  $('wListBox').hidden=true;$('wGame').hidden=false;
- $('wWhite').textContent='⚪ '+m.white.name+' · '+m.white.rating;$('wBlack').textContent='⚫ '+m.black.name+' · '+m.black.rating;
+ $('wWhite').textContent='⚪ '+noTag(m.white.name)+' · '+m.white.rating;$('wBlack').textContent='⚫ '+noTag(m.black.name)+' · '+m.black.rating;
  $('wInfo').textContent=m.moveNo+' '+wt(4);$('wTurn').textContent=m.turn==='WHITE'?wt(6):wt(7);
  const lm=m.lastMove?m.lastMove.map(q=>q.join()):[];let h='';
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;

@@ -1,5 +1,5 @@
 // ---------- chat
-function say(s,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=s;const sm=document.createElement('small');sm.textContent=me?S.name:opp.name.split('#')[0];d.append(sm);$('msgs').append(d);$('msgs').scrollTop=1e5;snd(me?700:500,.05)}
+function say(s,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=s;const sm=document.createElement('small');sm.textContent=me?S.name:opp.name;d.append(sm);$('msgs').append(d);$('msgs').scrollTop=1e5;snd(me?700:500,.05)}
 // ---------- sticker packs: pack i is shop item "stickers:i" (the server checks the player owns it)
 // each pack lands on the board with its own move; Premium flies in and leaves gold sparks
 const STK_FX=['pop','pop','pop','pop','pop','fly','snow','shake','slam'];
