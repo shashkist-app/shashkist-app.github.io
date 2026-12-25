@@ -1,7 +1,7 @@
 // ------------------------------------------------------------ spectator mode (online only)
-const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
- ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
- en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
+const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin'],
+ ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.'],
+ en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching']};
 const wt=i=>(WT[S.lang]||(S.lang==='uzc'?deep(WT.uz,cyrS):S.lang==='kaa'?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
 const W={on:false,id:null,timer:null};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';wsSend({type:'watch.list'});
@@ -14,7 +14,7 @@ function watchList(games){if(W.id)return;
 function watchState(m){if(!W.id||m.gameId!==W.id)return false;
  $('wListBox').hidden=true;$('wGame').hidden=false;
  $('wWhite').textContent='⚪ '+noTag(m.white.name)+' · '+m.white.rating;$('wBlack').textContent='⚫ '+noTag(m.black.name)+' · '+m.black.rating;
- $('wInfo').textContent=m.moveNo+' '+wt(4);$('wTurn').textContent=m.turn==='WHITE'?wt(6):wt(7);
+ $('wInfo').textContent=m.moveNo+' '+wt(4);
  const lm=m.lastMove?m.lastMove.map(q=>q.join()):[];let h='';
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;
   h+=`<div class="c ${(r+c)%2?'d':'l'} ${lm.includes(k)?'last':''}">${v?`<div class="p ${v>0?'w':'b'}">${Math.abs(v)===2?'<span class="cr">♛</span>':''}</div>`:''}</div>`}
