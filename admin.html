@@ -7,335 +7,798 @@
 <title>Shashkist · Admin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  :root{--bg:#14161b;--card:#1d2027;--line:#2a2e37;--tx:#e9e6df;--mut:#9aa0ab;--acc:#d9a441;--ok:#5fb37a;--bad:#e0645c;--info:#6aa6e8}
+  :root{color-scheme:dark;--bg:#121319;--ink:#efe9dc;--mut:#a3a4b0;--line:#ffffff12;--gl:#e8c27a2e;--gold:#e8c27a;--ok:#5fc489;--bad:#e58a7c;
+    --ig:#e24d8b;--ad:#c98f2b;--fr:#338ced;--un:#6d7080}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-  header{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 14px 0;border-bottom:1px solid var(--line)}
-  h1{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-  h1 small{color:var(--mut);font-weight:400;font-size:12px;margin-left:auto}
-  nav{display:flex;gap:4px;overflow-x:auto}
-  nav button{flex:none;background:none;border:0;color:var(--mut);padding:8px 12px;font:inherit;border-bottom:2px solid transparent;cursor:pointer}
-  nav button.on{color:var(--tx);border-color:var(--acc)}
-  main{padding:14px;max-width:1200px;margin:auto}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-  .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-  .kpi span{color:var(--mut);font-size:12px}
-  .kpi.live b{color:var(--ok)}
-  h2{font-size:15px;margin:18px 0 8px;color:var(--mut);font-weight:600}
-  .sub{color:var(--mut);font-size:12px}
-  .tag{font-size:11px;line-height:1.2;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-  .tag.ok{color:var(--ok);border-color:var(--ok)} .tag.bad{color:var(--bad);border-color:var(--bad)} .tag.new{color:var(--acc);border-color:var(--acc)}
+  body{margin:0;color:var(--ink);font:14px/1.45 Inter,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+    background:radial-gradient(1100px 520px at 60% -14%,#3a2f1a66,transparent 65%),var(--bg);background-attachment:fixed}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  svg.gi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  code{font-size:12.5px;color:var(--gold)}
+  /* frame: side menu + page */
+  body.in{display:grid;grid-template-columns:228px minmax(0,1fr)}
+  body:not(.in) aside{display:none}
+  aside{border-right:1px solid var(--gl);background:#15161dcc;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+  .logo{font:700 27px/1 "Cormorant Garamond","Playfair Display",Georgia,serif;color:var(--gold);padding:4px 10px 20px}
+  .logo small{font:500 12px Inter,system-ui,sans-serif;color:var(--mut)}
+  nav{display:flex;flex-direction:column;gap:4px}
+  nav button{display:flex;align-items:center;gap:11px;border:0;background:none;padding:10px 11px;border-radius:10px;color:var(--mut);font-weight:500;white-space:nowrap}
+  nav button:hover{color:var(--ink);background:#ffffff08}
+  nav button.on{color:#f6dda6;background:linear-gradient(90deg,#e8c27a26,#e8c27a0a);box-shadow:inset 0 0 0 1px #e8c27a40}
+  .cnt{margin-left:auto;background:linear-gradient(#f6d48a,#d9a443);color:#2a1a05;font-weight:700;font-size:11.5px;border-radius:99px;padding:1px 7px}
+  .cnt:empty{display:none}
+  .me{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+  .me button{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline}
+  main{padding:22px 28px 40px;max-width:1360px;width:100%}
+  .top{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  h1{font-size:23px;margin:0;font-weight:650;letter-spacing:-.01em}
+  .top small{margin-left:auto}
+  small,.sub{color:var(--mut);font-size:12.5px}
+  /* cards */
+  .g{display:grid;gap:14px;margin-bottom:14px}
+  .k6{grid-template-columns:repeat(6,minmax(0,1fr))} .k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .c2{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)} .c11{grid-template-columns:repeat(2,minmax(0,1fr))} .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:linear-gradient(180deg,#1f212b,#191a22);border:1px solid var(--gl);border-radius:14px;padding:18px;min-width:0}
+  .g>.card{margin:0} main>.card{margin-bottom:14px}
+  .kpi{padding:15px 16px} .kpi>span{color:var(--mut);font-size:13px;display:block}
+  .kpi b{display:block;font-size:29px;font-weight:650;line-height:1.2;margin:5px 0 2px;letter-spacing:-.02em}
+  .kpi.live>span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:7px}
+  .up{color:var(--ok);font-weight:600} .down{color:var(--bad);font-weight:600}
+  .h{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px} .h>div{margin-right:auto}
+  h2{font-size:15.5px;margin:0;font-weight:600} .h p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+  .big{font-size:34px;font-weight:650;letter-spacing:-.02em;line-height:1.1;margin:2px 0 4px}
+  /* charts */
+  .lg{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--mut);font-size:12.5px;margin-bottom:6px}
+  .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  svg.ch{display:block;width:100%;height:auto;overflow:visible} svg.ch text{fill:var(--mut);font-size:11.5px;font-family:inherit}
+  svg.ch text.v{fill:var(--ink);font-weight:600;font-size:12.5px} .hit{fill:transparent} .hit:hover{fill:#ffffff0a}
+  #tip{position:fixed;pointer-events:none;background:#0c0d12;border:1px solid #e8c27a55;border-radius:9px;padding:8px 11px;font-size:12.5px;white-space:pre-line;opacity:0;z-index:30}
+  .fun{display:grid;grid-template-columns:auto 1fr auto;gap:13px 12px;align-items:center}
+  .bar{height:16px;border-radius:0 4px 4px 0;background:var(--ad)}
+  .spark{display:block;width:100%;height:34px;margin-top:9px}
+  .heat{display:grid;gap:3px;font-size:11.5px;color:var(--mut);align-items:center} .heat i{height:24px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
+  .heat i:hover{outline:1px solid var(--gold)} .heat .l{text-align:center} .scroll{overflow-x:auto}
+  .hb{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:11px 12px;align-items:center;font-size:13.5px} .hb b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .track{height:12px;display:flex;gap:2px} .track i{height:100%} .track i:last-child{border-radius:0 4px 4px 0}
+  .new .card{animation:rise .45s both cubic-bezier(.2,.7,.2,1)} .new .g>.card:nth-child(2){animation-delay:.05s} .new .g>.card:nth-child(3){animation-delay:.1s} .new .g>.card:nth-child(n+4){animation-delay:.15s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  @media (prefers-reduced-motion:reduce){.new .card{animation:none}}
+  .pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:32px} .pager .sub{margin-right:auto}
+  .pager button{min-width:36px;height:36px;border-radius:9px;border:1px solid var(--gl);background:#ffffff08;padding:0 10px} .pager button.on{background:linear-gradient(#f6d48a,#d9a443);color:#2a1a05;font-weight:650}
+  .who{display:inline-flex;align-items:center;gap:9px;max-width:100%} .who>span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .ph{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;font-size:13px;font-weight:650;color:var(--gold);
+    background:radial-gradient(circle at 35% 25%,#3a3426,#1a1913 70%);border:1.5px solid #e8c27a66} .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph.big{width:56px;height:56px;font-size:22px}
+  /* tables */
+  .tbl{overflow-x:auto;margin:0 -18px -18px}
+  .tbl table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl th{text-align:left;font-weight:500;color:var(--mut);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px;border-bottom:1px solid var(--line)} .tbl tr:last-child td{border-bottom:0}
+  .tbl th:first-child,.tbl td:first-child{padding-left:18px} .tbl th:last-child,.tbl td:last-child{padding-right:18px}
+  .tbl tbody tr:hover td{background:#ffffff06} [data-user]{cursor:pointer} a[data-user]:hover{color:var(--gold)} .tbl tr.sel td{background:#e8c27a14}
+  .tbl .n{text-align:right} .tbl td.mut{color:var(--mut)} .tbl td.win{color:var(--ok);font-weight:600}
+  .tbl td.name{max-width:220px;overflow:hidden;text-overflow:ellipsis}
   .empty{padding:18px;color:var(--mut);text-align:center}
-  input,select{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
-  .bar{display:flex;gap:8px;margin-bottom:12px}
-  .bar select{width:auto}
-  button.act{background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
-  button.act.bad{color:var(--bad);border-color:var(--bad)} button.act.ok{color:var(--ok);border-color:var(--ok)}
-  .gate{padding:40px 20px;text-align:center;color:var(--mut)}
-  .num{font-variant-numeric:tabular-nums}
-  .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
-  .tbl table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .tbl th{background:#232730;color:var(--mut);font-size:12px;font-weight:600;text-align:left;padding:9px 10px}
-  .tbl td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
-  .tbl tbody tr:nth-child(even) td{background:#20242c}
-  .tbl tbody tr:hover td{background:#272c36}
-  .tbl th.n,.tbl td.n{text-align:right}
-  .tbl td.acc{color:var(--acc)} .tbl td.mut{color:var(--mut)} .tbl td.win{color:var(--ok);font-weight:600}
-  .tbl td.wrap{white-space:pre-wrap;word-break:break-word;min-width:220px}
-  .tbl td.name{max-width:260px;overflow:hidden;text-overflow:ellipsis}
-  /* the first column (who / which day) stays in place while a wide table is scrolled sideways */
-  .tbl .pin th:first-child,.tbl .pin td:first-child{position:sticky;left:0;z-index:1;background:var(--card);border-right:1px solid var(--line)}
-  .tbl .pin th:first-child{background:#232730}
-  .tbl .pin tbody tr:nth-child(even) td:first-child{background:#20242c}
-  .acts{display:flex;gap:6px}
-  @media (max-width:600px){
-    .tbl th,.tbl td{padding:8px 7px} .tbl table{font-size:12.5px}
-    .tbl td.name{max-width:118px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:99px;background:#ffffff0d;color:#d6d3ca;white-space:nowrap}
+  .tag.src::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,var(--un));margin-right:6px}
+  .tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)} .tag.new{color:var(--gold)}
+  .cc{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:7px}
+  /* controls */
+  .btn{border:1px solid #e8c27a40;background:#ffffff08;border-radius:10px;padding:8px 13px;font-weight:500;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+  .btn.p{background:linear-gradient(#f6d48a,#d9a443);color:#2a1a05;border-color:transparent;font-weight:650} .btn.bad{color:var(--bad);border-color:#e58a7c66}
+  .btn svg.gi{width:17px;height:17px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  input,textarea,select{width:100%;background:#0004;border:1px solid var(--gl);border-radius:10px;color:var(--ink);font:inherit;padding:10px 13px}
+  select{width:auto;background:#1b1d26} textarea{resize:vertical;min-height:74px;display:block;margin-bottom:9px} ::placeholder{color:#8b8c99}
+  /* player card */
+  .pl{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:14px;align-items:start}
+  .fx{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0} .fx div{background:#0003;border-radius:10px;padding:9px 11px}
+  .fx b{display:block;font-size:17px;font-weight:650} .fx span{font-size:12px;color:var(--mut)}
+  .days{display:flex;gap:4px;margin:7px 0 14px} .days i{flex:1;height:22px;border-radius:4px;background:#ffffff0c} .days i.y{background:var(--ad)}
+  .write{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+  .said{border-left:2px solid #e8c27a66;padding:2px 0 2px 11px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .fb{padding:15px 0;border-top:1px solid var(--line)} .fb:first-child{border:0;padding-top:0}
+  .fb p{margin:7px 0 11px;font-size:14.5px;max-width:70ch;white-space:pre-wrap;overflow-wrap:anywhere} .fb .reply{max-width:640px;margin-bottom:11px}
+  /* sign-in */
+  .gate{min-height:100vh;display:grid;place-items:center;padding:20px} .gate .card{width:390px;max-width:100%;text-align:center;padding:38px 28px}
+  .gate .logo{font-size:40px;padding:0 0 8px} #tgLogin{min-height:42px;margin:22px 0 16px}
+  .x{display:none}
+  @media (max-width:1080px){
+    .k6{grid-template-columns:repeat(3,minmax(0,1fr))} .c2,.c11,.c3,.pl{grid-template-columns:minmax(0,1fr)}
+    #player{position:fixed;inset:0;z-index:20;overflow:auto;border-radius:0;border:0} #player.none{display:none} .x{display:inline-flex;margin-left:auto}
+  }
+  @media (max-width:820px){
+    body.in{display:block} aside{height:auto;padding:8px 10px;z-index:5;border:0;border-bottom:1px solid var(--gl);background:#15161d;overflow-x:auto}
+    aside .logo,aside .me,nav svg{display:none} nav{flex-direction:row} nav button{padding:8px 11px;gap:6px}
+    main{padding:14px 12px 30px} .k6,.k4{grid-template-columns:1fr 1fr} .g{gap:10px;margin-bottom:10px} .kpi b{font-size:25px}
+    .tbl th,.tbl td{padding-left:7px;padding-right:7px} .tbl td.name{max-width:140px} .cc{display:none}
+    svg.ch text{font-size:19px} svg.ch text.v{font-size:20px}
   }
 </style>
 </head>
 <body>
-<header>
-  <h1>🛠 Shashkist admin <small id="updated"></small></h1>
-  <nav id="tabs">
-    <button data-tab="dash" class="on">Bugun</button>
-    <button data-tab="daily">Kunlik</button>
-    <button data-tab="users">O'yinchilar</button>
-    <button data-tab="feedback">Takliflar</button>
-    <button data-tab="payments">To'lovlar</button>
-    <button data-tab="reminders">Eslatmalar</button>
-  </nav>
-</header>
-<main id="view"><div class="gate">Yuklanmoqda…</div></main>
+<aside>
+  <div class="logo">Shashkist <small>admin</small></div>
+  <nav id="tabs"></nav>
+  <div class="me"><span id="lock"></span><div>Egasi<br><button id="logout">Chiqish</button></div></div>
+</aside>
+<main id="view"><div class="empty">Yuklanmoqda…</div></main>
+<div id="tip"></div>
 
 <script>
-/* Owner-only admin panel. Opens inside Telegram via the bot's /admin command.
-   Login = the same Telegram initData as players; the server checks ADMIN_TG_ID on every request. */
+/* Owner-only admin panel: in Telegram via the bot's /admin command, or in a browser with Telegram Login.
+   Nothing here protects the data: the server checks ADMIN_TG_ID on every /api/admin request. */
 const API = (window.SHASHKIST_API || "https://api.shashkist.games").replace(/\/$/, "");
+const BOT = "ShashkistGameBot";
 const tg = window.Telegram && Telegram.WebApp;
-const state = { token: null, tab: "dash", timer: null, userQuery: "", fbStatus: "NEW" };
+const IN_TG = !!(tg && tg.initData);
+const state = { token: null, tab: "dash", timer: null, userQuery: "", userFilter: "", userId: null, fbStatus: "NEW", page: 1, draws: 0, live: false };
 
 // ---------------------------------------------------------------- small helpers
+const ICONS = {
+  home: '<path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>',
+  chart: '<path d="M4 20.5h16M7 17v-5M12 17V7M17 17v-8"/>',
+  user: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/>',
+  swords: '<path d="M14.5 17.5L4 7V4h3l10.5 10.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L17 4h3v3l-2.5 2.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+  chat: '<path d="M4 6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5v8c0 1.4-1.1 2.5-2.5 2.5H10l-4.5 3.5V17C4.7 17 4 16.3 4 15.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+  send: '<path d="M21 3.5L3.5 10.5l7 3 3 7z"/><path d="M21 3.5l-10.5 10"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+};
+const icon = (n) => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => Number(n || 0).toLocaleString("ru-RU");
-const time = (iso) => iso ? new Date(iso).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+const two = (n) => String(n).padStart(2, "0");
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const TZ = "Asia/Tashkent";
+const time = (iso) => iso ? new Date(iso).toLocaleString("ru-RU", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 const ago = (iso) => {
   if (!iso) return "—";
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
   return m < 1 ? "hozir" : m < 60 ? m + " daq oldin" : m < 1440 ? Math.round(m / 60) + " soat oldin" : Math.round(m / 1440) + " kun oldin";
 };
-const flag = (cc) => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)) : "";
+const since = (iso) => ago(iso).replace(" oldin", "");
+const country = (cc) => cc && /^[a-z]{2}$/i.test(cc) ? `<span class="cc">${cc.toUpperCase()}</span>` : "";
+// the server names players "Ali#1234"; the number is shown only on the player's own card
+const nick = (name) => String(name ?? "").replace(/#\d+$/, "");
+const photo = (name, url, big) => `<span class="ph${big ? " big" : ""}">${esc([...nick(name)][0] || "?")}${/^https:\/\//.test(url || "") ? `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span>`;
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0) + "%";
+const share = (a, b) => `${fmt(a)} <span class="sub">${pct(a, b)}</span>`;
+const dec = (v) => String(v).replace(".", ",");
+const p100 = (v) => (v == null ? "—" : dec(v) + "%");
+const dayName = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
 
-async function api(path, body) {
+class ApiError extends Error { constructor(status, code) { super(code || "HTTP " + status); this.status = status; } }
+
+async function request(path, body) {
   const res = await fetch(API + "/api" + path, {
     method: body ? "POST" : "GET",
     headers: Object.assign({ "Content-Type": "application/json" }, state.token ? { Authorization: "Bearer " + state.token } : {}),
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (res.status === 401 || res.status === 403) throw new Error("FORBIDDEN");
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  if (!res.ok) throw new ApiError(res.status, (await res.json().catch(() => ({}))).error);
   return res.json();
 }
 
+// the token lives 12 hours: when it runs out, sign in again once with the saved Telegram data
+async function api(path, body) {
+  try { return await request(path, body); } catch (e) {
+    if (e.status !== 401) throw e;
+    await signIn();
+    return request(path, body);
+  }
+}
+// for data an older server does not have yet: null instead of an error page
+const newer = (path) => api(path).catch((e) => { if (e.status === 404 || e.status === 400) return null; throw e; });
+// numbers that change slowly are asked again only every 5 minutes, although the first tab redraws every 10 seconds
+const cache = new Map();
+async function cached(path) {
+  const c = cache.get(path);
+  if (c && Date.now() - c.at < 300000) return c.data;
+  const data = await newer(path);
+  if (data) cache.set(path, { at: Date.now(), data });
+  return data;
+}
+// one page of a long list; an older server gives only the newest rows, without the total
+const SIZE = 25;
+async function pageOf(list, query, oldPath) {
+  return (await newer(`/admin/page/${list}?page=${state.page}&size=${SIZE}${query}`)) || { rows: await api(oldPath), total: 0 };
+}
+function pager(total) {
+  const last = Math.ceil(total / SIZE), p = state.page;
+  if (last < 2) return "";
+  const shown = [...new Set([1, p - 1, p, p + 1, last])].filter((x) => x >= 1 && x <= last);
+  const btn = (x, label = x) => `<button data-page="${x}"${x === p ? ' class="on" aria-current="page"' : ""}>${label}</button>`;
+  return `<div class="pager"><span class="sub">${fmt((p - 1) * SIZE + 1)}–${fmt(Math.min(total, p * SIZE))}, jami ${fmt(total)}</span>${p > 1 ? btn(p - 1, "Oldingi") : ""}
+    ${shown.map((x, i) => (i && x - shown[i - 1] > 1 ? "<span>…</span>" : "") + btn(x)).join("")}${p < last ? btn(p + 1, "Keyingi") : ""}</div>`;
+}
+const OLD_SERVER = '<div class="empty">Server yangilangandan keyin chiqadi</div>';
+
 /* Every list in the panel is a table. cols = [title, class]; rows = arrays of ready (already escaped) HTML cells,
-   a cell may be [html, extra class]. pin keeps the first column visible while scrolling sideways. */
-function table(id, cols, rows, empty, pin) {
-  if (!rows.length) return `<div class="tbl"><div class="empty">${empty}</div></div>`;
+   a cell may be [html, extra class]; row.attr = extra attributes of the <tr>. */
+function table(id, cols, rows, empty) {
+  if (!rows.length) return `<div class="empty" data-tbl="${id}">${empty}</div>`;
   const cls = (...c) => { const k = c.filter(Boolean).join(" "); return k ? ` class="${k}"` : ""; };
-  return `<div class="tbl" data-tbl="${id}"><table${cls(pin && "pin")}>
+  return `<div class="tbl" data-tbl="${id}"><table>
     <thead><tr>${cols.map(([t, c]) => `<th${cls(c === "n" && c)}>${t}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map((r) => `<tr>${r.map((v, i) => Array.isArray(v) ? `<td${cls(cols[i][1], v[1])}>${v[0]}</td>` : `<td${cls(cols[i][1])}>${v}</td>`).join("")}</tr>`).join("")}</tbody>
+    <tbody>${rows.map((r) => `<tr ${r.attr || ""}>${r.map((v, i) => Array.isArray(v) ? `<td${cls(cols[i][1], v[1])}>${v[0]}</td>` : `<td${cls(cols[i][1])}>${v}</td>`).join("")}</tr>`).join("")}</tbody>
   </table></div>`;
 }
+const card = (title, note, body, side = "") => `<section class="card"><div class="h"><div><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}</div>${side}</div>${body}</section>`;
+const kpi = (label, value, note = "", c = "", trend) => `<div class="card kpi ${c}"><span>${label}</span><b>${value}</b><small>${note}</small>${trend ? spark(trend) : ""}</div>`;
+const head = (title, note = "") => `<div class="top"><h1>${title}</h1><span class="sub">${note}</span><small id="updated"></small></div>`;
+const legend = (items) => `<div class="lg">${items.map(([n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("")}</div>`;
 
-// redraws the page but keeps each table's sideways scroll: the "today" tab refreshes itself every 10 seconds
+// redraws the page but keeps each table's sideways scroll: the first tab refreshes itself every 10 seconds
 function draw(html) {
-  const left = {};
+  const left = {}, kept = {};
+  document.querySelectorAll("#view [data-keep]").forEach((f) => { kept[f.dataset.keep] = f.type === "checkbox" || f.type === "radio" ? f.checked : f.value; });
   document.querySelectorAll("[data-tbl]").forEach((t) => { left[t.dataset.tbl] = t.scrollLeft; });
   $("#view").innerHTML = html;
   document.querySelectorAll("[data-tbl]").forEach((t) => { t.scrollLeft = left[t.dataset.tbl] || 0; });
+  document.querySelectorAll("#view [data-keep]").forEach((f) => { // a choice made on the page outlives a redraw
+    const v = kept[f.dataset.keep];
+    if (v !== undefined) f[typeof v === "boolean" ? "checked" : "value"] = v;
+  });
+  $("#updated").textContent = "Yangilandi " + new Date().toLocaleTimeString("ru-RU", { timeZone: TZ });
 }
 
-function gate(text) {
-  clearInterval(state.timer);
-  $("#view").innerHTML = `<div class="gate">${esc(text)}</div>`;
+// ---------------------------------------------------------------- charts (plain SVG; hover shows the numbers)
+function niceMax(v) { // axis top that splits into two whole steps
+  if (v <= 2) return 2;
+  const p = 10 ** Math.floor(Math.log10(v));
+  return [1, 2, 3, 4, 5, 6, 8, 10].map((x) => x * p).find((x) => x >= v && x % 2 === 0) || 10 * p;
+}
+const grid = (max, y, L, W, unit) => [0, max / 2, max].map((t) => `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? "#ffffff0f" : "#ffffff2a"}"/>
+  <text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}${unit}</text>`).join("");
+
+/* Columns, stacked when there are several series. series = [{ d: numbers, c: css colour variable }] */
+function columns({ W = 760, H = 230, labels, series, every = 1, tip, mark, color }) {
+  const L = 38, B = 24, T = 18, bw = (W - L) / labels.length, w = Math.min(20, bw * 0.66), ph = H - B - T;
+  const totals = labels.map((_, i) => sum(series.map((s) => s.d[i] || 0)));
+  const max = niceMax(Math.max(...totals)), y = (v) => T + ph - (v / max) * ph;
+  let o = grid(max, y, L, W, "");
+  labels.forEach((l, i) => {
+    const x = L + i * bw + (bw - w) / 2, shown = series.filter((s) => s.d[i] > 0);
+    let base = 0;
+    shown.forEach((s, j) => {
+      const y0 = y(base), y1 = y(base + s.d[i]), h = Math.max(1, y0 - y1 - (base ? 2 : 0)), r = j === shown.length - 1 ? Math.min(3.5, h) : 0;
+      base += s.d[i];
+      o += `<path d="M${x} ${y1 + h}V${y1 + r}q0 ${-r} ${r} ${-r}H${x + w - r}q${r} 0 ${r} ${r}V${y1 + h}Z" fill="${color ? color(i) : `var(${s.c})`}"/>`;
+    });
+    if (mark === i && base) o += `<text class="v" x="${x + w / 2}" y="${y(base) - 6}" text-anchor="middle">${fmt(base)}</text>`;
+    if (i % every === 0) o += `<text x="${x + w / 2}" y="${H - 5}" text-anchor="middle">${l}</text>`;
+    o += `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${ph}" data-tip="${esc(tip(i))}"/>`;
+  });
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${o}</svg>`;
 }
 
-// ---------------------------------------------------------------- views
+/* One value per day as a line over a light wash. */
+function area({ W = 560, H = 220, labels, d, c, every = 4, tip }) {
+  const L = 42, R = 14, B = 24, T = 20, ph = H - B - T, step = (W - L - R) / Math.max(1, d.length - 1);
+  const max = niceMax(Math.max(...d)), x = (i) => L + i * step, y = (v) => T + ph - (v / max) * ph, e = d.length - 1;
+  const path = "M" + d.map((v, i) => x(i).toFixed(1) + " " + y(v).toFixed(1)).join("L");
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${grid(max, y, L, W, "")}
+    <path d="${path}V${y(0)}H${x(0)}Z" fill="var(${c})" opacity=".13"/><path d="${path}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(e)}" cy="${y(d[e])}" r="4.5" fill="var(${c})" stroke="#1b1d26" stroke-width="2"/><text class="v" x="${x(e) + 6}" y="${y(d[e]) - 9}" text-anchor="end">${fmt(d[e])}</text>
+    ${labels.map((l, i) => ((e - i) % every === 0 ? `<text x="${x(i)}" y="${H - 5}" text-anchor="middle">${l}</text>` : "")
+      + `<rect class="hit" x="${x(i) - step / 2}" y="${T}" width="${step}" height="${ph}" data-tip="${esc(tip(i))}"/>`).join("")}</svg>`;
+}
+
+// tiny trend under a headline number
+function spark(d) {
+  if (d.length < 2) return "";
+  const max = Math.max(...d, 1), path = "M" + d.map((v, i) => (1 + (i * 138) / (d.length - 1)).toFixed(1) + " " + (31 - (v / max) * 28).toFixed(1)).join("L");
+  return `<svg class="spark" viewBox="0 0 140 34" preserveAspectRatio="none" aria-hidden="true"><path d="${path}V33H1Z" fill="var(--ad)" opacity=".13"/>
+    <path d="${path}" fill="none" stroke="var(--ad)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+
+// one gold hue, dark = few, bright = many; the ink on it stays readable
+const shade = (v, max) => {
+  const k = max ? v / max : 0, mix = (a, b) => Math.round(a + (b - a) * k);
+  return v ? `background:rgb(${mix(62, 246)},${mix(50, 206)},${mix(30, 128)});color:${k > 0.45 ? "#2a1a05" : "#efe9dc"}` : "background:#ffffff09";
+};
+
+// horizontal bars: rows = [label html, value, text shown, parts = [[value, css colour variable]], tip]
+function bars(rows) {
+  const max = Math.max(1, ...rows.map((x) => x[1]));
+  return `<div class="hb">${rows.map(([l, v, text, parts, tip]) => `<span>${l}</span>
+    <div class="track" style="width:${(100 * v) / max}%"${tip ? ` data-tip="${esc(tip)}"` : ""}>${(parts || [[v, "--ad"]]).filter((x) => x[0]).map(([n, c]) => `<i style="flex:${n};background:var(${c})"></i>`).join("")}</div><b>${text}</b>`).join("")}</div>`;
+}
+
+/* Percent lines; null = no answer yet. series = [{ n: name, d, c }] */
+function lines({ W = 560, H = 220, labels, series, tip }) {
+  const L = 42, R = 60, B = 24, T = 12, ph = H - B - T, step = (W - L - R) / Math.max(1, labels.length - 1);
+  const max = niceMax(Math.max(...series.flatMap((s) => s.d.map((v) => v || 0)))), x = (i) => L + 6 + i * step, y = (v) => T + ph - (v / max) * ph;
+  let o = grid(max, y, L, W - R + 10, "%");
+  labels.forEach((l, i) => { if (i % 2 === 0) o += `<text x="${x(i)}" y="${H - 5}" text-anchor="middle">${l}</text>`; });
+  series.forEach((s) => {
+    const pts = s.d.map((v, i) => (v == null ? null : [x(i), y(v), v])).filter(Boolean);
+    if (!pts.length) return;
+    const e = pts[pts.length - 1];
+    o += `<path d="M${pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L")}" fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${e[0]}" cy="${e[1]}" r="4.5" fill="var(${s.c})" stroke="#1b1d26" stroke-width="2"/><text class="v" x="${e[0] + 9}" y="${e[1] + 4}">${p100(Math.round(e[2]))}</text>`;
+  });
+  labels.forEach((l, i) => { o += `<rect class="hit" x="${x(i) - step / 2}" y="${T}" width="${step}" height="${ph}" data-tip="${esc(tip(i))}"/>`; });
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${o}</svg>`;
+}
+
+// ---------------------------------------------------------------- words for the server's codes
 const RESULT = { WHITE_WINS: "Oq yutdi", BLACK_WINS: "Qora yutdi", DRAW: "Durang", CANCELLED: "Bekor" };
 const REASON = { NO_PIECES: "Donalar tugadi", NO_MOVES: "Yurish qolmadi", RESIGN: "Taslim bo'ldi", TIMEOUT: "Vaqt tugadi", AWAY: "O'yindan chiqib ketdi",
   AGREED: "Kelishildi", ONE_KING_EACH: "Bittadan damka qoldi", NO_PROGRESS: "Natijasiz yurishlar", CANCELLED: "Bekor qilindi" };
 const LEVEL = { EASY: "Oson", MEDIUM: "O'rta", HARD: "Qiyin", MASTER: "Usta", MERCILESS: "Shavqatsiz", LEGEND: "Afsona" };
 const level = (l) => (l ? esc(LEVEL[l] || l) : "—");
-const player = (name) => (name === "Computer" ? "Kompyuter" : esc(name));
-const since = (iso) => ago(iso).replace(" oldin", "");
-
-const SRC = { organic: "O'zi topgan / noma'lum", referral: "Do'st taklifi", instagram: "Instagram", story_tg: "Telegram storis", story_ig: "Instagram storis" };
+const player = (name) => (name === "Computer" ? "Kompyuter" : esc(nick(name)));
+const SRC = { organic: "Noma'lum", referral: "Do'st taklifi", instagram: "Instagram", igpaid: "Pullik reklama", story_tg: "Telegram storis", story_ig: "Instagram storis" };
 const srcName = (s) => SRC[s] || s;
-// badge next to a player's name: ad links in gold, a friend's invite in grey with the inviter's name, nothing when the source is unknown
-const srcTag = (u) => (u.invitedBy ? `<span class="tag">${esc((String(u.source).startsWith("story_") ? srcName(u.source) : SRC.referral) + ": " + u.invitedBy)}</span>`
-  : u.source ? `<span class="tag ${u.source === "referral" ? "" : "new"}">${esc(srcName(u.source))}</span>` : "");
-const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0) + "%";
+// the chart keeps four groups; other ad tags count as paid ads
+const GROUPS = [["ig", "Instagram", "--ig"], ["ad", "Reklama", "--ad"], ["fr", "Do'st taklifi", "--fr"], ["un", "Noma'lum", "--un"]];
+const group = (s) => !s || s === "organic" ? "un" : s === "instagram" ? "ig" : s === "referral" || s.startsWith("story_") ? "fr" : "ad";
+const srcTag = (s, text) => `<span class="tag src" style="--c:var(--${group(s)})">${esc(text || srcName(s))}</span>`;
+// next to a player: the ad link, or who invited them; nothing when the source is unknown
+const userSrc = (u) => (u.invitedBy ? srcTag(u.source || "referral", (String(u.source).startsWith("story_") ? srcName(u.source) : SRC.referral) + ": " + nick(u.invitedBy))
+  : u.source ? srcTag(u.source) : "");
+const HOURS = [...Array(24).keys()];
+const WEEK = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];
+const COUNTRY = { UZ: "O'zbekiston", RU: "Rossiya", KZ: "Qozog'iston", KG: "Qirg'iziston", TJ: "Tojikiston", TM: "Turkmaniston", UA: "Ukraina", BY: "Belarus", AZ: "Ozarbayjon", US: "AQSh", TR: "Turkiya", DE: "Germaniya", KR: "Koreya" };
+const NONE = '<div class="empty">Hali ma\'lumot yo\'q</div>';
+// a name that opens the player's card; the computer has no id
+const seat = (name, id) => (id ? `<a data-user="${Number(id)}" tabindex="0">${esc(nick(name))}</a>` : player(name));
+
+// games started in each hour of the week
+function weekHeat(cells) {
+  const at = (d, h) => (cells.find((x) => x.weekday === d + 1 && x.hour === h) || { games: 0 }).games, max = Math.max(0, ...cells.map((x) => x.games));
+  return `<div class="scroll"><div class="heat" style="grid-template-columns:26px repeat(24,minmax(17px,1fr))">${WEEK.map((n, d) => `<span>${n}</span>${HOURS.map((h) =>
+    `<i style="${shade(at(d, h), max)}" data-tip="${n}, ${two(h)}:00&#10;${at(d, h)} ta partiya"></i>`).join("")}`).join("")}<span></span>${HOURS.map((h) => `<span class="l">${h % 3 ? "" : two(h)}</span>`).join("")}</div></div>`;
+}
+
+// rows = sign-up days, columns = days later: who is still coming back
+function cohortTable(cells, today) {
+  const age = (d) => Math.round((new Date(today) - new Date(d)) / 864e5), N = [1, 2, 3, 4, 5, 6, 7];
+  const at = (d, n) => (cells.find((x) => x.day === d && x.after === n) || { users: 0 }).users;
+  const rows = [...new Set(cells.map((x) => x.day))].sort().filter((d) => age(d) > 0 && at(d, 0));
+  if (!rows.length) return NONE;
+  const max = Math.max(...rows.flatMap((d) => N.map((n) => at(d, n) / at(d, 0))));
+  return `<div class="scroll"><div class="heat" style="grid-template-columns:44px 44px repeat(7,minmax(36px,1fr))"><span>Kun</span><span class="l">Keldi</span>${N.map((n) => `<span class="l">+${n}</span>`).join("")}
+    ${rows.map((d) => `<span>${dayName(d)}</span><span class="l">${at(d, 0)}</span>${N.map((n) => {
+      if (n > age(d)) return "<span></span>";
+      const k = at(d, n) / at(d, 0);
+      return `<i style="${shade(k, max)}" data-tip="${dayName(d)} kelganlar&#10;${n} kundan keyin: ${at(d, n)} / ${at(d, 0)}">${Math.round(100 * k)}%</i>`;
+    }).join("")}`).join("")}</div></div>`;
+}
+
+function countryBars(list) {
+  const known = list.filter((x) => x.name.trim()), total = (a) => sum(a.map((x) => x.count)), rest = total(known.slice(7)), none = total(list.filter((x) => !x.name.trim()));
+  const rows = known.slice(0, 7).map((x) => [esc(COUNTRY[x.name] || x.name), x.count]).concat(rest ? [["Boshqalar", rest]] : [], none ? [["Noma'lum", none]] : []);
+  return rows.length ? bars(rows.map(([l, n]) => [l, n, fmt(n)])) : NONE;
+}
+
+const topTable = (top, short) => table("top", [["O'yinchi", "name"], ...(short ? [] : [["Reyting", "n"]]), ["Partiya", "n"], ["Yutgan", "n"]], top.map((u) => {
+  const row = [`<span class="who">${photo(u.name, u.photo)}<span>${esc(u.name)}</span></span>`, ...(short ? [] : [fmt(u.rating)]), fmt(u.games), pct(u.wins, u.games)];
+  row.attr = `data-user="${Number(u.id)}" tabindex="0"`;
+  return row;
+}), "Hali partiya yo'q");
+
+// ---------------------------------------------------------------- views
+const liveTable = (live) => table("live", [["Oq", "name"], ["Qora", "name"], ["Daraja"], ["Yurish", "n"], ["Boshlandi", "n"]], live.map((g) => [
+  `${player(g.white)} <span class="sub">${g.whiteRating}</span>`, `${player(g.black)} <span class="sub">${g.blackRating}</span>`,
+  level(g.botLevel), g.moveNo, since(g.startedAt)]), "Hozir hech kim o'ynamayapti");
+
+// both numbers are up to the same time of day
+function delta(now, before) {
+  const d = now - before;
+  return d ? `<span class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))}</span> kechagidan` : "kechagidek";
+}
+
+// the two quietest hours in a row; null while there are no games to judge by
+function quietest(hours) {
+  const v = HOURS.map((h) => (hours.find((x) => x.hour === h) || { games: 0 }).games);
+  if (!sum(v)) return null;
+  const two = HOURS.map((h) => v[h] + v[(h + 1) % 24]);
+  return { v, at: two.indexOf(Math.min(...two)) };
+}
+
+function quietCard(hours, live) {
+  if (!hours) return card("Serverni qachon yangilash", "", OLD_SERVER);
+  const q = quietest(hours), note = "Soatma-soat o'rtacha nechta partiya ketadi, 7 kun";
+  if (!q) return card("Serverni qachon yangilash", note, NONE);
+  return card("Serverni qachon yangilash", note, `<div class="big">${two(q.at)}:00 – ${two((q.at + 2) % 24)}:00</div>
+    <div class="sub" style="margin-bottom:8px">Eng tinch vaqt. Hozir ${live ? fmt(live) + " ta partiya ketmoqda" : "hech kim o'ynamayapti"}.</div>
+    ${columns({ W: 420, H: 170, labels: HOURS.map(two), series: [{ d: q.v }], every: 4, color: (h) => (h === q.at || h === (q.at + 1) % 24 ? "var(--gold)" : "#5a5c69"),
+      tip: (h) => `${two(h)}:00\no'rtacha ${dec(q.v[h])} partiya` })}`);
+}
 
 async function renderDash() {
-  const [s, live, games, users, sources] = await Promise.all([
-    api("/admin/stats"), api("/admin/live"), api("/admin/games?limit=15"), api("/admin/users?limit=10"),
-    api("/admin/sources").catch(() => []),
-  ]);
-  const kpis = [
-    ["Hozir onlayn", s.online, "live"], ["Hozir o'yinda", s.liveGames, "live"],
-    ["Bugun partiya", s.gamesToday], ["Shundan odam vs odam", s.pvpToday],
-    ["Bugun yangi", s.usersToday], ["Bugun faol", s.activeToday],
-    ["Jami o'yinchi", s.usersTotal], ["Jami partiya", s.gamesTotal],
-    ["Bugun ⭐", s.starsToday], ["Jami ⭐", s.starsTotal],
-    ["Yangi takliflar", s.feedbackNew], ["Bloklangan", s.banned],
-  ];
-  draw(`
-    <div class="grid">${kpis.map(([l, v, c]) => `<div class="kpi ${c || ""}"><b>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
-    <h2>Qayerdan kelishdi</h2>
-    <div class="sub" style="margin:-4px 0 8px">Reklama havolasi: <code>t.me/ShashkistGameBot?start=ad_NOM</code> (masalan <code>ad_tingla</code>)</div>
-    ${table("sources", [["Manba"], ["Keldi", "n"], ["Bugun", "n"], ["O'ynadi", "n"], ["Qaytdi", "n"]], sources.map((x) => [
-      `<b>${esc(srcName(x.source))}</b>`, fmt(x.users), "+" + fmt(x.today),
-      `${fmt(x.played)} <span class="sub">${pct(x.played, x.users)}</span>`, `${fmt(x.returned)} <span class="sub">${pct(x.returned, x.users)}</span>`]), "Hali ma'lumot yo'q")}
-    <h2>Hozir o'ynalayotgan partiyalar</h2>
-    ${table("live", [["Oq", "name"], ["Qora", "name"], ["Daraja"], ["Yurish", "n"], ["Boshlandi", "mut"]], live.map((g) => [
-      `${player(g.white)} <span class="sub">${g.whiteRating}</span>`, `${player(g.black)} <span class="sub">${g.blackRating}</span>`,
-      level(g.botLevel), g.moveNo, since(g.startedAt)]), "Hozir hech kim o'ynamayapti")}
-    <h2>Oxirgi partiyalar</h2>
-    ${table("games", [["Oq", "name"], ["Qora", "name"], ["Daraja"], ["Natija"], ["Vaqt", "mut"], ["Sabab", "mut"]], games.map((g) => [
-      [player(g.white), g.result === "WHITE_WINS" && "win"], [player(g.black), g.result === "BLACK_WINS" && "win"],
-      level(g.botLevel), RESULT[g.result] || esc(g.result), since(g.endedAt), esc(REASON[g.reason] || g.reason)]), "Hali partiya yo'q")}
-    <h2>Yangi qo'shilganlar</h2>
-    ${userTable(users, "Hali o'yinchi yo'q")}`);
+  const [s, live, users, o, daily, hours, charts] = await Promise.all([api("/admin/stats"), api("/admin/live"), api("/admin/users?limit=6"), newer("/admin/overview"),
+    cached("/admin/daily?days=30"), cached("/admin/games-by-hour"), cached("/admin/game-charts")]);
+  const old = [...((daily && daily.days) || [])].reverse(), names = old.map((x) => dayName(x.day)), yesterday = old[old.length - 2] || {}, trend = (k) => old.slice(-14).map((x) => x[k] || 0);
+  const by = Object.fromEntries(GROUPS.map(([k]) => [k, Array(24).fill(0)]));
+  ((o && o.hours) || []).forEach((x) => { by[group(x.source)][x.hour] += x.users; });
+  const totals = HOURS.map((h) => sum(GROUPS.map(([k]) => by[k][h])));
+  badge(s.feedbackNew);
+  return head("Umumiy", "Toshkent vaqti, har 10 soniyada yangilanadi") + `
+    <div class="g k6">
+      ${kpi("Hozir onlayn", fmt(s.online), s.liveGames ? fmt(s.liveGames) + " ta partiya ketmoqda" : "hech kim o'ynamayapti", "live", (hours || []).map((x) => x.games))}
+      ${kpi("Bugun yangi", fmt(s.usersToday), o ? delta(s.usersToday, o.newYesterdaySoFar) : "", "", trend("newUsers"))}
+      ${kpi("Bugun faol", fmt(s.activeToday), o ? `kecha jami ${fmt(o.activeYesterday)}` : "", "", trend("active"))}
+      ${kpi("Bugun partiya", fmt(s.gamesToday), fmt(s.pvpToday) + " tasi odam bilan", "", trend("games"))}
+      ${kpi("Kechagilar qaytdi", p100(yesterday.d1), yesterday.newUsers ? `kecha ${fmt(yesterday.newUsers)} kishi kelgan` : "", "", trend("d1").slice(0, -1))}
+      ${kpi("Bugun Stars", fmt(s.starsToday), "jami " + fmt(s.starsTotal), "", trend("stars"))}
+    </div>
+    <div class="g c2">
+      ${card("Yangi o'yinchilar, soatma-soat", "Bugun, qayerdan kelgani bilan", o ? legend(GROUPS.map(([k, n, c]) => [n + " " + sum(by[k]), c]))
+        + columns({ labels: HOURS.map(two), every: 2, series: GROUPS.map(([k, , c]) => ({ d: by[k], c })), mark: totals.indexOf(Math.max(...totals)),
+          tip: (h) => two(h) + ":00\n" + GROUPS.map(([k, n]) => n + ": " + by[k][h]).join("\n") }) : OLD_SERVER)}
+      ${quietCard(hours, s.liveGames)}
+    </div>
+    <div class="g c2">
+      ${card("Faol o'yinchilar", "Kuniga necha kishi kirgan, 30 kun", old.length ? area({ W: 760, H: 290, labels: names, d: old.map((x) => x.active), c: "--fr",
+        tip: (i) => `${names[i]}\n${fmt(old[i].active)} kishi faol\n${fmt(old[i].newUsers)} yangi` }) : NONE)}
+      ${card("Haftaning eng faollari", "7 kunda ko'p o'ynaganlar", charts ? topTable(charts.top.slice(0, 5), true) : OLD_SERVER)}
+    </div>
+    <div class="g c11">
+      ${card("Hozir o'ynalayotgan partiyalar", "", liveTable(live))}
+      ${card("Yangi qo'shilganlar", `Jami ${fmt(s.usersTotal)} o'yinchi`, userTable(users, "Hali o'yinchi yo'q", true), '<button class="btn" data-go="users">Hammasi</button>')}
+    </div>`;
 }
 
-function userTable(users, empty) {
-  const manage = state.tab === "users";
-  const cols = [["O'yinchi", "name"], ["Manba"], ["Reyting", "n"], ["Partiya", "n"], ["Tanga", "n"], ["Ko'rindi", "mut"], ["Qo'shildi", "mut"], ["Til", "mut"]];
-  if (manage) cols.push(["Amal"]);
+// D1/D7 = share of that day's new players who came back one / seven days later ("—" while that day has not come yet)
+async function renderGrowth() {
+  const [r, g, rem] = await Promise.all([api("/admin/daily?days=14"), cached("/admin/growth"), api("/admin/reminders")]);
+  const days = r.days || [], old = [...days].reverse(), names = old.map((x) => dayName(x.day)), s = r.summary || {};
+  const src = (g && g.sources) || [], total = (k) => sum(src.map((x) => x[k])), came = total("users");
+  const online = HOURS.map((h) => ((g && g.online) || []).find((x) => x.hour === h) || { avg: 0, max: 0 });
+  const blocks = (g && g.blockedDays) || [];
+  // 30 Tashkent days in a row, also those without sign-ups
+  const month = [...Array(30)].map((_, i) => new Date(Date.now() + 5 * 36e5 - (29 - i) * 864e5).toISOString().slice(0, 10));
+  const byDay = Object.fromEntries(GROUPS.map(([k]) => [k, Array(30).fill(0)]));
+  ((g && g.bySource) || []).forEach((x) => { const i = month.indexOf(x.day); if (i >= 0) byDay[group(x.source)][i] += x.users; });
+  const joined = month.map((_, i) => sum(GROUPS.map(([k]) => byDay[k][i])));
+  let all = g ? g.total - sum(joined) : 0;
+  const grown = joined.map((n) => (all += n));
+  return head("O'sish", "Toshkent vaqti") + `
+    <div class="g k4">
+      ${kpi("Ertasi kuni qaytadi", p100(s.d1), "7 kunlik o'rtacha")}${kpi("7 kundan keyin qaytadi", p100(s.d7), "7 kunlik o'rtacha")}
+      ${kpi("Bir faol o'yinchiga partiya", s.playsPerActive == null ? "—" : dec(s.playsPerActive), "kuniga, 7 kun")}
+      ${g ? kpi("Oyda kirganlar", fmt(g.active30), `shu haftada ${fmt(g.active7)}`) : kpi("Haftada kirganlar", fmt(r.active7))}
+    </div>
+    <div class="g c2">
+      ${card("Kuniga nechta yangi o'yinchi", "30 kun, qayerdan kelgani bilan", g ? legend(GROUPS.map(([k, n, c]) => [n + " " + fmt(sum(byDay[k])), c]))
+        + columns({ labels: month.map(dayName), every: 3, mark: joined.lastIndexOf(Math.max(...joined)), series: GROUPS.map(([k, , c]) => ({ d: byDay[k], c })),
+          tip: (i) => dayName(month[i]) + "\n" + GROUPS.map(([k, n]) => n + ": " + byDay[k][i]).join("\n") }) : OLD_SERVER)}
+      ${card("Jami o'yinchilar", "30 kunda o'sishi", g ? area({ W: 420, H: 250, labels: month.map(dayName), d: grown, c: "--ad", every: 7, tip: (i) => `${dayName(month[i])}\njami ${fmt(grown[i])}\n+${joined[i]}` }) : OLD_SERVER)}
+    </div>
+    <div class="g c11">
+      ${card("Yangi kelganlar qaytyaptimi", "Shu kuni kelganlarning necha foizi qaytgan", old.length ? legend([["Ertasi kuni", "--ad"], ["7 kundan keyin", "--fr"]])
+        + lines({ labels: names, series: [{ d: old.map((x) => x.d1), c: "--ad" }, { d: old.map((x) => x.d7), c: "--fr" }],
+          tip: (i) => `${names[i]}\nErtasi kuni: ${p100(old[i].d1)}\n7 kundan keyin: ${p100(old[i].d7)}\nKelgan: ${old[i].newUsers}` }) : "")}
+      ${card("Partiyalar", "Kuniga, 14 kun", old.length ? legend([["Kompyuterga qarshi", "--ad"], ["Odam bilan", "--fr"]])
+        + columns({ W: 560, H: 220, labels: names, every: 2, series: [{ d: old.map((x) => x.games - x.pvp), c: "--ad" }, { d: old.map((x) => x.pvp), c: "--fr" }], mark: old.length - 1,
+          tip: (i) => `${names[i]}\nKompyuter: ${old[i].games - old[i].pvp}\nOdam: ${old[i].pvp}` }) : "")}
+    </div>
+    <div class="g c2">
+      ${card("Qaysi manba foydali", "Bugundan oldingi 7 kunda kelganlar", (g ? table("sources", [["Manba"], ["Keldi", "n"], ["O'ynadi", "n"], ["Ertasi kuni qaytdi", "n"], ["Stars", "n"]],
+        src.map((x) => [srcTag(x.source), fmt(x.users), share(x.played, x.users), share(x.back, x.users), fmt(x.stars)]), "Hali ma'lumot yo'q") : OLD_SERVER))}
+      ${card("Qayerda ketib qolishyapti", came ? `Shu 7 kunda kelgan ${fmt(came)} kishi` : "", came ? `<div class="fun">${[["Keldi", came], ["1 partiya o'ynadi", total("played")], ["3 partiya o'ynadi", total("played3")], ["Ertasi kuni qaytdi", total("back")]]
+        .map(([l, v]) => `<span>${l}</span><div><div class="bar" style="width:${(100 * v) / came}%"></div></div><b>${fmt(v)}</b>`).join("")}</div>` : g ? '<div class="empty">Hali ma\'lumot yo\'q</div>' : OLD_SERVER)}
+    </div>
+    <div class="g c2">
+      ${card("Kim qaytib kelyapti", "Shu kuni kelganlarning necha foizi 1, 2, … 7 kundan keyin yana kirgan", g ? cohortTable(g.cohorts, month[29]) : OLD_SERVER)}
+      ${card("Qaysi davlatdan", "Jami o'yinchilar", g ? countryBars(g.countries) : OLD_SERVER)}
+    </div>
+    <div class="g c3">
+      ${card("Soatma-soat onlayn", "O'rtacha, 7 kun", !g ? OLD_SERVER : !g.online.length ? '<div class="empty">Yig\'ish endi boshlandi</div>'
+        : columns({ W: 420, H: 190, labels: HOURS.map(two), every: 4, series: [{ d: online.map((x) => x.avg), c: "--fr" }], tip: (h) => `${two(h)}:00\no'rtacha ${dec(online[h].avg)}\neng ko'pi ${online[h].max}` }))}
+      ${card("Botni bloklaganlar", "Kuniga, 14 kun", !g ? OLD_SERVER : `<div class="big">${fmt(g.blocked)}</div><div class="sub">hozir jami</div>`
+        + columns({ W: 420, H: 150, labels: blocks.map((x) => dayName(x.day)), every: 3, series: [{ d: blocks.map((x) => x.count), c: "--ad" }], tip: (i) => `${dayName(blocks[i].day)}\n${blocks[i].count} kishi bloklagan` }))}
+      ${card("Bot xabaridan keyin qaytganlar", "30 kun", returnsTable(rem))}
+    </div>
+    ${card("Kunlar bo'yicha hammasi", "Reklama: oxirigacha ko'rilgan videolar", table("daily",
+      [["Kun"], ["Yangi", "n"], ["Faol", "n"], ["O'yin", "n"], ["Odam bilan", "n"], ["Ertasi kuni", "n"], ["7 kundan keyin", "n"], ["Reklama", "n"], ["Stars", "n"], ["To'lovchi", "n"]],
+      days.map((x) => [`<b>${dayName(x.day)}</b>`, fmt(x.newUsers), fmt(x.active), fmt(x.games), fmt(x.pvp), p100(x.d1), p100(x.d7), fmt(x.ads), fmt(x.stars), fmt(x.payers)]), "Hali ma'lumot yo'q"))}`;
+}
+
+function userTable(users, empty, short) {
+  const cols = short ? [["O'yinchi", "name"], ["Manba"], ["Partiya", "n"], ["Qo'shildi", "n"]]
+    : [["O'yinchi", "name"], ["Manba"], ["Reyting", "n"], ["Partiya", "n"], ["Ko'rindi", "n"], ["Qo'shildi", "n"]];
   return table("users", cols, users.map((u) => {
-    const row = [`${flag(u.country)} ${esc(u.name)}<span class="sub">#${u.tag}</span>`,
-      (srcTag(u) + (u.bannedAt ? ' <span class="tag bad">bloklangan</span>' : "")) || "—",
-      fmt(u.rating), fmt(u.played ?? u.games), fmt(u.coins), since(u.lastSeenAt), time(u.createdAt), esc(u.lang)];
-    if (manage) row.push(`<button class="act ${u.bannedAt ? "ok" : "bad"}" data-ban="${u.id}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button>`);
+    const who = `<span class="who">${photo(u.name, u.photo)}<span>${country(u.country)}${esc(u.name)}</span></span>`, games = fmt(u.played ?? u.games);
+    const src = (userSrc(u) + (u.bannedAt ? ' <span class="tag bad">bloklangan</span>' : "")) || "—";
+    const row = short ? [who, src, games, since(u.createdAt)] : [who, src, fmt(u.rating), games, since(u.lastSeenAt), time(u.createdAt)];
+    row.attr = `data-user="${Number(u.id)}" tabindex="0"${!short && u.id === state.userId ? ' class="sel"' : ""}`;
     return row;
-  }), empty, true);
+  }), empty);
 }
 
+const FILTERS = [["", "Hammasi"], ["today", "Bugun kelgan"], ["never", "Bir marta ham o'ynamagan"], ["paid", "Stars sotib olgan"], ["banned", "Bloklangan"]];
 async function renderUsers() {
-  const list = await api("/admin/users?limit=100&q=" + encodeURIComponent(state.userQuery));
-  draw(`
-    <div class="bar"><input id="q" placeholder="Ism, ism#teg yoki ID bo'yicha qidirish" value="${esc(state.userQuery)}"></div>
-    ${userTable(list, "Topilmadi")}`);
-  const q = $("#q");
-  q.addEventListener("change", () => { state.userQuery = q.value; show(); });
+  const query = `&q=${encodeURIComponent(state.userQuery)}&filter=${state.userFilter}`;
+  const { rows: list, total } = await pageOf("users", query, "/admin/users?limit=100" + query);
+  return head("O'yinchilar", "ustiga bossangiz, to'liq ma'lumoti ochiladi") + `<div class="pl">
+    <section class="card"><input id="q" aria-label="Qidirish" placeholder="Ism yoki ID bo'yicha qidirish" value="${esc(state.userQuery)}">
+      <div class="row" style="margin:12px 0">${FILTERS.map(([k, n]) => `<button class="btn ${k === state.userFilter ? "p" : ""}" data-filter="${k}">${n}</button>`).join("")}</div>
+      ${userTable(list, "Topilmadi")}${pager(total)}</section>
+    <section class="card none" id="player"><div class="empty">O'yinchini tanlang</div></section></div>`;
 }
 
+const SENT = { SENT: "Yuborildi", DRY: "Yuborildi", BLOCKED: "Yetmadi: o'yinchi botni bloklagan", FAILED: "Yetmadi, keyinroq urinib ko'ring" };
+const writeBox = (id, title, fb) => `<form data-write="${Number(id)}"${fb ? ` data-for="${Number(fb)}"` : ""}><textarea maxlength="1000" required aria-label="${title}" placeholder="${title}"></textarea>
+  <div class="row"><button class="btn p">${icon("send")}Bot orqali yuborish</button><span class="sub" data-result></span></div></form>`;
+
+async function openPlayer(id) {
+  state.userId = id;
+  document.querySelectorAll("[data-user]").forEach((r) => r.classList.toggle("sel", Number(r.dataset.user) === id));
+  const box = $("#player");
+  if (!box) return;
+  let r;
+  try { r = await newer("/admin/users/" + id); } catch (e) { return fail(e); }
+  if (state.userId !== id || $("#player") !== box) return; // another player or tab was opened meanwhile
+  box.classList.remove("none");
+  const close = '<button class="btn x" data-close>Yopish</button>';
+  if (!r) { box.innerHTML = close + OLD_SERVER; return; }
+  const u = r.player;
+  box.innerHTML = `<div class="row" style="flex-wrap:nowrap">${photo(u.name, u.photo, true)}
+      <div style="min-width:0;overflow-wrap:anywhere"><b style="font-size:17px">${esc(u.name)}</b> <span class="sub">#${u.tag}</span><div style="margin-top:3px">${userSrc(u)}</div></div>${close}</div>
+    <div class="fx">${[[u.rating, "Reyting"], [u.played, "Partiya"], [u.wins, "G'alaba"], [u.coins, "Tanga"], [u.stars, "Stars"], [u.invited, "Do'st chaqirgan"]]
+      .map(([v, l]) => `<div><b>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
+    <div class="sub">Oxirgi 14 kunda kirgan kunlari</div><div class="days">${r.days.map((x) => `<i${x ? ' class="y"' : ""}></i>`).join("")}</div>
+    <div class="sub">Kelgan: ${time(u.createdAt)}. Oxirgi marta: ${ago(u.lastSeenAt)}. Til: ${esc(u.lang)}.</div>
+    <div class="write">${u.botBlocked ? '<div class="sub" style="margin-bottom:9px">Bu o\'yinchi botni bloklagan, xabar yetmaydi.</div>' : ""}
+      ${r.messages.map((m) => `<div class="said">${esc(m.text)}<div class="sub">${time(m.createdAt)}, ${esc((SENT[m.status] || m.status).toLowerCase())}</div></div>`).join("")}
+      ${writeBox(u.id, "O'yinchiga xabar")}</div>
+    <div class="row" style="margin-top:14px"><button class="btn ${u.bannedAt ? "" : "bad"}" data-ban="${Number(u.id)}" data-to="${!u.bannedAt}">${u.bannedAt ? "Blokdan chiqarish" : "Bloklash"}</button></div>`;
+}
+
+const LEVELS = Object.keys(LEVEL);
+async function renderGames() {
+  const [live, { rows: games, total }, c] = await Promise.all([api("/admin/live"), pageOf("games", "", "/admin/games?limit=50"), cached("/admin/game-charts")]);
+  return head("O'yinlar", "Grafiklar oxirgi 28 kun bo'yicha, Toshkent vaqti") + card("Hozir o'ynalayotgan partiyalar", "", liveTable(live)) + (c ? gameCharts(c) : "")
+    + card("Oxirgi partiyalar", "", table("games", [["Oq", "name"], ["Qora", "name"], ["Daraja"], ["Natija"], ["Vaqt", "mut"], ["Sabab", "mut"]], games.map((g) => [
+      [seat(g.white, g.whiteId), g.result === "WHITE_WINS" && "win"], [seat(g.black, g.blackId), g.result === "BLACK_WINS" && "win"],
+      level(g.botLevel), RESULT[g.result] || esc(g.result), since(g.endedAt), esc(REASON[g.reason] || g.reason)]), "Hali partiya yo'q") + pager(total));
+}
+
+function gameCharts(c) {
+  const levels = [...c.levels].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)), all = (list, k) => sum(list.map((x) => x[k]));
+  const played = all(c.reasons, "count"), bot = all(levels, "games"), rate = c.ratings.map((x) => x.rating);
+  const steps = rate.length ? [...Array((rate[rate.length - 1] - rate[0]) / 50 + 1)].map((_, i) => rate[0] + i * 50) : [];
+  const people = steps.map((x) => (c.ratings.find((y) => y.rating === x) || { players: 0 }).players);
+  return `<div class="g k4">${kpi("28 kunda partiya", fmt(played))}${kpi("Odam bilan", pct(played - bot, played), fmt(played - bot) + " ta partiya")}
+      ${kpi("Odatdagi partiya", dec(c.minutes) + " daq", "yarmi bundan qisqa")}${kpi("Kompyuterni yutgan", pct(all(levels, "wins"), bot), "hamma darajada")}</div>
+    ${card("Qachon o'ynashadi", "Hafta kuni va soat bo'yicha boshlangan partiyalar. Katak yorug' bo'lsa, o'yin ko'p.", played ? weekHeat(c.heat) : NONE)}
+    <div class="g c11">
+      ${card("Kompyuter darajalari", "Nechta o'yin, kim yutgan", bot ? legend([["O'yinchi yutgan", "--fr"], ["Durang", "--un"], ["Kompyuter yutgan", "--ad"]])
+        + bars(levels.map((x) => { const lost = x.games - x.wins - x.draws; return [level(x.level), x.games, fmt(x.games), [[x.wins, "--fr"], [x.draws, "--un"], [lost, "--ad"]],
+          `${LEVEL[x.level] || x.level}\nO'yinchi yutgan: ${x.wins} (${pct(x.wins, x.games)})\nDurang: ${x.draws}\nKompyuter yutgan: ${lost}`]; })) : NONE)}
+      ${card("Partiya nima bilan tugaydi", "", played ? bars(c.reasons.slice(0, 7).map((x) => [esc(REASON[x.name] || x.name || "—"), x.count, pct(x.count, played), null, fmt(x.count) + " ta"])) : NONE)}
+    </div>
+    <div class="g c11">
+      ${card("Haftaning eng faollari", "7 kunda ko'p o'ynaganlar", topTable(c.top))}
+      ${card("Reytinglar", "Har ustunda nechta o'yinchi", steps.length ? columns({ W: 560, H: 420, labels: steps, every: Math.ceil(steps.length / 7), series: [{ d: people, c: "--ad" }], tip: (i) => `${steps[i]}–${steps[i] + 49}\n${people[i]} o'yinchi` }) : NONE)}
+    </div>`;
+}
+
+const product = (p) => p === "premium" ? "Premium" : p.replace(/^coins_(\d+)$/, "$1 tanga").replace(/^frame\.(\d+)$/, "Ramka $1");
 const FB_KIND = { IDEA: "Taklif", COMPLAINT: "Shikoyat", BUG: "Xato" };
 const FB_TAG = { NEW: "new", ACCEPTED: "ok", DONE: "ok", REJECTED: "bad" };
 const FB_STATUS = { NEW: "Yangi", ACCEPTED: "Qabul qilingan", DONE: "Bajarilgan", REJECTED: "Rad etilgan" };
-
 async function renderFeedback() {
-  const list = await api("/admin/feedback?limit=100&status=" + state.fbStatus);
-  draw(`
-    <div class="bar"><select id="fbs">${["NEW", "ACCEPTED", "DONE", "REJECTED", ""].map((s) =>
+  const { rows: list, total } = await pageOf("feedback", "&status=" + state.fbStatus, "/admin/feedback?limit=100&status=" + state.fbStatus);
+  return head("Takliflar") + `<div class="row" style="margin-bottom:14px"><select id="fbs" aria-label="Holat">${["NEW", "ACCEPTED", "DONE", "REJECTED", ""].map((s) =>
       `<option value="${s}" ${s === state.fbStatus ? "selected" : ""}>${FB_STATUS[s] || "Hammasi"}</option>`).join("")}</select></div>
-    ${table("feedback", [["O'yinchi", "name"], ["Tur"], ["Matn", "wrap"], ["Holat"], ["Sana", "mut"], ["Amal"]], list.map((f) => [
-      esc(f.player), esc(FB_KIND[f.kind] || f.kind), esc(f.text),
-      `<span class="tag ${FB_TAG[f.status] || ""}">${esc(FB_STATUS[f.status] || f.status)}</span>`, time(f.createdAt),
-      `<div class="acts">${[["ACCEPTED", "Qabul", "ok"], ["DONE", "Bajarildi", ""], ["REJECTED", "Rad", "bad"]].filter(([st]) => st !== f.status)
-        .map(([st, label, c]) => `<button class="act ${c}" data-fb="${f.id}" data-st="${st}">${label}</button>`).join("")}</div>`]), "Bo'sh", true)}`);
-  $("#fbs").addEventListener("change", (e) => { state.fbStatus = e.target.value; show(); });
+    <section class="card">${list.map((f) => `<article class="fb" data-item="${Number(f.id)}">
+      <div class="row"><b>${seat(f.player, f.userId)}</b><span class="tag">${esc(FB_KIND[f.kind] || f.kind)}</span><span class="tag ${FB_TAG[f.status] || ""}">${esc(FB_STATUS[f.status] || f.status)}</span><span class="sub">${ago(f.createdAt)}</span></div>
+      <p>${esc(f.text)}</p>${f.answer ? `<div class="said">${esc(f.answer)}<div class="sub">sizning javobingiz</div></div>` : ""}
+      <div class="reply" hidden>${writeBox(f.userId, "Javob matni", f.id)}</div>
+      <div class="row"><button class="btn" data-reply>Javob yozish</button>${[["ACCEPTED", "Qabul qilish", ""], ["DONE", "Bajarildi", ""], ["REJECTED", "Rad etish", "bad"]].filter(([st]) => st !== f.status)
+        .map(([st, l, c]) => `<button class="btn ${c}" data-fb="${Number(f.id)}" data-st="${st}">${l}</button>`).join("")}</div></article>`).join("") || '<div class="empty">Bo\'sh</div>'}${pager(total)}</section>`;
 }
 
 async function renderPayments() {
-  const list = await api("/admin/payments?limit=100");
-  const total = list.filter((p) => p.status === "PAID").reduce((a, p) => a + p.stars, 0);
-  draw(`
-    <div class="grid"><div class="kpi"><b>${fmt(total)} ⭐</b><span>Oxirgi ${list.length} ta to'lov</span></div></div>
-    <div class="bar"><button class="act" id="sync">🔄 Telegram bilan solishtirish</button><span class="sub" id="syncR"></span></div>
-    ${table("payments", [["O'yinchi", "name"], ["Mahsulot"], ["Stars", "n"], ["Holat"], ["Sana", "mut"]], list.map((p) => [
-      esc(p.player), esc(p.product), `<b>${fmt(p.stars)}</b>`,
-      `<span class="tag ${p.status === "PAID" ? "ok" : ""}">${p.status === "PAID" ? "To'langan" : esc(p.status)}</span>`, time(p.createdAt)]), "Hali to'lov yo'q")}`);
+  const [{ rows: list, total }, daily, products] = await Promise.all([pageOf("payments", "", "/admin/payments?limit=100"), api("/admin/daily?days=30"), cached("/admin/products")]);
+  const old = [...(daily.days || [])].reverse(), names = old.map((x) => dayName(x.day));
+  return head("To'lovlar") + `<div class="g c2">` + card("Stars, kuniga", `30 kunda ${fmt(sum(old.map((x) => x.stars)))} Stars`, old.length ? columns({ W: 760, H: 230, labels: names, every: 3, series: [{ d: old.map((x) => x.stars), c: "--ad" }],
+      tip: (i) => `${names[i]}\n${old[i].stars} Stars\n${old[i].payers} kishi to'lagan` }) : "")
+    + card("Nima sotib olishadi", "Hamma vaqt, Stars", !products ? OLD_SERVER : products.length ? bars(products.slice(0, 8).map((x) => [esc(product(x.product)), x.stars, fmt(x.stars), null, `${x.sales} marta`])) : NONE) + "</div>"
+    + card("Oxirgi to'lovlar", "", table("payments", [["O'yinchi", "name"], ["Mahsulot"], ["Stars", "n"], ["Holat"], ["Sana", "mut"]], list.map((p) => [
+      seat(p.player, p.userId), esc(product(p.product)), `<b>${fmt(p.stars)}</b>`,
+      `<span class="tag ${p.status === "PAID" ? "ok" : ""}">${p.status === "PAID" ? "To'langan" : esc(p.status)}</span>`, time(p.createdAt)]), "Hali to'lov yo'q") + pager(total),
+      '<span class="sub" id="syncR"></span><button class="btn" id="sync">Telegram bilan solishtirish</button>');
 }
 
-document.addEventListener("click", async (e) => {
-  if (e.target.id !== "sync") return;
-  e.target.disabled = true;
-  try {
-    const r = await api("/admin/payments/reconcile", {});
-    $("#syncR").textContent = r.fixed ? `${r.fixed} ta tiklandi` : "Hammasi joyida";
-    setTimeout(show, 1200);
-  } catch (err) { $("#syncR").textContent = "Xato"; e.target.disabled = false; }
-});
-
-// D1/D7 = share of that day's new players who came back one / seven days later ("—" while that day has not come yet)
-async function renderDaily() {
-  const r = await api("/admin/daily?days=14");
-  const s = r.summary || {};
-  const p = (v) => (v == null ? "—" : String(v).replace(".", ",") + "%");
-  const n = (v) => (v == null ? "—" : String(v).replace(".", ","));
-  const kpis = [
-    ["D1 qaytish (7 kun)", p(s.d1)], ["D7 qaytish (7 kun)", p(s.d7)],
-    ["O'yin / faol o'yinchi", n(s.playsPerActive)], ["To'lovchilar ulushi (7 kun)", r.active7 ? p(Math.round(1000 * r.payers7 / r.active7) / 10) : "—"],
-  ];
-  const day = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
-  draw(`
-    <div class="grid">${kpis.map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-    <div class="sub" style="margin:-6px 0 10px">Oxirgi 14 kun, Toshkent vaqti. Jadvalni yonga suring.</div>
-    ${table("daily", [["Kun"], ["Yangi", "n"], ["Faol", "n"], ["O'yin", "n"], ["Odam vs odam", "n"], ["D1", "n"], ["D7", "n"], ["Reklama", "n"], ["Stars", "n"], ["To'lovchi", "n"]],
-      (r.days || []).map((x) => [`<b>${day(x.day)}</b>`, fmt(x.newUsers), fmt(x.active), fmt(x.games), fmt(x.pvp), [p(x.d1), "acc"], [p(x.d7), "acc"],
-        fmt(x.ads), fmt(x.stars), fmt(x.payers)]), "Hali ma'lumot yo'q", true)}
-    <div class="sub" style="margin-top:8px">D1: shu kuni kelganlarning necha foizi ertasi kuni qaytgan. Reklama: tasdiqlangan video ko'rishlar (x2 bilan).</div>`);
-}
-
-// bot reminders: on or off (REMINDERS_ENABLED on the server), today's messages, and a test that writes only to you
+// bot messages: on or off (REMINDERS_ENABLED on the server), today's messages, and a test that writes only to the owner
 const KIND = { DAILY: "Kunlik sovg'a", AWAY1: "1 kun kelmadi", AWAY3: "3 kun kelmadi", AWAY7: "7 kun kelmadi", FRIEND_JOINED: "Do'st kirdi", FRIEND_ACTIVE: "Do'st faol bo'ldi" };
+const BOT_STATUS = { SENT: "Yuborildi", QUEUED: "Navbatda", FAILED: "Yetmadi", SKIPPED: "O'tkazib yuborildi", DRY: "Telegram o'chiq" };
+const returnsTable = (r) => table("returns", [["Xabar"], ["Yetdi", "n"], ["Yetmadi", "n"], ["Qaytdi", "n"]],
+  (r.returns || []).map((x) => [esc(KIND[x.kind] || x.kind), fmt(x.sent), fmt(x.failed), share(x.returned, x.sent)]), "Hali xabar yuborilmagan");
+// Each block of the page is one function (may be async): add a new one to this list to extend the page.
+// state.live = true inside it redraws the page every 10 seconds; a field with a unique data-keep="name" keeps its value.
+const MESSAGE_CARDS = [
+  (r) => `<div class="g k4">${kpi("Eslatmalar", r.enabled ? "Yoqilgan" : "O'chiq")}${kpi("Navbatda", fmt(r.queued), "kunduzni kutmoqda")}
+    ${kpi("O'chirib qo'yganlar", fmt(r.optedOut))}${kpi("Xabar bormaydi", fmt(r.blocked), "botni bloklagan")}</div>`,
+  () => card("Namunani tekshirish", "Har bir xabardan bittadan faqat sizga keladi. O'yinchilarga hech narsa yuborilmaydi.",
+    '<div class="row"><button class="btn p" id="remTest">Hammasini o\'zimga yuborish</button><span class="sub" id="remR"></span></div>'),
+  (r) => `<div class="g c11">${card("Bugun", "", table("reminders", [["Xabar"], ["Holat", "mut"], ["Soni", "n"]], Object.entries(r.today || {}).map(([k, n]) => {
+    const [kind, st] = k.split(":");
+    return [esc(KIND[kind] || kind), esc(BOT_STATUS[st] || st), `<b>${fmt(n)}</b>`];
+  }), "Bugun xabar yuborilmagan"))}${card("Qaytganlar", "30 kun, xabardan keyin 3 kun ichida kirganlar", returnsTable(r))}</div>`,
+];
 async function renderReminders() {
   const r = await api("/admin/reminders");
-  const rows = Object.entries(r.today || {}).map(([k, n]) => {
-    const [kind, st] = k.split(":");
-    return [esc(KIND[kind] || kind), esc(st), `<b>${fmt(n)}</b>`];
-  });
-  const back = (r.returns || []).map((x) => [esc(KIND[x.kind] || x.kind), fmt(x.sent), fmt(x.failed),
-    [`<b>${fmt(x.returned)}</b>${x.sent ? " " + Math.round(100 * x.returned / x.sent) + "%" : ""}`, "acc"]]);
-  draw(`
-    <div class="grid">
-      <div class="kpi"><b>${r.enabled ? "Yoqilgan" : "O'chiq"}</b><span>Eslatmalar (REMINDERS_ENABLED)</span></div>
-      <div class="kpi"><b>${fmt(r.queued)}</b><span>Navbatda (kunduzni kutmoqda)</span></div>
-      <div class="kpi"><b>${fmt(r.optedOut)}</b><span>O'chirib qo'yganlar</span></div>
-      <div class="kpi"><b>${fmt(r.blocked)}</b><span>Xabar bormaydiganlar (bloklagan yoki botni ochmagan)</span></div>
-    </div>
-    <div class="bar"><button class="act" id="remTest">Hammasini o'zimga yuborish</button><span class="sub" id="remR"></span></div>
-    <div class="sub" style="margin:0 0 10px">Faqat sizga har bir xabardan bittadan namuna keladi. O'yinchilarga hech narsa yuborilmaydi.</div>
-    <h2>Bugun</h2>
-    ${table("reminders", [["Xabar"], ["Holat", "mut"], ["Soni", "n"]], rows, "Bugun xabar yuborilmagan")}
-    <h2>Qaytganlar, 30 kun</h2>
-    ${table("returns", [["Xabar"], ["Yetib bordi", "n"], ["Yetmadi", "n"], ["Qaytdi", "n"]], back, "Hali xabar yuborilmagan")}
-    <div class="sub" style="margin-top:8px">Qaytdi: xabardan keyin 3 kun ichida o'yinga kirganlar.</div>`);
+  state.live = false; // a card sets it to true while its numbers are changing
+  return head("Bot xabarlari") + (await Promise.all(MESSAGE_CARDS.map((f) => f(r)))).join("");
 }
 
-document.addEventListener("click", async (e) => {
-  if (e.target.id !== "remTest") return;
-  e.target.disabled = true;
-  try {
-    const r = await api("/admin/reminders/test", {});
-    const all = Object.values(r).length, ok = Object.values(r).filter((v) => v === "OK").length;
-    $("#remR").textContent = ok === all ? ok + " ta xabar yuborildi, Telegram'ni tekshiring" : "Yuborildi: " + ok + " / " + all + " (" + Object.values(r).join(", ") + ")";
-  } catch (err) { $("#remR").textContent = "Xato"; }
-  e.target.disabled = false;
-});
+// ---------------------------------------------------------------- menu and page switching
+const TABS = [["dash", "home", "Umumiy", renderDash], ["growth", "chart", "O'sish", renderGrowth], ["users", "user", "O'yinchilar", renderUsers], ["games", "swords", "O'yinlar", renderGames],
+  ["feedback", "chat", "Takliflar", renderFeedback], ["payments", "star", "To'lovlar", renderPayments], ["reminders", "send", "Bot xabarlari", renderReminders]];
+$("#tabs").innerHTML = TABS.map(([k, i, n]) => `<button data-tab="${k}">${icon(i)}${n}${k === "feedback" ? '<span class="cnt"></span>' : ""}</button>`).join("");
+$("#lock").innerHTML = icon("lock");
+$("#logout").hidden = IN_TG;
+const badge = (n) => { $(".cnt").textContent = n ? fmt(n) : ""; };
 
-const VIEWS = { dash: renderDash, daily: renderDaily, users: renderUsers, feedback: renderFeedback, payments: renderPayments, reminders: renderReminders };
-
-async function show() {
+async function show(fresh = false) {
+  const mine = ++state.draws;
   try {
-    await VIEWS[state.tab]();
-    $("#updated").textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  } catch (e) {
-    gate(e.message === "FORBIDDEN" ? "Bu sahifa faqat egasi uchun." : "Server bilan aloqa yo'q. Keyinroq urinib ko'ring.");
-  }
+    const html = await TABS.find((t) => t[0] === state.tab)[3]();
+    if (mine === state.draws) { draw(html); $("#view").classList.toggle("new", fresh); } // a slower answer for a tab already left is dropped
+  } catch (e) { if (mine === state.draws) fail(e); }
+}
+
+function go(tab) {
+  state.tab = TABS.some((t) => t[0] === tab) ? tab : "dash";
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
+  state.page = 1;
+  return show(true);
+}
+
+function fail(e) {
+  if (e.status === 403) return gate("Bu Telegram hisobi egasiniki emas. Adminkaga faqat egasi kira oladi.", true);
+  if (e.status === 401) return gate(IN_TG ? "Kirish rad etildi. Adminkani botdan qayta oching." : "", !IN_TG);
+  if (!document.body.classList.contains("in")) return gate("Server bilan aloqa yo'q. Keyinroq urinib ko'ring.");
+  const u = $("#updated"); // keep the last numbers on the screen and say that they are old
+  if (u) u.innerHTML = '<span class="down">Aloqa yo\'q, raqamlar eski</span>';
+  else $("#view").innerHTML = '<div class="empty">Server bilan aloqa yo\'q. Keyinroq urinib ko\'ring.</div>';
 }
 
 // ---------------------------------------------------------------- events
-$("#tabs").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-tab]");
-  if (!b) return;
-  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-  state.tab = b.dataset.tab;
-  show();
-});
-
-$("#view").addEventListener("click", async (e) => {
-  const ban = e.target.closest("[data-ban]");
-  if (ban) {
-    const banning = ban.dataset.to === "true";
-    if (banning && !confirm("Bu o'yinchini bloklaysizmi?")) return;
-    await api(`/admin/users/${ban.dataset.ban}/ban`, { banned: banning }).catch(() => {});
-    return show();
+document.addEventListener("click", async (e) => {
+  const at = (sel) => e.target.closest(sel);
+  let b;
+  if ((b = at("[data-tab]"))) return go(b.dataset.tab);
+  if ((b = at("[data-go]"))) return go(b.dataset.go);
+  if (at("#logout")) return signOut();
+  if ((b = at("[data-user]"))) {
+    const id = Number(b.dataset.user);
+    if (state.tab !== "users") { state.userQuery = state.userFilter = ""; await go("users"); }
+    return openPlayer(id);
   }
-  const fb = e.target.closest("[data-fb]");
-  if (fb) {
-    await api(`/admin/feedback/${fb.dataset.fb}`, { status: fb.dataset.st }).catch(() => {});
-    return show();
-  }
-});
-
-// ---------------------------------------------------------------- start
-(async function start() {
-  if (!tg || !tg.initData) return gate("Adminkani botdagi /admin buyrug'i orqali Telegram ichida oching.");
-  tg.ready(); tg.expand();
+  if (at("[data-close]")) return $("#player").classList.add("none");
+  if ((b = at("[data-filter]"))) { state.userFilter = b.dataset.filter; state.page = 1; return show(); }
+  if ((b = at("[data-page]"))) { state.page = Number(b.dataset.page); return show(); }
+  if ((b = at("[data-reply]"))) { const r = b.closest("article").querySelector(".reply"); r.hidden = !r.hidden; if (!r.hidden) r.querySelector("textarea").focus(); return; }
   try {
-    state.token = (await api("/auth", { initData: tg.initData })).token;
-  } catch (e) {
-    return gate("Kirish rad etildi.");
+    if ((b = at("[data-ban]"))) {
+      const banning = b.dataset.to === "true", id = Number(b.dataset.ban);
+      if (banning && !confirm("Bu o'yinchini bloklaysizmi?")) return;
+      await api(`/admin/users/${id}/ban`, { banned: banning });
+      await show();
+      return openPlayer(id);
+    }
+    if ((b = at("[data-fb]"))) {
+      await api(`/admin/feedback/${b.dataset.fb}`, { status: b.dataset.st });
+      api("/admin/stats").then((s) => badge(s.feedbackNew)).catch(() => {});
+      return show();
+    }
+  } catch (err) { if (err.status === 401 || err.status === 403) return fail(err); b.textContent = "Bajarilmadi"; return; }
+  if ((b = at("#sync"))) {
+    b.disabled = true;
+    try {
+      const r = await api("/admin/payments/reconcile", {});
+      $("#syncR").textContent = r.fixed ? `${r.fixed} ta tiklandi` : "Hammasi joyida";
+      if (r.fixed) setTimeout(show, 1200);
+    } catch (err) { $("#syncR").textContent = "Xato"; }
+    b.disabled = false;
   }
-  await show();
-  // the "today" tab refreshes itself so live games and counters stay current
-  state.timer = setInterval(() => { if (state.tab === "dash") show(); }, 10000);
-})();
+  if ((b = at("#remTest"))) {
+    b.disabled = true;
+    try {
+      const r = Object.values(await api("/admin/reminders/test", {})), ok = r.filter((v) => v === "OK").length;
+      $("#remR").textContent = ok === r.length ? ok + " ta xabar yuborildi, Telegram'ni tekshiring" : `Yuborildi: ${ok} / ${r.length} (${r.join(", ")})`;
+    } catch (err) { $("#remR").textContent = "Xato"; }
+    b.disabled = false;
+  }
+});
+
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest("[data-write]");
+  if (!f) return;
+  e.preventDefault();
+  const text = f.querySelector("textarea"), out = f.querySelector("[data-result]"), btn = f.querySelector("button");
+  if (!text.value.trim() || btn.disabled) return;
+  btn.disabled = true; // one press = one message
+  out.textContent = "Yuborilmoqda…";
+  try {
+    const { status } = await api(`/admin/users/${f.dataset.write}/message`, Object.assign({ text: text.value }, f.dataset.for ? { feedbackId: Number(f.dataset.for) } : {}));
+    out.textContent = SENT[status] || status;
+    if (status === "SENT" || status === "DRY") text.value = "";
+  } catch (err) {
+    out.textContent = err.status === 404 ? "Avval serverni yangilash kerak" : "Yuborilganini bilib bo'lmadi, Telegram'ni tekshiring";
+  }
+  btn.disabled = false;
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "q") { state.userQuery = e.target.value; state.page = 1; show(); }
+  if (e.target.id === "fbs") { state.fbStatus = e.target.value; state.page = 1; show(); }
+});
+// a photo that does not load leaves the first letter of the name
+document.addEventListener("error", (e) => { if (e.target.matches && e.target.matches(".ph img")) e.target.remove(); }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-user]")) e.target.click(); });
+document.addEventListener("pointermove", (e) => {
+  const t = e.target.closest && e.target.closest("[data-tip]"), box = $("#tip");
+  box.style.opacity = t ? 1 : 0;
+  if (!t) return;
+  box.textContent = t.dataset.tip;
+  box.style.left = Math.min(e.clientX + 14, innerWidth - 190) + "px";
+  box.style.top = Math.min(e.clientY + 14, innerHeight - 110) + "px";
+});
+
+// ---------------------------------------------------------------- sign-in
+// The same saved sign-in as on the site (src/js/13-online-core.js); the server accepts it for 24 hours.
+const KEY = "shk_web";
+function savedLogin() {
+  try { const w = JSON.parse(localStorage.getItem(KEY) || "null"); return w && Date.now() / 1000 - w.auth_date < 23 * 3600 ? w : null; } catch (e) { return null; }
+}
+function signOut() {
+  try { localStorage.removeItem(KEY); } catch (e) { /* storage is off: nothing was saved */ }
+  state.token = null;
+  gate("", true);
+}
+async function signIn() {
+  state.token = null;
+  const saved = IN_TG ? null : savedLogin();
+  if (!IN_TG && !saved) throw new ApiError(401);
+  state.token = (await (IN_TG ? request("/auth", { initData: tg.initData }) : request("/auth/widget", saved))).token;
+}
+
+// full-screen message; login = with the Telegram sign-in button
+function gate(text, login) {
+  clearInterval(state.timer);
+  state.draws++;
+  document.body.classList.remove("in");
+  $("#view").innerHTML = `<div class="gate"><div class="card"><div class="logo">Shashkist</div><div class="sub">Boshqaruv paneli</div>
+    ${login && !IN_TG ? '<div id="tgLogin"></div>' : "<br>"}<div class="sub">${esc(text || "Faqat egasining Telegram hisobi kira oladi.")}</div></div></div>`;
+  const box = $("#tgLogin");
+  if (!box) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://telegram.org/js/telegram-widget.js?22";
+  for (const [k, v] of [["telegram-login", BOT], ["size", "large"], ["radius", "12"], ["onauth", "onTelegramAuth(user)"]]) s.setAttribute("data-" + k, v);
+  box.appendChild(s);
+}
+window.onTelegramAuth = (user) => {
+  try { localStorage.setItem(KEY, JSON.stringify(user)); } catch (e) { /* storage is off: the sign-in cannot be kept */ }
+  start();
+};
+
+async function start() {
+  if (IN_TG) { tg.ready(); tg.expand(); }
+  try {
+    await signIn();
+    await api("/admin/stats"); // the owner check, before anything of the panel is drawn
+  } catch (e) { return fail(e); }
+  document.body.classList.add("in");
+  $("#view").innerHTML = '<div class="empty">Yuklanmoqda…</div>';
+  await go("dash");
+  clearInterval(state.timer);
+  state.timer = setInterval(() => { if ((state.tab === "dash" || (state.tab === "reminders" && state.live)) && !document.hidden) show(); }, 10000);
+}
+start();
 </script>
 </body>
 </html>
