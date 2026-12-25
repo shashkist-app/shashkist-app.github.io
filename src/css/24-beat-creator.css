@@ -1,0 +1,13 @@
+/* first win against the maker of the game (48-beat-creator.js) */
+.bcP{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px 5px 8px;border:1px solid #e8c27a88;background:#0d0d11;color:#f3d79b;font-weight:800;font-size:12.5px;line-height:1.1}
+.bcP svg.gi{width:17px;height:17px;flex:none}
+#bcMe{margin-top:7px}.bcC{margin:8px 0 6px}
+.bcW{display:flex;align-items:center;gap:14px;border:1px solid #e8c27a88;background:radial-gradient(260px 140px at 0 0,#e8c27a30,transparent 70%),var(--pan)}
+.bcW b{display:block;color:#f6e3b4;font-size:16px}.bcW small{display:block;color:#a9abb8;font-size:13.5px}
+.bcM{width:58px;height:58px;margin:4px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff3cf,#e0a83c 55%,#7a4c10);box-shadow:0 0 0 3px #1c1b22,0 0 0 4.5px #e8c27a}
+.bcM svg.gi{width:36px;height:36px;stroke:#2a1a05}
+.dlg.bcD .endT{font-size:42px;margin-top:12px;padding-bottom:6px}
+.dlg.bcD .endC svg{width:60px;height:60px;stroke-width:1.4}
+.bcG{margin:14px 0 4px;border:1px solid #e8c27a66;border-radius:18px;background:#e8c27a12;text-align:start}
+.bcG>div{display:flex;align-items:center;gap:12px;padding:10px 14px}.bcG>div+div{border-top:1px solid #e8c27a26}
+.bcG b{display:block;font-size:15px;color:#f6e3b4}.bcG small{display:block;color:#a9abb8;font-size:12.5px}.bcG svg.gi{width:28px;height:28px;flex:none;stroke-width:1.5}

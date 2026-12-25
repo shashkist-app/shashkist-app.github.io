@@ -40,4 +40,4 @@ const _rFd=render;render=function(id){const r=_rFd(id);if(id==='profile'||id==='
 const _dgFd=dialog;dialog=function(...a){founderMark($('dT'),false);return _dgFd(...a)};
 const _ciFd=challengeIncoming;challengeIncoming=function(m){_ciFd(m);founderMark($('dT'),m.from.founder)};
 handle('mm.call',m=>{if(m.from.founder&&!(NET.game&&!over))setTimeout(()=>{if($('dT').textContent.includes(m.from.name))founderMark($('dT'),true)},0)});
-Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g),card:founderCard}}); // test hook
+Object.assign(window.__shkTest||{},{founder:{profile:p=>applyProfile(p),top:t=>{NET.on=true;NET.top=t;NET.topBusy=1;render('rating')},watch:g=>watchList(g),card:p=>founderCard(p)}}); // test hook
