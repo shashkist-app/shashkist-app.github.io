@@ -26,7 +26,7 @@ setTimeout(async()=>{try{
  assert(calls.some(u=>/\/api\/share\/prepare$/.test(u)),'asks the server to prepare the message');
  assert(shared==='prep1','opens Telegram share with the prepared message');
  $('shrS').click();await tick();await tick();
- assert(story&&story[0]==='https://api.test/s.jpg'&&story[1].text==='I won','posts the story picture');
+ assert($('stySh')?.classList.contains('on'),'To Story opens the sheet (story-share.test.js)');
  assert(calls.filter(u=>/share\/prepare/.test(u)).length===1,'prepared once per game');
 
  // Telegram refused (no id): fall back to sharing the link as text
@@ -34,10 +34,11 @@ setTimeout(async()=>{try{
  R.msg();await tick();
  assert(shared===null&&calls.some(u=>String(u).startsWith('https://t.me/share/url?url=')),'falls back to the link');
 
- // an old Telegram without Stories: no To Story button
+ // an old Telegram without Stories: the sheet still offers Instagram or the picture
  w.Telegram.WebApp.isVersionAtLeast=v=>parseFloat(v)<=7;
  w.dialog('','','<img id="card" src="data:,">',[[M.t('again'),()=>{},1]]);R.row('https://api.test/c.jpg');
- assert($('shrM')&&!$('shrS'),'no Story button before Telegram 7.8');
+ $('shrS').click();
+ assert($('stySh').classList.contains('on')&&!$('styTg')&&$('stySv'),'no Telegram Story before 7.8, the picture can be saved');
 
  // reminders switch follows the profile and is labelled
  w.__shkTest.frames.profile(Object.assign({},base,{reminders:false}));
