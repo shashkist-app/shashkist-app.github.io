@@ -174,8 +174,6 @@ body.nav .wrap{padding-bottom:90px}body.nav .shopGo{bottom:64px}
 /* calm game screen: board first, chat tools open on demand */
 #s-game #chat{position:relative;min-height:64px}
 .pl{position:relative}
-.away{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:inherit;background:#2a1d1d;padding:0 14px;border:1px solid #ef8f8666;font-weight:700;font-size:15px}.away span:first-child{white-space:nowrap}
-.away b{font-family:Fredoka,Nunito,sans-serif;font-size:26px;color:#ef8f86;min-width:36px;text-align:center}
 .bub{position:absolute;left:64px;right:8px;z-index:7;background:#fff;color:#1b1d24;font-weight:600;font-size:16px;line-height:1.25;padding:8px 12px;border-radius:14px;box-shadow:0 6px 18px #0008;animation:bubIn .18s ease-out;pointer-events:none;word-break:break-word;width:max-content;max-width:calc(100% - 72px)}
 .bub.emo{font-size:30px;padding:4px 10px}
 #pOpp .bub{top:calc(100% - 6px);border-top-left-radius:4px}
@@ -438,7 +436,6 @@ h1,h2{color:#f1dba8}
 .retG{display:inline-flex;align-items:center;gap:8px}.retG svg.gi{stroke:#fff;width:18px;height:18px}
 /* game: player cards, timer, captured */
 .pl{border:1px solid var(--gline)}
-#pMe{box-shadow:0 0 18px -6px #e8c27a66}
 .tm{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px}.tm svg.gi{width:19px;height:19px;stroke:url(#giR)}
 .capn{display:inline-flex;align-items:center;gap:4px}.capn svg.gi{width:15px;height:15px}
 /* game controls: 4 icon tiles, then Draw (gold) and Resign (rose) */
@@ -496,22 +493,11 @@ h1,h2{color:#f1dba8}
 .lb.you{background:linear-gradient(90deg,#e8c27a24,transparent);border-radius:12px}
 .av3{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#262833;color:var(--ink);font-weight:800;font-size:14px;box-shadow:inset 0 0 0 1px #ffffff14}
 #lead .lb.inPod{display:none}
-#ldPod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:14px 0 4px}
-#ldPod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
-#ldPod .ring{border-radius:50%;padding:3px;background:linear-gradient(180deg,#f2f4f8,#b9bfcc)}
-#ldPod .ring .av3{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2px var(--bg)}
-#ldPod .pdA .ring{background:linear-gradient(180deg,#fff1c4,#e8c27a 55%,#b8862f)}#ldPod .pdA .ring .av3{width:66px;height:66px;font-size:24px}
-#ldPod .pdC .ring{background:linear-gradient(180deg,#f0b583,#a8693a)}
-#ldPod .nm{font-size:13px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ldPod .pt{font-size:12.5px;font-weight:800;color:var(--gold)}
-#ldPod .st{width:100%;border-radius:12px 12px 0 0;border:1px solid #e8c27a40;border-bottom:0;background:linear-gradient(180deg,#e8c27a33,#e8c27a05);
- display:flex;justify-content:center;padding-top:6px;font:700 22px Fredoka,Nunito,sans-serif;color:#d9dde6;height:58px}
-#ldPod .pdA .st{height:82px;color:#f6d58e}#ldPod .pdC .st{height:44px;color:#d99a62}
-#ldPod .pd.you .nm{color:var(--gold)}
 .ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:12px;
  border-radius:16px;padding:9px 14px;background:linear-gradient(135deg,#2a2417,#1b1d26);border:1px solid var(--gold);box-shadow:0 -6px 24px #0008}
 .ldMe[hidden]{display:none}.ldMe .n{font-weight:800;color:var(--gold);min-width:26px;text-align:center}.ldMe .av3{background:var(--gold);color:#2a1a05}
 .ldMe .x{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.ldMe .x small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#s-rating{padding-bottom:70px}
+#s-rating{padding-bottom:92px}
 /* tasks: gold progress, quiet claim button until it is ready */
 .task{padding:12px 2px}.prog{background:#ffffff0d}.prog i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
 .task button:disabled{background:transparent;box-shadow:inset 0 0 0 1px #ffffff14;color:var(--mut);opacity:1;min-height:38px;font-size:13px}
@@ -815,6 +801,32 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .wl .av3{width:24px;height:24px;font-size:11px}
 .wl .gp{margin:3px 0}
 
+/* 25-turn-note.css */
+/* whose turn: the active player's card lights up in gold with a short note under the clock, the other card steps back.
+   The note's line is always reserved, so the cards keep their height and the board never moves. */
+.rt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex:none}
+.rt .tm{min-height:24px}
+.ts{display:inline-flex;align-items:center;gap:6px;min-height:17px;font-weight:800;font-size:13px;line-height:1.3;color:#f1dba8;white-space:nowrap}
+.ts svg.gi{width:16px;height:16px}[dir=rtl] .ts svg.go{transform:scaleX(-1)}
+.dots{display:inline-flex;gap:3px}.dots i{width:5px;height:5px;border-radius:50%;background:#e8c27a;animation:tdot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+#s-game .pl{transition:box-shadow .25s,border-color .25s}
+#s-game .pl .x{min-width:0}#s-game .pl .cap{white-space:nowrap;overflow:hidden}
+#s-game .pl .x,#s-game .pl .av{transition:opacity .25s}
+#s-game .pl.turn{border-color:#e8c27a;background:linear-gradient(90deg,var(--pan) 35%,#3a2f1a);box-shadow:0 0 0 1.5px #e8c27a,0 0 20px -4px #e8c27a99}
+[dir=rtl] #s-game .pl.turn{background:linear-gradient(270deg,var(--pan) 35%,#3a2f1a)}
+#s-game .pl.idle>.x,#s-game .pl.idle>.av{opacity:.6}
+/* the opponent lost connection: their clock counts down to my win */
+#s-game .pl.off{border-color:#ef8f8699}#s-game .pl.off .ts,#s-game .pl.off .tm{color:#ef8f86}
+#s-game .pl.off:not(.turn){box-shadow:none}
+/* the hint lies over the captured count, so the card keeps its height */
+#pOpp .x{position:relative}#s-game #gOaw{display:none;position:absolute;inset-inline:0;bottom:0;text-overflow:ellipsis}
+#s-game .pl.off #gOc{visibility:hidden}#s-game .pl.off #gOaw{display:block}
+/* watching a live game */
+.wpl.turn #wBlack,.wpl.turn #wWhite{color:#f1dba8}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.8}}
+
 /* 26-game-offers.css */
 /* the small "want to play?" card above the bottom menu (50-game-offers.js); the page behind it stays usable */
 .ofr{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),460px);z-index:8;border-radius:20px;padding:13px;border:1px solid #e8c27a88;
@@ -837,6 +849,48 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 .ofr button.pri{background:linear-gradient(180deg,#f6d48a,#d9a443);color:#2a1a05;border:0}
 .ofr button.pri svg.gi{stroke:#2a1a05;width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.ofr{animation:none}}
+
+/* 26-podium.css */
+/* rating: gold, silver and bronze pedestals (50-podium.js). One moving part, by transform only, so weak phones stay smooth */
+#ldPod{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:end;gap:5px;margin:10px 0 0;padding:16px 8px 0;border-radius:24px;
+ border:1px solid #e8c27a4d;border-bottom-color:#e8c27a;background:radial-gradient(60% 55% at 50% 30%,#e8c27a4d,transparent 75%),linear-gradient(180deg,#231d11,#15141a 70%,#0f0f14);box-shadow:inset 0 1px 0 #fff3cf33,0 18px 34px -18px #000}
+#ldPod .rays{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+#ldPod .pd{display:flex;flex-direction:column;align-items:center;min-width:0}
+#ldPod .pdA{--a:#fff6d0;--b:#f2cc6a;--c:#b07a1e;--d:#6b430b;--t:#f6d58e}
+#ldPod .pdB{--a:#fff;--b:#cfd6e2;--c:#808999;--d:#484e5b;--t:#e3e8f1}
+#ldPod .pdC{--a:#ffe0bf;--b:#d99258;--c:#8f5026;--d:#4d260e;--t:#eeb283}
+/* photo in its metal */
+#ldPod .hd{position:relative;flex:none;width:84px;height:84px;margin-bottom:4px;display:grid;place-items:center}
+#ldPod .pdA .hd{width:132px;height:132px;margin-bottom:0}
+#ldPod .mtl{position:absolute;inset:0;width:100%;height:100%}
+#ldPod .av3,#ldPod .fr3{width:66px;height:66px;font-size:27px;color:var(--t);background:radial-gradient(circle at 50% 25%,#3b3e4d,#16171f 75%);box-shadow:none}
+#ldPod .pdA .av3,#ldPod .pdA .fr3{width:88px;height:88px;font-size:36px}
+/* CREATOR keeps the laurel frame instead of the metal */
+#ldPod .hd:has([data-frame="founder"]) .mtl{display:none}
+#ldPod .hd:has([data-frame="founder"]){margin-bottom:10px}
+#ldPod .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:100%;text-align:center;font-weight:800;font-size:13.5px;line-height:1.18}
+#ldPod .pdA .nm{font-size:15.5px}#ldPod .you .nm{color:var(--gold)}
+#ldPod .nm[data-fd]{-webkit-line-clamp:3}
+#ldPod .pt{margin:2px 0 8px;font-size:16px;line-height:1.2;font-weight:900;color:var(--t);font-variant-numeric:tabular-nums}#ldPod .pdA .pt{font-size:21px}
+/* pedestal: lit top edge and a metal front with a carved number */
+#ldPod .cap{width:100%;height:13px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(90deg,var(--c),var(--a) 45%,var(--b) 60%,var(--c))}
+#ldPod .st{position:relative;overflow:hidden;display:block;text-align:center;width:100%;height:80px;padding:0;border-radius:0;border-top:3px solid var(--a);background:linear-gradient(90deg,var(--d),var(--c) 18%,var(--b) 48%,var(--c) 82%,var(--d))}
+#ldPod .pdA .st{height:112px}#ldPod .pdC .st{height:62px}
+#ldPod .st::before{content:"";position:absolute;inset:7px 8px 0;border:1px solid #0005;border-bottom:0;box-shadow:inset 0 1px 0 #fff5,0 -1px 0 #fff4;background:linear-gradient(180deg,#0000,#0006)}
+#ldPod .st b{position:relative;display:block;margin-top:16px;font:900 46px/1 Inter,Nunito,system-ui,sans-serif;color:#1d1204;text-shadow:0 1px 0 #fff9;opacity:.88}
+#ldPod .pdA .st b{font-size:66px}#ldPod .pdC .st b{font-size:38px;margin-top:13px}
+#ldPod .shn{position:absolute;top:-10%;bottom:-10%;left:0;width:26%;background:linear-gradient(100deg,transparent,#fff5 50%,transparent);transform:translateX(-160%) skewX(-14deg);animation:pdShn 6s ease-in-out infinite}
+@keyframes pdShn{0%,60%{transform:translateX(-160%) skewX(-14deg)}90%,100%{transform:translateX(520%) skewX(-14deg)}}
+/* a free place */
+#ldPod .fr3{display:grid;place-items:center;border-radius:50%;background:#0005;border:1.5px dashed var(--t)}
+#ldPod .fr3 svg{width:44%;height:44%;fill:none;stroke:var(--t);stroke-width:1.8;stroke-linecap:round}
+#ldPod .free .nm{color:var(--t);font-weight:700}
+#ldPod .free .cap,#ldPod .free .st{filter:brightness(.42) saturate(.8)}
+/* own row: the place and how many points are left */
+.ldMe .x{position:relative}.ldMe .x b{font-size:15px}
+.ldMe .x small{color:#e9dcc0;font-weight:600;white-space:normal}.ldMe small em{font-style:normal;font-weight:800;color:var(--gold)}
+.ldMe .pg{height:5px;margin-top:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.ldMe .pg i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b8862f,#fff0c4)}
+.ldMe .x[data-fd]::after{position:absolute;top:0;inset-inline-end:0;margin:0}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="giG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e8c27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient><linearGradient id="giR" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#e0897a"/></linearGradient></defs></svg>
@@ -905,7 +959,7 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
  <div class="top"><button class="back" id="wBack"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
  <h2 id="wTitle"></h2>
  <div id="wListBox"><div class="card" id="wList"></div><p class="mut" id="wHint"></p></div>
- <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="mut" id="wTurn"></span></div></div>
+ <div id="wGame" hidden><div class="wpl"><span id="wBlack"></span><span class="ts" id="wTurnB"></span><span class="mut" id="wInfo"></span></div><div id="wBoard"></div><div class="wpl"><span id="wWhite"></span><span class="ts" id="wTurn"></span></div></div>
 </section>
 <section class="scr" id="s-tasks">
  <div class="top"><button class="back" data-go="menu"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back"></span></button></div>
@@ -997,9 +1051,9 @@ body{padding-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-lef
 </section>
 
 <section class="scr" id="s-game">
- <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div></div><div class="tm" id="tOpp"></div></div>
+ <div class="pl" id="pOpp"><div class="av" id="gOav">?</div><div class="x"><b id="gOnm"></b><span class="stk3" id="gOst"></span><div class="cap" id="gOc"></div><div class="cap" id="gOaw"></div></div><div class="rt"><div class="tm" id="tOpp"></div><div class="ts" id="nOpp"></div></div></div>
  <div class="bw"><div id="board"></div><div class="toast" id="toast"></div></div>
- <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="tm" id="tMe"></div></div>
+ <div class="pl" id="pMe"><div class="av" id="gMav">A</div><div class="x"><b id="gMnm"></b><span class="stk3" id="gMst"></span><div class="cap" id="gMc"></div></div><div class="rt"><div class="tm" id="tMe"></div><div class="ts" id="nMe"></div></div></div>
  <div class="ctl"><span id="wCnt" class="mut" hidden></span><button id="gHome" data-go="menu" aria-label="home" data-gi="home"></button><button id="sndB" aria-label="sound" data-gi="snd"></button><button id="drawB" class="gb" data-gi="hand"><span data-t="draw"></span></button><button id="resB" class="gb" data-gi="flag" data-red="1"><span data-t="resign"></span></button></div>
  <div id="chat"><div id="msgs" aria-live="polite"></div>
   <div id="emoBar" class="sheet" hidden><div class="seg" role="tablist"><button data-seg="phr" role="tab" aria-selected="false" data-ct="segP"></button><button data-seg="stk" class="on" role="tab" aria-selected="true" data-ct="segS"></button></div>
@@ -1840,9 +1894,9 @@ const _shLive=show;show=function(id){const r=_shLive(id);liveAsk();return r};
 
 // ===== 14-spectate.js
 // ------------------------------------------------------------ spectator mode (online only)
-const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin','Oq yuradi','Qora yuradi'],
- ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.','Ход белых','Ход чёрных'],
- en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching','White to move','Black to move']};
+const WT={uz:['Jonli o\'yinlar','Hozir hech kim o\'ynamayapti','O\'yinni tanlang — kuzatish rejimi','O\'yin tugadi','yurish','tomoshabin'],
+ ru:['Живые партии','Сейчас никто не играет','Выберите партию — режим просмотра','Партия окончена','ход','зрит.'],
+ en:['Live games','Nobody is playing right now','Pick a game to watch','Game over','move','watching']};
 const wt=i=>(WT[S.lang]||(S.lang==='uzc'?deep(WT.uz,cyrS):S.lang==='kaa'?WT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?WT.ru:WT.en))[i];
 const W={on:false,id:null,games:[]};
 function watchOpen(){W.id=null;$('wTitle').textContent='👀 '+wt(0);$('wListBox').hidden=false;$('wGame').hidden=true;$('wList').innerHTML='…';connectWs();liveAsk()}
@@ -1854,7 +1908,7 @@ function watchList(games){if(W.id)return;
 function watchState(m){if(!W.id||m.gameId!==W.id)return false;
  $('wListBox').hidden=true;$('wGame').hidden=false;
  $('wWhite').textContent='⚪ '+noTag(m.white.name)+' · '+m.white.rating;$('wBlack').textContent='⚫ '+noTag(m.black.name)+' · '+m.black.rating;
- $('wInfo').textContent=m.moveNo+' '+wt(4);$('wTurn').textContent=m.turn==='WHITE'?wt(6):wt(7);
+ $('wInfo').textContent=m.moveNo+' '+wt(4);
  const lm=m.lastMove?m.lastMove.map(q=>q.join()):[];let h='';
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.board[r][c],k=r+','+c;
   h+=`<div class="c ${(r+c)%2?'d':'l'} ${lm.includes(k)?'last':''}">${v?`<div class="p ${v>0?'w':'b'}">${Math.abs(v)===2?'<span class="cr">♛</span>':''}</div>`:''}</div>`}
@@ -2065,17 +2119,16 @@ Object.assign(sfx,{
  combo:n=>warm(n>2?[440,554,659,880]:[440,554,659],.1,.04)});
 
 // ===== 26-heartbeat-away.js
-// ------------------------------------------------------------ heartbeat + "opponent offline" countdown on their panel
+// ------------------------------------------------------------ heartbeat + "opponent offline" countdown
 setInterval(()=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send('{"type":"ping"}')},5000);
 addEventListener('pagehide',()=>{try{NET.ws&&NET.ws.close()}catch(_){}});
-const AW={uz:['Raqib oflayn','qaytmasa, siz yutasiz'],ru:['Соперник офлайн','если не вернётся — победа ваша'],en:['Opponent offline','if they don\'t return, you win']};
-const aw=i=>(AW[S.lang]||(S.lang==='uzc'?deep(AW.uz,cyrS):S.lang==='kaa'?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en))[i];
-let awayIv=null;
-const clearAway=()=>{clearInterval(awayIv);awayIv=null;$('pOpp')?.querySelector('.away')?.remove()};
+const AW={uz:'qaytmasa, siz yutasiz',ru:'если не вернётся — победа ваша',en:'if they don\'t return, you win'};
+const aw=()=>AW[S.lang]||(S.lang==='uzc'?deep(AW.uz,cyrS):S.lang==='kaa'?AW.uz:['kk','ky','tg','tk','az'].includes(S.lang)?AW.ru:AW.en);
+let awayIv=null,awayLeft=null; // seconds until the absent opponent loses; null while they are here. Painted by 50-turn-note.js
+const clearAway=()=>{clearInterval(awayIv);awayIv=null;if(awayLeft!==null){awayLeft=null;paintTurn()}};
 handle('opponent.away',m=>{clearAway();clearInterval(oppIv);$('oppBar')?.remove();
-  let left=+m.data||30;const el=document.createElement('div');el.className='away';
-  const tk=()=>{el.innerHTML=`<span>📴 ${aw(0)}</span><b>${Math.max(0,left)}</b><span class="mut" style="font-size:12px">${aw(1)}</span>`;if(--left<0)clearInterval(awayIv)};
-  tk();$('pOpp').append(el);awayIv=setInterval(tk,1000);try{vib('n','warning')}catch(_){}return true});
+  awayLeft=+m.data||30;paintTurn();awayIv=setInterval(()=>{if(awayLeft>0)awayLeft--;else clearInterval(awayIv);paintTurn()},1000);
+  try{vib('n','warning')}catch(_){}return true});
 handle('opponent.back',()=>{clearAway()});
 handle('game.end',()=>{clearAway()});
 const _sh6=show;show=function(id){if(id!=='game')clearAway();return _sh6(id)};
@@ -2260,7 +2313,7 @@ const LG={uz:['O\'yin uzildi','Server qayta ishga tushdi yoki aloqa uzildi. Bu o
 const lg=i=>(LG[S.lang]||(S.lang==='uzc'?deep(LG.uz,cyrS):S.lang==='kaa'?LG.uz:['kk','ky','tg','tk','az'].includes(S.lang)?LG.ru:LG.en))[i];
 
 function gameLost(){if(!NET.game||over)return;
- NET.game=null;over=true;S.active=false;clearInterval(timer);guardExit(false);
+ NET.game=null;over=true;S.active=false;clearInterval(timer);paintTurn();guardExit(false);
  dialog('📡',lg(0),`<p class="mut">${lg(1)}</p>`,[[lg(2),()=>show('menu'),1]])}
 
 handle('hello',m=>{if(!m.activeGame)gameLost()});   // reconnected and the server has no game for us
@@ -2502,13 +2555,7 @@ function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay()
 function av3(name){return `<span class="av3">${esc(initialOf(name))}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
  if(n){if(i<3&&!n.querySelector('svg'))n.innerHTML=gmed(i);n.insertAdjacentHTML('afterend',av3(nm))}})}
-function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
- const rows=[...L.querySelectorAll('.lb')],top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:[...r.querySelectorAll('b')].pop()?.textContent||'',pid:r.dataset.pid,you:r.classList.contains('you')}));
- listV3(L);rows.forEach((r,i)=>r.classList.toggle('inPod',i<3&&rows.length>=3));
- P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd ${['pdA','pdB','pdC'][i]}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm)}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
- let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
- const yi=rows.findIndex(r=>r.classList.contains('you'));M.hidden=yi<5;
- if(yi>=5){const r=rows[yi];M.innerHTML=`<span class="n">${yi+1}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${esc(S.name)}</small></span><b>${esc([...r.querySelectorAll('b')].pop()?.textContent||'')}</b>`}}
+function rating3(){const L=$('lead');if(!L)return;listV3(L);paintPodium(L,[...L.querySelectorAll('.lb')])} // 50-podium.js
 
 // ---------- shop and pay: Premium at the top in gold, coin packs show their bonus
 (function(){const sh=$('s-shop'),pb=$('premB'),pc=pb?.closest('.card');if(sh&&pc&&!pc.classList.contains('prem3')){pc.classList.add('prem3');
@@ -3088,6 +3135,106 @@ const _apOf=applyProfile;applyProfile=function(p){_apOf(p);S.gameOffers=p.gameOf
 $('offOn').onchange=e=>{S.gameOffers=e.target.checked;ofCheck();api('/me/settings',{gameOffers:S.gameOffers}).catch(netErr)};
 const _reOf=render;render=function(id){const r=_reOf(id);if(id==='profile')paintOf();return r};
 Object.assign(window.__shkTest||{},{offers:{of:OF,check:ofCheck,on:v=>{NET.on=v}}}); // test hook
+
+// ===== 50-podium.js
+// ---------- rating: the top three on gold, silver and bronze pedestals, and the way up for everybody else.
+// First place gets a sun of pointed rays: the crown means Premium, the laurel and the shield mean CREATOR.
+// Called by rating3() (40-design-v3.js). Founder marks (47) and photos (49) are laid over .pd, .av3 and .nm afterwards.
+const PDT={uz:{free:"Bu joy bo'sh",up:"{n}-o'ringa <em>{p}</em> · top 3 ga <em>{q} ochko</em>",top:'Top 3 ga <em>{q} ochko</em> qoldi',win:"<em>{n}-o'rin bo'sh:</em> yuting va egallang",week:'Top 3 uchun bu hafta <em>+{q} ochko</em> kerak'},
+ ru:{free:'Место свободно',up:'До {n}-го места <em>{p}</em> · до топ-3 <em>{q}</em>',top:'До топ-3 очков: <em>{q}</em>',win:'<em>{n}-е место свободно:</em> победите и займите',week:'Для топ-3 на этой неделе нужно <em>+{q}</em>'},
+ en:{free:'Free place',up:'<em>{p}</em> to place {n} · <em>{q} points</em> to top 3',top:'<em>{q} points</em> to top 3',win:'<em>Place {n} is free:</em> win and take it',week:'Top 3 takes <em>+{q} points</em> this week'}};
+const pdT=(k,v={})=>(PDT[S.lang]||(S.lang==='uzc'?deep(PDT.uz,cyrS):S.lang==='kaa'?PDT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?PDT.ru:PDT.en))[k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
+
+// drawings: metal gradients and rays once per podium, then a sun for the first place and plain rings for the other two
+const PD_METAL={G:['#fff6d0','#f2cc6a','#9a6516','#f7d885','#7a4d0e'],S:['#ffffff','#cdd3de','#6b7280','#eef1f6','#555b67'],B:['#ffd9b0','#cf8a4e','#6a3713','#e6a771','#53290c']};
+const PD_BACK=(()=>{const cx=180,cy=82,n=22,R=420,f=x=>x.toFixed(1),at=a=>f(cx+R*Math.cos(a))+' '+f(cy+R*Math.sin(a));
+ return `<svg class="rays" viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="pdR" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="230"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".42"/><stop offset="1" stop-color="#e8c27a" stop-opacity="0"/></radialGradient>`
+  +Object.entries(PD_METAL).map(([k,s])=>`<linearGradient id="pd${k}" x1="0" y1="0" x2=".3" y2="1">${s.map((c,j)=>`<stop offset="${[0,.25,.5,.72,1][j]}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')
+  +`</defs><path fill="url(#pdR)" d="${Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n;return `M${cx} ${cy}L${at(a)}L${at(a+Math.PI/n*.8)}z`}).join('')}"/></svg>`})();
+const PD_SUN='<svg class="mtl" viewBox="0 0 120 120" aria-hidden="true">'+Array.from({length:32},(_,i)=>{const w=i%2?2.4:3.4;return `<path transform="rotate(${i*11.25} 60 60)" d="M${60-w} 17L60 ${i%2?8.5:1}L${60+w} 17z" fill="url(#pdG)"/>`}).join('')
+ +'<circle cx="60" cy="60" r="43.4" fill="none" stroke="#2a1a05" stroke-width="8"/><circle cx="60" cy="60" r="43.6" fill="none" stroke="url(#pdG)" stroke-width="6"/><circle cx="60" cy="60" r="40.6" fill="none" stroke="#fff3cf" stroke-width=".7"/></svg>';
+const pdRing=k=>`<svg class="mtl" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#0008" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#pd${k})" stroke-width="9"/><circle cx="60" cy="60" r="56.5" fill="none" stroke="#fff6"/></svg>`;
+const PD_FREE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+/** The three places. `top` holds 0-3 players {nm, pt, pid, you}; a missing one is drawn as a free place. */
+function podiumHtml(top){return PD_BACK+[1,0,2].map(i=>{const p=top[i],c=['pdA','pdB','pdC'][i];
+ return `<div class="pd ${c}${p?p.you?' you':'':' free'}"${p&&p.pid?` data-pid="${+p.pid}"`:''}><div class="hd">${p?(i?pdRing(i===1?'S':'B'):PD_SUN)+av3(p.nm):`<span class="fr3">${PD_FREE}</span>`}</div>`
+  +`<b class="nm">${p?esc(p.nm):pdT('free')}</b><span class="pt">${p?esc(p.pt):'&nbsp;'}</span><div class="cap"></div><div class="st"><b>${i+1}</b>${p&&!i?'<i class="shn"></i>':''}</div></div>`}).join('')}
+
+/** What the own row says: {n: place, line, pct, pt}, or null when there is nothing true to say. pts: points of every listed player, best first. */
+function wayUp(pts,yi){const third=pts[2],week=ltab===0,from=week?0:1200; // 1200: everybody's first rating
+ const pct=v=>Math.round(Math.max(3,Math.min(97,(v-from)/((third-from)||1)*100)));
+ if(yi>=0){if(yi<3)return null;const me=pts[yi],q=third-me+1;
+  return{n:yi+1,line:yi===3?pdT('top',{q}):pdT('up',{n:yi,p:pts[yi-1]-me+1,q}),pct:pct(me),pt:(week&&NET.on?'+':'')+me}}
+ // not listed: the server sends the first 100 players who finished a game (in the week: only those who are up)
+ if(!NET.on||!S.srvGames||!topNow().list)return null;
+ if(week)return pts.length<3?{n:'–',line:pdT('win',{n:pts.length+1}),pct:0,pt:''}:{n:'–',line:pdT('week',{q:third+1}),pct:0,pt:''};
+ return pts.length>=100?{n:'100+',line:pdT('top',{q:third-S.rating+1}),pct:pct(S.rating),pt:S.rating}:null}
+
+function paintPodium(L,rows){let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
+ const pt=r=>[...r.querySelectorAll('b')].pop()?.textContent||'',top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:pt(r),pid:r.dataset.pid,you:r.classList.contains('you')}));
+ rows.forEach((r,i)=>r.classList.toggle('inPod',i<3));
+ // an empty list that did load shows three free places; while loading, after a failure or with no country there is no podium
+ const c=NET.on?topNow():{};P.hidden=!rows.length&&!(c.list&&!c.list.length&&(ltab!==2||c.country));if(!P.hidden)P.innerHTML=podiumHtml(top);
+ L.hidden=rows.length>0&&rows.length<=3; // everybody stands on the podium: no empty card under it
+ let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
+ const w=wayUp(rows.map(r=>parseInt(pt(r),10)||0),rows.findIndex(r=>r.classList.contains('you')));M.hidden=!w;
+ if(w)M.innerHTML=`<span class="n">${w.n}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${w.line}</small>${w.pct?`<span class="pg"><i style="width:${w.pct}%"></i></span>`:''}</span><b>${w.pt}</b>`}
+Object.assign(window.__shkTest||{},{podium:{games:n=>S.srvGames=n,rating:n=>S.rating=n,lang:l=>{S.lang=l;render('rating')},me:(name,tag)=>{S.name=name;S.tag=tag}}}); // test hook
+
+// ===== 50-turn-note.js
+// ------------------------------------------------------------ whose turn it is: a note under the clock of the active player
+// "Thinking", "Your turn", "Must capture" or "No connection". Same for the computer, online and friend games;
+// spectators see it on the seat that is to move.
+const TN={ // thinking, your turn, must capture, opponent lost connection
+ uz:['O\'ylayapti','Navbat sizda','Urish shart','Aloqa uzildi'],
+ kaa:['Oylanıp atır','Gezek sizde','Urıw shárt','Baylanıs úzildi'],
+ ru:['Думает','Ваш ход','Нужно бить','Нет связи'],
+ kk:['Ойланып жатыр','Кезек сізде','Ұру міндетті','Байланыс үзілді'],
+ ky:['Ойлонуп жатат','Кезек сизде','Уруу керек','Байланыш үзүлдү'],
+ tg:['Фикр мекунад','Навбати шумо','Задан ҳатмист','Алоқа канда шуд'],
+ tk:['Oýlanýar','Nobat sizde','Urmak hökman','Baglanyşyk ýok'],
+ az:['Düşünür','Növbə sizdə','Vurmaq şərtdir','Əlaqə kəsildi'],
+ en:['Thinking','Your turn','Must capture','Offline'],
+ fa:['در حال فکر','نوبت شما','زدن اجباری','اتصال قطع شد'],
+ ps:['فکر کوي','ستاسو وار','وهل لازم دي','اړیکه پرې شوه'],
+ ug:['ئويلاۋاتىدۇ','نۆۋەت سىزدە','يېيىش شەرت','ئالاقە ئۈزۈلدى']};
+TN.uzc=deep(TN.uz,cyrS);
+const tn=i=>(TN[S.lang]||TN.en)[i];
+const DOTS='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+const GO='<svg class="gi go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+// written only when it changes: the clock repaints every second and must not restart the dots
+const noteSet=(el,html)=>{if(el&&el._h!==html){el._h=html;el.innerHTML=html}};
+
+let tnSince=0,tnMine=null,tnOff=false; // when the opponent began to think; whose turn was painted last; were they offline
+const LONG_WAIT=3000; // a quick reply needs no signal: the player is still looking at the board
+function paintTurn(){if(!B)return;const live=!over,mine=turn===1,off=awayLeft!==null&&live;
+ const my=live&&mine,op=live&&!mine;
+ $('pMe').classList.toggle('turn',my);$('pOpp').classList.toggle('turn',op);
+ $('pMe').classList.toggle('idle',op);$('pOpp').classList.toggle('idle',my&&!off);$('pOpp').classList.toggle('off',off);
+ noteSet($('nMe'),my?(legal?.[0]?.cap.length?gi('target')+tn(2):GO+tn(1)):'');
+ noteSet($('nOpp'),off?tn(3):op?tn(0)+DOTS:'');
+ if(off){$('tOpp').innerHTML=gi('clock')+awayLeft;$('gOaw').textContent=aw()}
+ else if(tnOff)$('tOpp').innerHTML=op?gi('clock')+left:'';
+ tnOff=off;
+ if(!live){tnMine=null;return}
+ if(tnMine===mine)return;
+ if(mine&&tnMine===false&&Date.now()-tnSince>=LONG_WAIT)turnSignal();
+ if(!mine)tnSince=Date.now();
+ tnMine=mine}
+/** A soft two-note bell (silent when the game sound is off) and a light vibration: the opponent has moved at last. */
+function turnSignal(){bell(784,.12,.05);bell(1046,.26,.05);vib('n','success')}
+
+const _tkTn=tick;tick=function(){const r=_tkTn();paintTurn();return r};
+const _drTn=draw;draw=function(){const r=_drTn.apply(this,arguments);if(over)paintTurn();return r};
+const _fnTn=finish;finish=function(){const r=_fnTn.apply(this,arguments);paintTurn();return r};
+const _ngTn=newGame;newGame=function(){tnMine=null;return _ngTn.apply(this,arguments)};
+
+// spectators
+const _wsTn=watchState;watchState=function(m){const r=_wsTn(m);if(r)paintWatch(m.result&&m.result!=='ONGOING'?null:m.turn);return r};
+function paintWatch(side){[['wTurn','WHITE'],['wTurnB','BLACK']].forEach(([id,s])=>{const on=side===s;noteSet($(id),on?tn(0)+DOTS:'');$(id).parentElement.classList.toggle('turn',on)})}
+handle('watch.end',m=>{if(W.id===m.gameId)paintWatch(null)});
+Object.assign(window.__shkTest||{},{turnNote:{texts:TN,lang:l=>{S.lang=l;paintTurn()},onSignal:f=>{turnSignal=f},ago:ms=>{tnSince-=ms}}}); // test hook
 
 }
 </script>
