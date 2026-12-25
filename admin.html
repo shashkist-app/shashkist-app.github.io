@@ -109,6 +109,12 @@
   .c2>div>.card+.card{margin-top:14px} .lst{list-style:none;margin:0;padding:0} .lst li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)} .lst li:first-child{border:0} .lst b{font-weight:600}
   .h>.row{margin:0} .prog{height:14px;border-radius:7px;background:#ffffff10;overflow:hidden} .prog i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#c98f2b,#f6d48a)}
   .ov{position:fixed;inset:0;z-index:25;background:#08090dcc;display:grid;place-items:center;padding:16px} .ov .card{width:430px;max-width:100%;padding:24px} .ov p{margin:8px 0 18px;font-size:14px}
+  /* planned server update */
+  .alarm{border-top:1px solid var(--line);margin-top:14px;padding-top:14px} .alarm p{margin:9px 0 0} .alarm label{font-weight:600;width:100%}
+  .alarm input{flex:1;min-width:0;width:auto;font-size:18px;font-weight:650;padding:6px 12px;color-scheme:dark} .alarm .at{display:flex;align-items:center;gap:12px}
+  .alarm .at svg{width:30px;height:30px;color:var(--gold)} .alarm .at b{display:block;font-size:22px;line-height:1.2} .alarm .at .btn{margin-left:auto}
+  .alarm .busy{animation:busy 1.6s ease-in-out infinite} @keyframes busy{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){.alarm .busy{animation:none}}
+  .alarm pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11.5px;color:var(--mut);background:#0004;border-radius:10px;padding:10px;margin:8px 0 0;max-height:220px;overflow:auto} .alarm summary{cursor:pointer;margin-top:8px}
   /* sign-in */
   .gate{min-height:100vh;display:grid;place-items:center;padding:20px} .gate .card{width:390px;max-width:100%;text-align:center;padding:38px 28px}
   .gate .logo{font-size:40px;padding:0 0 8px} #tgLogin{min-height:42px;margin:22px 0 16px}
@@ -153,6 +159,7 @@ const ICONS = {
   chat: '<path d="M4 6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5v8c0 1.4-1.1 2.5-2.5 2.5H10l-4.5 3.5V17C4.7 17 4 16.3 4 15.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
   send: '<path d="M21 3.5L3.5 10.5l7 3 3 7z"/><path d="M21 3.5l-10.5 10"/>',
+  alarm: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M4 6l3-2.5M20 6l-3-2.5M6.5 18.5L5 20.5M17.5 18.5l1.5 2"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
 };
 const icon = (n) => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
@@ -410,19 +417,82 @@ function quietest(hours) {
   return { v, at: two.indexOf(Math.min(...two)) };
 }
 
-function quietCard(hours, live) {
+// ---- the server updates itself at a time set here (server: /admin/server-update, on the host: scripts/planned-update.sh)
+const PLAN_REFUSED = { NO_JOB: "Serverdagi yordamchi ishlamayapti.", RUNNING: "Yangilash allaqachon boshlangan.", BAD_TIME: "Vaqtni to'liq kiriting." };
+const plan = { note: "" };
+const dayWord = (iso) => {
+  const day = (t) => new Date(t).toLocaleDateString("ru-RU", { timeZone: TZ, day: "2-digit", month: "2-digit" }), d = day(iso);
+  return d === day(Date.now()) ? "bugun" : d === day(Date.now() + 864e5) ? "ertaga" : d;
+};
+const inTime = (iso) => {
+  const m = Math.max(0, Math.ceil((new Date(iso) - Date.now()) / 60000)), h = Math.floor(m / 60);
+  return m ? `${h ? h + " soat " : ""}${m % 60 ? (m % 60) + " daq " : ""}qoldi` : "hozir boshlanadi";
+};
+
+function planLast(u) {
+  if (!u) return "";
+  if (u.status === "MISSED") return `<p class="sub"><span class="tag bad">O'tkazib yuborildi</span> ${time(u.runAt)} da server o'chiq edi.</p>`;
+  const ok = u.status === "DONE";
+  return `<p class="sub">Oxirgi yangilash: ${time(u.finishedAt)} <span class="tag ${ok ? "ok" : "bad"}">${ok ? "Yangilandi" : "Yangilanmadi"}</span></p>
+    ${ok || !u.log ? "" : `<details class="sub"><summary>Sababi</summary><pre>${esc(u.log)}</pre></details>`}`;
+}
+
+// best = the quiet hour; half past, because the backup starts at 04:00
+function planBox(r, best) {
+  if (!r) return "";
+  const c = r.current;
+  let box = "";
+  if (c && c.status === "RUNNING") {
+    box = `<div class="at"><span class="busy">${icon("alarm")}</span><div><b>Yangilanmoqda</b><span class="sub">${clock(c.startedAt)} da boshlandi, bir necha daqiqa oladi</span></div></div>`;
+  } else if (c) {
+    box = `<div class="at">${icon("alarm")}<div><b>${clock(c.runAt)}</b><span class="sub">${dayWord(c.runAt)}, ${inTime(c.runAt)}</span></div><button class="btn bad" data-plan="cancel">Bekor qilish</button></div>`;
+  } else if (r.jobAlive) {
+    box = `<form class="row" data-plan-form><label for="planAt">Yangilash vaqti</label><input type="time" id="planAt" data-keep="planAt" required value="${two(best)}:30"><button class="btn p">${icon("alarm")}Qo'yish</button></form>`;
+  }
+  const setup = r.jobAlive || (c && c.status === "RUNNING") ? "" : `<p class="sub">${c ? '<span class="down">Serverdagi yordamchi javob bermayapti, bu vaqtda yangilanmaydi.</span>' : "Vaqtni shu yerdan qo'yish uchun"} ${c ? "Serverda" : "serverda"} bir marta ishga tushiring:</p>
+    <pre>cd /opt/shashkist-backend && ./scripts/install-cron.sh</pre>`;
+  return `<div class="alarm">${box}${setup}${plan.note ? `<p class="sub" role="status">${esc(plan.note)}</p>` : ""}${planLast(r.last)}</div>`;
+}
+
+document.addEventListener("submit", async (e) => {
+  if (!e.target.matches("[data-plan-form]")) return;
+  e.preventDefault();
+  const b = e.target.querySelector("button");
+  if (b.disabled) return;
+  b.disabled = true;
+  await planSend("/admin/server-update", { time: $("#planAt").value });
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-plan]");
+  if (!b || b.disabled) return;
+  b.disabled = true;
+  planSend("/admin/server-update/cancel", {});
+});
+async function planSend(path, body) {
+  plan.note = "";
+  try {
+    const r = await api(path, body);
+    if (r.ok === false) plan.note = r.current ? "Kech qoldi, yangilash boshlangan." : "";
+  } catch (err) {
+    if (err.status === 401 || err.status === 403) return fail(err);
+    plan.note = PLAN_REFUSED[err.message] || "Aloqa uzildi. Holatni tekshirib, qayta urining.";
+  }
+  return show();
+}
+
+function quietCard(hours, live, upd) {
   if (!hours) return card("Serverni qachon yangilash", "", OLD_SERVER);
   const q = quietest(hours), note = "Soatma-soat o'rtacha nechta partiya ketadi, 7 kun";
-  if (!q) return card("Serverni qachon yangilash", note, NONE);
+  if (!q) return card("Serverni qachon yangilash", note, NONE + planBox(upd, 4));
   return card("Serverni qachon yangilash", note, `<div class="big">${two(q.at)}:00 – ${two((q.at + 2) % 24)}:00</div>
     <div class="sub" style="margin-bottom:8px">Eng tinch vaqt. Hozir ${live ? fmt(live) + " ta partiya ketmoqda" : "hech kim o'ynamayapti"}.</div>
     ${columns({ W: 420, H: 170, labels: HOURS.map(two), series: [{ d: q.v }], every: 4, color: (h) => (h === q.at || h === (q.at + 1) % 24 ? "var(--gold)" : "#5a5c69"),
-      tip: (h) => `${two(h)}:00\no'rtacha ${dec(q.v[h])} partiya` })}`);
+      tip: (h) => `${two(h)}:00\no'rtacha ${dec(q.v[h])} partiya` })}${planBox(upd, q.at)}`);
 }
 
 async function renderDash() {
-  const [s, live, users, o, daily, hours, charts] = await Promise.all([api("/admin/stats"), api("/admin/live"), api("/admin/users?limit=6"), newer("/admin/overview"),
-    cached("/admin/daily?days=30"), cached("/admin/games-by-hour"), cached("/admin/game-charts")]);
+  const [s, live, users, o, daily, hours, charts, upd] = await Promise.all([api("/admin/stats"), api("/admin/live"), api("/admin/users?limit=6"), newer("/admin/overview"),
+    cached("/admin/daily?days=30"), cached("/admin/games-by-hour"), cached("/admin/game-charts"), newer("/admin/server-update")]);
   const old = [...((daily && daily.days) || [])].reverse(), names = old.map((x) => dayName(x.day)), yesterday = old[old.length - 2] || {}, trend = (k) => old.slice(-14).map((x) => x[k] || 0);
   const by = Object.fromEntries(GROUPS.map(([k]) => [k, Array(24).fill(0)]));
   ((o && o.hours) || []).forEach((x) => { by[group(x.source)][x.hour] += x.users; });
@@ -441,7 +511,7 @@ async function renderDash() {
       ${card("Yangi o'yinchilar, soatma-soat", "Bugun, qayerdan kelgani bilan", o ? legend(GROUPS.map(([k, n, c]) => [n + " " + sum(by[k]), c]))
         + columns({ labels: HOURS.map(two), every: 2, series: GROUPS.map(([k, , c]) => ({ d: by[k], c })), mark: totals.indexOf(Math.max(...totals)),
           tip: (h) => two(h) + ":00\n" + GROUPS.map(([k, n]) => n + ": " + by[k][h]).join("\n") }) : OLD_SERVER)}
-      ${quietCard(hours, s.liveGames)}
+      ${quietCard(hours, s.liveGames, upd)}
     </div>
     <div class="g c2">
       ${card("Faol o'yinchilar", "Kuniga necha kishi kirgan, 30 kun", old.length ? area({ W: 760, H: 290, labels: names, d: old.map((x) => x.active), c: "--fr",
@@ -911,7 +981,8 @@ async function start() {
   $("#view").innerHTML = '<div class="empty">Yuklanmoqda…</div>';
   await go("dash");
   clearInterval(state.timer);
-  state.timer = setInterval(() => { if ((state.tab === "dash" || (state.tab === "reminders" && state.live)) && !document.hidden) show(); }, 10000);
+  state.timer = setInterval(() => { if ((state.tab === "dash" || (state.tab === "reminders" && state.live)) && !document.hidden
+    && !document.activeElement.matches('input[type="time"]')) show(); }, 10000); // a redraw would close the open time picker
 }
 start();
 </script>
