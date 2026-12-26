@@ -1,0 +1,40 @@
+/* rating: gold, silver and bronze pedestals (50-podium.js). One moving part, by transform only, so weak phones stay smooth */
+#ldPod{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:end;gap:5px;margin:10px 0 0;padding:16px 8px 0;border-radius:24px;
+ border:1px solid #e8c27a4d;border-bottom-color:#e8c27a;background:radial-gradient(60% 55% at 50% 30%,#e8c27a4d,transparent 75%),linear-gradient(180deg,#231d11,#15141a 70%,#0f0f14);box-shadow:inset 0 1px 0 #fff3cf33,0 18px 34px -18px #000}
+#ldPod .rays{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+#ldPod .pd{display:flex;flex-direction:column;align-items:center;min-width:0}
+#ldPod .pdA{--a:#fff6d0;--b:#f2cc6a;--c:#b07a1e;--d:#6b430b;--t:#f6d58e}
+#ldPod .pdB{--a:#fff;--b:#cfd6e2;--c:#808999;--d:#484e5b;--t:#e3e8f1}
+#ldPod .pdC{--a:#ffe0bf;--b:#d99258;--c:#8f5026;--d:#4d260e;--t:#eeb283}
+/* photo in its metal */
+#ldPod .hd{position:relative;flex:none;width:84px;height:84px;margin-bottom:4px;display:grid;place-items:center}
+#ldPod .pdA .hd{width:132px;height:132px;margin-bottom:0}
+#ldPod .mtl{position:absolute;inset:0;width:100%;height:100%}
+#ldPod .av3,#ldPod .fr3{width:66px;height:66px;font-size:27px;color:var(--t);background:radial-gradient(circle at 50% 25%,#3b3e4d,#16171f 75%);box-shadow:none}
+#ldPod .pdA .av3,#ldPod .pdA .fr3{width:88px;height:88px;font-size:36px}
+/* CREATOR keeps the laurel frame instead of the metal */
+#ldPod .hd:has([data-frame="founder"]) .mtl{display:none}
+#ldPod .hd:has([data-frame="founder"]){margin-bottom:10px}
+#ldPod .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:100%;text-align:center;font-weight:800;font-size:13.5px;line-height:1.18}
+#ldPod .pdA .nm{font-size:15.5px}#ldPod .you .nm{color:var(--gold)}
+#ldPod .nm[data-fd]{-webkit-line-clamp:3}
+#ldPod .pt{margin:2px 0 8px;font-size:16px;line-height:1.2;font-weight:900;color:var(--t);font-variant-numeric:tabular-nums}#ldPod .pdA .pt{font-size:21px}
+/* pedestal: lit top edge and a metal front with a carved number */
+#ldPod .cap{width:100%;height:13px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(90deg,var(--c),var(--a) 45%,var(--b) 60%,var(--c))}
+#ldPod .st{position:relative;overflow:hidden;display:block;text-align:center;width:100%;height:80px;padding:0;border-radius:0;border-top:3px solid var(--a);background:linear-gradient(90deg,var(--d),var(--c) 18%,var(--b) 48%,var(--c) 82%,var(--d))}
+#ldPod .pdA .st{height:112px}#ldPod .pdC .st{height:62px}
+#ldPod .st::before{content:"";position:absolute;inset:7px 8px 0;border:1px solid #0005;border-bottom:0;box-shadow:inset 0 1px 0 #fff5,0 -1px 0 #fff4;background:linear-gradient(180deg,#0000,#0006)}
+#ldPod .st b{position:relative;display:block;margin-top:16px;font:900 46px/1 Inter,Nunito,system-ui,sans-serif;color:#1d1204;text-shadow:0 1px 0 #fff9;opacity:.88}
+#ldPod .pdA .st b{font-size:66px}#ldPod .pdC .st b{font-size:38px;margin-top:13px}
+#ldPod .shn{position:absolute;top:-10%;bottom:-10%;left:0;width:26%;background:linear-gradient(100deg,transparent,#fff5 50%,transparent);transform:translateX(-160%) skewX(-14deg);animation:pdShn 6s ease-in-out infinite}
+@keyframes pdShn{0%,60%{transform:translateX(-160%) skewX(-14deg)}90%,100%{transform:translateX(520%) skewX(-14deg)}}
+/* a free place */
+#ldPod .fr3{display:grid;place-items:center;border-radius:50%;background:#0005;border:1.5px dashed var(--t)}
+#ldPod .fr3 svg{width:44%;height:44%;fill:none;stroke:var(--t);stroke-width:1.8;stroke-linecap:round}
+#ldPod .free .nm{color:var(--t);font-weight:700}
+#ldPod .free .cap,#ldPod .free .st{filter:brightness(.42) saturate(.8)}
+/* own row: the place and how many points are left */
+.ldMe .x{position:relative}.ldMe .x b{font-size:15px}
+.ldMe .x small{color:#e9dcc0;font-weight:600;white-space:normal}.ldMe small em{font-style:normal;font-weight:800;color:var(--gold)}
+.ldMe .pg{height:5px;margin-top:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}.ldMe .pg i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b8862f,#fff0c4)}
+.ldMe .x[data-fd]::after{position:absolute;top:0;inset-inline-end:0;margin:0}

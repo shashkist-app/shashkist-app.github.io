@@ -1,8 +1,8 @@
 // ---------- design v3: daily gift on top, gold icons instead of emoji, podium lists, Premium first in the shop
 // Texts: small {uz,ru,en} table, same fallback rule as 37-home-v2.js.
-const HV3={uz:{you:'Siz',go:'Qatnashish',days:'30 kun',left:'qoldi',st:["G'alaba","Mag'lubiyat",'Durang']},
- ru:{you:'Вы',go:'Участвовать',days:'30 дней',left:'осталось',st:['Победы','Поражения','Ничьи']},
- en:{you:'You',go:'Join',days:'30 days',left:'left',st:['Wins','Losses','Draws']}};
+const HV3={uz:{you:'Siz',days:'30 kun',st:["G'alaba","Mag'lubiyat",'Durang']},
+ ru:{you:'Вы',days:'30 дней',st:['Победы','Поражения','Ничьи']},
+ en:{you:'You',days:'30 days',st:['Wins','Losses','Draws']}};
 const hv3=k=>{const l=S.lang;if(HV3[l])return HV3[l][k];if(l==='uzc')return typeof HV3.uz[k]==='string'?cyr(HV3.uz[k]):HV3.uz[k].map(cyr);if(l==='kaa')return HV3.uz[k];
  return (['kk','ky','tg','tk','az'].includes(l)?HV3.ru:HV3.en)[k]};
 
@@ -38,23 +38,11 @@ try{new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')swa
  .observe(document.body,{childList:true,subtree:true,characterData:true})}catch(_){}
 swapIn(document.body);
 
-// ---------- home: weekly tournament card (prototype only: hidden online like the Tournament tab)
-(function(){const m=$('s-menu');if(!m||$('tour3'))return;const b=document.createElement('button');b.id='tour3';b.className='tour3';b.dataset.go='tour';
- b.innerHTML=`${gm('trophy')}<span class="x"><b id="t3T"></b><small id="t3S"></small></span><span class="go" id="t3G"></span>`;m.append(b)})();
-function home3(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,0,0);const ms=end-new Date();
- const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('t3T',t('tourT'));set('t3S','5 000 ⭐ · '+Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5%24)+'h '+hv3('left'));set('t3G',hv3('go'))}
-
 // ---------- lists: avatars, a podium for the top three, your own row pinned above the menu
-function av3(name){return `<span class="av3">${esc((String(name||'?').replace(/^[^\p{L}\p{N}]+/u,'')[0]||'?').toUpperCase())}</span>`}
+function av3(name){return `<span class="av3">${esc(initialOf(name))}</span>`}
 function listV3(box){if(!box)return;[...box.querySelectorAll('.lb')].forEach((r,i)=>{if(r.querySelector('.av3'))return;const nm=r.querySelector('.x')?.textContent||'?';const n=r.querySelector('.n');
  if(n){if(i<3&&!n.querySelector('svg'))n.innerHTML=gmed(i);n.insertAdjacentHTML('afterend',av3(nm))}})}
-function rating3(){const L=$('lead');if(!L)return;let P=$('ldPod');if(!P){P=document.createElement('div');P.id='ldPod';L.before(P)}
- const rows=[...L.querySelectorAll('.lb')],top=rows.slice(0,3).map(r=>({nm:r.querySelector('.x')?.textContent||'?',pt:[...r.querySelectorAll('b')].pop()?.textContent||'',pid:r.dataset.pid,you:r.classList.contains('you')}));
- listV3(L);rows.forEach((r,i)=>r.classList.toggle('inPod',i<3&&rows.length>=3));
- P.hidden=rows.length<3;if(!P.hidden)P.innerHTML=[1,0,2].map(i=>{const p=top[i];return `<div class="pd ${['pdA','pdB','pdC'][i]}${p.you?' you':''}"${p.pid?` data-pid="${+p.pid}"`:''}><div class="ring">${av3(p.nm)}</div><b class="nm">${esc(p.nm.split('#')[0])}</b><span class="pt">${esc(p.pt)}</span><div class="st">${i+1}</div></div>`}).join('');
- let M=$('ldMe');if(!M){M=document.createElement('div');M.id='ldMe';M.className='ldMe';document.body.append(M)}
- const yi=rows.findIndex(r=>r.classList.contains('you'));M.hidden=yi<5;
- if(yi>=5){const r=rows[yi];M.innerHTML=`<span class="n">${yi+1}</span>${av3(S.name)}<span class="x"><b>${hv3('you')}</b><small>${esc(full())}</small></span><b>${esc([...r.querySelectorAll('b')].pop()?.textContent||'')}</b>`}}
+function rating3(){const L=$('lead');if(!L)return;listV3(L);paintPodium(L,[...L.querySelectorAll('.lb')])} // 50-podium.js
 
 // ---------- shop and pay: Premium at the top in gold, coin packs show their bonus
 (function(){const sh=$('s-shop'),pb=$('premB'),pc=pb?.closest('.card');if(sh&&pc&&!pc.classList.contains('prem3')){pc.classList.add('prem3');
@@ -70,10 +58,10 @@ function pay3(){const base=PACKS[0][0]/PACKS[0][1];document.querySelectorAll('#p
 function profile3(){const L=hv3('st');document.querySelectorAll('#stats .mut').forEach((e,i)=>{if(L[i])e.textContent=L[i]})}
 
 const _r3=render;render=function(id){const r=_r3(id);try{
- if(id==='menu')home3();if(id==='rating')rating3();if(id==='tour')listV3($('tourL'));if(id==='profile')profile3();
+ if(id==='rating')rating3();if(id==='profile')profile3();
  if(id==='shop'||id==='pay')prem3();if(id==='pay')pay3()}catch(e){console.error(e)}
  const M=$('ldMe');if(M&&!$('s-rating')?.classList.contains('on'))M.hidden=true;return r};
 const _sh3=show;show=function(id){const r=_sh3(id);const M=$('ldMe');if(M&&id!=='rating')M.hidden=true;return r};
 // "back to game" pill must go as soon as the game is over, not on the next screen change
 const _fin3=finish;finish=function(...a){const r=_fin3.apply(this,a);const g=$('retG');if(g)g.hidden=true;return r};
-home3();prem3();
+prem3();

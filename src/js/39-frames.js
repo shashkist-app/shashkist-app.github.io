@@ -7,9 +7,12 @@ const FRT={uz:{t:"Ramkalar",go:"Profil ramkalari",goS:"Rasmingiz atrofidagi beza
   n:["Classic","Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Emperor","Champion","Premium"]}};
 const frt=k=>(FRT[S.lang]||(S.lang==='uzc'?deep(FRT.uz,cyrS):S.lang==='kaa'?FRT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FRT.ru:FRT.en))[k];
 // rarity shown on the card: 4-6 elite, 7 and 9 (Premium) legend, 8 league reward
-const FR_RAR=[0,0,0,0,1,1,1,2,3,2];
+const FR_RAR=[0,0,0,0,1,1,1,2,3,2,0,2];
 // same prices as the server catalog until /catalog answers; the server always decides
 let FR_ITEMS=[[0,0,null],[800,0,null],[1500,0,null],[3000,0,null],[0,50,null],[0,75,null],[0,100,null],[0,250,null],[0,0,'GOLD'],[0,0,null,1]].map(([coins,stars,league,premium],i)=>({code:'frame:'+i,index:i,coins,stars,league,premium:!!premium}));
+
+// the tournament champion's frame comes with the server's catalog; it is listed only while there are tournaments
+const FR_CHAMP=11,frName=f=>f.index===FR_CHAMP?tt('frameN'):frt('n')[f.index]||f.code,frListed=f=>f.league!=='TOURNAMENT'||tourOn()||frOwned(f);
 
 // ---- drawing: each frame is one self-contained SVG (photo circle r=39 in a 120 box), used as a CSS background
 const FR_G={gold:['#fff6d0','#f2cc6a','#9a6516','#f7d885','#7a4d0e'],silver:['#ffffff','#cdd3de','#6b7280','#eef1f6','#555b67'],
@@ -38,13 +41,16 @@ function frSvg(i){const C=60,pt=(r,a)=>[+(C+r*Math.sin(a*Math.PI/180)).toFixed(2
   ()=>wing(-1,'gold')+wing(1,'gold')+ring(44,9,'obs')+'<circle cx="60" cy="60" r="48.2" fill="none" stroke="url(#gold)" stroke-width="1.8"/><circle cx="60" cy="60" r="39.8" fill="none" stroke="url(#gold)" stroke-width="1.8"/>'+dots(44,16,1.1,'gold',11.25)+gem(180,46,5.6,'diam','gold',1)+crown('gold','sapph'),
   ()=>ring(45,10,'gold')+ring(45,5,'obs')+'<circle cx="60" cy="60" r="38.4" fill="none" stroke="url(#gold)" stroke-width="1.4"/>'+dots(53,40,1,'gold')+[45,90,135,225,270,315].map(a=>gem(a,45,2.2,'diam','gold')).join('')+gem(180,46,5,'diam','gold',1)+crown('gold','diam'),
   // 10: the founder's frame (47-founder.js). Not in FR_ITEMS: it is never sold, the server only marks the owner's account
-  ()=>laurel(52,190,325,10,'gold',-1)+laurel(52,170,35,10,'gold',1)+ring(43,8,'gold')+'<circle cx="60" cy="60" r="43" fill="none" stroke="#14120c" stroke-width="2.4"/><g transform="translate(44 87) scale(1.35)"><path d="M12 1.2C14.8 3.1 17.8 4 21 4.1V11.6C21 17 17.2 20.8 12 23C6.8 20.8 3 17 3 11.6V4.1C6.2 4 9.2 3.1 12 1.2Z" fill="url(#gold)" stroke="#2a1a05" stroke-width=".8"/><circle cx="12" cy="11.6" r="5.6" fill="#17130a"/><circle cx="12" cy="11.6" r="3.1" fill="none" stroke="#f2cc6a" stroke-width="1.3"/></g>'];
+  ()=>laurel(52,190,325,10,'gold',-1)+laurel(52,170,35,10,'gold',1)+ring(43,8,'gold')+'<circle cx="60" cy="60" r="43" fill="none" stroke="#14120c" stroke-width="2.4"/><g transform="translate(44 87) scale(1.35)"><path d="M12 1.2C14.8 3.1 17.8 4 21 4.1V11.6C21 17 17.2 20.8 12 23C6.8 20.8 3 17 3 11.6V4.1C6.2 4 9.2 3.1 12 1.2Z" fill="url(#gold)" stroke="#2a1a05" stroke-width=".8"/><circle cx="12" cy="11.6" r="5.6" fill="#17130a"/><circle cx="12" cy="11.6" r="3.1" fill="none" stroke="#f2cc6a" stroke-width="1.3"/></g>',
+  // 11: the tournament champion's frame, worn until the next champion, never sold
+  ()=>laurel(53,200,322,11,'gold',-1)+laurel(53,160,38,11,'gold',1)+ring(44,10,'gold')+'<circle cx="60" cy="60" r="44" fill="none" stroke="#7d0a1e" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#e5193f" stroke-width="2.6"/>'+dots(44,20,1.2,'gold',9)+crown('gold','ruby')
+   +'<g transform="translate(60 101)"><circle r="14" fill="url(#gold)" stroke="#2a1a05" stroke-width=".8"/><circle r="11" fill="#1a1408"/><path d="M-5 -7H5V-2.500A5 5 0 0 1 -5 -2.500ZM-5 -5.500H-8C-8 -2 -6.500 -.5 -4.500 -.3M5 -5.500H8C8 -2 6.500 -.5 4.500 -.3M0 2.500V5.500M-4 6.500H4" fill="none" stroke="#f7d885" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>'];
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>${defs}</defs>${(art[i]||art[0])()}</svg>`}
 // one CSS rule per frame: .av[data-frame="frame:N"]::after shows it, so it survives the avatar's photo/letter being redrawn
 (function(){const st=document.createElement('style');st.id='frameCss';
- st.textContent=FR_ITEMS.map(f=>`.av[data-frame="${f.code}"]::after{background-image:url("data:image/svg+xml,${encodeURIComponent(frSvg(f.index))}")}`).join('\n');
+ st.textContent=[...FR_ITEMS.map(f=>f.index),FR_CHAMP].map(i=>`.av[data-frame="frame:${i}"]::after{background-image:url("data:image/svg+xml,${encodeURIComponent(frSvg(i))}")}`).join('\n');
  document.head.appendChild(st)})();
-const frIdx=c=>{const m=/^frame:(\d)$/.exec(c||'');return m&&+m[1]<FR_ITEMS.length?+m[1]:0};
+const frIdx=c=>{const m=/^frame:(\d{1,2})$/.exec(c||''),i=m?+m[1]:0;return i<10||i===FR_CHAMP?i:0};
 // frame:0 keeps the avatar's normal look
 function setFrame(el,code){if(!el)return;if(code==='founder'){el.dataset.frame=code;return}const i=frIdx(code);if(i)el.dataset.frame='frame:'+i;else delete el.dataset.frame}
 function myPhoto(){return NET.on?(window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url||S.photo):null}
@@ -63,7 +69,7 @@ let frSel=null,frTab=0;
 const frOwned=f=>(S.ownedCodes||[]).includes(f.code)||f.index===0;
 function frPrice(f){const sp=document.createElement('span');sp.className='frP';
  if(frOwned(f)){sp.classList.add('own');sp.textContent=frt('own')}
- else if(f.league){sp.classList.add('lock');sp.textContent='🔒 '+frt('league')}
+ else if(f.league){sp.classList.add('lock');sp.textContent='🔒 '+(f.index===FR_CHAMP?tt('lockP'):frt('league'))}
  else if(f.premium){sp.classList.add('lock');sp.textContent='Premium'}
  else if(f.stars){sp.textContent='⭐ '+f.stars}
  else sp.textContent='🪙 '+f.coins.toLocaleString();return sp}
@@ -75,15 +81,15 @@ function paintFrames(){const sec=$('s-frames');if(!sec)return;frSel??=S.frame||'
  const hv=$('frHero');hv.textContent='';hv.appendChild(frAv(frSel,92));
  const tabs=$('frTabs');tabs.textContent='';[frt('all'),frt('mine'),frt('coins'),frt('stars')].forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.dataset.frt=i;if(i===frTab)b.className='on';tabs.appendChild(b)});
  const g=$('frGrid');g.textContent='';
- FR_ITEMS.filter(f=>frTab===0||(frTab===1&&frOwned(f))||(frTab===2&&f.coins>0&&!frOwned(f))||(frTab===3&&f.stars>0&&!frOwned(f))).forEach(f=>{
+ FR_ITEMS.filter(frListed).filter(f=>frTab===0||(frTab===1&&frOwned(f))||(frTab===2&&f.coins>0&&!frOwned(f))||(frTab===3&&f.stars>0&&!frOwned(f))).forEach(f=>{
   const c=document.createElement('button');c.className='frIt'+['','',' elite',' legend'][FR_RAR[f.index]==3?3:FR_RAR[f.index]]+(f.code===frSel?' sel':'');c.dataset.frc=f.code;
   if(FR_RAR[f.index]){const r=document.createElement('span');r.className='frR r'+(FR_RAR[f.index]>1?2:1);r.textContent=[0,frt('elite'),frt('legend'),frt('lg')][FR_RAR[f.index]];c.appendChild(r)}
   if(f.code===S.frame||(f.index===0&&!S.frame)){const k=document.createElement('span');k.className='frK';k.textContent='✓';c.appendChild(k)}
-  c.appendChild(frAv(f.code,54));const b=document.createElement('b');b.textContent=frt('n')[f.index]||f.code;c.appendChild(b);c.appendChild(frPrice(f));g.appendChild(c)});
+  c.appendChild(frAv(f.code,54));const b=document.createElement('b');b.textContent=frName(f);c.appendChild(b);c.appendChild(frPrice(f));g.appendChild(c)});
  const f=FR_ITEMS.find(x=>x.code===frSel)||FR_ITEMS[0],cta=$('frCta');cta.disabled=false;
  if(f.code===(S.frame||'frame:0')){cta.textContent=frt('using');cta.disabled=true}
  else if(frOwned(f))cta.textContent=frt('use');
- else if(f.league){cta.textContent='🔒 '+frt('leagueL');cta.disabled=true}
+ else if(f.league){cta.textContent='🔒 '+(f.index===FR_CHAMP?tt('lock'):frt('leagueL'));cta.disabled=true}
  else if(f.premium)cta.textContent='Shashkist Premium';
  else if(f.stars)cta.textContent=frt('buy')+' · ⭐ '+f.stars;
  else cta.textContent=frt('buy')+' · 🪙 '+f.coins.toLocaleString()}

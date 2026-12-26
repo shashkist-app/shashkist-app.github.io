@@ -16,16 +16,16 @@ setTimeout(async()=>{try{
  const lists={all:{scope:'all',top:[P(1,'Ali',1300),P(2,'Vali',1290)]},week:{scope:'week',top:[P(2,'Vali',1290,24)]},country:{scope:'country',country:null,top:[]}};
  let slow;answer=u=>u.endsWith('week')?new Promise(r=>slow=()=>r(lists.week)):lists[u.split('scope=')[1]];
  R.on(true);d.querySelector('#bnav [data-go="rating"]').click();await wait(60);
- assert($('lead').textContent.includes('Ali#1'),'all players');assert($('topNote').hidden,'online there is no sample data line');
+ assert($('lead').textContent.includes('Ali'),'all players');assert($('topNote').hidden,'online there is no sample data line');
  assert(scopes()==='all','one request, not a loop: '+scopes());
 
  tab(0);assert(!$('lead').textContent.includes('Ali'),'the full list is not shown as the week');
- tab(1);slow();await wait(60);assert($('lead').textContent.includes('Ali#1')&&!$('lead').textContent.includes('+24'),'late week answer stays in its tab');
- tab(0);assert($('lead').textContent.includes('Vali#2')&&$('lead').textContent.includes('+24')&&!$('lead').textContent.includes('Ali#1'),'week shows points won');
+ tab(1);slow();await wait(60);assert($('lead').textContent.includes('Ali')&&!$('lead').textContent.includes('+24'),'late week answer stays in its tab');
+ tab(0);assert($('lead').textContent.includes('Vali')&&$('lead').textContent.includes('+24')&&!$('lead').textContent.includes('Ali'),'week shows points won');
  tab(2);await wait(60);assert($('lead').querySelectorAll('.lb').length===0&&$('lead').textContent.trim(),'unknown country says so');
  assert(scopes()==='all,week,country','each list asked once: '+scopes());
 
  answer=()=>null;R.on(true);tab(0);await wait(60);assert($('lead').textContent.trim()&&calls.length===4,'a failure is shown and not retried in a loop');
  answer=()=>({top:[P(1,'Ali',1300)]});R.on(true);tab(0);await wait(60);
- assert($('ltabs').hidden&&$('lead').textContent.includes('Ali#1')&&!$('lead').textContent.includes('+'),'old server: only the full list, no dead tabs');
+ assert($('ltabs').hidden&&$('lead').textContent.includes('Ali')&&!$('lead').textContent.includes('+'),'old server: only the full list, no dead tabs');
 }catch(e){errs.push(e.stack)}console.log('errs',errs);process.exit(0)},1500);
