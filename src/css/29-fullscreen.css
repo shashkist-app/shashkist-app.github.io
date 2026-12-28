@@ -1,0 +1,19 @@
+/* Telegram full screen (12a-fullscreen.js sets html.fs): the page lies under the status bar, Telegram's own round
+   buttons and the system navigation bar. --sat / --sab = how much of the top / bottom they cover. */
+:root{--sat:0px;--sab:env(safe-area-inset-bottom,0px)}
+html.fs{--sat:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
+ --sab:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px))}
+html.fs body{padding-top:var(--sat)}
+/* what is scrolled up fades out under the status bar and Telegram's buttons */
+html.fs body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--sat);z-index:8;pointer-events:none;
+ background:linear-gradient(var(--bg) 70%,transparent)}
+html.fs #s-game.on{height:calc(100dvh - 24px - var(--sat))}
+html.fs #s-search.on{min-height:calc(100dvh - 40px - var(--sat))}
+html.fs .dlg{padding-top:calc(20px + var(--sat));padding-bottom:calc(20px + var(--sab))}
+html.fs .dlg .card{max-height:min(88vh,calc(100dvh - 40px - var(--sat) - var(--sab)))}
+html.fs .wow{padding-top:calc(24px + var(--sat));padding-bottom:calc(24px + var(--sab))}
+html.fs #stySh .in{max-height:calc(100dvh - var(--sat))}
+html.fs body>.sheet{padding-bottom:calc(26px + var(--sab))}
+html.fs body.nav .wrap{padding-bottom:calc(90px + var(--sab))}
+html.fs body.nav .shopGo{bottom:calc(64px + var(--sab));padding-bottom:6px}
+html.fs .retG{bottom:calc(74px + var(--sab))}

@@ -21,7 +21,7 @@
 #chatBar.bot .cin,#chatBar.bot #chatSend{display:none}
 /* bottom sheets over the lower half of the screen */
 #chat .sheet{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;transform:none!important;max-width:520px;margin:0 auto;max-height:72dvh;overflow-y:auto;
- background:#1a1c24!important;border:0;border-top:1px solid #e8c27a59;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0009;padding:12px 16px calc(16px + env(safe-area-inset-bottom));z-index:30;
+ background:#1a1c24!important;border:0;border-top:1px solid #e8c27a59;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0009;padding:12px 16px calc(16px + var(--sab));z-index:30;
  display:flex!important;flex-direction:column;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:10px}
 #chat .sheet[hidden]{display:none!important}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#12141b;flex:none}

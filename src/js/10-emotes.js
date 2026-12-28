@@ -22,7 +22,7 @@ function checkResume(){const a=S.active;if(!a)return;const gone=(Date.now()-a.ts
  const iv=setInterval(()=>{left--;const e=$('resC');if(e)e.textContent=left;if(left<=0){clearInterval(iv);$('dlg').classList.remove('on');opp=a.opp;over=false;finish('l','away')}},1000)}
 // raqib uzilishi (namuna: onlayn o'yinlarda kamdan-kam)
 function maybeOppDrop(){if(over||opp?.bot||turn!==-1||oppIv||Math.random()>.04)return true;let left=30;
- const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
+ const bar=document.createElement('div');bar.id='oppBar';bar.className='toast on';bar.style.cssText='position:fixed;top:calc(12px + var(--sat));left:50%;transform:translateX(-50%);z-index:20';$('s-game').append(bar);
  const tickD=()=>{bar.textContent='📡 '+t('oppGone')+' '+left;if(left--<=0){clearInterval(oppIv);oppIv=null;bar.remove();finish('w','oppAway')}};tickD();clearInterval(timer);
  oppIv=setInterval(()=>{tickD();if(left===18&&Math.random()<.5){clearInterval(oppIv);oppIv=null;bar.remove();startTurn()}},1000);return false}
 $('showOpp').onchange=e=>{S.showOpp=e.target.checked;save();if(NET.on)api('/me/settings',{showOppStyle:S.showOpp}).catch(()=>{})};
