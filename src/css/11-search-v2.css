@@ -1,5 +1,5 @@
 /* search screen v2 (38-search-v2.js): radar with your avatar, stat tiles, tip, cancel at the bottom */
-#s-search.on{display:flex;flex-direction:column;min-height:calc(100dvh - 40px);padding-bottom:env(safe-area-inset-bottom)}
+#s-search.on{display:flex;flex-direction:column;min-height:calc(100dvh - 40px);padding-bottom:var(--sab)}
 #s-search svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #s-search .bd{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
 #s-search .bd.y{background:#e9b35622;color:var(--acc)}#s-search .bd.g{background:#8fd19e22;color:var(--grn)}#s-search .bd.b{background:#7f9cf522;color:#9fb4ff}

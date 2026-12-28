@@ -22,7 +22,7 @@
 .lb.you{background:linear-gradient(90deg,#e8c27a24,transparent);border-radius:12px}
 .av3{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#262833;color:var(--ink);font-weight:800;font-size:14px;box-shadow:inset 0 0 0 1px #ffffff14}
 #lead .lb.inPod{display:none}
-.ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:12px;
+.ldMe{position:fixed;left:max(12px,calc(50% - 248px));right:max(12px,calc(50% - 248px));bottom:calc(74px + var(--sab));z-index:6;display:flex;align-items:center;gap:12px;
  border-radius:16px;padding:9px 14px;background:linear-gradient(135deg,#2a2417,#1b1d26);border:1px solid var(--gold);box-shadow:0 -6px 24px #0008}
 .ldMe[hidden]{display:none}.ldMe .n{font-weight:800;color:var(--gold);min-width:26px;text-align:center}.ldMe .av3{background:var(--gold);color:#2a1a05}
 .ldMe .x{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.ldMe .x small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -58,6 +58,6 @@ body.nav #s-shop .top .back,body.nav #s-rating .top .back,body.nav #s-profile .t
 
 /* back-to-game pill in gold */
 .retG{background:linear-gradient(180deg,#f6d48a,#d9a443)!important;color:#2a1a05!important}.retG svg.gi{stroke:#2a1a05!important}
-body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + env(safe-area-inset-bottom))}
+body:has(.retG:not([hidden])) .ldMe{bottom:calc(128px + var(--sab))}
 .xp i{background:linear-gradient(90deg,#b8862f,#f6d58e)}
 #board .c.l .co{color:#7a5634}#board .c.d .co{color:#f3e3c3}

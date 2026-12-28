@@ -1,7 +1,7 @@
 /* "Post to a Story" sheet (46-story-share.js), black-gold; opens over the win dialog */
 #stySh{position:fixed;inset:0;z-index:45;background:#000a;display:none;align-items:flex-end;justify-content:center}
 #stySh.on{display:flex}
-#stySh .in{width:100%;max-width:520px;max-height:100dvh;overflow-y:auto;border-radius:26px 26px 0 0;border-top:1.5px solid #e8c27a88;padding:10px 18px calc(16px + env(safe-area-inset-bottom));
+#stySh .in{width:100%;max-width:520px;max-height:100dvh;overflow-y:auto;border-radius:26px 26px 0 0;border-top:1.5px solid #e8c27a88;padding:10px 18px calc(16px + var(--sab));
  background:linear-gradient(180deg,#22212a,#16161c);box-shadow:0 -12px 40px #0009;color:var(--ink)}
 #stySh .gr{display:block;width:44px;height:4px;border-radius:9px;background:#ffffff33;margin:0 auto 10px}
 #stySh h2{margin:0 0 14px;text-align:center;font:700 28px/1.1 "Cormorant Garamond","Playfair Display",Georgia,serif;color:#f1dba8}
