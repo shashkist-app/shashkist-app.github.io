@@ -25,7 +25,7 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
   +`<p class="endVs">${esc(S.name)}  vs  ${esc(opp.bot?t('vsBot'):opp.name||'')}</p>`
   +`<div class="endR"><small>${t('rating')}</small><b>${S.rating}</b>${d?`<span class="dl ${d>0?'up':'dn'}">${d>0?'+':'\u2212'}${Math.abs(d)}</span>`:''}</div>`
   +(why_?`<p class="mut endWhy">${why_}</p>`:'')+(res==='l'?`<p class="endGg">${t('goodGame')}</p>`:'')
-  +`<div class="endRw"><span>${gi('star')}+${xpG} XP</span>${coins?`<span>${gi('coin')}+${coins}</span>`:''}${S.streak>1?`<span>${gi('flame')}${S.streak}</span>`:''}</div>`
+  +`<div class="endRw">${xpG?`<span>${gi('star')}+${xpG} XP</span>`:''}${coins?`<span>${gi('coin')}+${coins}</span>`:''}${S.streak>1?`<span>${gi('flame')}${S.streak}</span>`:''}</div>`
   +(lvUp?`<p class="lvup">${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')
   +`<img id="card" alt="" hidden>`;
  const again=()=>{const go=()=>show(opp.bot?'bot':'search');(typeof NET==='undefined'||!NET.on)&&S.games%3===0&&res!=='c'?showAd(go):go()};

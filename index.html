@@ -1734,7 +1734,7 @@ function finish(res,why){if(over)return;over=true;delete S.active;clearInterval(
   +`<p class="endVs">${esc(S.name)}  vs  ${esc(opp.bot?t('vsBot'):opp.name||'')}</p>`
   +`<div class="endR"><small>${t('rating')}</small><b>${S.rating}</b>${d?`<span class="dl ${d>0?'up':'dn'}">${d>0?'+':'\u2212'}${Math.abs(d)}</span>`:''}</div>`
   +(why_?`<p class="mut endWhy">${why_}</p>`:'')+(res==='l'?`<p class="endGg">${t('goodGame')}</p>`:'')
-  +`<div class="endRw"><span>${gi('star')}+${xpG} XP</span>${coins?`<span>${gi('coin')}+${coins}</span>`:''}${S.streak>1?`<span>${gi('flame')}${S.streak}</span>`:''}</div>`
+  +`<div class="endRw">${xpG?`<span>${gi('star')}+${xpG} XP</span>`:''}${coins?`<span>${gi('coin')}+${coins}</span>`:''}${S.streak>1?`<span>${gi('flame')}${S.streak}</span>`:''}</div>`
   +(lvUp?`<p class="lvup">${t('levelUp')} ${lvlOf(S.xp)}</p>`:'')
   +`<img id="card" alt="" hidden>`;
  const again=()=>{const go=()=>show(opp.bot?'bot':'search');(typeof NET==='undefined'||!NET.on)&&S.games%3===0&&res!=='c'?showAd(go):go()};
@@ -2006,9 +2006,9 @@ $('watchBtnT').textContent=wt(0);
 
 // ===== 15-friend-link.js
 // ------------------------------------------------------------ play with a friend by link (online only)
-const FT={uz:['Do\'st bilan o\'ynash','Havolani do\'stingizga yuboring. U ochishi bilan o\'yin boshlanadi.','Havola 15 daqiqa amal qiladi','Yuborish','Bekor qilish','Do\'stona o\'yin — reyting va tangalar o\'zgarmaydi','Havola eskirgan yoki ishlatilgan','Bu sizning havolangiz — do\'stingizga yuboring','Do\'stingiz hozir band yoki onlayn emas','Kel, shashka o\'ynaymiz! ♟'],
- ru:['Играть с другом','Отправьте ссылку другу — игра начнётся, как только он её откроет.','Ссылка действует 15 минут','Отправить','Отмена','Дружеская партия — рейтинг и монеты не меняются','Ссылка устарела или уже использована','Это ваша ссылка — отправьте её другу','Друг сейчас занят или не в сети','Давай сыграем в шашки! ♟'],
- en:['Play with a friend','Send the link to a friend — the game starts as soon as they open it.','The link is valid for 15 minutes','Send','Cancel','Friendly game — rating and coins do not change','The link has expired or was already used','This is your own link — send it to a friend','Your friend is busy or offline','Let\'s play checkers! ♟']};
+const FT={uz:['Do\'st bilan o\'ynash','Havolani do\'stingizga yuboring. U ochishi bilan o\'yin boshlanadi.','Havola 15 daqiqa amal qiladi','Yuborish','Bekor qilish','Do\'stona o\'yin — reyting va tangalar o\'zgarmaydi','Havola eskirgan yoki ishlatilgan','Bu sizning havolangiz — do\'stingizga yuboring','Do\'stingiz hozir band yoki onlayn emas','Kel, shashka o\'ynaymiz! ♟','Do\'stona o\'yin — reyting hisoblanadi, tanga berilmaydi'],
+ ru:['Играть с другом','Отправьте ссылку другу — игра начнётся, как только он её откроет.','Ссылка действует 15 минут','Отправить','Отмена','Дружеская партия — рейтинг и монеты не меняются','Ссылка устарела или уже использована','Это ваша ссылка — отправьте её другу','Друг сейчас занят или не в сети','Давай сыграем в шашки! ♟','Дружеская партия — рейтинг меняется, монеты не даются'],
+ en:['Play with a friend','Send the link to a friend — the game starts as soon as they open it.','The link is valid for 15 minutes','Send','Cancel','Friendly game — rating and coins do not change','The link has expired or was already used','This is your own link — send it to a friend','Your friend is busy or offline','Let\'s play checkers! ♟','Friendly game — rating counts, no coins']};
 const ft=i=>(FT[S.lang]||(S.lang==='uzc'?deep(FT.uz,cyrS):S.lang==='kaa'?FT.uz:['kk','ky','tg','tk','az'].includes(S.lang)?FT.ru:FT.en))[i];
 const friendLink=c=>'https://t.me/ShashkistGameBot/play?startapp=game_'+c;
 $('friendBtnT').textContent=ft(0);
@@ -2021,7 +2021,8 @@ const FAIL={EXPIRED:6,OWN_LINK:7,HOST_BUSY:8};
 handle('friend.created',m=>{friendCreated(m.code);return true});
 handle('friend.failed',m=>{toastG('⚠️ '+ft(FAIL[m.code]??6));return true});
 handle('game.state',m=>{const isNew=!NET.game||NET.game.id!==m.gameId;
- if(isNew&&m.friendly)setTimeout(()=>toastG('🤝 '+ft(5)),1800);
+ // stakes: the server counts friendly games in the rating too (an older one did not and sends none)
+ if(isNew&&m.friendly)setTimeout(()=>toastG('🤝 '+ft(m.stakes?10:5)),1800);
  if(isNew&&m.you)$('dlg').classList.remove('on')}); // close the invite dialog when the friend arrives
 // opened from a friend's link: t.me/ShashkistGameBot/play?startapp=game_CODE
 const _sp=(tg?.initDataUnsafe?.start_param||'');
@@ -3101,14 +3102,14 @@ const bct=(k,n)=>(BCT[S.lang]||(S.lang==='uzc'?deep(BCT.uz,cyrS):S.lang==='kaa'?
 const beatPill=()=>`<span class="bcP">${gi('beat')}${esc(bct('mark'))}</span>`;
 
 // the win dialog: 11-game-end-ads.js opens it after 500 ms, 43-retention.js adds the share buttons after 540
-const _finBc=finish;finish=function(res,why){const gift=typeof NET!=='undefined'&&NET.ending&&NET.sum?NET.sum.founderGift|0:0,rated=!!(NET.sum&&NET.sum.ratingDelta);
- const r=_finBc.apply(this,arguments);if(gift>0&&res==='w')setTimeout(()=>beatDialog(gift,rated),520);return r};
-function beatDialog(gift,rated){const D=$('dlg'),b=$('dB');if(!D.classList.contains('on')||!D.classList.contains('ew'))return;
+const _finBc=finish;finish=function(res,why){const gift=typeof NET!=='undefined'&&NET.ending&&NET.sum?NET.sum.founderGift|0:0,rated=!!(NET.sum&&NET.sum.ratingDelta),paid=!!(NET.sum&&(NET.sum.xp||NET.sum.coins));
+ const r=_finBc.apply(this,arguments);if(gift>0&&res==='w')setTimeout(()=>beatDialog(gift,rated,paid),520);return r};
+function beatDialog(gift,rated,paid){const D=$('dlg'),b=$('dB');if(!D.classList.contains('on')||!D.classList.contains('ew'))return;
  const ic=b.querySelector('.endC svg'),h=b.querySelector('.endT'),vs=b.querySelector('.endVs');if(!ic||!h||!vs)return;D.classList.add('bcD');
  ic.innerHTML=GI.beat;h.innerHTML=`${esc(bct('t1'))}<br>${esc(bct('t2'))}`;
  vs.innerHTML=`${esc(S.name)}  vs  <span class="fdN">${esc(opp.name||'')}</span>`;founderMark(vs,true);
- // a friendly game changes no rating and gives no XP: those rows would only show zeros
- b.querySelector('.endWhy')?.remove();if(!rated){b.querySelector('.endR')?.remove();b.querySelector('.endRw')?.remove()}
+ // a friendly game gives no XP or coins: rows that would only show zeros are left out
+ b.querySelector('.endWhy')?.remove();if(!rated)b.querySelector('.endR')?.remove();if(!paid)b.querySelector('.endRw')?.remove()
  vs.insertAdjacentHTML('afterend',`<div class="bcG"><div>${gi('beat')}<span><b>${esc(bct('badge'))}</b><small>${esc(bct('keep'))}</small></span></div>`
   +`<div>${gi('coin')}<span><b>${esc(bct('coins',gift))}</b><small>${esc(bct('once'))}</small></span></div></div>`)}
 const _dgBc=dialog;dialog=function(...a){$('dlg').classList.remove('bcD');return _dgBc(...a)};

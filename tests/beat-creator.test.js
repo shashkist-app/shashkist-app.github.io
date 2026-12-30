@@ -19,6 +19,8 @@ setTimeout(async()=>{try{
  assert(!d.querySelector('.endVs i'),'names are escaped');
  T.net(state('g2'));T.net(end('g2',{founderGift:200,ratingDelta:12,coins:20,xp:30}));await wait(700);
  assert(d.querySelector('.bcG')&&/12/.test(d.querySelector('.endR').textContent)&&/20/.test(d.querySelector('.endRw').textContent),'a rated win keeps its rating and rewards');
+ T.net(state('g4'));T.net(end('g4',{founderGift:200,ratingDelta:16}));await wait(700);
+ assert(/16/.test(d.querySelector('.endR').textContent)&&!d.querySelector('.endRw'),'a friendly win shows its rating, without zero XP');
  T.net(state('g3'));T.net(end('g3',{}));await wait(700);
  assert(!$('dlg').classList.contains('bcD')&&!d.querySelector('.bcG')&&!/CREATOR/.test(d.querySelector('.endT').textContent),'the next win is the usual dialog');
 

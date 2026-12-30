@@ -10,14 +10,14 @@ const bct=(k,n)=>(BCT[S.lang]||(S.lang==='uzc'?deep(BCT.uz,cyrS):S.lang==='kaa'?
 const beatPill=()=>`<span class="bcP">${gi('beat')}${esc(bct('mark'))}</span>`;
 
 // the win dialog: 11-game-end-ads.js opens it after 500 ms, 43-retention.js adds the share buttons after 540
-const _finBc=finish;finish=function(res,why){const gift=typeof NET!=='undefined'&&NET.ending&&NET.sum?NET.sum.founderGift|0:0,rated=!!(NET.sum&&NET.sum.ratingDelta);
- const r=_finBc.apply(this,arguments);if(gift>0&&res==='w')setTimeout(()=>beatDialog(gift,rated),520);return r};
-function beatDialog(gift,rated){const D=$('dlg'),b=$('dB');if(!D.classList.contains('on')||!D.classList.contains('ew'))return;
+const _finBc=finish;finish=function(res,why){const gift=typeof NET!=='undefined'&&NET.ending&&NET.sum?NET.sum.founderGift|0:0,rated=!!(NET.sum&&NET.sum.ratingDelta),paid=!!(NET.sum&&(NET.sum.xp||NET.sum.coins));
+ const r=_finBc.apply(this,arguments);if(gift>0&&res==='w')setTimeout(()=>beatDialog(gift,rated,paid),520);return r};
+function beatDialog(gift,rated,paid){const D=$('dlg'),b=$('dB');if(!D.classList.contains('on')||!D.classList.contains('ew'))return;
  const ic=b.querySelector('.endC svg'),h=b.querySelector('.endT'),vs=b.querySelector('.endVs');if(!ic||!h||!vs)return;D.classList.add('bcD');
  ic.innerHTML=GI.beat;h.innerHTML=`${esc(bct('t1'))}<br>${esc(bct('t2'))}`;
  vs.innerHTML=`${esc(S.name)}  vs  <span class="fdN">${esc(opp.name||'')}</span>`;founderMark(vs,true);
- // a friendly game changes no rating and gives no XP: those rows would only show zeros
- b.querySelector('.endWhy')?.remove();if(!rated){b.querySelector('.endR')?.remove();b.querySelector('.endRw')?.remove()}
+ // a friendly game gives no XP or coins: rows that would only show zeros are left out
+ b.querySelector('.endWhy')?.remove();if(!rated)b.querySelector('.endR')?.remove();if(!paid)b.querySelector('.endRw')?.remove()
  vs.insertAdjacentHTML('afterend',`<div class="bcG"><div>${gi('beat')}<span><b>${esc(bct('badge'))}</b><small>${esc(bct('keep'))}</small></span></div>`
   +`<div>${gi('coin')}<span><b>${esc(bct('coins',gift))}</b><small>${esc(bct('once'))}</small></span></div></div>`)}
 const _dgBc=dialog;dialog=function(...a){$('dlg').classList.remove('bcD');return _dgBc(...a)};
