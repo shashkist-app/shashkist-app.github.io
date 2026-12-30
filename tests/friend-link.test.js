@@ -8,6 +8,7 @@ setTimeout(()=>{try{
  console.log('dialog:',w.document.getElementById('dlg').classList.contains('on'),w.document.getElementById('dB').textContent.slice(0,140));
  w.__shkTest.net({type:'friend.failed',code:'HOST_BUSY'});
  console.log('toast:',(w.document.getElementById('gt')||{}).textContent);
+ if(!/band|занят|busy/.test((w.document.getElementById('gt')||{}).textContent))errs.push('FAIL: a busy host is named as the reason');
  const d=w.document,dlg=d.getElementById('dlg'),on=()=>dlg.classList.contains('on'),ok=(c,m)=>{if(!c)errs.push('FAIL: '+m)};
  const btns=()=>[...d.getElementById('dBtns').children];
  const sent=[];w.__shkTest.sendTo(sent);

@@ -21,6 +21,10 @@ setTimeout(async()=>{try{
  assert(d.querySelector('.bcG')&&/12/.test(d.querySelector('.endR').textContent)&&/20/.test(d.querySelector('.endRw').textContent),'a rated win keeps its rating and rewards');
  T.net(state('g4'));T.net(end('g4',{founderGift:200,ratingDelta:16}));await wait(700);
  assert(/16/.test(d.querySelector('.endR').textContent)&&!d.querySelector('.endRw'),'a friendly win shows its rating, without zero XP');
+ // a friendly game counts like any other: no notice about it at the start
+ if($('gt'))$('gt').textContent='';
+ T.net(Object.assign(state('g5'),{friendly:true}));await wait(2000);
+ assert(!/stona|reyting|рейтинг|rating/i.test(($('gt')||{}).textContent||''),'no notice when a friendly game starts');
  T.net(state('g3'));T.net(end('g3',{}));await wait(700);
  assert(!$('dlg').classList.contains('bcD')&&!d.querySelector('.bcG')&&!/CREATOR/.test(d.querySelector('.endT').textContent),'the next win is the usual dialog');
 
