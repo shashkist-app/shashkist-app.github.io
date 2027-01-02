@@ -49,6 +49,8 @@
   .h{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px} .h>div{margin-right:auto}
   h2{font-size:15.5px;margin:0;font-weight:600} .h p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
   .big{font-size:34px;font-weight:650;letter-spacing:-.02em;line-height:1.1;margin:2px 0 4px}
+  .step{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)} .step>i{width:32px;height:32px;border-radius:50%;border:1px solid #e8c27a66;color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:650;flex:none}
+  .step>i.ok{color:var(--ok);border-color:#5fc48966} .step p{margin:3px 0 12px;font-size:13.5px}
   /* charts */
   .lg{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--mut);font-size:12.5px;margin-bottom:6px}
   .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
@@ -108,7 +110,7 @@
   .inv{cursor:pointer} .inv:last-child{border:0;padding-bottom:0} .inv input{width:18px;height:18px;flex:none;accent-color:#e0ae52} .inv span small{display:block} .inv>small{white-space:nowrap}
   .c2>div>.card+.card{margin-top:14px} .lst{list-style:none;margin:0;padding:0} .lst li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)} .lst li:first-child{border:0} .lst b{font-weight:600}
   .h>.row{margin:0} .prog{height:14px;border-radius:7px;background:#ffffff10;overflow:hidden} .prog i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#c98f2b,#f6d48a)}
-  .ov{position:fixed;inset:0;z-index:25;background:#08090dcc;display:grid;place-items:center;padding:16px} .ov .card{width:430px;max-width:100%;padding:24px} .ov p{margin:8px 0 18px;font-size:14px}
+  .ov{position:fixed;inset:0;z-index:25;background:#08090dcc;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px} .ov .card{width:430px;max-width:100%;padding:24px} .ov p{margin:8px 0 18px;font-size:14px}
   /* planned server update */
   .alarm{border-top:1px solid var(--line);margin-top:14px;padding-top:14px} .alarm p{margin:9px 0 0} .alarm label{font-weight:600;width:100%}
   .alarm input{flex:1;min-width:0;width:auto;font-size:18px;font-weight:650;padding:6px 12px;color-scheme:dark} .alarm .at{display:flex;align-items:center;gap:12px}
@@ -159,6 +161,7 @@ const ICONS = {
   swords: '<path d="M14.5 17.5L4 7V4h3l10.5 10.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L17 4h3v3l-2.5 2.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
   chat: '<path d="M4 6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5v8c0 1.4-1.1 2.5-2.5 2.5H10l-4.5 3.5V17C4.7 17 4 16.3 4 15.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+  check: '<path d="M6.5 12.5l3.7 3.7 7.3-8"/>',
   send: '<path d="M21 3.5L3.5 10.5l7 3 3 7z"/><path d="M21 3.5l-10.5 10"/>',
   alarm: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M4 6l3-2.5M20 6l-3-2.5M6.5 18.5L5 20.5M17.5 18.5l1.5 2"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
@@ -716,7 +719,8 @@ function inviteEnd(from, people, batch, pause) {
   return at >= "21:00" || day(end) !== day(from) ? "21:00 gacha ulgurmaganlari 10:00 dan davom etadi" : `taxminan ${at} da tugaydi`;
 }
 const choice = (kind, all, on, unit = "") => `<div class="seg" role="group">${all.map((v) => `<button data-inv-${kind}="${v}" aria-pressed="${v === on}">${v}${unit}</button>`).join("")}</div>`;
-const inviteTexts = (r) => table("inviteTexts", [["Matn"], ["Yetdi", "n"], ["Qaytdi", "n"]], r.byText.map((x) => [esc((INVITES[x.text] || [x.text])[2]), fmt(x.sent), share(x.returned, x.sent)]), "Hali yuborilmagan");
+const inviteName = (k) => k === "RESET" ? "Yangi mavsum" : (INVITES[k] || [])[2] || k;
+const inviteTexts = (r) => table("inviteTexts", [["Matn"], ["Yetdi", "n"], ["Qaytdi", "n"]], r.byText.map((x) => [esc(inviteName(x.text)), fmt(x.sent), share(x.returned, x.sent)]), "Hali yuborilmagan");
 
 function inviteSetup(r) {
   const a = r.audience, people = invite.people = a.recipients, parts = Math.ceil(people / invite.batch), now = Date.parse(r.now);
@@ -736,7 +740,8 @@ function inviteSetup(r) {
 function inviteRunning(r) {
   const c = r.current, done = c.total - c.queued, paused = c.status === "PAUSED", left = Math.max(0, Date.parse(c.nextAt) - Date.parse(r.now)), min = Math.ceil(left / 60000);
   const next = paused ? "Pauzada. Davom ettirsangiz, qolganlarga yuboriladi." : `Keyingi ${fmt(Math.min(c.batch, c.queued))} kishi ${min ? min + " daqiqadan keyin" : "hozir"}, ${inviteEnd(Date.parse(r.now) + left, c.queued, c.batch, c.pauseMinutes)}.`;
-  return card(`O'yin taklifi yuborilmoqda: ${fmt(c.total)} kishidan ${fmt(done)} tasi`, next, `<div class="prog" role="progressbar" aria-valuenow="${Math.round(100 * done / c.total)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${100 * done / c.total}%"></i></div>
+  const news = r.byText.some((x) => x.text === "RESET");
+  return card(`${news ? "Yangi mavsum xabari" : "O'yin taklifi"} yuborilmoqda: ${fmt(c.total)} kishidan ${fmt(done)} tasi`, next, `<div class="prog" role="progressbar" aria-valuenow="${Math.round(100 * done / c.total)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${100 * done / c.total}%"></i></div>
       <p class="sub" id="invNote" role="status">${esc(invite.note || "Bu sahifani yopsangiz ham davom etadi.")}</p>`,
     `<div class="row"><button class="btn" data-inv="${paused ? "resume" : "pause"}" data-id="${c.id}">${paused ? "Davom ettirish" : "Pauza"}</button><button class="btn bad" data-inv="stop" data-id="${c.id}">To'xtatish</button></div>`)
     + `<div class="g k4">${kpi("Yetdi", fmt(c.sent), `${fmt(done)} kishidan`)}${kpi("Qaytdi", fmt(c.returned), `yetganlarning ${pct(c.returned, c.sent)}`)}
@@ -762,8 +767,8 @@ function inviteAsk(r) {
   if (invite.ask === "stop" && c) return ask("Yuborish to'xtatilsinmi?", `Navbatdagi ${fmt(c.queued)} kishiga bormaydi. Keyin davom ettirib bo'lmaydi, vaqtincha to'xtatish uchun Pauza bor.`, "Ha, to'xtatilsin", "stopNow", c.id);
   return "";
 }
-const ask = (title, text, yes, act, id = "") => `<div class="ov" role="dialog" aria-modal="true" aria-label="${title}"><div class="card"><h2>${title}</h2><p class="sub">${text}</p>
-  <div class="row"><button class="btn p" data-inv="${act}" data-id="${id}">${yes}</button><button class="btn" data-inv="close">Bekor qilish</button></div></div></div>`;
+const ask = (title, text, yes, act, id = "", group = "inv") => `<div class="ov" role="dialog" aria-modal="true" aria-label="${title}"><div class="card"><h2>${title}</h2><p class="sub">${text}</p>
+  <div class="row"><button class="btn p" data-${group}="${act}" data-id="${id}">${yes}</button><button class="btn" data-${group}="close">Bekor qilish</button></div></div></div>`;
 
 document.addEventListener("click", async (e) => {
   const seg = e.target.closest("[data-inv-batch],[data-inv-pause]"), b = e.target.closest("[data-inv]");
@@ -800,9 +805,57 @@ document.addEventListener("change", (e) => {
   if (k) invite.texts[e.target.checked ? "add" : "delete"](k);
 });
 
+// ---- a new season: everyone back to 1200, then the bot explains it (server: /admin/rating-reset)
+const season = { ask: "", note: "" };
+const SEASON_REFUSED = { NOTHING_TO_DO: "Hamma allaqachon 1200 da.", NO_RESET: "Avval 1-qadamni bajaring.", ALREADY_SENT: "Bu xabar allaqachon yuborilgan.",
+  ALREADY_RUNNING: "Hozir boshqa xabar yuborilyapti. U tugagach qayta bosing.", NOBODY: "Xabar yuboradigan odam yo'q.", BUSY: "Hozir o'yinlar ko'p tugayapti. Yana bir marta bosing." };
+const SEASON_ASK = {
+  reset: () => ["Hammaning reytingi 1200 bo'lsinmi?", "Hamma 1200 ga tushadi, ketma-ket g'alabalar seriyasi va haftalik jadval ham qaytadan boshlanadi. Eski reytinglar saqlanadi.", "Ha, 1200 bo'lsin", "resetNow"],
+  undo: (r) => ["Eski reytinglar qaytarilsinmi?", `Shundan beri yutilgan va yutqazilgan ochkolar ham hisobga olinadi.${r.last && r.last.notifiedAt ? " O'yinchilarga yangi mavsum haqida xabar yuborilgan, buni yodda tuting." : ""}`, "Ha, qaytarilsin", "undoNow"],
+  notify: (r) => [`${fmt(r.recipients)} kishiga xabar yuborilsinmi?`, "Yo'lda to'xtatsa bo'ladi, lekin yetib borgan xabar qaytmaydi.", "Ha, yuborilsin", "notifyNow"],
+};
+const seasonStep = (n, done, title, text, buttons) => `<div class="step"><i${done ? ' class="ok"' : ""}>${done ? icon("check") : n}</i><div><h2>${title}</h2><p class="sub">${text}</p><div class="row">${buttons}</div></div></div>`;
+async function seasonCard() {
+  const r = await newer("/admin/rating-reset");
+  if (!r) return card("Yangi mavsum", "", OLD_SERVER);
+  const l = r.last, told = l && l.notifiedAt, reset = (name) => `<button class="btn p" data-season="reset"${r.changed ? "" : " disabled"}>${icon("trophy")}${name}</button>`;
+  return card("Yangi mavsum", "Hamma 1200 dan qayta boshlaydi, bot esa sababini tushuntiradi",
+    (l ? seasonStep(1, true, "Reytinglar 1200 qilingan", `${time(l.resetAt)} da, ${fmt(l.players)} o'yinchi. Eski reytinglar saqlangan.`,
+      `<button class="btn bad" data-season="undo">Qaytarish</button>${r.changed ? '<button class="btn" data-season="reset">Yana 1200 qilish</button>' : ""}`)
+      : seasonStep(1, false, "Hammaning reytingini 1200 qilish", `Eski reytinglar saqlanadi, xohlasangiz qaytarasiz. Tangalar, g'alabalar va buyumlar o'zgarmaydi. Hozir eng balandi ${fmt(r.highest)}.`, reset("Hammani 1200 qilish")))
+    + seasonStep(2, told, told ? "Xabar yuborishga qo'yilgan" : "O'yinchilarga xabar yuborish",
+      told ? `${time(l.notifiedAt)} da. Qanchasi yetgani pastdagi jadvalda.` : l ? `${fmt(r.recipients)} kishiga, daqiqada 50 tadan, 10:00 dan 21:00 gacha boradi.` : "Avval 1-qadamni bajaring, keyin bu tugma ochiladi.",
+      `${told ? "" : `<button class="btn p" data-season="notify"${l ? "" : " disabled"}>${icon("send")}Hammaga yuborish</button>`}<button class="btn" data-season="test">Avval o'zimga</button>`)
+    + `<p class="sub" id="seasonNote" role="status">${esc(season.note)}</p>`)
+    + (season.ask ? ask(...SEASON_ASK[season.ask](r), "", "season") : "");
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-season]");
+  if (!b || b.disabled) return;
+  const act = b.dataset.season;
+  season.note = "";
+  if (SEASON_ASK[act] || act === "close") {
+    season.ask = act === "close" ? "" : act;
+    return show();
+  }
+  b.disabled = true; // one press = one request
+  try {
+    if (act === "test") season.note = (await api("/admin/rating-reset/test", {})).result === "OK" ? "Namuna yuborildi, Telegram'ni tekshiring." : "Namuna yetib bormadi.";
+    if (act === "resetNow") { await api("/admin/rating-reset", {}); season.note = "Tayyor, hamma 1200 da."; }
+    if (act === "undoNow") { await api("/admin/rating-reset/undo", {}); season.note = "Eski reytinglar qaytarildi."; }
+    if (act === "notifyNow") await api("/admin/rating-reset/notify", {});
+  } catch (err) {
+    if (err.status === 401 || err.status === 403) return fail(err);
+    season.note = SEASON_REFUSED[err.message] || "Aloqa uzildi. Yuqoridagi holatni tekshiring.";
+  }
+  season.ask = "";
+  show();
+});
+
 // Each block of the page is one function (may be async): add a new one to this list to extend the page.
 // state.live = true inside it redraws the page every 10 seconds; a field with a unique data-keep="name" keeps its value.
 const MESSAGE_CARDS = [
+  seasonCard,
   inviteCard,
   (r) => `<div class="g k4">${kpi("Eslatmalar", r.enabled ? "Yoqilgan" : "O'chiq")}${kpi("Navbatda", fmt(r.queued), "kunduzni kutmoqda")}
     ${kpi("O'chirib qo'yganlar", fmt(r.optedOut))}${kpi("Xabar bormaydi", fmt(r.blocked), "botni bloklagan")}</div>`,
